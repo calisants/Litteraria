@@ -3,17 +3,17 @@
    2 de gênero (fr/it) ou de escrita (en) e 1 ditado de frase. 6 passos, círculo de progresso. A quantidade e a mistura são julgamento de Claude, sem fonte. */
 (function(){
   let f5=null;
-  const TOTAL=6;
+  let TOTAL=6,TITLE="Só 5 minutos";
   const ring=n=>{const r=26,c=2*Math.PI*r,d=c*n/TOTAL;return '<svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="'+n+' de '+TOTAL+'"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+d.toFixed(1)+" "+c.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">'+n+"</text></svg>";};
 
-  function pickWords(){
+  function pickWords(lim){
     const ix=vIdx()[S.lang]||{},out=[],seen=new Set();
-    const add=e=>{if(e&&e.w&&!seen.has(e.w.toLowerCase())&&out.length<3){seen.add(e.w.toLowerCase());out.push(e);}};
+    const add=e=>{if(e&&e.w&&!seen.has(e.w.toLowerCase())&&out.length<lim){seen.add(e.w.toLowerCase());out.push(e);}};
     Object.keys(S.rvv).filter(k=>k.indexOf(S.lang+":v|")===0).sort((a,b)=>S.rvv[a][0]-S.rvv[b][0]).forEach(k=>{const r=rvVocab(k);if(r)add(r.e);});
     weakWords().forEach(add);
     const sk=S.sk[S.lang]||{};
     shuffle(Object.keys(sk)).forEach(k=>add(ix[k]));
-    if(out.length<3)shuffle(Object.values(ix)).forEach(add);
+    if(out.length<lim)shuffle(Object.values(ix)).forEach(add);
     return out;
   }
   function meaningQ(e){
@@ -24,14 +24,14 @@
     return {k:"m",e:e,opts:shuffle([e.pt].concat(wrong))};
   }
   function build(){
-    const steps=pickWords().map(meaningQ);
+    const steps=pickWords(TOTAL<=3?2:3).map(meaningQ);
     const gen=(S.lang==="fr"||S.lang==="it")?shuffle(window.__genPool(S.lang)).slice(0,2).map(e=>({k:"g",e:e})):null;
     if(gen&&gen.length)gen.forEach(x=>steps.push(x));
     else{
       shuffle(Object.values(vIdx()[S.lang]||{}).filter(e=>e.w.length>=4&&e.w.length<=9&&!/[\s'-]/.test(e.w))).slice(0,2).forEach(e=>steps.push({k:"w",e:e}));
     }
     const L=window.__dictLines(S.lang);
-    if(L.length)steps.push({k:"d",l:shuffle(L)[0]});
+    if(TOTAL>3&&L.length)steps.push({k:"d",l:shuffle(L)[0]});
     return steps.slice(0,TOTAL);
   }
   const rec=(w,pt,ok)=>{
@@ -39,18 +39,19 @@
     if(w){window.GDFORM=4;try{skRec(w,pt,ok);}finally{window.GDFORM=undefined;}}
   };
 
-  function open(){
+  function open(total){
+    TOTAL=total||6;TITLE=TOTAL<=3?"Só 2 minutos":"Só 5 minutos";
     const st=build();
-    if(st.length<3){openSheet("Só 5 minutos",'<p>Ainda não há itens suficientes neste idioma. Faça uma lição de vocabulário primeiro.</p>',true);return;}
+    if(st.length<3){openSheet(TITLE,'<p>Ainda não há itens suficientes neste idioma. Faça uma lição de vocabulário primeiro.</p>',true);return;}
     f5={st:st,i:0,score:0,res:null,sel:null,typed:""};
-    openSheet("Só 5 minutos",'<div id="f5"></div>',false);
+    openSheet(TITLE,'<div id="f5"></div>',false);
     paint();
   }
   function head(){return '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span style="color:var(--accent,currentColor)">'+ring(f5.i)+'</span><span class="help" style="margin:0">Passo '+(Math.min(f5.i+1,f5.st.length))+" de "+f5.st.length+" · "+LNAME[S.lang]+"</span></div>";}
   function paint(){
     const el=document.getElementById("f5");if(!el||!f5)return;
     if(f5.i>=f5.st.length){
-      el.innerHTML=head()+'<p class="note"><b>Sessão concluída!</b><br>'+f5.score+" de "+f5.st.length+" certas. Cinco minutos já contam como dia de estudo.</p>"+
+      el.innerHTML=head()+'<p class="note"><b>Sessão concluída!</b><br>'+f5.score+" de "+f5.st.length+" certas. "+(TOTAL<=3?"Dois minutos":"Cinco minutos")+" já contam como dia de estudo.</p>"+
         '<div class="row"><button type="button" class="btn primary" id="f5-close">Fechar</button> <button type="button" class="btn" id="f5-again">Mais uma sessão</button></div>';
       sfx("done");return;
     }
@@ -80,7 +81,8 @@
   function done(ok){f5.res=ok?"ok":"bad";if(ok)f5.score++;sfx(ok?"ok":"bad");paint();}
   document.addEventListener("click",ev=>{
     const t=ev.target;if(!t.closest)return;
-    if(t.closest("#train-five")){closeSheet();open();return;}
+    if(t.closest("#train-five")){closeSheet();open(6);return;}
+    if(t.closest("#train-two")){closeSheet();open(3);return;}
     if(!f5)return;
     if(!t.closest("#f5")&&!t.closest("#f5-close"))return;
     const s=f5.st[f5.i];
@@ -97,7 +99,7 @@
     if(t.closest("#f5-show")){f5.show=true;const v=(document.getElementById("f5-in")||{}).value;paint();if(v)document.getElementById("f5-in").value=v;return;}
     if(t.closest("#f5-next")){f5.i++;f5.res=null;f5.sel=null;f5.show=false;paint();const n=f5.st[f5.i];if(n&&n.k==="d")speak(n.l.s);return;}
     if(t.closest("#f5-close")){f5=null;closeSheet();return;}
-    if(t.closest("#f5-again")){closeSheet();open();return;}
+    if(t.closest("#f5-again")){closeSheet();open(TOTAL);return;}
   });
   document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.target.id==="f5-in"){ev.preventDefault();const b=document.getElementById("f5-ok");if(b)b.click();}});
   const _otm=openTrainMenu;
@@ -107,7 +109,9 @@
     if(box&&!document.getElementById("train-five")){
       const b=document.createElement("button");b.type="button";b.className="btn wide primary";b.id="train-five";b.style.marginBottom="8px";b.textContent="Só 5 minutos (6 passos rápidos)";
       box.insertBefore(b,box.querySelector('.trh')||box.firstChild);
+      const b2=document.createElement("button");b2.type="button";b2.className="btn wide";b2.id="train-two";b2.style.marginBottom="8px";b2.textContent="Só 2 minutos (3 passos, para dias de pouca energia)";
+      box.insertBefore(b2,b.nextSibling);
     }
   };
-  window.__f5Open=open;window.__f5State=()=>f5;
+  window.__f5Open=()=>open(6);window.__f5Open2=()=>open(3);window.__f5State=()=>f5;
 })();

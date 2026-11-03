@@ -335,7 +335,7 @@
         '<p class="bkc-l">Lições concluídas: <b>'+doneN+" de "+pages.length+"</b> ("+pct+"%)</p>"+'<div class="bar2" role="img" aria-label="'+pct+'% das lições"><i style="width:'+pct+'%"></i></div>'+
         '<p class="bkc-s">'+(TI[b.id]?"Texto do livro: <b>"+readCaps(b.id)+" de "+TI[b.id].chs.length+"</b> "+(TI[b.id].chs.length===1?"capítulo lido":"capítulos lidos")+" · ":"")+'Vocabulário '+cnt(kinds.words)+(kinds.fr.length?" · Frases "+cnt(kinds.fr):"")+(kinds.rd.length?" · Leitura "+cnt(kinds.rd):"")+"</p>"+
         (nx?'<button type="button" class="btn primary" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar este livro":"Começar este livro")+"</button>":'<p class="bkc-ok">Livro concluído ✓</p>')+
-        '<div class="row bkc-r">'+(TI[b.id]?'<button type="button" class="btn" data-bk-read="'+b.id+'">Ler o livro</button>':"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></article>";
+        '<div class="row bkc-r">'+(TI[b.id]?'<button type="button" class="btn" data-bk-read="'+b.id+'">'+(S.bkp[b.id]?"Continuar a ler":"Ler o livro")+"</button>":"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></article>";
     };
     const out=[];
     BOOK_GROUPS.forEach(g=>{
@@ -385,6 +385,8 @@
     rdrSet(b.name,"Texto completo · "+(info.chs.length===info.total?info.total+" capítulo"+(info.total>1?"s":""):info.chs.length+" de "+info.total+" capítulos prontos"));
     const read=info.chs.filter(c=>S.cap[capKey(RK.id,c.n)]).length;
     let h=ctxHtml(CX(RK.id).intro,"Sobre o livro e a época",false)+'<p class="ocount">Capítulos lidos: '+read+" de "+info.chs.length+"</p>";
+    const mk=S.bkp[RK.id];
+    if(mk&&info.chs.some(c=>c.n===mk[0])){const pc=info.chs.find(c=>c.n===mk[0]);h+='<div class="row"><button type="button" class="btn primary wide" data-ch="'+mk[0]+'">Continuar de onde parei: '+esc(pc.t)+(mk[1]?" ("+mk[1]+"%)":"")+"</button></div>";}
     h+='<div class="chl">'+info.chs.map(c=>{
       const ok=S.cap[capKey(RK.id,c.n)];
       return '<button type="button" class="chb'+(ok?" ok":"")+'" data-ch="'+c.n+'"><span class="chn">'+(ok?"✓":c.n)+'</span><span class="cht"><b>'+esc(c.t)+"</b>"+(c.tp?"<small>"+esc(c.tp)+"</small>":"")+"<small>"+c.w+" palavras</small></span></button>";
@@ -400,10 +402,25 @@
       const c=D.find(x=>x.n===n);if(!c)throw 0;
       RK.ch=n;RK.data=c;RK.shown={};RK.found={};RK.sel=null;
       renderChapter();
+      const sv=S.bkp[RK.id];
+      if(sv&&sv[0]===n&&sv[1]>0)setTimeout(()=>{const el=$("#rdr-body");if(RK.ch===n)el.scrollTop=Math.round((el.scrollHeight-el.clientHeight)*sv[1]/100);},60);
+      else if(!sv||sv[0]!==n){S.bkp[RK.id]=[n,0];save();}
     }).catch(()=>{
       $("#rdr-body").innerHTML='<p class="note">Não consegui abrir este capítulo agora. Se você estiver sem internet, abra o livro uma vez com internet para ele ficar guardado no aparelho.</p><div class="row"><button type="button" class="btn" id="rdr-list">Voltar à lista</button></div>';
     });
   }
+  let bpT=0;
+  $("#rdr-body").addEventListener("scroll",()=>{
+    if(!RK.ch||!RK.data)return;
+    clearTimeout(bpT);
+    bpT=setTimeout(()=>{
+      const el=$("#rdr-body");if(!RK.ch||!RK.data||$("#s-reader").hidden)return;
+      const m=el.scrollHeight-el.clientHeight;if(m<=0)return;
+      const pc=Math.min(99,Math.max(0,Math.round(100*el.scrollTop/m)));
+      const o=S.bkp[RK.id];if(o&&o[0]===RK.ch&&o[1]===pc)return;
+      S.bkp[RK.id]=[RK.ch,pc];save();
+    },700);
+  },{passive:true});
   function hasLit(){return !!(RK.data&&RK.data.p.some(x=>x.length>2));}
   function trTxt(pr){return (S.trad==="lit"&&pr[2])?pr[2]:pr[1];}
   function parHtml(i){

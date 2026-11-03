@@ -15,7 +15,7 @@
     const h=window.phHash,L=LNAME[lang],src=S.wd.src;
     if(src==="msg"){
       const s=window.gamStreak?gamStreak():{n:0,today:false};
-      return {k:"Lembrete",t:MSGS[h(day+lang)%MSGS.length].replace("{L}",L),s:S.gam.on&&s.n>0?"Sequência: "+s.n+(s.n===1?" dia":" dias"):"",act:"lesson"};
+      return {k:"Lembrete",t:MSGS[h(day+lang)%MSGS.length].replace("{L}",L),s:S.gam.on&&!S.gam.hide&&s.n>0?"Sequência: "+s.n+(s.n===1?" dia":" dias"):"",act:"lesson"};
     }
     if(src==="frase"||src==="livro"){
       let list=window.phLangList(lang);
@@ -75,7 +75,7 @@
   function renderNudge(){
     const el=$("#nudge");if(!el)return;
     const now=new Date(),hr=now.getHours(),s=window.gamStreak?gamStreak():{n:0,today:false};
-    const want=!nudgeOff&&!studiedToday()&&((S.rm.on&&hr>=S.rm.h)||(S.gam.on&&s.n>0&&hr>=18));
+    const want=!nudgeOff&&!studiedToday()&&((S.rm.on&&hr>=S.rm.h)||(S.gam.on&&!S.gam.hide&&S.gam.rest===false&&s.n>0&&hr>=18));
     el.hidden=!want;
     if(!want)return;
     const txt=S.gam.on&&s.n>0?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" continua se você fizer uma lição hoje.":"Hoje ainda não teve lição. Uma de 5 minutos já vale.";
@@ -150,7 +150,10 @@
   function syncRm(){
     $$("#rm-seg [data-rm]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.rm==="on")===S.rm.on)));
     $$("#rm-st [data-rmst]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.rmst===S.rm.st)));
-    const h=$("#rm-hour");if(h){if(!h.options.length)h.innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'">'+pad(i)+":00</option>").join("");h.value=String(S.rm.h);}
+    const mx=S.rm.q-2,badH=x=>x>mx||x<6;
+    if(badH(S.rm.h))S.rm.h=Math.min(19,mx);
+    const h=$("#rm-hour");if(h){h.innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(badH(i)?" disabled":"")+">"+pad(i)+":00"+(badH(i)?" (hora de dormir)":"")+"</option>").join("");h.value=String(S.rm.h);}
+    const q=$("#rm-q");if(q){if(!q.options.length)q.innerHTML=Array.from({length:6},(_,i)=>'<option value="'+(18+i)+'">'+(18+i)+":00</option>").join("");q.value=String(S.rm.q);}
     rmNote();
   }
   window.syncRm=syncRm;
@@ -163,6 +166,7 @@
   });
   $("#rm-st").addEventListener("click",e=>{const b=e.target.closest("[data-rmst]");if(!b)return;S.rm.st=b.dataset.rmst;rmChanged();});
   $("#rm-hour").addEventListener("change",e=>{S.rm.h=+e.target.value;rmChanged();});
+  $("#rm-q").addEventListener("change",e=>{S.rm.q=+e.target.value;rmChanged();});
   $("#rm-perm").addEventListener("click",async()=>{
     if(!can()){rmNote();return;}
     try{await Notification.requestPermission();}catch(_){}

@@ -59,7 +59,7 @@
   /* ---- palavras cruzadas ---- */
   RESUME.reg("cross",{
     get(){
-      if(cw.finished||!cw.order.length)return null;
+      if(cw.finished||!cw.order.length||(P&&P.night))return null;
       const ix=set=>[...set].map(e=>cw.order.indexOf(e)).filter(i=>i>=0);
       return {sig:cw.order.map(e=>e.it.w).join("|"),vals:cw.vals,wrong:cw.wrong,rev:cw.rev,cur:cw.cur,ei:cw.ei,dir:cw.dir,cred:ix(cw.cred),missed:ix(cw.missed)};
     },

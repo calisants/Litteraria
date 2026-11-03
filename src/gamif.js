@@ -8,14 +8,22 @@
   const lvStart=n=>50*n*(n-1);               /* nível 2 = 100, 3 = 300, 4 = 600, 5 = 1000 ... */
   const levelOf=p=>{let n=1;while(p>=lvStart(n+1))n++;return n;};
   let combo=0,pend=null;
-  const on=()=>S.gam.on;
+  const on=()=>S.gam.on&&!window.__night;
 
   function streak(){
-    const set=new Set(S.gam.days),d=new Date();d.setHours(12,0,0,0);
+    const set=new Set(S.gam.days);let d=new Date();d.setHours(12,0,0,0);
     const today=set.has(dstr(d));
     if(!today)d.setDate(d.getDate()-1);
-    let n=0;while(set.has(dstr(d))){n++;d.setDate(d.getDate()-1);}
-    return {n:n,today:today};
+    let n=0,rest=0;
+    for(;;){
+      if(set.has(dstr(d))){n++;d.setDate(d.getDate()-1);continue;}
+      if(S.gam.rest!==false){ /* um dia em branco entre dois dias estudados é descanso: não quebra a sequência */
+        const e=new Date(d);e.setDate(e.getDate()-1);
+        if(set.has(dstr(e))){rest++;d=e;continue;}
+      }
+      break;
+    }
+    return {n:n,today:today,rest:rest};
   }
   window.studiedToday=()=>S.gam.days.indexOf(ymd())>=0||dayN()>0;
   window.gamStreak=streak;
@@ -85,6 +93,7 @@
   }
   const _md=markDone;
   markDone=function(){
+    if(P&&P.night){_md.apply(this,arguments);return;}
     const first=!!P&&!isDone(P);
     _md.apply(this,arguments);
     S.gam.les++;
@@ -124,7 +133,8 @@
     const s=streak(),l=levelOf(S.gam.pts);
     el.hidden=false;
     el.classList.toggle("idle",!s.today);
-    el.innerHTML='<span>'+FLAME+" "+s.n+"</span><span>"+STAR+" Nív. "+l+"</span>";
+    el.classList.toggle("idle",!s.today&&!S.gam.hide);
+    el.innerHTML=(S.gam.hide?"":"<span>"+FLAME+" "+s.n+"</span>")+"<span>"+STAR+" Nív. "+l+"</span>";
     el.setAttribute("aria-label","Sequência de "+s.n+" dias, nível "+l+". Toque para ver detalhes.");
   }
   window.renderGam=renderGam;
@@ -180,7 +190,9 @@
       skillsHtml()+
       '<h3 class="sub">Conquistas · '+earned+" de "+BADGES.length+"</h3><div class=\"gbadges\">"+
       BADGES.map(x=>{const got=S.gam.seen.indexOf(x[0])>=0;return '<div class="gb'+(got?" got":"")+'"><b>'+esc(x[1])+"</b><small>"+esc(x[2])+"</small></div>";}).join("")+"</div>"+
-      '<h3 class="sub">Como os pontos funcionam</h3><p class="help">+10 por resposta certa de primeira; +5 a cada 5 acertos seguidos; +50 ao concluir uma página nova (+10 ao repetir); bônus ao começar um novo dia de sequência. Se um dia passar em branco, a sequência recomeça e o recorde fica guardado. Nada é tirado de você.</p>'+
+      '<h3 class="sub">Como os pontos funcionam</h3><p class="help">+10 por resposta certa de primeira; +5 a cada 5 acertos seguidos; +50 ao concluir uma página nova (+10 ao repetir); bônus ao começar um novo dia de sequência. Se passar mais de um dia em branco (ou qualquer dia, com «dia de descanso» desligado), a sequência recomeça e o recorde fica guardado. Nada é tirado de você.</p>'+
+      '<h3 class="sub">Sem culpa pela sequência</h3><div class="row"><button type="button" class="btn" id="gam-rest" aria-pressed="'+(S.gam.rest!==false)+'">Dia de descanso: '+(S.gam.rest!==false?"sim":"não")+'</button> <button type="button" class="btn" id="gam-hide" aria-pressed="'+(!!S.gam.hide)+'">Esconder a sequência: '+(S.gam.hide?"sim":"não")+'</button></div>'+
+      '<p class="help">Com «dia de descanso» ligado, um dia em branco no meio não quebra a sequência'+(s.rest?" (a sua tem "+s.rest+(s.rest===1?" dia":" dias")+" de descanso)":"")+'. Esconder tira o número do início; os pontos e o nível continuam.</p>'+
       '<div class="row"><button type="button" class="btn" id="gam-off">Desligar pontos e sequências</button></div>';
     openSheet("Pontos e sequência",h,false);
   }
@@ -188,6 +200,8 @@
   document.addEventListener("click",e=>{
     if(e.target.closest&&e.target.closest("#gam-chip")){openGam();return;}
     if(e.target.closest&&e.target.closest("#gam-train")){closeSheet();if(typeof openTrainMenu==="function")openTrainMenu();return;}
+    if(e.target.closest&&e.target.closest("#gam-rest")){S.gam.rest=S.gam.rest===false;save();renderGam();openGam();return;}
+    if(e.target.closest&&e.target.closest("#gam-hide")){S.gam.hide=!S.gam.hide;save();renderGam();openGam();return;}
     if(e.target.closest&&e.target.closest("#gam-off")){S.gam.on=false;save();closeSheet();renderGam();syncGamSeg();}
   });
   function syncGamSeg(){$$("#gam-seg [data-gam]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.gam==="on")===on())));}

@@ -376,3 +376,10 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## v1.76.1 (03/11/2026): lembrete 1×/dia e título sem o nome
 - Pedido dela: lembrete só 1× ao dia e tirar «from Litteraria». `sw.js` `lembrete()` não dispara se o aparelho já tem inscrição push (o servidor envia); `lembretes.js` desregistra o `periodicSync` quando há `PUSHCFG.sink`; `push/send.py` marca a linha como enviada ANTES do `webpush` (desfaz se falha que não seja 404/410). Títulos sem «Litteraria» («Hora de estudar», «Uma lição curta de <idioma>», «Aviso»). O rótulo «de/from <app>» é do Android/iOS/Chrome e não dá para remover por código. Cache v126.
+
+## v1.77.0 (03/11/2026): ideias para TEA/TDAH/insônia/ansiedade (ela aprovou todas em 03/11)
+- `src/noite.js`: «Cruzadas da noite» (Treino, `#train-night`, página virtual `cross-noite` com `P.night`): tema escuro fixo (`window.__night`, `applyTheme` embrulhada), sem som/vibração (`sfx`/`wrongFx`), sem pontos nem lição concluída (`markDone`, `gamif.on()`), fim calmo («Pronto por hoje»). Não entra no retomar (`retomar.js`). `sessao5.js`: «Só 2 minutos» (`#train-two`, 3 passos).
+- Lembretes: `S.rm.q` (hora de dormir, 18-23, padrão 22); `lembretes.js` desabilita horas < 6 ou > q-2 e corrige `S.rm.h`. Sem mudança no servidor (a janela de envio é h..h+2).
+- Sequência: `S.gam.rest` (padrão sim: um dia em branco entre dois estudados não quebra) e `S.gam.hide`; com descanso ligado ou sequência escondida o aviso «não perca a sequência» some. Botões no painel `openGam`.
+- Livros: `S.bkp[livro]=[capítulo, %]` (validado no `load`; zerado em «Apagar marcas»); botão «Continuar a ler» e «Continuar de onde parei: <capítulo>».
+- «Continuar de onde parei» na tela inicial já é o tile «Hoje» (primeiro da lista) e o retomar de lição. Não feitos: resumo de capítulo antes de ler (exigiria ~150 resumos) e livros novos de ficção científica/ciência/política (precisam dos ePubs de domínio público; o Gutenberg não abre pelo sandbox). Testes novos: t46, t47, t48.

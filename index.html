@@ -907,7 +907,7 @@ svg{display:block}
               <button type="button" data-zoom="on">Ligado</button>
               <button type="button" data-zoom="off">Desligado</button>
             </div>
-          </section></div></details><details class="sgrp"><summary>Lembretes</summary><div class="sin"><section id="sec-rm"><h2 class="lab">Lembretes</h2><p class="help">Um aviso para fazer a lição do dia. Sem servidor, o horário exato não é garantido: veja a nota abaixo.</p><div class="seg" role="group" aria-label="Lembretes" id="rm-seg"><button type="button" data-rm="on">Ligados</button><button type="button" data-rm="off">Desligados</button></div><label class="flt" style="margin-top:10px">A partir de <select class="field" id="rm-hour" aria-label="Horário do lembrete"></select></label><h2 class="lab" style="margin-top:10px">Estilo do aviso</h2><div class="seg" role="group" aria-label="Estilo do aviso" id="rm-st"><button type="button" data-rmst="anim">Animado</button><button type="button" data-rmst="calma">Calmo</button></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="rm-perm">Permitir notificações</button><button type="button" class="btn" id="rm-test">Testar agora</button></div><p class="help" id="rm-note" aria-live="polite"></p><div id="rm-push"></div></section></div></details><details class="sgrp"><summary>Dados</summary><div class="sin"><section>
+          </section></div></details><details class="sgrp"><summary>Lembretes</summary><div class="sin"><section id="sec-rm"><h2 class="lab">Lembretes</h2><p class="help">Um aviso para fazer a lição do dia. Sem servidor, o horário exato não é garantido: veja a nota abaixo.</p><div class="seg" role="group" aria-label="Lembretes" id="rm-seg"><button type="button" data-rm="on">Ligados</button><button type="button" data-rm="off">Desligados</button></div><label class="flt" style="margin-top:10px">A partir de <select class="field" id="rm-hour" aria-label="Horário do lembrete"></select></label><label class="flt" style="margin-top:10px">Hora de dormir <select class="field" id="rm-q" aria-label="Hora de dormir"></select></label><p class="help">O aviso nunca sai perto da hora de dormir: o horário do lembrete fica pelo menos 2 horas antes dela e nunca de madrugada. Se preferir não receber nada, deixe os lembretes desligados e abra o app quando quiser.</p><h2 class="lab" style="margin-top:10px">Estilo do aviso</h2><div class="seg" role="group" aria-label="Estilo do aviso" id="rm-st"><button type="button" data-rmst="anim">Animado</button><button type="button" data-rmst="calma">Calmo</button></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="rm-perm">Permitir notificações</button><button type="button" class="btn" id="rm-test">Testar agora</button></div><p class="help" id="rm-note" aria-live="polite"></p><div id="rm-push"></div></section></div></details><details class="sgrp"><summary>Dados</summary><div class="sin"><section>
             <h2 class="lab">Backup do progresso</h2>
             <p class="help">Seu progresso fica só neste aparelho. Baixe um arquivo de vez em quando; se trocar de celular ou limpar os dados do navegador, restaure por ele.</p>
             <button type="button" class="btn wide" id="bk-save">Baixar backup</button>
@@ -1122,7 +1122,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.76.1",d:"2026-11-03"};
+const APP_REL={v:"1.77.0",d:"2026-11-03"};
 
 
 const RAW={
@@ -2710,7 +2710,7 @@ racconti:{name:"Contos à Luz de Vela",desc:"Inspirado em I racconti delle fate:
 const WD_SRC=["hoje","msg","frase","livro","palavra","off"];
 const DAYRE=/^\d{4}-\d\d-\d\d$/;
 const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},cad:[],rd:{fs:0,bg:"pad",lh:0},
-  sq:0,lgt:"",wkd:{},gd:{},gdt:0,gam:{on:false,pts:0,last:"",streak:0,best:0,les:0,bc:0,days:[],seen:[]},rm:{on:false,h:19,st:"anim"},wd:{src:"off",bk:"all",u:0}};
+  sq:0,lgt:"",wkd:{},bkp:{},gd:{},gdt:0,gam:{on:false,pts:0,last:"",streak:0,best:0,les:0,bc:0,days:[],seen:[],rest:true,hide:false},rm:{on:false,h:19,q:22,st:"anim"},wd:{src:"off",bk:"all",u:0}};
 try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_){}
 (function load(){
   let sv=null;
@@ -2730,6 +2730,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.dtd&&typeof sv.dtd.d==="string"&&/^\d{4}-\d\d-\d\d$/.test(sv.dtd.d)&&Array.isArray(sv.dtd.ids))S.dtd={d:sv.dtd.d,ids:sv.dtd.ids.filter(x=>typeof x==="string").slice(0,200)};
   if(typeof sv.rfd==="string"&&/^\d{4}-\d\d-\d\d$/.test(sv.rfd))S.rfd=sv.rfd;
   if(typeof sv.fbook==="string"&&/^[a-z0-9]{1,12}$/.test(sv.fbook))S.fbook=sv.fbook;
+  if(sv.bkp&&typeof sv.bkp==="object")Object.keys(sv.bkp).slice(0,40).forEach(k=>{const v=sv.bkp[k];if(/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=1&&v[0]<=999)S.bkp[k]=[v[0],Math.min(99,Math.max(0,Math.floor(+v[1])||0))];});
   if(typeof sv.avatar==="string"&&/^[a-z]+$/.test(sv.avatar))S.avatar=sv.avatar;
   if(sv.plays&&typeof sv.plays==="object")Object.keys(sv.plays).forEach(l=>{if(LNAME[l]&&sv.plays[l]&&typeof sv.plays[l]==="object"){S.plays[l]={};Object.keys(sv.plays[l]).forEach(t=>{const n=+sv.plays[l][t];if(/^[a-z]+$/.test(t)&&n>0)S.plays[l][t]=Math.min(n,1e6);});}});
   if(sv.gs&&typeof sv.gs==="object")Object.keys(sv.gs).forEach(l=>{if(LNAME[l]&&sv.gs[l]&&typeof sv.gs[l]==="object"){S.gs[l]={};Object.keys(sv.gs[l]).slice(0,60).forEach(k=>{const a=sv.gs[l][k];if(/^[a-z]{2,20}$/.test(k)&&Array.isArray(a)&&a.length>=2)S.gs[l][k]=[Math.min(100000,Math.max(0,+a[0]||0)),Math.min(100000,Math.max(0,+a[1]||0))];});}});
@@ -2766,9 +2767,9 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
     const g=sv.gam;
     S.gam={on:g.on===true,pts:ci(g.pts,0,1e9),last:DAYRE.test(g.last)?g.last:"",streak:ci(g.streak,0,9999),best:ci(g.best,0,9999),les:ci(g.les,0,1e6),bc:ci(g.bc,0,1e5),
       days:Array.isArray(g.days)?g.days.filter(d=>typeof d==="string"&&DAYRE.test(d)).slice(-400):[],
-      seen:Array.isArray(g.seen)?g.seen.filter(k=>typeof k==="string"&&/^[a-z0-9]{1,12}$/.test(k)).slice(0,40):[]};
+      seen:Array.isArray(g.seen)?g.seen.filter(k=>typeof k==="string"&&/^[a-z0-9]{1,12}$/.test(k)).slice(0,40):[],rest:g.rest!==false,hide:g.hide===true};
   }
-  if(sv.rm&&typeof sv.rm==="object"){S.rm={on:sv.rm.on===true,h:ci(sv.rm.h,0,23)||(+sv.rm.h===0?0:19),st:["anim","calma"].indexOf(sv.rm.st)>=0?sv.rm.st:"anim"};}
+  if(sv.rm&&typeof sv.rm==="object"){S.rm={on:sv.rm.on===true,h:ci(sv.rm.h,0,23)||(+sv.rm.h===0?0:19),q:(Number.isInteger(+sv.rm.q)&&+sv.rm.q>=18&&+sv.rm.q<=23)?+sv.rm.q:22,st:["anim","calma"].indexOf(sv.rm.st)>=0?sv.rm.st:"anim"};}
   if(sv.wd&&typeof sv.wd==="object"){S.wd={u:sv.wd.u?1:0,src:WD_SRC.indexOf(sv.wd.src)>=0&&(sv.wd.u||sv.wd.src!=="hoje")?sv.wd.src:"off",bk:typeof sv.wd.bk==="string"&&/^[a-z]{1,12}$/.test(sv.wd.bk)?sv.wd.bk:"all"};}
   /* as marcas de concluído das versões antigas não são trazidas: os ids das páginas mudaram */
   if(!old&&sv.done&&typeof sv.done==="object")Object.keys(sv.done).forEach(k=>{if(/^(fr|it|en):[a-z0-9-]+$/.test(k))S.done[k]=1;});
@@ -3206,7 +3207,7 @@ $("#clear-stats").addEventListener("click",()=>{
 });
 $("#clear-done").addEventListener("click",()=>{
   if(!clearArmed){clearArmed=true;$("#clear-note").textContent="Toque de novo para apagar todas as marcas de concluído.";return;}
-  S.done={};S.cap={};save();clearArmed=false;$("#clear-note").textContent="Marcas apagadas.";
+  S.done={};S.cap={};S.bkp={};save();clearArmed=false;$("#clear-note").textContent="Marcas apagadas.";
 });
 
 const STAGES={cross:"#stage",search:"#stage",connect:"#cstage",sentence:"#sstage",frases:"#sstage",odd:"#ostage",alfabeto:"#lstage",sons:"#lstage",fala:"#lstage",tema:"#lstage",ditado:"#lstage",resposta:"#rstage"};
@@ -5150,7 +5151,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
         '<p class="bkc-l">Lições concluídas: <b>'+doneN+" de "+pages.length+"</b> ("+pct+"%)</p>"+'<div class="bar2" role="img" aria-label="'+pct+'% das lições"><i style="width:'+pct+'%"></i></div>'+
         '<p class="bkc-s">'+(TI[b.id]?"Texto do livro: <b>"+readCaps(b.id)+" de "+TI[b.id].chs.length+"</b> "+(TI[b.id].chs.length===1?"capítulo lido":"capítulos lidos")+" · ":"")+'Vocabulário '+cnt(kinds.words)+(kinds.fr.length?" · Frases "+cnt(kinds.fr):"")+(kinds.rd.length?" · Leitura "+cnt(kinds.rd):"")+"</p>"+
         (nx?'<button type="button" class="btn primary" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar este livro":"Começar este livro")+"</button>":'<p class="bkc-ok">Livro concluído ✓</p>')+
-        '<div class="row bkc-r">'+(TI[b.id]?'<button type="button" class="btn" data-bk-read="'+b.id+'">Ler o livro</button>':"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></article>";
+        '<div class="row bkc-r">'+(TI[b.id]?'<button type="button" class="btn" data-bk-read="'+b.id+'">'+(S.bkp[b.id]?"Continuar a ler":"Ler o livro")+"</button>":"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></article>";
     };
     const out=[];
     BOOK_GROUPS.forEach(g=>{
@@ -5200,6 +5201,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     rdrSet(b.name,"Texto completo · "+(info.chs.length===info.total?info.total+" capítulo"+(info.total>1?"s":""):info.chs.length+" de "+info.total+" capítulos prontos"));
     const read=info.chs.filter(c=>S.cap[capKey(RK.id,c.n)]).length;
     let h=ctxHtml(CX(RK.id).intro,"Sobre o livro e a época",false)+'<p class="ocount">Capítulos lidos: '+read+" de "+info.chs.length+"</p>";
+    const mk=S.bkp[RK.id];
+    if(mk&&info.chs.some(c=>c.n===mk[0])){const pc=info.chs.find(c=>c.n===mk[0]);h+='<div class="row"><button type="button" class="btn primary wide" data-ch="'+mk[0]+'">Continuar de onde parei: '+esc(pc.t)+(mk[1]?" ("+mk[1]+"%)":"")+"</button></div>";}
     h+='<div class="chl">'+info.chs.map(c=>{
       const ok=S.cap[capKey(RK.id,c.n)];
       return '<button type="button" class="chb'+(ok?" ok":"")+'" data-ch="'+c.n+'"><span class="chn">'+(ok?"✓":c.n)+'</span><span class="cht"><b>'+esc(c.t)+"</b>"+(c.tp?"<small>"+esc(c.tp)+"</small>":"")+"<small>"+c.w+" palavras</small></span></button>";
@@ -5215,10 +5218,25 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       const c=D.find(x=>x.n===n);if(!c)throw 0;
       RK.ch=n;RK.data=c;RK.shown={};RK.found={};RK.sel=null;
       renderChapter();
+      const sv=S.bkp[RK.id];
+      if(sv&&sv[0]===n&&sv[1]>0)setTimeout(()=>{const el=$("#rdr-body");if(RK.ch===n)el.scrollTop=Math.round((el.scrollHeight-el.clientHeight)*sv[1]/100);},60);
+      else if(!sv||sv[0]!==n){S.bkp[RK.id]=[n,0];save();}
     }).catch(()=>{
       $("#rdr-body").innerHTML='<p class="note">Não consegui abrir este capítulo agora. Se você estiver sem internet, abra o livro uma vez com internet para ele ficar guardado no aparelho.</p><div class="row"><button type="button" class="btn" id="rdr-list">Voltar à lista</button></div>';
     });
   }
+  let bpT=0;
+  $("#rdr-body").addEventListener("scroll",()=>{
+    if(!RK.ch||!RK.data)return;
+    clearTimeout(bpT);
+    bpT=setTimeout(()=>{
+      const el=$("#rdr-body");if(!RK.ch||!RK.data||$("#s-reader").hidden)return;
+      const m=el.scrollHeight-el.clientHeight;if(m<=0)return;
+      const pc=Math.min(99,Math.max(0,Math.round(100*el.scrollTop/m)));
+      const o=S.bkp[RK.id];if(o&&o[0]===RK.ch&&o[1]===pc)return;
+      S.bkp[RK.id]=[RK.ch,pc];save();
+    },700);
+  },{passive:true});
   function hasLit(){return !!(RK.data&&RK.data.p.some(x=>x.length>2));}
   function trTxt(pr){return (S.trad==="lit"&&pr[2])?pr[2]:pr[1];}
   function parHtml(i){
@@ -5753,17 +5771,17 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
    2 de gênero (fr/it) ou de escrita (en) e 1 ditado de frase. 6 passos, círculo de progresso. A quantidade e a mistura são julgamento de Claude, sem fonte. */
 (function(){
   let f5=null;
-  const TOTAL=6;
+  let TOTAL=6,TITLE="Só 5 minutos";
   const ring=n=>{const r=26,c=2*Math.PI*r,d=c*n/TOTAL;return '<svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="'+n+' de '+TOTAL+'"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+d.toFixed(1)+" "+c.toFixed(1)+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">'+n+"</text></svg>";};
 
-  function pickWords(){
+  function pickWords(lim){
     const ix=vIdx()[S.lang]||{},out=[],seen=new Set();
-    const add=e=>{if(e&&e.w&&!seen.has(e.w.toLowerCase())&&out.length<3){seen.add(e.w.toLowerCase());out.push(e);}};
+    const add=e=>{if(e&&e.w&&!seen.has(e.w.toLowerCase())&&out.length<lim){seen.add(e.w.toLowerCase());out.push(e);}};
     Object.keys(S.rvv).filter(k=>k.indexOf(S.lang+":v|")===0).sort((a,b)=>S.rvv[a][0]-S.rvv[b][0]).forEach(k=>{const r=rvVocab(k);if(r)add(r.e);});
     weakWords().forEach(add);
     const sk=S.sk[S.lang]||{};
     shuffle(Object.keys(sk)).forEach(k=>add(ix[k]));
-    if(out.length<3)shuffle(Object.values(ix)).forEach(add);
+    if(out.length<lim)shuffle(Object.values(ix)).forEach(add);
     return out;
   }
   function meaningQ(e){
@@ -5774,14 +5792,14 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     return {k:"m",e:e,opts:shuffle([e.pt].concat(wrong))};
   }
   function build(){
-    const steps=pickWords().map(meaningQ);
+    const steps=pickWords(TOTAL<=3?2:3).map(meaningQ);
     const gen=(S.lang==="fr"||S.lang==="it")?shuffle(window.__genPool(S.lang)).slice(0,2).map(e=>({k:"g",e:e})):null;
     if(gen&&gen.length)gen.forEach(x=>steps.push(x));
     else{
       shuffle(Object.values(vIdx()[S.lang]||{}).filter(e=>e.w.length>=4&&e.w.length<=9&&!/[\s'-]/.test(e.w))).slice(0,2).forEach(e=>steps.push({k:"w",e:e}));
     }
     const L=window.__dictLines(S.lang);
-    if(L.length)steps.push({k:"d",l:shuffle(L)[0]});
+    if(TOTAL>3&&L.length)steps.push({k:"d",l:shuffle(L)[0]});
     return steps.slice(0,TOTAL);
   }
   const rec=(w,pt,ok)=>{
@@ -5789,18 +5807,19 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(w){window.GDFORM=4;try{skRec(w,pt,ok);}finally{window.GDFORM=undefined;}}
   };
 
-  function open(){
+  function open(total){
+    TOTAL=total||6;TITLE=TOTAL<=3?"Só 2 minutos":"Só 5 minutos";
     const st=build();
-    if(st.length<3){openSheet("Só 5 minutos",'<p>Ainda não há itens suficientes neste idioma. Faça uma lição de vocabulário primeiro.</p>',true);return;}
+    if(st.length<3){openSheet(TITLE,'<p>Ainda não há itens suficientes neste idioma. Faça uma lição de vocabulário primeiro.</p>',true);return;}
     f5={st:st,i:0,score:0,res:null,sel:null,typed:""};
-    openSheet("Só 5 minutos",'<div id="f5"></div>',false);
+    openSheet(TITLE,'<div id="f5"></div>',false);
     paint();
   }
   function head(){return '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span style="color:var(--accent,currentColor)">'+ring(f5.i)+'</span><span class="help" style="margin:0">Passo '+(Math.min(f5.i+1,f5.st.length))+" de "+f5.st.length+" · "+LNAME[S.lang]+"</span></div>";}
   function paint(){
     const el=document.getElementById("f5");if(!el||!f5)return;
     if(f5.i>=f5.st.length){
-      el.innerHTML=head()+'<p class="note"><b>Sessão concluída!</b><br>'+f5.score+" de "+f5.st.length+" certas. Cinco minutos já contam como dia de estudo.</p>"+
+      el.innerHTML=head()+'<p class="note"><b>Sessão concluída!</b><br>'+f5.score+" de "+f5.st.length+" certas. "+(TOTAL<=3?"Dois minutos":"Cinco minutos")+" já contam como dia de estudo.</p>"+
         '<div class="row"><button type="button" class="btn primary" id="f5-close">Fechar</button> <button type="button" class="btn" id="f5-again">Mais uma sessão</button></div>';
       sfx("done");return;
     }
@@ -5830,7 +5849,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   function done(ok){f5.res=ok?"ok":"bad";if(ok)f5.score++;sfx(ok?"ok":"bad");paint();}
   document.addEventListener("click",ev=>{
     const t=ev.target;if(!t.closest)return;
-    if(t.closest("#train-five")){closeSheet();open();return;}
+    if(t.closest("#train-five")){closeSheet();open(6);return;}
+    if(t.closest("#train-two")){closeSheet();open(3);return;}
     if(!f5)return;
     if(!t.closest("#f5")&&!t.closest("#f5-close"))return;
     const s=f5.st[f5.i];
@@ -5847,7 +5867,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(t.closest("#f5-show")){f5.show=true;const v=(document.getElementById("f5-in")||{}).value;paint();if(v)document.getElementById("f5-in").value=v;return;}
     if(t.closest("#f5-next")){f5.i++;f5.res=null;f5.sel=null;f5.show=false;paint();const n=f5.st[f5.i];if(n&&n.k==="d")speak(n.l.s);return;}
     if(t.closest("#f5-close")){f5=null;closeSheet();return;}
-    if(t.closest("#f5-again")){closeSheet();open();return;}
+    if(t.closest("#f5-again")){closeSheet();open(TOTAL);return;}
   });
   document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.target.id==="f5-in"){ev.preventDefault();const b=document.getElementById("f5-ok");if(b)b.click();}});
   const _otm=openTrainMenu;
@@ -5857,9 +5877,84 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(box&&!document.getElementById("train-five")){
       const b=document.createElement("button");b.type="button";b.className="btn wide primary";b.id="train-five";b.style.marginBottom="8px";b.textContent="Só 5 minutos (6 passos rápidos)";
       box.insertBefore(b,box.querySelector('.trh')||box.firstChild);
+      const b2=document.createElement("button");b2.type="button";b2.className="btn wide";b2.id="train-two";b2.style.marginBottom="8px";b2.textContent="Só 2 minutos (3 passos, para dias de pouca energia)";
+      box.insertBefore(b2,b.nextSibling);
     }
   };
-  window.__f5Open=open;window.__f5State=()=>f5;
+  window.__f5Open=()=>open(6);window.__f5Open2=()=>open(3);window.__f5State=()=>f5;
+})();
+
+/* ===== Cruzadas da noite (v1.77) =====
+   Sessão calma, em Treino: cruzada fácil (ou clássica) com palavras do idioma atual, tema escuro fixo e suave, sem sons, sem vibração,
+   sem pontos, sem tempo e sem contar como lição concluída. Ao terminar, uma tela clara de «pronto, pode parar» (não puxa mais uma).
+   As cores, a duração e o texto são escolhas de Claude, sem fonte. */
+(function(){
+  window.__night=false;
+  const NV={"--bg0":"#0f1624","--surface0":"#151e30","--surface20":"#1c2740","--line0":"#2a3858","--grid0":"#2e3d60","--ink":"#e4e9f4","--muted":"#a7b2c9","--accent":"#8fb4e8","--ok":"#7fd3a8","--bad":"#f0a79f"};
+  const _at=applyTheme;
+  applyTheme=function(){
+    _at.apply(this,arguments);
+    if(!window.__night)return;
+    const root=document.documentElement;
+    root.setAttribute("data-appmode","dark");
+    Object.keys(NV).forEach(k=>root.style.setProperty(k,NV[k]));
+    root.style.setProperty("--on-accent","#0d1117");
+  };
+  function setNight(on){window.__night=!!on;applyTheme();}
+  /* sem som nem vibração */
+  const _sfx=sfx;sfx=function(){if(window.__night)return;return _sfx.apply(this,arguments);};
+  const _wf=wrongFx;wrongFx=function(){if(window.__night)return;return _wf.apply(this,arguments);};
+  /* sem lição concluída, sem pontos: só o dia fica anotado */
+  const _md=markDone;markDone=function(){if(P&&P.night){bump();save();return;}return _md.apply(this,arguments);};
+  /* ao sair da tela de jogo, volta ao tema de sempre */
+  const _go=go;go=function(n){_go.apply(this,arguments);if(n!=="game"&&window.__night)setNight(false);};
+  /* fim calmo */
+  const _ds=doneSheet;
+  doneSheet=function(title,items){
+    if(P&&P.night){
+      openSheet("Pronto por hoje",'<p class="note" style="font-size:1.05rem">Você completou a cruzada. Se estiver com sono, este é um bom lugar para parar.</p>'+
+        '<div class="row"><button type="button" class="btn primary" id="nt-stop">Parar por aqui</button> <button type="button" class="btn" id="nt-more">Mais uma, sem pressa</button></div>'+
+        '<details class="srcbox"><summary>Ver as palavras e as traduções</summary>'+items.map(wordRow).join("")+"</details>",false);
+      return;
+    }
+    return _ds.apply(this,arguments);
+  };
+  function start(level){
+    setNight(true);
+    P={id:"cross-noite",type:"cross",level:level,cat:"all",night:true,n:0};
+    go("game");
+    $("#g-title").textContent="Cruzadas da noite";
+    $("#g-sub").textContent=LNAME[S.lang]+" · sem tempo, sem pontos e sem som";
+    ["#stage","#cstage","#sstage","#ostage","#lstage","#rstage","#gstage"].forEach(s=>{$(s).hidden=s!=="#stage";});
+    ["cross","search","connect","sentence","odd","listen","resp","gram"].forEach(d=>{$("#dock-"+d).hidden=d!=="cross";});
+    $("#g-list").hidden=false;$("#kb-toggle").hidden=false;$("#zoom-toggle").hidden=false;
+    applyKb();newGame();applyGridZoom();
+  }
+  window.startNight=start;
+  function menu(){
+    openSheet("Cruzadas da noite",'<p class="help">Uma cruzada calma, em tema escuro, sem tempo, sem pontos e sem som. Termina quando você completar, e então o app sugere parar.</p>'+
+      '<div class="lopts"><button type="button" class="lopt long" data-nt="easy"><b>Fácil</b> · 6 palavras, com algumas letras já postas</button>'+
+      '<button type="button" class="lopt long" data-nt="classic"><b>Clássica</b> · 9 palavras, sem letras postas</button></div>',true);
+  }
+  const _otm=openTrainMenu;
+  openTrainMenu=function(){
+    _otm.apply(this,arguments);
+    const box=document.getElementById("sheet-in");
+    if(box&&!document.getElementById("train-night")){
+      const b=document.createElement("button");b.type="button";b.className="btn wide";b.id="train-night";b.style.marginBottom="8px";b.textContent="Cruzadas da noite (calma, sem tempo nem pontos)";
+      const ref=document.getElementById("train-two")||document.getElementById("train-five");
+      if(ref)box.insertBefore(b,ref.nextSibling);else box.insertBefore(b,box.firstChild);
+    }
+  };
+  document.addEventListener("click",ev=>{
+    const t=ev.target;if(!t.closest)return;
+    if(t.closest("#train-night")){closeSheet();menu();return;}
+    let b;
+    if((b=t.closest("[data-nt]"))){closeSheet();start(b.dataset.nt);return;}
+    if(t.closest("#nt-stop")){closeSheet();go("index");return;}
+    if(t.closest("#nt-more")){closeSheet();newGame();return;}
+  });
+  window.__ntMenu=menu;
 })();
 
 /* ===== Lição do Jardim: 7 telas sobre um trecho real de um livro de domínio público =====
@@ -6435,14 +6530,22 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   const lvStart=n=>50*n*(n-1);               /* nível 2 = 100, 3 = 300, 4 = 600, 5 = 1000 ... */
   const levelOf=p=>{let n=1;while(p>=lvStart(n+1))n++;return n;};
   let combo=0,pend=null;
-  const on=()=>S.gam.on;
+  const on=()=>S.gam.on&&!window.__night;
 
   function streak(){
-    const set=new Set(S.gam.days),d=new Date();d.setHours(12,0,0,0);
+    const set=new Set(S.gam.days);let d=new Date();d.setHours(12,0,0,0);
     const today=set.has(dstr(d));
     if(!today)d.setDate(d.getDate()-1);
-    let n=0;while(set.has(dstr(d))){n++;d.setDate(d.getDate()-1);}
-    return {n:n,today:today};
+    let n=0,rest=0;
+    for(;;){
+      if(set.has(dstr(d))){n++;d.setDate(d.getDate()-1);continue;}
+      if(S.gam.rest!==false){ /* um dia em branco entre dois dias estudados é descanso: não quebra a sequência */
+        const e=new Date(d);e.setDate(e.getDate()-1);
+        if(set.has(dstr(e))){rest++;d=e;continue;}
+      }
+      break;
+    }
+    return {n:n,today:today,rest:rest};
   }
   window.studiedToday=()=>S.gam.days.indexOf(ymd())>=0||dayN()>0;
   window.gamStreak=streak;
@@ -6512,6 +6615,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   }
   const _md=markDone;
   markDone=function(){
+    if(P&&P.night){_md.apply(this,arguments);return;}
     const first=!!P&&!isDone(P);
     _md.apply(this,arguments);
     S.gam.les++;
@@ -6551,7 +6655,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     const s=streak(),l=levelOf(S.gam.pts);
     el.hidden=false;
     el.classList.toggle("idle",!s.today);
-    el.innerHTML='<span>'+FLAME+" "+s.n+"</span><span>"+STAR+" Nív. "+l+"</span>";
+    el.classList.toggle("idle",!s.today&&!S.gam.hide);
+    el.innerHTML=(S.gam.hide?"":"<span>"+FLAME+" "+s.n+"</span>")+"<span>"+STAR+" Nív. "+l+"</span>";
     el.setAttribute("aria-label","Sequência de "+s.n+" dias, nível "+l+". Toque para ver detalhes.");
   }
   window.renderGam=renderGam;
@@ -6607,7 +6712,9 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       skillsHtml()+
       '<h3 class="sub">Conquistas · '+earned+" de "+BADGES.length+"</h3><div class=\"gbadges\">"+
       BADGES.map(x=>{const got=S.gam.seen.indexOf(x[0])>=0;return '<div class="gb'+(got?" got":"")+'"><b>'+esc(x[1])+"</b><small>"+esc(x[2])+"</small></div>";}).join("")+"</div>"+
-      '<h3 class="sub">Como os pontos funcionam</h3><p class="help">+10 por resposta certa de primeira; +5 a cada 5 acertos seguidos; +50 ao concluir uma página nova (+10 ao repetir); bônus ao começar um novo dia de sequência. Se um dia passar em branco, a sequência recomeça e o recorde fica guardado. Nada é tirado de você.</p>'+
+      '<h3 class="sub">Como os pontos funcionam</h3><p class="help">+10 por resposta certa de primeira; +5 a cada 5 acertos seguidos; +50 ao concluir uma página nova (+10 ao repetir); bônus ao começar um novo dia de sequência. Se passar mais de um dia em branco (ou qualquer dia, com «dia de descanso» desligado), a sequência recomeça e o recorde fica guardado. Nada é tirado de você.</p>'+
+      '<h3 class="sub">Sem culpa pela sequência</h3><div class="row"><button type="button" class="btn" id="gam-rest" aria-pressed="'+(S.gam.rest!==false)+'">Dia de descanso: '+(S.gam.rest!==false?"sim":"não")+'</button> <button type="button" class="btn" id="gam-hide" aria-pressed="'+(!!S.gam.hide)+'">Esconder a sequência: '+(S.gam.hide?"sim":"não")+'</button></div>'+
+      '<p class="help">Com «dia de descanso» ligado, um dia em branco no meio não quebra a sequência'+(s.rest?" (a sua tem "+s.rest+(s.rest===1?" dia":" dias")+" de descanso)":"")+'. Esconder tira o número do início; os pontos e o nível continuam.</p>'+
       '<div class="row"><button type="button" class="btn" id="gam-off">Desligar pontos e sequências</button></div>';
     openSheet("Pontos e sequência",h,false);
   }
@@ -6615,6 +6722,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   document.addEventListener("click",e=>{
     if(e.target.closest&&e.target.closest("#gam-chip")){openGam();return;}
     if(e.target.closest&&e.target.closest("#gam-train")){closeSheet();if(typeof openTrainMenu==="function")openTrainMenu();return;}
+    if(e.target.closest&&e.target.closest("#gam-rest")){S.gam.rest=S.gam.rest===false;save();renderGam();openGam();return;}
+    if(e.target.closest&&e.target.closest("#gam-hide")){S.gam.hide=!S.gam.hide;save();renderGam();openGam();return;}
     if(e.target.closest&&e.target.closest("#gam-off")){S.gam.on=false;save();closeSheet();renderGam();syncGamSeg();}
   });
   function syncGamSeg(){$$("#gam-seg [data-gam]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.gam==="on")===on())));}
@@ -7020,7 +7129,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     const h=window.phHash,L=LNAME[lang],src=S.wd.src;
     if(src==="msg"){
       const s=window.gamStreak?gamStreak():{n:0,today:false};
-      return {k:"Lembrete",t:MSGS[h(day+lang)%MSGS.length].replace("{L}",L),s:S.gam.on&&s.n>0?"Sequência: "+s.n+(s.n===1?" dia":" dias"):"",act:"lesson"};
+      return {k:"Lembrete",t:MSGS[h(day+lang)%MSGS.length].replace("{L}",L),s:S.gam.on&&!S.gam.hide&&s.n>0?"Sequência: "+s.n+(s.n===1?" dia":" dias"):"",act:"lesson"};
     }
     if(src==="frase"||src==="livro"){
       let list=window.phLangList(lang);
@@ -7080,7 +7189,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   function renderNudge(){
     const el=$("#nudge");if(!el)return;
     const now=new Date(),hr=now.getHours(),s=window.gamStreak?gamStreak():{n:0,today:false};
-    const want=!nudgeOff&&!studiedToday()&&((S.rm.on&&hr>=S.rm.h)||(S.gam.on&&s.n>0&&hr>=18));
+    const want=!nudgeOff&&!studiedToday()&&((S.rm.on&&hr>=S.rm.h)||(S.gam.on&&!S.gam.hide&&S.gam.rest===false&&s.n>0&&hr>=18));
     el.hidden=!want;
     if(!want)return;
     const txt=S.gam.on&&s.n>0?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" continua se você fizer uma lição hoje.":"Hoje ainda não teve lição. Uma de 5 minutos já vale.";
@@ -7155,7 +7264,10 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   function syncRm(){
     $$("#rm-seg [data-rm]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.rm==="on")===S.rm.on)));
     $$("#rm-st [data-rmst]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.rmst===S.rm.st)));
-    const h=$("#rm-hour");if(h){if(!h.options.length)h.innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'">'+pad(i)+":00</option>").join("");h.value=String(S.rm.h);}
+    const mx=S.rm.q-2,badH=x=>x>mx||x<6;
+    if(badH(S.rm.h))S.rm.h=Math.min(19,mx);
+    const h=$("#rm-hour");if(h){h.innerHTML=Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(badH(i)?" disabled":"")+">"+pad(i)+":00"+(badH(i)?" (hora de dormir)":"")+"</option>").join("");h.value=String(S.rm.h);}
+    const q=$("#rm-q");if(q){if(!q.options.length)q.innerHTML=Array.from({length:6},(_,i)=>'<option value="'+(18+i)+'">'+(18+i)+":00</option>").join("");q.value=String(S.rm.q);}
     rmNote();
   }
   window.syncRm=syncRm;
@@ -7168,6 +7280,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   });
   $("#rm-st").addEventListener("click",e=>{const b=e.target.closest("[data-rmst]");if(!b)return;S.rm.st=b.dataset.rmst;rmChanged();});
   $("#rm-hour").addEventListener("change",e=>{S.rm.h=+e.target.value;rmChanged();});
+  $("#rm-q").addEventListener("change",e=>{S.rm.q=+e.target.value;rmChanged();});
   $("#rm-perm").addEventListener("click",async()=>{
     if(!can()){rmNote();return;}
     try{await Notification.requestPermission();}catch(_){}
@@ -7886,6 +7999,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{v:"1.77.0",d:"2026-11-03",t:["Cruzadas da noite (Treino): cruzada calma em tema escuro, sem tempo, sem pontos e sem som; ao terminar o app sugere parar","Só 2 minutos (Treino): 3 passos para dias de pouca energia","Lembretes: nova opção «Hora de dormir»; o aviso nunca sai de madrugada nem perto dessa hora","Sequência sem culpa (toque no chip de sequência): «dia de descanso» não quebra a sequência e dá para esconder o número","Livros: o app guarda onde você parou (capítulo e posição) e mostra «Continuar de onde parei»"]},
 {v:"1.76.1",d:"2026-11-03",t:["O lembrete diário agora chega uma vez só por dia: o aparelho que já recebe o aviso do servidor não gera um segundo aviso pelo próprio app","Nas notificações que o app controla, o título não repete mais o nome «Litteraria» (ex.: «Hora de estudar»). O texto «de/from Litteraria» que o celular acrescenta é do sistema e o app não consegue tirar"]},
 {v:"1.76.0",d:"2026-10-28",t:["Depois de regar o jardim de um amigo, o app diz na hora se o aviso foi enviado ou por que não saiu (amigo sem avisos, sem aparelho inscrito, função desatualizada)","Quem regou o seu jardim hoje aparece na cena como um bichinho voando com o apelido, e uma linha embaixo diz quem foi","Amigos ficou mais enxuto: três abas (Amigos, Adicionar, Ajustes), cartões menores e a verificação se este aparelho recebe avisos","Tela inicial em seções (Estudar, Explorar, Você) e menu de Treino em grupos, com os verbos recolhidos"]},
 {v:"1.75.1",d:"2026-10-28",t:["A Frase do dia saiu da tela de Lições, a pedido. As citações continuam em Livros e no Álbum, e dá para guardar as que você gostar"]},
@@ -8292,7 +8406,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   /* ---- palavras cruzadas ---- */
   RESUME.reg("cross",{
     get(){
-      if(cw.finished||!cw.order.length)return null;
+      if(cw.finished||!cw.order.length||(P&&P.night))return null;
       const ix=set=>[...set].map(e=>cw.order.indexOf(e)).filter(i=>i>=0);
       return {sig:cw.order.map(e=>e.it.w).join("|"),vals:cw.vals,wrong:cw.wrong,rev:cw.rev,cur:cw.cur,ei:cw.ei,dir:cw.dir,cred:ix(cw.cred),missed:ix(cw.missed)};
     },
