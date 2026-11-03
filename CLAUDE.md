@@ -383,3 +383,6 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 - Sequência: `S.gam.rest` (padrão sim: um dia em branco entre dois estudados não quebra) e `S.gam.hide`; com descanso ligado ou sequência escondida o aviso «não perca a sequência» some. Botões no painel `openGam`.
 - Livros: `S.bkp[livro]=[capítulo, %]` (validado no `load`; zerado em «Apagar marcas»); botão «Continuar a ler» e «Continuar de onde parei: <capítulo>».
 - «Continuar de onde parei» na tela inicial já é o tile «Hoje» (primeiro da lista) e o retomar de lição. Não feitos: resumo de capítulo antes de ler (exigiria ~150 resumos) e livros novos de ficção científica/ciência/política (precisam dos ePubs de domínio público; o Gutenberg não abre pelo sandbox). Testes novos: t46, t47, t48.
+
+## v1.77.1 (03/11/2026)
+- Treino: botões com texto de 2 linhas ficavam sobrepostos à borda no iPhone (flex encolhia). `#sheet-in .btn{flex-shrink:0;line-height:1.3;height:auto}` em `p1.html` e rótulos mais curtos. Cache v128.

@@ -82,6 +82,7 @@ svg{display:block}
 .btn{min-height:48px;padding:8px 16px;border:var(--bw) solid var(--grid);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.wide{width:100%}
+#sheet-in .btn{flex-shrink:0;line-height:1.3;height:auto;white-space:normal}
 .btn.icon{min-width:48px;padding:8px;display:grid;place-items:center}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:8px}
@@ -1122,7 +1123,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.77.0",d:"2026-11-03"};
+const APP_REL={v:"1.77.1",d:"2026-11-03"};
 
 
 const RAW={
@@ -5877,7 +5878,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(box&&!document.getElementById("train-five")){
       const b=document.createElement("button");b.type="button";b.className="btn wide primary";b.id="train-five";b.style.marginBottom="8px";b.textContent="Só 5 minutos (6 passos rápidos)";
       box.insertBefore(b,box.querySelector('.trh')||box.firstChild);
-      const b2=document.createElement("button");b2.type="button";b2.className="btn wide";b2.id="train-two";b2.style.marginBottom="8px";b2.textContent="Só 2 minutos (3 passos, para dias de pouca energia)";
+      const b2=document.createElement("button");b2.type="button";b2.className="btn wide";b2.id="train-two";b2.style.marginBottom="8px";b2.textContent="Só 2 minutos (3 passos)";
       box.insertBefore(b2,b.nextSibling);
     }
   };
@@ -5941,7 +5942,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     _otm.apply(this,arguments);
     const box=document.getElementById("sheet-in");
     if(box&&!document.getElementById("train-night")){
-      const b=document.createElement("button");b.type="button";b.className="btn wide";b.id="train-night";b.style.marginBottom="8px";b.textContent="Cruzadas da noite (calma, sem tempo nem pontos)";
+      const b=document.createElement("button");b.type="button";b.className="btn wide";b.id="train-night";b.style.marginBottom="8px";b.textContent="Cruzadas da noite (calma)";
       const ref=document.getElementById("train-two")||document.getElementById("train-five");
       if(ref)box.insertBefore(b,ref.nextSibling);else box.insertBefore(b,box.firstChild);
     }
@@ -7999,6 +8000,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{v:"1.77.1",d:"2026-11-03",t:["Treino: os botões novos não ficam mais com o texto cortado ou por cima da borda; os nomes ficaram mais curtos"]},
 {v:"1.77.0",d:"2026-11-03",t:["Cruzadas da noite (Treino): cruzada calma em tema escuro, sem tempo, sem pontos e sem som; ao terminar o app sugere parar","Só 2 minutos (Treino): 3 passos para dias de pouca energia","Lembretes: nova opção «Hora de dormir»; o aviso nunca sai de madrugada nem perto dessa hora","Sequência sem culpa (toque no chip de sequência): «dia de descanso» não quebra a sequência e dá para esconder o número","Livros: o app guarda onde você parou (capítulo e posição) e mostra «Continuar de onde parei»"]},
 {v:"1.76.1",d:"2026-11-03",t:["O lembrete diário agora chega uma vez só por dia: o aparelho que já recebe o aviso do servidor não gera um segundo aviso pelo próprio app","Nas notificações que o app controla, o título não repete mais o nome «Litteraria» (ex.: «Hora de estudar»). O texto «de/from Litteraria» que o celular acrescenta é do sistema e o app não consegue tirar"]},
 {v:"1.76.0",d:"2026-10-28",t:["Depois de regar o jardim de um amigo, o app diz na hora se o aviso foi enviado ou por que não saiu (amigo sem avisos, sem aparelho inscrito, função desatualizada)","Quem regou o seu jardim hoje aparece na cena como um bichinho voando com o apelido, e uma linha embaixo diz quem foi","Amigos ficou mais enxuto: três abas (Amigos, Adicionar, Ajustes), cartões menores e a verificação se este aparelho recebe avisos","Tela inicial em seções (Estudar, Explorar, Você) e menu de Treino em grupos, com os verbos recolhidos"]},

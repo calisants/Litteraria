@@ -109,7 +109,7 @@
     if(box&&!document.getElementById("train-five")){
       const b=document.createElement("button");b.type="button";b.className="btn wide primary";b.id="train-five";b.style.marginBottom="8px";b.textContent="Só 5 minutos (6 passos rápidos)";
       box.insertBefore(b,box.querySelector('.trh')||box.firstChild);
-      const b2=document.createElement("button");b2.type="button";b2.className="btn wide";b2.id="train-two";b2.style.marginBottom="8px";b2.textContent="Só 2 minutos (3 passos, para dias de pouca energia)";
+      const b2=document.createElement("button");b2.type="button";b2.className="btn wide";b2.id="train-two";b2.style.marginBottom="8px";b2.textContent="Só 2 minutos (3 passos)";
       box.insertBefore(b2,b.nextSibling);
     }
   };

@@ -55,7 +55,7 @@
     _otm.apply(this,arguments);
     const box=document.getElementById("sheet-in");
     if(box&&!document.getElementById("train-night")){
-      const b=document.createElement("button");b.type="button";b.className="btn wide";b.id="train-night";b.style.marginBottom="8px";b.textContent="Cruzadas da noite (calma, sem tempo nem pontos)";
+      const b=document.createElement("button");b.type="button";b.className="btn wide";b.id="train-night";b.style.marginBottom="8px";b.textContent="Cruzadas da noite (calma)";
       const ref=document.getElementById("train-two")||document.getElementById("train-five");
       if(ref)box.insertBefore(b,ref.nextSibling);else box.insertBefore(b,box.firstChild);
     }
