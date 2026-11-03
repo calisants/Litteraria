@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 DRY = "--dry" in sys.argv
 FORCE = os.environ.get("FORCE") == "true" or "--force" in sys.argv  # teste: ignora janela de horário, «já enviado» e «já estudou»
 NOTICE = os.environ.get("NOTICE", "").strip()[:140]  # aviso único (texto livre): vai a todos, uma vez, sem marcar «enviado hoje»
+REMOVER = [x.strip() for x in os.environ.get("REMOVER", "").split(",") if len(x.strip()) >= 6]  # ids (ou começos de id, mín. 6 letras) de inscrições a apagar, p.ex. um aparelho antigo que gera aviso repetido
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 HOSTS = [r"^fcm\.googleapis\.com$", r"^updates\.push\.services\.mozilla\.com$", r"(^|\.)push\.apple\.com$", r"(^|\.)notify\.windows\.com$"]
 MSGS = ["Cinco minutinhos de {L} hoje já contam.", "Uma lição curta agora vale mais do que uma longa que nunca começa.",
@@ -77,6 +78,15 @@ def main():
         print("caixa de inscrições ainda não configurada; nada a fazer"); return 0
     rows = call(url, key, a="list").get("rows", [])
     now = datetime.datetime.utcnow()
+    if REMOVER:
+        for row in rows:
+            if any(row["id"].startswith(x) for x in REMOVER):
+                call(url, key, a="del", id=row["id"]); print("apagada", row["id"][:8], row.get("ln"), "upd", row.get("upd"))
+        return 0
+    if os.environ.get("LISTAR") == "true":
+        for row in rows:
+            print(row["id"][:8], "h", row.get("h"), row.get("st"), row.get("ln"), urlparse(json.loads(row["sub"]).get("endpoint", "")).hostname, "upd", row.get("upd"), "sent", row.get("sent"))
+        return 0
     sent = skipped = gone = 0
     for row in rows:
         ok, day = due(row, now)

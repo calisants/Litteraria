@@ -12,6 +12,14 @@ on:
         description: "Aviso único (até 140 letras): envia este texto agora a todos que ativaram lembretes. Deixe vazio no uso normal"
         type: string
         default: ""
+      remover:
+        description: "Apagar inscrições (ids ou começos de id, separados por vírgula). Deixe vazio no uso normal"
+        type: string
+        default: ""
+      listar:
+        description: "Só listar as inscrições (id, horário, aparelho), sem enviar nada"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -29,3 +37,5 @@ jobs:
           VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
           FORCE: ${{ inputs.force }}
           NOTICE: ${{ inputs.aviso }}
+          REMOVER: ${{ inputs.remover }}
+          LISTAR: ${{ inputs.listar }}
