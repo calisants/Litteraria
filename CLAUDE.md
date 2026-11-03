@@ -386,3 +386,6 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## v1.77.1 (03/11/2026)
 - Treino: botões com texto de 2 linhas ficavam sobrepostos à borda no iPhone (flex encolhia). `#sheet-in .btn{flex-shrink:0;line-height:1.3;height:auto}` em `p1.html` e rótulos mais curtos. Cache v128.
+
+## Lembretes repetidos (03/11/2026)
+- Causa dos 2 avisos no mesmo iPhone: 2 inscrições Apple na planilha (uma de 21/10, com `st=cartao` já extinto, e a atual). Cada instalação/endereço do app gera uma inscrição própria; o servidor manda 1 por inscrição. Apaguei a antiga pelo Actions: `workflow_dispatch` com `remover=<começo do id>` (ou `listar=true`, que só imprime no log, ilegível daqui) em `push/send.py`/`push.yml`. Disparo pela REST: `gh api -X POST repos/calisants/Litteraria/actions/workflows/push.yml/dispatches -f ref=main -f 'inputs[remover]=ID'`. Resta 1 inscrição Android (Inglês, h=10, `upd` 24/10): pode ser aparelho dela; não apagar sem perguntar.
