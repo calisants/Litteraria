@@ -35,11 +35,11 @@ def host_ok(endpoint):
 
 def message(row, day):
     if NOTICE:
-        return {"t": "Litteraria", "b": NOTICE, "go": "hoje"}
+        return {"t": "Aviso", "b": NOTICE, "go": "hoje"}
     L = row.get("ln") or "idiomas"
     n = int(hashlib.sha256((day + row["id"]).encode()).hexdigest(), 16)
     if row["st"] == "calma":
-        return {"t": "Litteraria", "b": "Quando puder, uma lição curta de " + L + ".", "go": "hoje"}
+        return {"t": "Uma lição curta de " + L, "b": "Quando puder, sem pressa.", "go": "hoje"}
     return {"t": "📚 Hora de brincar com as palavras!", "b": MSGS[n % len(MSGS)].replace("{L}", L), "go": "hoje"}
 
 
@@ -91,11 +91,16 @@ def main():
         if DRY:
             print("enviaria", row["id"][:8], message(row, day)); sent += 1; continue
         from pywebpush import webpush, WebPushException
+        # no máximo 1 por dia: marca ANTES de enviar (se a marcação falhar, não envia); se o envio falhar, desmarca para tentar na próxima hora
+        marked = False
+        if not (FORCE or NOTICE):
+            try:
+                call(url, key, a="mark", id=row["id"], d=day); marked = True
+            except Exception as e:
+                print("não consegui marcar", row["id"][:8], str(e)[:80]); continue
         try:
             webpush(sub, json.dumps(message(row, day), ensure_ascii=False), vapid_private_key=os.environ["VAPID_PRIVATE"],
                     vapid_claims={"sub": "mailto:calisants@users.noreply.github.com"}, ttl=6 * 3600, headers={"Urgency": "normal"})
-            if not (FORCE or NOTICE):
-                call(url, key, a="mark", id=row["id"], d=day)
             sent += 1
         except WebPushException as e:
             code = getattr(e.response, "status_code", 0)
@@ -103,6 +108,9 @@ def main():
                 call(url, key, a="del", id=row["id"]); gone += 1
             else:
                 print("falha", row["id"][:8], code, str(e)[:120])
+                if marked:
+                    try: call(url, key, a="mark", id=row["id"], d="")
+                    except Exception: pass
     print("enviados", sent, "| fora da janela/já feitos", skipped, "| removidos", gone)
     return 0
 

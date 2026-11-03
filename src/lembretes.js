@@ -106,7 +106,7 @@
   async function swReg(){try{return await Promise.race([navigator.serviceWorker.ready,new Promise((_,r)=>setTimeout(r,2500))]);}catch(_){return null;}}
   function textFor(style){
     const s=window.gamStreak?gamStreak():{n:0,today:false},nm=(S.player||"").split(" ")[0];
-    if(style==="calma")return {title:"Litteraria",body:"Quando puder, uma lição curta de "+LNAME[S.lang]+"."};
+    if(style==="calma")return {title:"Uma lição curta de "+LNAME[S.lang],body:"Quando puder, sem pressa."};
     const body=S.gam.on&&s.n>0&&!s.today?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" está esperando. 5 minutos salvam o dia!":"Que tal 5 minutos de "+LNAME[S.lang]+"? Uma lição curta já vale.";
     return {title:"📚 "+(nm?nm+", ":"")+"hora de brincar com as palavras!",body:body};
   }
@@ -192,5 +192,5 @@
   const _rm3=renderMe;renderMe=function(){_rm3();renderWcard();renderNudge();};
   const _go3=go;go=function(n){_go3.apply(this,arguments);if(n==="settings"){syncRm();renderWdBox();}if(n==="home"){renderWcard();renderNudge();}};
   syncRm();renderWdBox();renderWcard();renderNudge();schedInApp();pushState();
-  setTimeout(()=>{if(S.rm.on&&!(window.PUSHCFG&&PUSHCFG.sink))regPeriodic();},3000);
+  setTimeout(()=>{if(S.rm.on&&!(window.PUSHCFG&&PUSHCFG.sink))regPeriodic();else if(window.PUSHCFG&&PUSHCFG.sink)swReg().then(r=>{try{if(r&&r.periodicSync)r.periodicSync.unregister("mp-lembrete").catch(()=>{});}catch(_){}});},3000);
 })();

@@ -1122,7 +1122,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.76.0",d:"2026-10-28"};
+const APP_REL={v:"1.76.1",d:"2026-11-03"};
 
 
 const RAW={
@@ -7111,7 +7111,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   async function swReg(){try{return await Promise.race([navigator.serviceWorker.ready,new Promise((_,r)=>setTimeout(r,2500))]);}catch(_){return null;}}
   function textFor(style){
     const s=window.gamStreak?gamStreak():{n:0,today:false},nm=(S.player||"").split(" ")[0];
-    if(style==="calma")return {title:"Litteraria",body:"Quando puder, uma lição curta de "+LNAME[S.lang]+"."};
+    if(style==="calma")return {title:"Uma lição curta de "+LNAME[S.lang],body:"Quando puder, sem pressa."};
     const body=S.gam.on&&s.n>0&&!s.today?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" está esperando. 5 minutos salvam o dia!":"Que tal 5 minutos de "+LNAME[S.lang]+"? Uma lição curta já vale.";
     return {title:"📚 "+(nm?nm+", ":"")+"hora de brincar com as palavras!",body:body};
   }
@@ -7197,7 +7197,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   const _rm3=renderMe;renderMe=function(){_rm3();renderWcard();renderNudge();};
   const _go3=go;go=function(n){_go3.apply(this,arguments);if(n==="settings"){syncRm();renderWdBox();}if(n==="home"){renderWcard();renderNudge();}};
   syncRm();renderWdBox();renderWcard();renderNudge();schedInApp();pushState();
-  setTimeout(()=>{if(S.rm.on&&!(window.PUSHCFG&&PUSHCFG.sink))regPeriodic();},3000);
+  setTimeout(()=>{if(S.rm.on&&!(window.PUSHCFG&&PUSHCFG.sink))regPeriodic();else if(window.PUSHCFG&&PUSHCFG.sink)swReg().then(r=>{try{if(r&&r.periodicSync)r.periodicSync.unregister("mp-lembrete").catch(()=>{});}catch(_){}});},3000);
 })();
 
 /* Configuração do envio de notificações com o app fechado (Web Push). Veja push/LEIA-ME.md.
@@ -7886,6 +7886,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{v:"1.76.1",d:"2026-11-03",t:["O lembrete diário agora chega uma vez só por dia: o aparelho que já recebe o aviso do servidor não gera um segundo aviso pelo próprio app","Nas notificações que o app controla, o título não repete mais o nome «Litteraria» (ex.: «Hora de estudar»). O texto «de/from Litteraria» que o celular acrescenta é do sistema e o app não consegue tirar"]},
 {v:"1.76.0",d:"2026-10-28",t:["Depois de regar o jardim de um amigo, o app diz na hora se o aviso foi enviado ou por que não saiu (amigo sem avisos, sem aparelho inscrito, função desatualizada)","Quem regou o seu jardim hoje aparece na cena como um bichinho voando com o apelido, e uma linha embaixo diz quem foi","Amigos ficou mais enxuto: três abas (Amigos, Adicionar, Ajustes), cartões menores e a verificação se este aparelho recebe avisos","Tela inicial em seções (Estudar, Explorar, Você) e menu de Treino em grupos, com os verbos recolhidos"]},
 {v:"1.75.1",d:"2026-10-28",t:["A Frase do dia saiu da tela de Lições, a pedido. As citações continuam em Livros e no Álbum, e dá para guardar as que você gostar"]},
 {v:"1.75.0",d:"2026-10-28",t:["Jardim dos amigos: em Amigos → preferências, marque «O meu jardim» (começa desligado) e seus amigos veem a cena e quantas plantas você tem em cada estágio. Nunca as palavras","Quem é seu amigo tem o botão «Ver jardim» no cartão e pode regar o seu jardim 1 vez por dia, de brincadeira (não muda o progresso de ninguém). O cartão mostra «regou o seu jardim hoje»","Se você aceita avisos, chega uma notificação de rega, com um tom brincalhão (dá para trocar por um aviso neutro). Precisa do arquivo jardim.sql no Supabase e da função poke republicada. A Política de Privacidade foi atualizada"]},
