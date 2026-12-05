@@ -1,6 +1,8 @@
 // Service worker do Litteraria: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do index.html, troque o número em CACHE (v6 -> v7, e APP_VERSION no index.html).
-const CACHE = "mots-parole-v129"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
+const CACHE = "mots-parole-v130"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
+// Ilustrações (v1.79): guardadas à parte, na 1ª vez que aparecem; não se apagam a cada versão.
+const IMGCACHE = "litt-img-v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -33,7 +35,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== "mp-state").map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== "mp-state" && k !== IMGCACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -62,6 +64,15 @@ self.addEventListener("fetch", (event) => {
   // Manifesto: devolve o do próprio app (a escolha de ícones saiu na v1.53).
   if (url.origin === self.location.origin && url.pathname.endsWith("/manifest.webmanifest")) {
     event.respondWith(manifestComIcone(req));
+    return;
+  }
+
+  if (url.origin === self.location.origin && url.pathname.indexOf("/img/d/") >= 0) {
+    event.respondWith(
+      caches.open(IMGCACHE).then((cache) =>
+        cache.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }))
+      )
+    );
     return;
   }
 

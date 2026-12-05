@@ -40,16 +40,16 @@ try:
     pid=pg.evaluate("()=>{S.lang='en';for(const p of VOLUME5.pages){if(p.type!=='conheca'||!p.cat.startsWith('alice'))continue;S.lang='en';P=p;if(vocWords().some(e=>e.w==='house'))return p.id}return null}")
     print('página com house:',pid);assert pid
     pg.evaluate("(id)=>{S.lang='en';S.vol=5;save();syncPrefs();go('vol');startPage(id)}",pid);pg.wait_for_timeout(250)
-    assert pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg')") or pg.evaluate("()=>gm.items[0].draw===''")
+    assert pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg, #gstage .wdraw img')") or pg.evaluate("()=>gm.items[0].draw===''")
     k=pg.evaluate("()=>gm.items.findIndex(i=>i.draw)");print('item com desenho:',k);assert k>=0
     pg.evaluate("(k)=>{gm.i=k;loadGram()}",k);pg.wait_for_timeout(100)
-    assert pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg')")
+    assert pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg, #gstage .wdraw img')")
     # passo 3 («sem olhar») esconde o desenho até acertar
     k3=pg.evaluate("()=>gm.items.findIndex(i=>i.drawAfter&&!i.draw)");assert k3>=0
     pg.evaluate("(k)=>{gm.i=k;loadGram()}",k3);pg.wait_for_timeout(100)
-    assert not pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg')")
+    assert not pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg, #gstage .wdraw img')")
     pg.fill('#gm-typed',pg.evaluate("()=>gm.items[gm.i].ok[0]"));pg.click('#gm-submit');pg.wait_for_timeout(80)
-    assert pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg')")
+    assert pg.evaluate("()=>!!document.querySelector('#gstage .wdraw svg, #gstage .wdraw img')")
     # 4) jogo da memória: achar todos os pares conclui a página
     pg.evaluate("()=>{S.lang='en';S.done={};S.sk={};S.vol=1;save();syncPrefs();go('vol');startPage('memoria-en-1')}");pg.wait_for_timeout(300)
     n=pg.evaluate("()=>memState().cards.length");print('cartas:',n);assert n>=8
