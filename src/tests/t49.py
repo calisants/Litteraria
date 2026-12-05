@@ -4,29 +4,23 @@ import subprocess,time,os
 from playwright.sync_api import sync_playwright
 root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 srv=subprocess.Popen(['python3','-m','http.server','8789','-d',root],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
-try:
-  with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844}).new_page();errs=[]
-    pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto('http://localhost:8789/index.html');pg.wait_for_timeout(1200)
-    info=pg.evaluate("()=>({fr:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='fr').length,it:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='it').length,en:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='en').length})")
-    assert info['fr']==1 and info['it']==0 and info['en']==0,info
-    d=pg.evaluate("()=>__cenaData.fr[0]")
-    assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6
+import sys
+def run(pg,K,CID):
+    d0=pg.evaluate('(k)=>__cenaData.fr[k]',K)
     # toda palavra do cartão tem fonte e há rótulo honesto na tela
-    pg.evaluate("()=>{S.vol=3;S.lang='fr';S.done={};S.sk=S.sk||{};save();closeSheet();startPage('cena-fr-cafe')}");pg.wait_for_timeout(300)
+    pg.evaluate("()=>{S.vol=3;S.lang='fr';S.done={};S.sk=S.sk||{};save();closeSheet();startPage('cena-fr-%s')}"%CID);pg.wait_for_timeout(300)
     sk0=pg.evaluate("()=>JSON.stringify(S.sk)")
-    txt=pg.inner_text('#gstage');assert 'Au café' in txt
+    txt=pg.inner_text('#gstage');assert d0['t'] in txt
     seen=''
     # passos antes dos exercícios (cena, palavras, frases, diálogo, cuidado)
     for i in range(5):
         seen+=pg.inner_text('#gstage')+'\n';pg.click('#cn-next');pg.wait_for_timeout(120)
     assert 'Conferido' in seen and 'sem fonte conferida' in seen,'rótulos de fonte'
     # diálogo: tradução escondida até tocar
-    pg.evaluate("()=>{S.vol=3;closeSheet();startPage('cena-fr-cafe')}");pg.wait_for_timeout(200)
+    pg.evaluate("()=>{S.vol=3;closeSheet();startPage('cena-fr-%s')}"%CID);pg.wait_for_timeout(200)
     for i in range(3): pg.click('#cn-next');pg.wait_for_timeout(100)
     assert pg.locator('[data-cnr]').count()>=4
-    first=pg.evaluate("()=>__cenaData.fr[0].dlg[0][2]")
+    first=pg.evaluate("()=>__cenaData.fr[%d].dlg[0][2]"%K)
     assert first not in pg.inner_text('#gstage')
     pg.click('[data-cnr]');assert first in pg.inner_text('#gstage')
     for i in range(2): pg.click('#cn-next');pg.wait_for_timeout(100)
@@ -45,10 +39,23 @@ try:
     assert pg.evaluate("()=>__cnState().pts")==7
     pg.click('#cn-next');pg.wait_for_timeout(300)
     assert 'Cena concluída' in pg.inner_text('#sheet-title')
-    assert pg.evaluate("()=>S.done['fr:cena-fr-cafe']")==1
+    assert pg.evaluate("()=>S.done['fr:cena-fr-%s']"%CID)==1
     assert pg.evaluate("()=>JSON.stringify(S.sk)")==sk0,'não deve tocar em S.sk'
     # fora da trilha Hoje/Próximo
     assert pg.evaluate("()=>lessonPath().every(x=>!(x.type==='cena'))") if pg.evaluate("()=>typeof lessonPath==='function'") else True
+try:
+  with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844}).new_page();errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto('http://localhost:8789/index.html');pg.wait_for_timeout(1200)
+    info=pg.evaluate("()=>({fr:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='fr').length,it:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='it').length,en:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='en').length})")
+    assert info['fr']>=2,info
+    ids=pg.evaluate("()=>__cenaData.fr.map(c=>c.id)")
+    for k,cid in enumerate(ids):
+     d=pg.evaluate("(k)=>__cenaData.fr[k]",k)
+     assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6,cid
+     if d.get('img'): assert len(d.get('pins',[]))==6,cid
+     run(pg,k,cid)
     print('ok t49 errs',errs);assert not errs,errs
     b.close()
 finally:

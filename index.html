@@ -687,12 +687,13 @@ svg{display:block}
 .cn-prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:2px 0 6px}.cn-prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
 @media (prefers-reduced-motion:reduce){.cn-prog i{transition:none}}
 .cn-t{margin:10px 0 4px;font-size:1.2rem}.cn-t small{display:block;color:var(--muted);font-weight:400;font-size:.95rem}
+.cn-pic{position:relative}.cn-pic img{display:block;width:100%;height:auto;border-radius:14px}.cn-pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .cn-scene{margin:10px 0}.cn-scene svg{display:block;width:100%;height:auto;border-radius:14px}
 .cn-leg{display:grid;gap:6px;margin:8px 0}.cn-leg .srow{cursor:default}
 .cn-bd{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:#5b4a3a;border:1.4px solid #6b5a4a;font-weight:700;font-size:.82rem}
 .cn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
 .cn-card{border:var(--bw) solid var(--line);border-radius:var(--radius);background:var(--surface);padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-.cn-dr{display:inline-block;width:72px;height:72px}.cn-dr svg{width:100%;height:100%}.cn-big{text-align:center;margin:8px 0}.cn-big .cn-dr{width:120px;height:120px}
+.cn-dr{display:inline-block;width:72px;height:72px}.cn-dr svg,.cn-dr img{width:100%;height:100%}.cn-big{text-align:center;margin:8px 0}.cn-big .cn-dr{width:120px;height:120px}
 .cn-card b{font-size:1.05rem}.cn-card small{color:var(--muted);font-size:.8rem}
 .cn-ph{padding:8px 0;border-bottom:var(--bw) solid var(--line)}.cn-ph .cn-fr{margin:0}.cn-ph .help{margin:2px 0 0}.cn-when{margin:2px 0 0;font-size:.8rem;color:var(--muted);font-style:italic}
 .cn-fr{margin:0;font-size:1.05rem}
@@ -1150,7 +1151,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.79.0",d:"2026-12-05"};
+const APP_REL={v:"1.80.0",d:"2026-12-05"};
 
 
 const RAW={
@@ -2429,8 +2430,8 @@ const bookNote=l=>BOOKS.filter(b=>b.lang===l).map(b=>"Temas «"+b.name+"»: pala
    (pula cores, verbos, descrições etc.; nos livros, só substantivos; lista NO de falsos amigos).
    Onde não há imagem, continua o desenho vetorial. As imagens só carregam quando aparecem (loading=lazy). */
 (function(){
-  const IDS="airport ambulance anchor apple arm armchair arrow atom autumn ball banana bandage bank baobab basket beach bean beanie bear beard bed bedroom bee beer bell belly beret bicycle bird blanket blood book bottle bread brick bridge bucket bus bush butter butterfly cabin cake car card carpet carriage carrot cart cart_shop castle cat caterpillar cave cell cellar chain chair cheese chicken church cigar city clock cloud coal coast coat coffee coin computer contract cotton courtyard cow crown curtain desert dessert diamond dog donkey door drawer dress drop duck ear egg elephant email engine envelope eye field finger fireplace fish flame flask flower fog forest fork fountain fox fruit garden garlic gift glass globe glove goat gold grapes grass hair ham hammer handkerchief harbour head heart hedge hedgehog hen hill hoe honey horizon horse hospital hotel house hut ice ink inn island jam juice key kitchen knee knife laboratory ladder lake lamp lantern leaf leg lemon lettuce lightning lion lip livingroom magnifier map market match meadow meal medicine menu microscope midnight milk mill mirror molecule money monkey moon mountain mouse museum mushroom mustache napkin net newspaper nose office oil onion orange painting palace paperbag park passport pasta paw pen pharmacy phone pig pistol pitcher plane plant potato pricetag prison rain ram raven receipt reed rice rifle ring river road rope sack saddle sail salad sand school sea seaweed seed sheep shell shirt shoe shop shutter skirt sky slippers snake snow sock sofa soup spindle spoon springtime stable stairs station steamship stone storm straw strawberry stream street subway sugar suitcase summer sun sweater sword syringe table taxi teapot temple thermometer thunder ticket tie tiger toast tomato tooth train treasure tree trousers trunk tunnel umbrella university valley volcano wagon wall wand wardrobe water waterfall wave well wheat wheel wind window wine wing winter wolf woods".split(" ");
-  const EXTRA={banana:["banana"],beret:["boina"],bread:["pão"],cart_shop:["carrinho de compras","carrinho"],house:["casa","lar"],jam:["geleia"],lantern:["lampião","lanterna"],lemon:["limão"],lettuce:["alface"],oil:["azeite"],onion:["cebola"],orange:["laranja"],paperbag:["sacola","saco de papel"],pitcher:["jarra"],potato:["batata"],pricetag:["etiqueta","etiqueta de preço"],slippers:["pantufa","pantufas"],teapot:["bule"],tomato:["tomate"],umbrella:["guarda-chuva"]};
+  const IDS="airport ambulance anchor apple arm armchair arrow atom autumn bag ball banana bandage bank baobab basket beach bean beanie bear beard bed bedroom bee beer bell belly belt beret bicycle bird blanket blood book boots bottle bread brick bridge bucket bus bush butter butterfly cabin cake cap car card carpet carriage carrot cart cart_shop castle cat caterpillar cave ceiling cell cellar chain chair cheek cheese chest chicken church cigar city clock cloud coal coast coat coffee coin computer contract cotton courtyard cow crown curtain dentist desert dessert diamond doctor dog donkey door drawer dress drop duck ear egg elephant email engine envelope euro eye face field finger fireplace fish flame flask flower fog foot forest fork fountain fox fruit garden garlic gift glass glasses globe glove goat gold grapes grass hair ham hammer hand handkerchief harbour hat head heart hedge hedgehog hen hill hoe honey horizon horse hospital hotel house hut ice ink inn island jam juice key kitchen knee knife laboratory ladder lake lamp lantern leaf leg lemon lettuce lightning lion lip livingroom magnifier map market match meadow meal meat medicine meeting menu microscope midnight milk mill mirror molecule money monkey moon mountain mouse mouth museum mushroom mustache napkin net newspaper nose nurse office oil onion orange painting palace paperbag park passport pasta paw pen pharmacy phone pig pistol pitcher plane plant potato pricetag prison rain ram raven receipt reed rice rifle ring river road roof rope sack saddle sail salad sand scarf school sea seaweed seed sheep shell shirt shoe shop shorts shutter skirt sky slippers snake snow sock sofa soup spindle spoon springtime stable stairs station steamship stone storm straw strawberry stream street subway sugar suitcase summer sun sweater sword syringe table taxi teapot temple thermometer thunder ticket tie tiger toast tomato tooth train treasure tree trousers trunk tunnel umbrella university valley volcano wagon waiter wall wand wardrobe water waterfall wave well wheat wheel wind window wine wing winter wolf woods".split(" ");
+  const EXTRA={nurse:["enfermeiro","enfermeira"],banana:["banana"],beret:["boina"],bread:["pão"],cart_shop:["carrinho de compras","carrinho"],house:["casa","lar"],jam:["geleia"],lantern:["lampião","lanterna"],lemon:["limão"],lettuce:["alface"],oil:["azeite"],onion:["cebola"],orange:["laranja"],paperbag:["sacola","saco de papel"],pitcher:["jarra"],potato:["batata"],pricetag:["etiqueta","etiqueta de preço"],slippers:["pantufa","pantufas"],teapot:["bule"],tomato:["tomate"],umbrella:["guarda-chuva"]};
   const has={};IDS.forEach(i=>has[i]=1);
   const first=pt=>String(pt||"").split(/[,;\/(]/)[0].trim().toLowerCase();
   const imgOf={};
@@ -5859,7 +5860,9 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     terrasse:PP(PK,"M6 28Q32 0 58 28Q51 24 45 28Q38.5 24 32 28Q25.5 24 19 28Q13 24 6 28Z")+L("M32 6V54")+E(WH,32,46,22,5)+L("M32 51V60M25 60H39")+spark(54,10)+dot(8,40)
   };
   const CD=()=>({cafe:D.coffee,the:(typeof DRAW!=="undefined"&&DRAW.en&&DRAW.en.tea)||"",lait:D.milk,sucre:D.sugar,croissant:ND.croissant,gateau:D.cake,tasse:ND.tasse,verre:D.glass,carafe:ND.carafe,carte:D.menu,addition:ND.addition,monnaie:D.coin,comptoir:ND.comptoir,terrasse:ND.terrasse});
-  const dsvg=k=>{const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
+  /* palavras do café que já têm aquarela (img/d) */
+  const IMGK={cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
+  const dsvg=k=>{if(IMGK[k])k="img:"+IMGK[k];if(k&&k.indexOf("img:")===0)return '<img class="wdraw-img" src="img/d/'+k.slice(4)+'.webp" alt="" loading="lazy" decoding="async">';const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
 
   /* ---------- ilustração da cena: fachada de um café (SVG original; traço fixo para valer em claro e escuro) ---------- */
   function sceneSvg(){
@@ -5907,8 +5910,11 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   const SRC_CA="Conferido: Wikcionário, «carte» (fr.wiktionary.org), página aberta em 05/12/2026.";
   const SRC_AG="Conferido: Service-Public (service-public.gouv.fr, ficha F22387), página aberta em 05/12/2026.";
   const SRC_NT="Conferido: Service-Public (service-public.gouv.fr, ficha F34287), página aberta em 05/12/2026.";
+  const SRC_ET="Conferido: Connexion France, «French etiquette guide: greetings, gifts and when to use 'vous'» (connexionfrance.com), página aberta em 05/12/2026.";
+  const SRC_BS="Conferido: Connexion France, «Learning French: When do we say bonjour, bonsoir and adieu?» (connexionfrance.com), página aberta em 05/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
+    img:"cafe",alt:"Ilustração em aquarela: um café em Paris, com o balcão e a máquina de café, uma mesa redonda no terraço com xícara, croissant e jarra de água, e uma lousa na parede",pins:[[12,60],[42,33],[36,57],[56,62],[86,28],[51,43]],
     intro:"Você entra num café francês, pede algo para beber e para comer, escolhe onde ficar e pede a conta.",
     legend:[[1,"le comptoir","o balcão"],[2,"la terrasse","a área ao ar livre"],[3,"la tasse","a xícara"],[4,"le croissant","o croissant"],[5,"la carte","o cardápio"],[6,"la carafe d'eau","a jarra de água"]],
     words:[
@@ -5962,7 +5968,64 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       {t:"situacao",q:"O garçom pergunta: «Sur place ou à emporter ?» Você vai tomar o café ali mesmo, sentado(a). O que responde?",o:["Sur place, merci.","À emporter, merci.","Oui, merci.","L'addition, merci."],why:"«Sur place» é consumir no local. «À emporter» é levar embora.",fr:"Sur place, merci.",pt:"Para ficar, obrigado(a)."},
       {t:"cultura",q:"Você pediu só «un café» e veio uma xícara pequena de café preto, forte. O que aconteceu?",o:["Está certo: na França, «un café» costuma ser um café preto, pequeno, tipo expresso.","O garçom errou: «un café» deveria vir com leite.","Faltou dizer «s'il vous plaît», por isso veio pequeno.","Veio errado: «un café» é sempre um café coado grande."],why:"Para ter leite, peça «un café crème».",src:SRC_CM}
     ]
+  },{
+    id:"bonjour",t:"Bonjour !",pt:"Cumprimentar e se despedir",who:"Vizinha",cultT:"O que muda na França",
+    img:"bonjour",alt:"Ilustração em aquarela: uma esquina de Paris com um prédio de porta azul, uma senhora acenando na porta, duas amigas se cumprimentando com beijinho no rosto, dois homens apertando a mão e uma padaria",pins:[[30,12],[11,56],[33,45],[61,58],[85,40],[7,26]],
+    intro:"Você acaba de se mudar para um prédio em Paris. Cumprimenta a vizinha, encontra uma amiga na rua e entra na padaria.",
+    legend:[[1,"l'immeuble","o prédio"],[2,"la voisine","a vizinha"],[3,"la bise","o beijinho no rosto"],[4,"la poignée de main","o aperto de mão"],[5,"la boulangerie","a padaria"],[6,"la porte","a porta"]],
+    words:[
+      {a:"",w:"bonjour",pt:"bom dia, olá (de dia)",d:""},{a:"",w:"bonsoir",pt:"boa noite, ao chegar (fim da tarde e noite)",d:""},
+      {a:"",w:"salut",pt:"oi, tchau (entre amigos)",d:""},{a:"",w:"au revoir",pt:"até logo, tchau",d:""},
+      {a:"",w:"bonne journée",pt:"tenha um bom dia (ao se despedir)",d:""},{a:"",w:"bonne soirée",pt:"tenha uma boa noite (ao se despedir)",d:""},
+      {a:"",w:"merci",pt:"obrigado, obrigada",d:""},{a:"",w:"s'il vous plaît",pt:"por favor",d:""},
+      {a:"",w:"enchanté",pt:"muito prazer (enchantée, se quem fala é mulher)",d:""},{a:"",w:"monsieur",pt:"senhor",d:""},{a:"",w:"madame",pt:"senhora",d:""},
+      {a:"le",w:"voisin",pt:"vizinho (la voisine: vizinha)",d:""},{a:"la",w:"bise",pt:"beijinho no rosto, para cumprimentar",d:""},{a:"la",w:"poignée de main",pt:"aperto de mão",d:""}
+    ],
+    srcW:"Gênero de «bise» conferido no Wikcionário (fr.wiktionary.org, página aberta em 05/12/2026). «Voisin» já está no vocabulário do app. «Poignée de main»: a página não abriu, então o gênero é de Claude, sem fonte conferida. As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour madame.","Bom dia, senhora.","Ao entrar numa loja ou encontrar alguém durante o dia."],
+      ["Bonsoir monsieur.","Boa noite, senhor.","Ao chegar, no fim da tarde ou à noite."],
+      ["Salut ! Ça va ?","Oi! Tudo bem?","Com amigos e pessoas próximas."],
+      ["Ça va bien, merci. Et vous ?","Tudo bem, obrigado(a). E o(a) senhor(a)?","Para responder e devolver a pergunta com educação."],
+      ["Je m'appelle Ana. Enchantée.","Eu me chamo Ana. Muito prazer.","Para se apresentar."],
+      ["Je suis votre nouvelle voisine.","Sou sua nova vizinha.","Para se apresentar no prédio."],
+      ["Au revoir, bonne journée !","Tchau, tenha um bom dia!","Ao sair de uma loja ou se despedir de dia."],
+      ["Bonne soirée !","Tenha uma boa noite!","Ao se despedir no fim do dia."],
+      ["On peut se tutoyer ?","Podemos nos tratar por «tu»?","Para propor um trato mais próximo."]
+    ],
+    dlg:[
+      ["s","Bonjour !","Bom dia!"],
+      ["c","Bonjour madame. Je suis votre nouvelle voisine. Je m'appelle Ana.","Bom dia, senhora. Sou sua nova vizinha. Eu me chamo Ana."],
+      ["s","Enchantée, Ana ! Moi, c'est Madame Martin. Vous habitez au troisième ?","Muito prazer, Ana! Eu sou a senhora Martin. Você mora no terceiro andar?"],
+      ["c","Oui, depuis lundi.","Sim, desde segunda-feira."],
+      ["s","Bienvenue dans l'immeuble ! Ça va, l'installation ?","Bem-vinda ao prédio! E a mudança, está indo bem?"],
+      ["c","Ça va bien, merci. Et vous ?","Tudo bem, obrigada. E a senhora?"],
+      ["s","Très bien, merci. Bonne journée, Ana !","Muito bem, obrigada. Tenha um bom dia, Ana!"],
+      ["c","Merci, à vous aussi. Au revoir, madame !","Obrigada, a senhora também. Até logo, senhora!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Adieu» não é o tchau de todo dia.",x:"«Adieu» dá a ideia de que vocês nunca mais vão se ver. Para se despedir, use «au revoir».",s:SRC_BS},
+      {t:"«Tu» cedo demais soa íntimo demais.",x:"Com quem você não conhece bem (vizinhos, colegas, pessoas mais velhas), o normal é «vous». A troca para «tu» costuma vir quando os dois combinam. Se escapar um «tu», um pedido de desculpas rápido costuma bastar.",s:SRC_ET},
+      {t:"Quando trocar «bonjour» por «bonsoir»?",x:"Não há uma hora fixa: a troca acontece quando a tarde vai acabando. A dica da página é seguir o que a outra pessoa disser.",s:SRC_BS}
+    ],
+    cult:[
+      {t:"Cumprimentar ao entrar numa loja",x:"Ao entrar numa loja, diz-se «bonjour monsieur» ou «bonjour madame»; pular o cumprimento pode parecer grosseiro. Ao sair, espera-se «au revoir» ou «bonne journée».",s:SRC_ET},
+      {t:"La bise: quantos beijinhos?",x:"Entre amigos, a «bise» substitui o aperto de mão. O número muda com a região: dois na maior parte do norte, às vezes três ou quatro em outros lugares. Nunca um só, e nunca na boca.",s:SRC_ET+" O Wikcionário (verbete «bise», aberto em 05/12/2026) também diz: de um a quatro, conforme a região."},
+      {t:"Aperto de mão",x:"Apertar a mão é comum também fora do trabalho, inclusive com prestadores de serviço e conhecidos. Não apertar pode parecer falta de educação.",s:SRC_ET}
+    ],
+    ex:[
+      {t:"situacao",q:"Você entra numa padaria às 10 da manhã. O que diz primeiro?",o:["Bonjour madame.","Adieu madame.","Bonne soirée !","Salut, ça va ?"],why:"Ao entrar numa loja, cumprimente com «bonjour madame» ou «bonjour monsieur». «Salut» é para amigos.",fr:"Bonjour madame.",pt:"Bom dia, senhora."},
+      {t:"situacao",q:"A vizinha (que você trata por «vous») pergunta: «Ça va ?». Como você responde e devolve a pergunta?",o:["Ça va bien, merci. Et vous ?","Ça va bien, merci. Et toi ?","Adieu, merci.","Bonsoir, merci."],why:"Com a vizinha que você ainda não conhece bem, o normal é «vous»: «Et vous ?».",fr:"Ça va bien, merci. Et vous ?",pt:"Tudo bem, obrigado(a). E o(a) senhor(a)?"},
+      {t:"lacuna",s:"Je ___appelle Ana.",o:["m'","t'","s'","l'"],why:"Para dizer o próprio nome: «je m'appelle» (eu me chamo).",fr:"Je m'appelle Ana.",pt:"Eu me chamo Ana."},
+      {t:"ordenar",s:"Bonjour madame, je suis votre voisine.",why:"Primeiro o cumprimento («bonjour madame»), depois a apresentação.",pt:"Bom dia, senhora, sou sua vizinha."},
+      {t:"cultura",q:"Você vai se despedir do padeiro, que verá de novo amanhã. O que diz?",o:["Au revoir, bonne journée !","Adieu !","Bonsoir, enchanté !","Salut, bise !"],why:"«Adieu» dá a ideia de nunca mais se ver. Para o dia a dia: «au revoir» e, se quiser, «bonne journée».",fr:"Au revoir, bonne journée !",pt:"Tchau, tenha um bom dia!",src:SRC_BS},
+      {t:"cultura",q:"Uma amiga francesa se aproxima para fazer «la bise». Quantos beijinhos?",o:["Depende da região: em geral dois no norte, às vezes três ou quatro em outros lugares.","Sempre um só, em qualquer lugar.","Sempre três, em toda a França.","Nenhum: na França ninguém faz a bise."],why:"O número muda com a região, e nunca é um só.",src:SRC_ET},
+      {t:"situacao",q:"São 20h e você chega ao prédio e encontra o zelador. Como cumprimenta?",o:["Bonsoir monsieur.","Bonne nuit monsieur.","Adieu monsieur.","Bonne journée monsieur."],why:"À noite, ao chegar, diz-se «bonsoir». «Bonne nuit» é para quando alguém vai dormir; «bonne journée» é despedida de dia.",fr:"Bonsoir monsieur.",pt:"Boa noite, senhor."},
+      {t:"lacuna",h:"De manhã, ao sair da loja, complete a despedida.",s:"Au revoir, bonne ___ !",o:["journée","nuit","soir","an"],why:"«Bonne journée» deseja um bom dia na despedida. «Bonne nuit» é para a hora de dormir.",fr:"Au revoir, bonne journée !",pt:"Tchau, tenha um bom dia!"}
+    ]
   }]};
+
 
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
   VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"]]);
@@ -5991,29 +6054,31 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     cn={c:c,st:st,i:0,ex:ex,pts:0,rev:{}};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
-  const fw=w=>w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
+  const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
+  /* cena em aquarela: imagem img/cenas/<arquivo>.webp com os números por cima (pins em % da largura/altura) */
+  const sceneHtml=c=>c.img?'<div class="cn-pic"><img src="img/cenas/'+c.img+'.webp" alt="'+esc(c.alt||c.pt)+'" decoding="async">'+(c.pins||[]).map((p,i)=>'<span class="cn-bd cn-pin" style="left:'+p[0]+'%;top:'+p[1]+'%">'+(i+1)+"</span>").join("")+"</div>":(c.svg||sceneSvg)();
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
     h+='<p class="help"><b>'+esc(c.t)+"</b> · "+esc(s.n)+"</p>";
     let nav="",next="Continuar";
     if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"<small>"+esc(c.pt)+"</small></h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneSvg()+"</div>";
+      h+='<h3 class="cn-t">'+esc(c.t)+"<small>"+esc(c.pt)+"</small></h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
-      h+='<div class="cn-grid">'+c.words.map(w=>'<div class="cn-card"><span class="cn-dr">'+dsvg(w.d)+"</span><b>"+esc(fw(w))+"</b>"+speakBtn(fw(w))+"<small>"+esc(w.pt)+"</small></div>").join("")+"</div>";
+      h+='<div class="cn-grid">'+c.words.map(w=>'<div class="cn-card">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+"<b>"+esc(fw(w))+"</b>"+speakBtn(fw(w))+"<small>"+esc(w.pt)+"</small></div>").join("")+"</div>";
       h+='<p class="help">'+esc(c.srcW)+"</p>";
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       h+='<p class="help">'+esc(c.srcP)+"</p>";
     }else if(s.k==="dlg"){
       h+='<p class="help">Ouça ou leia. A tradução de cada fala fica escondida até você pedir.</p><div class="cn-dlg">';
-      h+=c.dlg.map((l,i)=>'<div class="cn-b '+(l[0]==="c"?"me":"sv")+'"><small>'+(l[0]==="c"?"Você":"Garçom")+"</small><p><b>"+esc(l[1])+"</b> "+speakBtn(l[1])+'</p>'+(cn.rev[i]?'<p class="help">'+esc(l[2])+"</p>":'<button type="button" class="btn small" data-cnr="'+i+'">Ver tradução</button>')+"</div>").join("")+"</div>";
+      h+=c.dlg.map((l,i)=>'<div class="cn-b '+(l[0]==="c"?"me":"sv")+'"><small>'+(l[0]==="c"?"Você":(c.who||"Garçom"))+"</small><p><b>"+esc(l[1])+"</b> "+speakBtn(l[1])+'</p>'+(cn.rev[i]?'<p class="help">'+esc(l[2])+"</p>":'<button type="button" class="btn small" data-cnr="'+i+'">Ver tradução</button>')+"</div>").join("")+"</div>";
       h+='<div class="row"><button type="button" class="btn" id="cn-allpt">Ver toda a tradução</button></div><p class="help">'+esc(c.srcP)+"</p>";
     }else if(s.k==="care"){
       h+='<h3 class="cn-t">Cuidado com estas</h3>'+c.care.map(x=>'<div class="note cn-n"><b>'+esc(x.t)+"</b><br>"+esc(x.x)+'<br><small>'+esc(x.s)+"</small></div>").join("");
-      h+='<h3 class="cn-t">O que muda na França</h3>'+c.cult.map(x=>'<div class="note cn-n"><b>'+esc(x.t)+"</b><br>"+esc(x.x)+'<br><small>'+esc(x.s)+"</small></div>").join("");
+      h+='<h3 class="cn-t">'+esc(c.cultT||"O que muda na França")+'</h3>'+c.cult.map(x=>'<div class="note cn-n"><b>'+esc(x.t)+"</b><br>"+esc(x.x)+'<br><small>'+esc(x.s)+"</small></div>").join("");
       next="Ir para os exercícios";
     }else if(s.k==="ex"){
       h+=exHtml(cn.ex[s.i]);
@@ -6037,7 +6102,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(e.t==="ver"){
       h+='<p class="help">Qual é a palavra para este desenho?</p><div class="cn-big"><span class="cn-dr">'+dsvg(e.d)+"</span></div>";
     }else if(e.t==="lacuna"){
-      h+='<p class="help">Complete a frase.</p><p class="qz-s">'+esc(e.s).replace("___",'<span class="cn-blank">'+(done?esc(r.opts[r.ans]):"___")+"</span>")+"</p>";
+      h+='<p class="help">'+esc(e.h||"Complete a frase.")+'</p><p class="qz-s">'+esc(e.s).replace("___",'<span class="cn-blank">'+(done?esc(r.opts[r.ans]):"___")+"</span>")+"</p>";
     }else if(e.t==="ordenar"){
       h+='<p class="help">Monte a frase na ordem certa (toque nas palavras).</p><p class="cn-pt">'+esc(e.pt)+'</p>';
       h+='<div class="cn-ans" aria-live="polite">'+(r.pick.length?r.pick.map((ti,p)=>'<button type="button" class="cn-tk" data-cu="'+p+'"'+(done?" disabled":"")+">"+esc(r.tk[ti])+"</button>").join(""):'<span class="help">As palavras que você tocar aparecem aqui.</span>')+"</div>";
@@ -8323,6 +8388,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{v:"1.80.0",d:"2026-12-05",t:["Cenas do dia a dia em aquarela: a cena «Au café» ganhou uma ilustração nova, no mesmo estilo dos desenhos, com os números por cima; as palavras do café que já têm aquarela (café, leite, açúcar, bolo, copo, jarra, cardápio, conta, troco) também mudaram","Nova cena em francês: «Bonjour !» (cumprimentar e se despedir): a vizinha nova, a bise entre amigas, o aperto de mão e a padaria. 14 palavras e expressões, 9 frases úteis, diálogo com a vizinha e 8 exercícios. Os costumes (bonjour ao entrar na loja, vous e tu, quantas bises, por que não dizer adieu) foram conferidos na Connexion France e no Wikcionário; frases e traduções são de Claude, sem fonte conferida","23 desenhos novos em aquarela que faltavam: bolsa, cinto, botas, boné, chapéu, cachecol, short, óculos, mão, pé, boca, rosto, telhado, teto, carne, euro, médico, dentista, garçom, reunião, peito, bochecha e enfermeiro(a)"]},
 {v:"1.79.0",d:"2026-12-05",t:["Desenhos novos em aquarela: cerca de 300 ilustrações no estilo que você escolheu substituem os desenhos de linha fina nas palavras dos três idiomas (francês, italiano e inglês), no «Conheça», no jogo da memória, no Ciclo da palavra, no jardim e onde mais o desenho aparece","As imagens carregam só quando aparecem e ficam guardadas no aparelho depois da primeira vez","Ainda sem aquarela (continuam com o desenho antigo): bolsa, cinto, botas, boné, chapéu, cachecol, óculos, short, mão, pé, boca, telhado, carne, euro, médico, dentista, garçom, reunião, peito, rosto, bochecha e teto"]},
 {v:"1.78.0",d:"2026-12-05",t:["Novo: Cenas do dia a dia (Lições → Conversação). A primeira é «Au café», em francês: uma ilustração do café com as palavras numeradas, 14 palavras com desenho, 9 frases úteis, um diálogo com a tradução escondida até você pedir, cuidados com falsos amigos e 8 exercícios sem tradução à vista","Os fatos sobre a França (o que vem quando se pede «un café», água de graça, conta com serviço incluído) foram conferidos em páginas que abri, e a fonte aparece na tela. Frases, diálogo e traduções são de Claude, sem fonte conferida, e a tela diz isso","A cena fica fora de «Hoje» e «Próximo»: só abre quando você for lá. Italiano e inglês vêm nas próximas versões"]},
 {v:"1.77.1",d:"2026-11-03",t:["Treino: os botões novos não ficam mais com o texto cortado ou por cima da borda; os nomes ficaram mais curtos"]},

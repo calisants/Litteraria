@@ -43,4 +43,7 @@ L.update({
 "MAHc1ZNNaiU":"apple bread cheese tomato - -",
 "MAHc1h6YkYw":"leg knee thermometer pharmacy blood cell molecule dessert",
 "MAHc1t8KDbE":"thunder summer winter springtime autumn flame city ticket",
+"MAHc4bqvY2U":"bag belt boots cap hat scarf shorts glasses",
+"MAHc4dsqw-s":"hand foot mouth face roof ceiling meat euro",
+"MAHc4ZIxRQ4":"doctor dentist waiter meeting chest cheek nurse -",
 })
