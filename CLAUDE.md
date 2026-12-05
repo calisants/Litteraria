@@ -408,3 +408,7 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 - Cena nova `bonjour` (fr, cumprimentos): fontes Connexion France (etiqueta; bonjour/bonsoir/adieu) e Wikcionário «bise», abertas em 05/12/2026. `t49.py` agora testa todas as cenas do francês.
 - +23 aquarelas em `img/d` (faltavam desde a v1.79.0; `nurse` entra por `EXTRA` em `desenhos_img.js`). O Canva do conector limita a ~1 imagem a cada 10-15 min («quota_cooldown»). Cache `mots-parole-v131`.
 - Próximas cenas combinadas: horas e dias, café/padaria, restaurante, mercado, roupas, metrô, hotel, direção, farmácia, aeroporto, rotina; depois it e en.
+
+## v1.81.0 (05/12/2026): cenas em italiano e inglês
+- Pedido dela: «coloque as cenas em italiano e inglês também». `cenas.js`: it `bar` («Al bar») e `buongiorno`; en `cafe` («At the café», Londres) e `hello`. Imagens `img/cenas/it-bar|it-buongiorno|en-cafe|en-hello.webp` (Canva, aquarela). Campo novo `place` (texto «Fatos sobre <place>» no fim). Fontes abertas em 05/12/2026: LibreTexts «Una pausa al bar» e «Saluti iniziali», The Local Italy (bares), The Cultural Atlas (Italian/British greetings), UCL «British life», Wiktionary «takeaway». Gênero de cappuccino/cornetto/tazzina/bacio/palazzo/panificio: Claude, sem fonte (páginas não abriram).
+- `t49.py` testa todas as cenas dos 3 idiomas e exige imagem + 6 `pins` + arquivos `img:` existentes. Cache `mots-parole-v132`.

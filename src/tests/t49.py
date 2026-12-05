@@ -5,10 +5,10 @@ from playwright.sync_api import sync_playwright
 root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
 srv=subprocess.Popen(['python3','-m','http.server','8789','-d',root],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 import sys
-def run(pg,K,CID):
-    d0=pg.evaluate('(k)=>__cenaData.fr[k]',K)
+def run(pg,K,CID,LG='fr'):
+    d0=pg.evaluate('([l,k])=>__cenaData[l][k]',[LG,K])
     # toda palavra do cartão tem fonte e há rótulo honesto na tela
-    pg.evaluate("()=>{S.vol=3;S.lang='fr';S.done={};S.sk=S.sk||{};save();closeSheet();startPage('cena-fr-%s')}"%CID);pg.wait_for_timeout(300)
+    pg.evaluate("()=>{S.vol=3;S.lang='%s';S.done={};S.sk=S.sk||{};save();closeSheet();startPage('cena-%s-%s')}"%(LG,LG,CID));pg.wait_for_timeout(300)
     sk0=pg.evaluate("()=>JSON.stringify(S.sk)")
     txt=pg.inner_text('#gstage');assert d0['t'] in txt
     seen=''
@@ -17,10 +17,10 @@ def run(pg,K,CID):
         seen+=pg.inner_text('#gstage')+'\n';pg.click('#cn-next');pg.wait_for_timeout(120)
     assert 'Conferido' in seen and 'sem fonte conferida' in seen,'rótulos de fonte'
     # diálogo: tradução escondida até tocar
-    pg.evaluate("()=>{S.vol=3;closeSheet();startPage('cena-fr-%s')}"%CID);pg.wait_for_timeout(200)
+    pg.evaluate("()=>{S.vol=3;closeSheet();startPage('cena-%s-%s')}"%(LG,CID));pg.wait_for_timeout(200)
     for i in range(3): pg.click('#cn-next');pg.wait_for_timeout(100)
     assert pg.locator('[data-cnr]').count()>=4
-    first=pg.evaluate("()=>__cenaData.fr[%d].dlg[0][2]"%K)
+    first=pg.evaluate("()=>__cenaData.%s[%d].dlg[0][2]"%(LG,K))
     assert first not in pg.inner_text('#gstage')
     pg.click('[data-cnr]');assert first in pg.inner_text('#gstage')
     for i in range(2): pg.click('#cn-next');pg.wait_for_timeout(100)
@@ -39,7 +39,7 @@ def run(pg,K,CID):
     assert pg.evaluate("()=>__cnState().pts")==7
     pg.click('#cn-next');pg.wait_for_timeout(300)
     assert 'Cena concluída' in pg.inner_text('#sheet-title')
-    assert pg.evaluate("()=>S.done['fr:cena-fr-%s']"%CID)==1
+    assert pg.evaluate("()=>S.done['%s:cena-%s-%s']"%(LG,LG,CID))==1
     assert pg.evaluate("()=>JSON.stringify(S.sk)")==sk0,'não deve tocar em S.sk'
     # fora da trilha Hoje/Próximo
     assert pg.evaluate("()=>lessonPath().every(x=>!(x.type==='cena'))") if pg.evaluate("()=>typeof lessonPath==='function'") else True
@@ -49,13 +49,17 @@ try:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8789/index.html');pg.wait_for_timeout(1200)
     info=pg.evaluate("()=>({fr:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='fr').length,it:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='it').length,en:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='en').length})")
-    assert info['fr']>=2,info
-    ids=pg.evaluate("()=>__cenaData.fr.map(c=>c.id)")
-    for k,cid in enumerate(ids):
-     d=pg.evaluate("(k)=>__cenaData.fr[k]",k)
-     assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6,cid
-     if d.get('img'): assert len(d.get('pins',[]))==6,cid
-     run(pg,k,cid)
+    assert info['fr']>=2 and info['it']>=2 and info['en']>=2,info
+    for LG in ['fr','it','en']:
+     ids=pg.evaluate("(l)=>__cenaData[l].map(c=>c.id)",LG)
+     for k,cid in enumerate(ids):
+      d=pg.evaluate("([l,k])=>__cenaData[l][k]",[LG,k])
+      assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6,cid
+      assert d.get('img') and len(d.get('pins',[]))==6,('falta imagem',LG,cid)
+      assert os.path.exists(os.path.join(root,'img','cenas',d['img']+'.webp')),d['img']
+      for w in d['words']:
+        if w['d'].startswith('img:'): assert os.path.exists(os.path.join(root,'img','d',w['d'][4:]+'.webp')),w
+      run(pg,k,cid,LG)
     print('ok t49 errs',errs);assert not errs,errs
     b.close()
 finally:
