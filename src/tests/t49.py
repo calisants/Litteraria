@@ -40,9 +40,18 @@ def run(pg,K,CID,LG='fr'):
     pg.click('#cn-next');pg.wait_for_timeout(300)
     assert 'Cena concluída' in pg.inner_text('#sheet-title')
     assert pg.evaluate("()=>S.done['%s:cena-%s-%s']"%(LG,LG,CID))==1
-    assert pg.evaluate("()=>JSON.stringify(S.sk)")==sk0,'não deve tocar em S.sk'
-    # fora da trilha Hoje/Próximo
-    assert pg.evaluate("()=>lessonPath().every(x=>!(x.type==='cena'))") if pg.evaluate("()=>typeof lessonPath==='function'") else True
+    # v1.82: só palavras do vocabulário do app entram em S.sk e na fila de revisão
+    bad=pg.evaluate("([s0])=>{const a=JSON.parse(s0)[S.lang]||{},b=S.sk[S.lang]||{},ix=vIdx()[S.lang];return Object.keys(b).filter(k=>!(k in a)&&!ix[k])}",[sk0])
+    assert not bad,('S.sk com palavra fora do vocabulário',bad)
+    voc=pg.evaluate("([l,k])=>{const ix=vIdx()[l];return __cenaData[l][k].words.filter(w=>ix[w.w.toLowerCase()]).map(w=>w.w.toLowerCase())}",[LG,K])
+    if voc: assert pg.evaluate("([l,v])=>v.every(w=>S.rvv[l+':v|'+w])",[LG,voc]),'palavras da cena na revisão'
+    # na trilha Hoje/Próximo
+    assert pg.evaluate("(id)=>lessonPath().some(x=>x.page.id===id)","cena-%s-%s"%(LG,CID))
+    # «Praticar mais este tema»
+    if pg.locator('[data-cnmore]').count():
+        pg.click('[data-cnmore]');pg.wait_for_timeout(300)
+        assert pg.evaluate("()=>P&&P.type!=='cena'"),'Praticar mais abre uma lição do tema'
+    pg.evaluate("()=>{closeSheet();go('home')}")
 try:
   with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844}).new_page();errs=[]
@@ -54,12 +63,17 @@ try:
      ids=pg.evaluate("(l)=>__cenaData[l].map(c=>c.id)",LG)
      for k,cid in enumerate(ids):
       d=pg.evaluate("([l,k])=>__cenaData[l][k]",[LG,k])
+      if d.get('off'): continue
       assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6,cid
       assert d.get('img') and len(d.get('pins',[]))==6,('falta imagem',LG,cid)
       assert os.path.exists(os.path.join(root,'img','cenas',d['img']+'.webp')),d['img']
       for w in d['words']:
         if w['d'].startswith('img:'): assert os.path.exists(os.path.join(root,'img','d',w['d'][4:]+'.webp')),w
       run(pg,k,cid,LG)
+    # a trilha começa pela cena de cumprimentos de cada idioma
+    for LG in ['fr','it','en']:
+      f=pg.evaluate("(l)=>{S.lang=l;S.done={};S.sk={};S.rvv={};save();return lessonPath().find(eligible).page.id}",LG)
+      assert f.startswith('cena-'+LG+'-'),(LG,f)
     print('ok t49 errs',errs);assert not errs,errs
     b.close()
 finally:

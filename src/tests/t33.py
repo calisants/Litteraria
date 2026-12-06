@@ -44,7 +44,7 @@ try:
     assert 'avatar' in pg.evaluate("()=>document.getElementById('av-cur').innerHTML")
     # 4) trilha: sem gramática (4) nem conversação (5) antes do fim do vocabulário dos grupos; pronúncia espalhada
     r=pg.evaluate("""()=>{S.lang='fr';_path=null;const L=lessonPath();
-      const iG=L.findIndex(r=>r.vol===4),iC=L.findIndex(r=>r.vol===3&&!r.early&&!r.page.book&&!r.page.rd),
+      const iG=L.findIndex(r=>r.vol===4),iC=L.findIndex(r=>r.vol===3&&!r.early&&!r.page.book&&!r.page.rd&&r.page.type!=='cena'),
             lastV=(()=>{let k=-1;L.forEach((r,i)=>{if(r.voc&&!r.early&&!/livro|book/.test(r.page.cat||'')&&i<iG)k=i;});return k})();
       const au=L.map((r,i)=>r.audio?i:-1).filter(i=>i>=0);
       return {iG,iC,lastV,au,n:L.length,firstGramNeed:L[iG].nf}}""")

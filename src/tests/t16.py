@@ -13,6 +13,9 @@ try:
     r=pg.evaluate("()=>{const P=lessonPath();const ids=P.map(r=>r.vol+':'+r.page.id);const c={};P.forEach(r=>c[r.vol]=(c[r.vol]||0)+1);return {n:P.length,dup:ids.length-new Set(ids).size,c}}");print(r);assert r['dup']==0 and r['n']>250
     # trilha: começa pela pronúncia; depois vocabulário do 1º tema; não depende do último jogo aberto
     pg.evaluate("()=>{S.lang='fr';S.done={};S.rv={};S.rvv={};S.sk={};S.rfd=ymd();save()}")
+    # v1.82: as Cenas abrem a trilha; depois delas, pronúncia
+    s=pg.evaluate("()=>planText()");print(s);assert 'Cena #1' in s,s
+    pg.evaluate("()=>{lessonPath().filter(r=>r.page.type==='cena').forEach(r=>S.done['fr:'+r.page.id]=1)}")
     s=pg.evaluate("()=>planText()");print(s);assert 'Pronúncia' in s
     pg.evaluate("()=>{lessonPath().filter(r=>r.vol===2).forEach(r=>S.done['fr:'+r.page.id]=1)}")
     s=pg.evaluate("()=>planText()");print(s);assert 'Vocabulário · Conheça #1' in s and 'Cumprimentos' in s

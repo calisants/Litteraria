@@ -1,6 +1,6 @@
 /* ===== Cenas do dia a dia (v1.78) =====
    Pedido dela (05/12/2026), a partir de um post sobre estudar idiomas com IA: uma situação real com ilustração, palavras,
-   frases úteis, diálogo, cuidados e exercícios sem tradução à vista. Fica em Volume 5 · Conversação, FORA da trilha «Hoje»/«Próximo».
+   frases úteis, diálogo, cuidados e exercícios sem tradução à vista. Fica em Volume 5 · Conversação. Desde a v1.82 as cenas abrem a trilha «Hoje»/«Próximo» e registram as palavras do vocabulário (revisão e Jardim).
    Primeira cena: francês, «Au café». Para acrescentar outra cena ou idioma, crie uma entrada em CENAS[idioma] com os mesmos campos
    (words, phrases, dlg, care, cult, ex) e, se quiser, desenhos novos em ND.
    Rótulos honestos: fatos conferidos trazem a fonte e a data em que a página foi aberta; o resto é «escrito por Claude, sem fonte conferida». */
@@ -77,6 +77,17 @@
   const SRC_CAB="Conferido: The Cultural Atlas, «British Culture: Greetings» (theculturalatlas.org), página aberta em 05/12/2026.";
   const SRC_UCL="Conferido: UCL (University College London), «British life» (ucl.ac.uk), página aberta em 05/12/2026.";
   const SRC_TA="Conferido: Wiktionary em inglês, «takeaway» (en.wiktionary.org), página aberta em 05/12/2026.";
+  const SRC_BG="Conferido: Connexion France, «Learn from the French: how to order the perfect baguette» (connexionfrance.com), página aberta em 06/12/2026.";
+  const SRC_CH="Conferido: Connexion France, «Pain au chocolat or chocolatine? The definitive map» (connexionfrance.com, 02/05/2024; dados do linguista Mathieu Avanzi), página aberta em 06/12/2026.";
+  const SRC_WB="Conferido: Wikipédia em francês, «Baguette de pain» (fr.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_F52="Conferido: Food52, «Inside an Italian bakery and how to navigate one like a local» (food52.com), página aberta em 06/12/2026.";
+  const SRC_WTU="Conferido: Wikipédia em inglês, «Tuscan bread» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_WGR="Conferido: Wikipédia em italiano, «Grissino» (it.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_WFO="Conferido: Wikipédia em italiano, «Focaccia» (it.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_BRL="Conferido: Wikipédia em inglês, «Bread roll» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_WML="Conferido: Wikipédia em inglês, «Whole wheat bread» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_CWB="Conferido: Wikipédia em inglês, «Chorleywood bread process» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_HCB="Conferido: Wikipédia em inglês, «Hot cross bun» (en.wikipedia.org), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
     img:"cafe",alt:"Ilustração em aquarela: um café em Paris, com o balcão e a máquina de café, uma mesa redonda no terraço com xícara, croissant e jarra de água, e uma lousa na parede",pins:[[12,60],[42,33],[36,57],[56,62],[86,28],[51,43]],
@@ -188,6 +199,62 @@
       {t:"cultura",q:"Uma amiga francesa se aproxima para fazer «la bise». Quantos beijinhos?",o:["Depende da região: em geral dois no norte, às vezes três ou quatro em outros lugares.","Sempre um só, em qualquer lugar.","Sempre três, em toda a França.","Nenhum: na França ninguém faz a bise."],why:"O número muda com a região, e nunca é um só.",src:SRC_ET},
       {t:"situacao",q:"São 20h e você chega ao prédio e encontra o zelador. Como cumprimenta?",o:["Bonsoir monsieur.","Bonne nuit monsieur.","Adieu monsieur.","Bonne journée monsieur."],why:"À noite, ao chegar, diz-se «bonsoir». «Bonne nuit» é para quando alguém vai dormir; «bonne journée» é despedida de dia.",fr:"Bonsoir monsieur.",pt:"Boa noite, senhor."},
       {t:"lacuna",h:"De manhã, ao sair da loja, complete a despedida.",s:"Au revoir, bonne ___ !",o:["journée","nuit","soir","an"],why:"«Bonne journée» deseja um bom dia na despedida. «Bonne nuit» é para a hora de dormir.",fr:"Au revoir, bonne journée !",pt:"Tchau, tenha um bom dia!"}
+    ]
+  },{
+    id:"boulangerie",t:"À la boulangerie",pt:"Na padaria",who:"Boulanger",
+    img:"boulangerie",alt:"Ilustração em aquarela: uma padaria francesa com a vitrine cheia de croissants e pães de chocolate, baguetes num cesto na parede, o padeiro de avental atrás do balcão com um saquinho de papel e a caixa registradora, e uma cliente de costas",pins:[[17,64],[55,14],[40,32],[39,57],[51,72],[37,47]],
+    intro:"Você entra numa padaria francesa de manhã, pede uma baguette do jeito que gosta, escolhe algo da vitrine e paga.",
+    legend:[[1,"la vitrine","a vitrine"],[2,"la baguette","a baguete"],[3,"le boulanger","o padeiro"],[4,"le croissant","o croissant"],[5,"le pain au chocolat","o pão de chocolate"],[6,"le sachet","o saquinho"]],
+    words:[
+      {a:"la",w:"baguette",pt:"baguete, o pão comprido",d:""},{a:"le",w:"pain",pt:"pão",d:"img:bread"},{a:"le",w:"croissant",pt:"croissant",d:"croissant"},{a:"le",w:"pain au chocolat",pt:"pão de chocolate (massa de croissant com chocolate)",d:""},
+      {a:"la",w:"tradition",pt:"a baguete «de tradição» (receita simples, sem aditivos)",d:""},{a:"la",w:"ficelle",pt:"baguete bem fina",d:""},{a:"la",w:"tarte",pt:"torta",d:""},{a:"le",w:"gâteau",pt:"bolo",d:"img:cake"},
+      {a:"le",w:"beurre",pt:"manteiga",d:"img:butter"},{a:"le",w:"sachet",pt:"saquinho",d:"img:paperbag"},{a:"la",w:"vitrine",pt:"vitrine",d:""},{a:"la",w:"monnaie",pt:"troco",d:"img:coin"},
+      {a:"le",w:"boulanger",pt:"padeiro (la boulangère: padeira)",d:""},{a:"",w:"bien cuite",pt:"bem assada (casca dourada e crocante)",d:""}
+    ],
+    srcW:"Gênero conferido no Wikcionário (páginas abertas em 06/12/2026): croissant, sachet, ficelle (também no sentido de «baguete bem fina») e tarte; boulanger/boulangère também. Gâteau e monnaie já estão no vocabulário do app. Baguette, pain, pain au chocolat, tradition, beurre e vitrine: gênero de Claude, sem fonte conferida (as páginas não abriram). As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour ! Une baguette, s'il vous plaît.","Bom dia! Uma baguete, por favor.","O pedido mais simples."],
+      ["Une tradition, s'il vous plaît.","Uma baguete de tradição, por favor.","Para pedir a «baguette de tradition»."],
+      ["Bien cuite, s'il vous plaît.","Bem assada, por favor.","Se você gosta da casca dourada e crocante."],
+      ["Pas trop cuite, s'il vous plaît.","Não muito assada, por favor.","Se você gosta do pão mais claro e macio."],
+      ["Deux croissants et un pain au chocolat.","Dois croissants e um pão de chocolate.","Para pedir da vitrine."],
+      ["Non merci, c'est tout.","Não, obrigado(a), é só isso.","Quando perguntam se você quer mais alguma coisa."],
+      ["C'est combien ?","Quanto é?","Para saber o preço."],
+      ["Je peux payer par carte ?","Posso pagar com cartão?","Antes de pagar."],
+      ["Pas besoin de sachet, merci.","Não precisa de saquinho, obrigado(a).","Se você trouxe sua sacola."]
+    ],
+    dlg:[
+      ["s","Bonjour madame, qu'est-ce qu'il vous faut aujourd'hui ?","Bom dia, senhora, o que vai ser hoje?"],
+      ["c","Bonjour ! Une tradition bien cuite, s'il vous plaît.","Bom dia! Uma baguete de tradição bem assada, por favor."],
+      ["s","Voilà. Et avec ceci ?","Aqui está. E o que mais?"],
+      ["c","Deux croissants, s'il vous plaît.","Dois croissants, por favor."],
+      ["s","Je vous mets un petit sac ?","Quer um saquinho?"],
+      ["c","Oui, merci. C'est combien ?","Sim, obrigada. Quanto é?"],
+      ["s","Trois euros quarante, s'il vous plaît.","Três euros e quarenta, por favor."],
+      ["c","Voilà cinq euros.","Aqui estão cinco euros."],
+      ["s","Et un euro soixante qui font cinq. En vous remerciant, bonne journée !","E um euro e sessenta, que dá cinco. Obrigado, tenha um bom dia!"],
+      ["c","Merci, au revoir !","Obrigada, até logo!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude. As falas do padeiro «Qu'est-ce qu'il vous faut aujourd'hui ?», «Et avec ceci ?», «Je vous mets un petit sac ?», o troco contado («qui font cinq») e «En vous remerciant» seguem o artigo da Connexion France sobre como pedir uma baguete (página aberta em 06/12/2026).",
+    care:[
+      {t:"«Pas trop cuite» pode confundir.",x:"Muita gente pede «pas trop cuite» (não muito assada). O padeiro chama esse ponto de «mi-cuite» e pode mostrar algumas baguetes para você escolher. «Blanche» é a baguete mole por fora e por dentro.",s:SRC_BG},
+      {t:"Pain au chocolat ou chocolatine?",x:"Na maior parte da França se diz «pain au chocolat». No sudoeste (Toulouse, por exemplo) o mais comum é «chocolatine».",s:SRC_CH},
+      {t:"Primeiro o «bonjour».",x:"Ao entrar numa loja, cumprimente com «bonjour madame» ou «bonjour monsieur» antes de pedir; pular o cumprimento pode parecer grosseiro.",s:SRC_ET}
+    ],
+    cult:[
+      {t:"A baguete «de tradição»",x:"Um decreto de 13/09/1993 diz que o pão «de tradition française» só pode levar farinha de trigo, água, fermento (ou levain) e sal, mais três ingredientes em quantidades mínimas. Nenhum outro aditivo é permitido.",s:SRC_WB},
+      {t:"Patrimônio da UNESCO",x:"Desde 30/11/2022, o saber fazer e a cultura da baguete estão na lista de Patrimônio Cultural Imaterial da UNESCO.",s:SRC_WB},
+      {t:"O troco contado em voz alta",x:"Se você paga em dinheiro com uma nota grande, o padeiro pode contar o troco somando até o valor da nota, como em «et sept qui font vingt» (e sete, que dá vinte).",s:SRC_BG}
+    ],
+    ex:[
+      {t:"ver",d:"croissant",o:["le croissant","la baguette","le sachet","la tarte"],why:"É um croissant, a massa folhada em meia-lua.",fr:"le croissant",pt:"o croissant"},
+      {t:"ver",d:"img:paperbag",o:["le sachet","le pain","la monnaie","le beurre"],why:"É o saquinho de papel em que vai o pão.",fr:"le sachet",pt:"o saquinho"},
+      {t:"situacao",q:"Você quer a baguete mais assada, com a casca dourada e crocante. O que pede?",o:["Une baguette bien cuite.","Une baguette blanche.","Une baguette pas trop cuite.","Une baguette froide."],why:"«Bien cuite» é a mais assada. «Blanche» é mole por fora e por dentro.",fr:"Une baguette bien cuite.",pt:"Uma baguete bem assada.",src:SRC_BG},
+      {t:"lacuna",h:"O padeiro quer saber se você vai levar mais alguma coisa.",s:"Et avec ___ ?",o:["ceci","merci","aussi","voici"],why:"«Et avec ceci ?» quer dizer «e o que mais?».",fr:"Et avec ceci ?",pt:"E o que mais?"},
+      {t:"ordenar",s:"Deux croissants, s'il vous plaît.",why:"Primeiro o número, depois o que você quer, e por fim «s'il vous plaît».",pt:"Dois croissants, por favor."},
+      {t:"cultura",q:"Você está em Toulouse e quer um pão de chocolate. Que nome você mais vai ouvir lá?",o:["chocolatine","croissant","ficelle","tarte"],why:"No sudoeste da França, o mais comum é «chocolatine».",src:SRC_CH},
+      {t:"cultura",q:"O que pode ir na massa da baguete «de tradition»?",o:["Farinha de trigo, água, fermento e sal (e quase nada além disso).","Qualquer aditivo que o padeiro quiser.","Leite, ovos e açúcar.","Só farinha e água."],why:"O decreto de 1993 limita a receita a esses ingredientes, mais três em quantidade mínima.",src:SRC_WB},
+      {t:"situacao",q:"O padeiro pergunta «Je vous mets un petit sac ?», mas você trouxe sua sacola. O que diz?",o:["Pas besoin de sachet, merci.","Une baguette bien cuite.","Bonsoir madame.","Et avec ceci ?"],why:"Ela ofereceu um saquinho; você agradece e diz que não precisa.",fr:"Pas besoin de sachet, merci.",pt:"Não precisa de saquinho, obrigado(a)."}
     ]
   }]
   ,it:[{
@@ -301,6 +368,62 @@
       {t:"situacao",q:"São 20h e você chega ao prédio e encontra o porteiro. Como cumprimenta?",o:["Buonasera.","Buongiorno.","Buonanotte.","Arrivederci."],why:"Do fim da tarde em diante: «buonasera». «Buonanotte» é para a hora de dormir.",fr:"Buonasera.",pt:"Boa noite.",src:SRC_LS},
       {t:"lacuna",h:"De manhã, ao sair da loja, complete a despedida.",s:"Arrivederci, buona ___!",o:["giornata","notte","sera","anno"],why:"«Buona giornata» deseja um bom dia na despedida.",fr:"Arrivederci, buona giornata!",pt:"Até logo, tenha um bom dia!"}
     ]
+  },{
+    id:"forno",t:"Al forno",pt:"Na padaria",who:"Fornaio",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-forno",alt:"Ilustração em aquarela: uma padaria italiana com focaccia e pizza em tabuleiros no balcão, o padeiro pesando uma fatia na balança, pães redondos nas prateleiras, grissinos num pote, um saquinho de papel e uma cliente esperando",pins:[[10,67],[37,57],[8,15],[60,42],[53,58],[30,33]],
+    intro:"Você entra num forno (padaria) italiano, pega uma senha, pede pão por peso e um pedaço de focaccia, e paga.",
+    legend:[[1,"la focaccia","a focaccia"],[2,"la bilancia","a balança"],[3,"la pagnotta","o pão redondo"],[4,"i grissini","os grissinos"],[5,"il sacchetto","o saquinho"],[6,"il fornaio","o padeiro"]],
+    words:[
+      {a:"il",w:"pane",pt:"pão",d:"img:bread"},{a:"la",w:"pagnotta",pt:"pão grande e redondo",d:""},{a:"la",w:"focaccia",pt:"focaccia, pão baixo e achatado",d:""},{a:"il",w:"grissino",pt:"grissino, palito de pão crocante",d:""},
+      {a:"il",w:"cornetto",pt:"croissant italiano (cornetto)",d:"croissant"},{a:"la",w:"torta",pt:"torta, bolo",d:"img:cake"},{a:"la",w:"fetta",pt:"fatia",d:""},{a:"l'",w:"etto",pt:"100 gramas (un etto, due etti)",d:""},
+      {a:"il",w:"chilo",pt:"quilo (mezzo chilo: meio quilo)",d:""},{a:"la",w:"bilancia",pt:"balança",d:""},{a:"il",w:"numero",pt:"número, a senha da fila",d:"img:ticket"},{a:"il",w:"sacchetto",pt:"saquinho",d:"img:paperbag"},
+      {a:"lo",w:"scontrino",pt:"cupom fiscal, o comprovante da compra",d:"img:receipt"},{a:"il",w:"fornaio",pt:"padeiro (la fornaia: padeira)",d:""}
+    ],
+    srcW:"Gênero conferido na Wikipédia em italiano (páginas abertas em 06/12/2026): «il grissino», «la focaccia». Pane, torta e os outros: gênero de Claude, sem fonte conferida (as páginas do Wikcionário não abriram). As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Buongiorno, vorrei del pane.","Bom dia, eu queria pão.","Para começar o pedido."],
+      ["Mezzo chilo di pane, per favore.","Meio quilo de pão, por favor.","O pão é vendido por peso."],
+      ["Mezza pagnotta, per favore.","Meia pagnotta, por favor.","Você não precisa levar o pão inteiro."],
+      ["Due etti di focaccia.","Duzentos gramas de focaccia.","Um etto são 100 gramas."],
+      ["Una fetta di focaccia, per favore.","Uma fatia de focaccia, por favor.","Para comer na hora."],
+      ["Basta così, grazie.","Só isso, obrigado(a).","Quando perguntam se você quer mais alguma coisa."],
+      ["Quant'è?","Quanto é?","Para saber o total."],
+      ["Posso pagare con la carta?","Posso pagar com cartão?","Antes de pagar."],
+      ["Il quarantadue? Sono io!","O quarenta e dois? Sou eu!","Quando chamam o número da sua senha."]
+    ],
+    dlg:[
+      ["s","Il quarantadue!","O quarenta e dois!"],
+      ["c","Sono io! Buongiorno.","Sou eu! Bom dia."],
+      ["s","Buongiorno! Cosa le do?","Bom dia! O que vai ser?"],
+      ["c","Mezzo chilo di pane, per favore.","Meio quilo de pão, por favor."],
+      ["s","Questa pagnotta va bene? Pesa un po' di più.","Esta pagnotta serve? Pesa um pouco mais."],
+      ["c","Sì, va bene. E due etti di focaccia.","Sim, serve. E duzentos gramas de focaccia."],
+      ["s","Altro?","Mais alguma coisa?"],
+      ["c","Basta così, grazie. Quant'è?","Só isso, obrigada. Quanto é?"],
+      ["s","Quattro euro e venti. Ecco lo scontrino.","Quatro euros e vinte. Aqui está o cupom."],
+      ["c","Grazie, buona giornata!","Obrigada, tenha um bom dia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Pegue a senha.",x:"Em muitas padarias há uma maquininha de senhas perto da porta. Pegue um número e espere: se você perder a sua vez, volta para o fim da fila.",s:SRC_F52},
+      {t:"O pão é vendido por peso.",x:"Você não precisa levar o pão inteiro: pode pedir a metade ou um quarto. Uma fatia para comer na hora também é cortada e pesada.",s:SRC_F52},
+      {t:"Vá cedo.",x:"De manhã todo mundo compra o pão do almoço. Muitas padarias fecham algumas horas antes do almoço, e o que é mais procurado pode acabar.",s:SRC_F52}
+    ],
+    cult:[
+      {t:"Pão sem sal na Toscana",x:"O pão tradicional da Toscana (pane sciocco) é feito sem sal. Segundo uma lenda, os padeiros começaram a fazê-lo assim para fugir de um imposto sobre o sal.",s:SRC_WTU},
+      {t:"O grissino vem de Turim",x:"O grissino é uma especialidade de Turim; a tradição põe o seu nascimento em 1679, nessa cidade.",s:SRC_WGR},
+      {t:"A focaccia",x:"A focaccia é um pão baixo, de farinha, água, sal e fermento, assado no forno.",s:SRC_WFO}
+    ],
+    ex:[
+      {t:"ver",d:"img:bread",o:["il pane","la torta","il sacchetto","lo scontrino"],why:"É o pão.",fr:"il pane",pt:"o pão"},
+      {t:"ver",d:"img:receipt",o:["lo scontrino","il grissino","la fetta","la bilancia"],why:"É o comprovante que você recebe ao pagar.",fr:"lo scontrino",pt:"o cupom fiscal"},
+      {t:"situacao",q:"Você quer 500 gramas de pão. O que pede?",o:["Mezzo chilo di pane, per favore.","Un etto di pane, per favore.","Due chili di pane, per favore.","Mezzo litro di pane, per favore."],why:"Mezzo chilo é meio quilo (500 g). Un etto são só 100 g.",fr:"Mezzo chilo di pane, per favore.",pt:"Meio quilo de pão, por favor."},
+      {t:"lacuna",h:"O padeiro pergunta «Altro?» e você não quer mais nada.",s:"Basta ___, grazie.",o:["così","bene","poco","tanto"],why:"«Basta così» quer dizer «é só isso».",fr:"Basta così, grazie.",pt:"Só isso, obrigado(a)."},
+      {t:"ordenar",s:"Due etti di focaccia, per favore.",why:"Primeiro a quantidade, depois o que você quer, e por fim «per favore».",pt:"Duzentos gramas de focaccia, por favor."},
+      {t:"cultura",q:"Você entra numa padaria cheia e vê uma maquininha perto da porta. O que fazer?",o:["Pegar uma senha e esperar o número ser chamado.","Ir direto ao balcão e pedir.","Esperar o padeiro chamar pelo seu nome.","Escrever o pedido num papel."],why:"Pegue o número; se perder a vez, volta para o fim da fila.",src:SRC_F52},
+      {t:"cultura",q:"O que é diferente no pão tradicional da Toscana?",o:["Não leva sal.","Leva muito açúcar.","É sempre preto.","Só é vendido à noite."],why:"O pane sciocco toscano é feito sem sal.",src:SRC_WTU},
+      {t:"situacao",q:"Você quer só a metade de uma pagnotta. O que diz?",o:["Mezza pagnotta, per favore.","Una pagnotta e mezza, per favore.","Due pagnotte, per favore.","Basta così."],why:"«Mezza» é metade. O pão é vendido por peso, então dá para pedir só uma parte.",fr:"Mezza pagnotta, per favore.",pt:"Meia pagnotta, por favor."}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -411,6 +534,61 @@
       {t:"lacuna",s:"Thank you very ___.",o:["much","many","more","lot"],why:"A expressão é «thank you very much».",fr:"Thank you very much.",pt:"Muito obrigado(a)."},
       {t:"cultura",q:"Na fila do café, alguém esbarra em você sem querer. O que é comum?",o:["Os dois dizerem «sorry».","Só a pessoa que esbarrou falar.","Ninguém dizer nada.","Pedir para chamar o gerente."],why:"Pedir desculpas é quase automático, dos dois lados.",src:SRC_UCL}
     ]
+  },{
+    id:"bakery",t:"At the bakery",pt:"Na padaria",who:"Baker",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
+    img:"en-bakery",alt:"Ilustração em aquarela: uma padaria britânica com pães de forma nas prateleiras, uma cesta de pãezinhos, scones, pãezinhos doces e um bolo na vitrine, o padeiro fatiando um pão, a maquininha de cartão e uma cliente esperando",pins:[[77,40],[35,49],[55,65],[63,32],[17,60],[62,91]],
+    intro:"Você entra numa padaria no Reino Unido, pede um pão inteiro fatiado, alguns pãezinhos e scones, e paga com cartão.",
+    legend:[[1,"the loaf","o pão (inteiro)"],[2,"the rolls","os pãezinhos"],[3,"the scones","os scones"],[4,"the baker","o padeiro"],[5,"the customer","a cliente"],[6,"the cake","o bolo"]],
+    words:[
+      {a:"",w:"bread",pt:"pão",d:"img:bread"},{a:"",w:"loaf",pt:"pão inteiro (a loaf of bread)",d:""},{a:"",w:"roll",pt:"pãozinho (bread roll)",d:""},{a:"",w:"bun",pt:"pãozinho doce",d:""},
+      {a:"",w:"scone",pt:"scone, bolinho britânico para o chá",d:""},{a:"",w:"cake",pt:"bolo",d:"img:cake"},{a:"",w:"slice",pt:"fatia",d:""},{a:"",w:"sliced",pt:"fatiado",d:""},
+      {a:"",w:"wholemeal",pt:"integral (inglês britânico)",d:"img:wheat"},{a:"",w:"baker",pt:"padeiro",d:""},{a:"",w:"paper bag",pt:"saco de papel",d:"img:paperbag"},{a:"",w:"receipt",pt:"recibo, comprovante",d:"img:receipt"},
+      {a:"",w:"change",pt:"troco",d:"img:coin"},{a:"",w:"card",pt:"cartão",d:"img:card"}
+    ],
+    srcW:"Bread, loaf, bun, roll, baker, cake e change já estão no vocabulário do app. «Wholemeal» como termo britânico para integral: conferido na Wikipédia em inglês, «Whole wheat bread» (página aberta em 06/12/2026). As outras traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Can I have a white loaf, please?","Pode me ver um pão branco, por favor?","Para pedir um pão inteiro."],
+      ["Sliced, please.","Fatiado, por favor.","Quando perguntam se é para fatiar."],
+      ["Four bread rolls, please.","Quatro pãezinhos, por favor.","Para pedir pãezinhos."],
+      ["Is this wholemeal?","Este é integral?","Para perguntar sobre o pão."],
+      ["Have you got any scones left?","Ainda tem scones?","Quando a vitrine está quase vazia."],
+      ["No, that's all, thanks.","Não, é só isso, obrigado(a).","Quando perguntam «Anything else?»."],
+      ["How much is that?","Quanto é?","Para saber o total."],
+      ["Can I pay by card?","Posso pagar com cartão?","Antes de pagar."],
+      ["I don't need a bag, thanks.","Não preciso de saco, obrigado(a).","Se você trouxe sua sacola."]
+    ],
+    dlg:[
+      ["s","Morning! What can I get you?","Bom dia! O que vai ser?"],
+      ["c","Hi! A wholemeal loaf, please.","Oi! Um pão integral, por favor."],
+      ["s","Sliced or unsliced?","Fatiado ou inteiro?"],
+      ["c","Sliced, please.","Fatiado, por favor."],
+      ["s","Anything else?","Mais alguma coisa?"],
+      ["c","Yes, four bread rolls and two scones.","Sim, quatro pãezinhos e dois scones."],
+      ["s","Lovely. That's five pounds twenty.","Ótimo. São cinco libras e vinte."],
+      ["c","Can I pay by card?","Posso pagar com cartão?"],
+      ["s","Of course. Just tap it here.","Claro. É só aproximar aqui."],
+      ["c","Thanks. Bye!","Obrigada. Tchau!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Um pãozinho, muitos nomes.",x:"O pãozinho (bread roll) tem vários nomes regionais no Reino Unido: roll, bap, barm cake, batch, breadcake, bun, cob, teacake e até muffin. Se não entender, aponte e pergunte.",s:SRC_BRL},
+      {t:"«Wholemeal» é o integral britânico.",x:"No Reino Unido, o pão integral costuma se chamar «wholemeal»; «whole wheat» também é entendido e é usado nos Estados Unidos e no Canadá.",s:SRC_WML},
+      {t:"Nunca fure a fila.",x:"A fila (queue) é levada a sério: em nenhuma situação se deve passar na frente.",s:SRC_UCL}
+    ],
+    cult:[
+      {t:"O pão de forma fatiado",x:"Em 2011, cerca de 80% do pão do Reino Unido era feito pelo processo Chorleywood, criado em 1961 e ligado ao pão branco fatiado. Hoje as padarias artesanais estão crescendo.",s:SRC_CWB},
+      {t:"Hot cross buns",x:"O «hot cross bun», pãozinho doce com uma cruz em cima, é tradicionalmente comido na Sexta-feira Santa; hoje é vendido o ano todo.",s:SRC_HCB}
+    ],
+    ex:[
+      {t:"ver",d:"img:bread",o:["bread","cake","change","receipt"],why:"É pão.",fr:"bread",pt:"pão"},
+      {t:"ver",d:"img:paperbag",o:["paper bag","loaf","slice","card"],why:"É o saco de papel em que vai o pão.",fr:"paper bag",pt:"saco de papel"},
+      {t:"situacao",q:"O padeiro pergunta «Sliced or unsliced?» e você quer o pão em fatias. O que diz?",o:["Sliced, please.","Unsliced, please.","Wholemeal, please.","No, that's all."],why:"«Sliced» é fatiado; «unsliced» é inteiro.",fr:"Sliced, please.",pt:"Fatiado, por favor."},
+      {t:"lacuna",h:"O padeiro pergunta «Anything else?» e você não quer mais nada.",s:"No, that's ___, thanks.",o:["all","every","much","enough"],why:"«That's all» quer dizer «é só isso».",fr:"No, that's all, thanks.",pt:"Não, é só isso, obrigado(a)."},
+      {t:"ordenar",s:"Can I pay by card?",why:"Pergunta com «can»: primeiro «can», depois «I», depois o verbo.",pt:"Posso pagar com cartão?"},
+      {t:"cultura",q:"Em Manchester alguém fala em «barm cake». O que é?",o:["Um pãozinho (bread roll), com nome regional.","Um bolo de aniversário.","Uma torta salgada.","Um biscoito de chocolate."],why:"«Barm cake» é um dos nomes regionais do pãozinho.",src:SRC_BRL},
+      {t:"cultura",q:"Quando o «hot cross bun» é tradicionalmente comido?",o:["Na Sexta-feira Santa.","No Natal.","No aniversário da rainha.","Em todo café da manhã."],why:"A tradição é a Sexta-feira Santa, mas hoje se vende o ano todo.",src:SRC_HCB},
+      {t:"situacao",q:"Você quer saber se ainda há scones. O que pergunta?",o:["Have you got any scones left?","Can I have a white loaf?","Sliced or unsliced?","How much is that?"],why:"«Have you got any … left?» pergunta se ainda sobrou.",fr:"Have you got any scones left?",pt:"Ainda tem scones?"}
+    ]
   }]};
 
 
@@ -418,8 +596,14 @@
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
   VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"]]);
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
-  Object.keys(CENAS).forEach(lang=>CENAS[lang].forEach((c,k)=>{
-    VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:VOLUME3.pages.filter(p=>p.type==="cena").length+1,langs:[lang],themes:[],sub:c.pt,meta:"Cena · "+c.pt,cn:k});
+  /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
+     na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"]};
+  /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
+  Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
+    c.cats=TEMAS[c.id]||[];
+    VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:j+1,langs:[lang],themes:c.cats.slice(),sub:c.pt,meta:"Cena · "+c.pt,cn:k});
   }));
 
   /* ---------- tela ---------- */
@@ -439,7 +623,7 @@
     const st=NAMES.map((n,i)=>({k:["cena","palavras","frases","dlg","care"][i],n:n}));
     ex.forEach((r,i)=>st.push({k:"ex",i:i,n:"Exercício "+(i+1)+" de "+ex.length}));
     st.push({k:"fim",n:"Pronto"});
-    cn={c:c,st:st,i:0,ex:ex,pts:0,rev:{}};renderCena();
+    cn={c:c,st:st,i:0,ex:ex,pts:0,rev:{},recd:{}};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
@@ -511,10 +695,38 @@
     }
     return h;
   }
+  /* palavras da cena que existem no vocabulário do app (vIdx): só elas entram em S.sk, na revisão e no Jardim */
+  const vocW=c=>{const ix=vIdx()[S.lang]||{};return c.words.filter(w=>ix[w.w.toLowerCase()]);};
+  const hasW=(txt,w)=>{const t=" "+String(txt||"").toLowerCase().replace(/[.,!?;:«»"()]/g," ").replace(/[’']/g,"' ")+" ";return t.indexOf(" "+w.toLowerCase()+" ")>=0||t.indexOf("'"+w.toLowerCase()+" ")>=0;};
+  function recWords(r,ok){
+    const e=r.e,txt=e.t==="ordenar"?e.s:(e.t==="ver"?r.opts[r.ans]:(e.fr||r.opts[r.ans]));
+    vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||cn.recd[w.w])return;cn.recd[w.w]=1;
+      window.GDFORM=e.t==="ver"?0:3;try{skRec(w.w,"cena",ok);}finally{window.GDFORM=undefined;}});
+  }
+  /* no fim, as palavras do vocabulário que a cena mostrou e ainda não estão na fila voltam no Ciclo da palavra (amanhã as não praticadas, em 2 dias as acertadas) */
+  function scheduleScene(){
+    const sk=S.sk[S.lang]||{};
+    vocW(cn.c).forEach(w=>{const k=w.w.toLowerCase(),key=S.lang+":v|"+k;
+      if(S.rvv[key]||Object.keys(S.rvv).length>=400)return;
+      const a=sk[k];S.rvv[key]=a&&a[0]>=1?[rvDue(2),1,0]:[rvDue(1),0,0];});
+    save();
+  }
   function answer(ok){
     const r=cn.ex[cn.st[cn.i].i];r.ok=ok;if(ok)cn.pts++;
+    recWords(r,ok);
     bump();if(typeof gamAns==="function")gamAns(ok);sfx(ok?"ok":"bad");renderCena();
   }
+  /* «Praticar mais este tema»: a 1ª lição ainda não feita do tema na trilha (ou a 1ª do tema, se todas já foram feitas) */
+  function moreRef(t){
+    if(typeof lessonPath!=="function")return null;
+    const L=lessonPath().filter(r=>r.page.type!=="cena"&&(r.page.cat===t||r.page.main===t||r.page.id.indexOf("-"+t+"-")>0||r.page.id.slice(-t.length-1)==="-"+t)&&pageInLang(r.page));
+    return L.find(r=>!S.done[S.lang+":"+r.page.id])||L[0]||null;
+  }
+  window.__cnMore=moreRef;
+  document.addEventListener("click",ev=>{
+    const b=ev.target.closest("[data-cnmore]");if(!b)return;
+    const r=moreRef(b.dataset.cnmore);closeSheet();if(r)startLesson(r);
+  });
   $("#gstage").addEventListener("click",ev=>{
     if(!P||P.type!=="cena"||!cn)return;
     const s=cn.st[cn.i];
@@ -524,8 +736,9 @@
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
       if(s.k==="fim"){
-        markDone();sfx("done");
-        openSheet("Cena concluída: "+cn.pts+" de "+cn.ex.length,cn.c.phrases.map(p=>'<div class="srow"><span class="pt"><b>'+esc(p[0])+"</b><br><small>"+esc(p[1])+"</small></span>"+speakBtn(p[0])+"</div>").join("")+'<p class="help">'+esc(cn.c.srcP)+"</p>",true);
+        scheduleScene();markDone();sfx("done");
+        const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
+        openSheet("Cena concluída: "+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+cn.c.phrases.map(p=>'<div class="srow"><span class="pt"><b>'+esc(p[0])+"</b><br><small>"+esc(p[1])+"</small></span>"+speakBtn(p[0])+"</div>").join("")+'<p class="help">'+esc(cn.c.srcP)+"</p>",true);
         return;
       }
       cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);return;

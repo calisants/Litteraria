@@ -24,7 +24,15 @@ function lessonPath(){
   /* Pedido dela (23/10/2026): «Hoje» alterna entre os volumes 1, 2 e 3 (Pronúncia, Vocabulário e Jogos) e só leva à Gramática e à Conversação (volumes 4 e 5) bem depois.
      Pronúncia: 3 páginas no começo e o resto espalhado, uma por tema; Gramática e Conversação entram depois de TODOS os grupos de temas (variável late). */
   const pron=VOLUME2.pages.slice(),late=[];
-  pron.splice(0,3).forEach(p=>out.push({vol:2,page:p,audio:true}));
+  /* v1.82 (decisão dela, 06/12/2026): as Cenas do dia a dia são o caminho principal. Elas abrem a trilha, cada uma seguida de uma página de pronúncia;
+     depois das cenas, a trilha antiga continua (as lições antigas também ficam em «Praticar mais este tema», no fim de cada cena). */
+  const cenas=VOLUME3.pages.filter(p=>p.type==="cena");
+  if(cenas.length){
+    const byL={};cenas.forEach(p=>{const l=(p.langs||[""])[0];(byL[l]=byL[l]||[]).push(p);});
+    const mx=Math.max(...Object.values(byL).map(a=>a.length));
+    for(let i=0;i<mx;i++){Object.values(byL).forEach(a=>{if(a[i])out.push({vol:3,page:a[i],cena:true});});if(i<3&&pron.length)out.push({vol:2,page:pron.shift(),audio:true});}
+  }
+  pron.splice(0,cenas.length?0:3).forEach(p=>out.push({vol:2,page:p,audio:true}));
   const gids=GROUPS.map(g=>g[0]).filter(g=>CATS.some(c=>c[2]===g));
   const chunk=(arr,i,n)=>arr.slice(Math.round(i*arr.length/n),Math.round((i+1)*arr.length/n));
   const gram=VOLUME4.pages,conv=[];
@@ -132,7 +140,7 @@ const eligible=r=>(_bookOK||!isBookRef(r))&&pageInLang(r.page)&&!S.done[S.lang+"
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const up=lessonPath().find(eligible)||null;
-  if(S.sq>=2){const g=pickGame(up);if(g)return g;}
+  if(S.sq>=2&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
   return up;
 }
 /* «Próximo» (folha de página concluída): segue a trilha a partir da página que acabou de terminar, sem voltar ao início.
@@ -142,7 +150,7 @@ function nextAfter(p){
   _bookOK=isBookPage(p);
   try{
     const up=(i>=0&&L.slice(i+1).find(eligible))||L.find(eligible)||null;
-    if(S.sq>=2&&!_bookOK){const g=pickGame(up);if(g)return g;}
+    if(S.sq>=2&&!_bookOK&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
     return up;
   }finally{_bookOK=false;}
 }
