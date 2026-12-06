@@ -136,7 +136,18 @@ const BOOKGAMES=new Set(["citacao","trecho","regra","ouvir"]);
 const isBookPage=p=>!!(p.book||p.rd||(p.cat&&BOOKCAT[p.cat])||(p.main&&BOOKCAT[p.main])||BOOKGAMES.has(p.type));
 const isBookRef=r=>!!r.early||isBookPage(r.page);
 let _bookOK=false;
-const eligible=r=>(_bookOK||!isBookRef(r))&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
+/* v1.89 (auditoria aprovada por ela em 06/12/2026): depois de uma Cena, as lições antigas dos temas que ela cobre (TEMAS em cenas.js)
+   não entram mais em «Hoje»/«Próximo» automáticos: ficam em «Praticar mais este tema» (fim da Cena), em Lições e na revisão.
+   Quem entra numa delas por conta própria segue o mesmo tema no «Próximo» (_themeOK). Os temas sem Cena continuam na trilha. */
+let _themeOK=null,_scL=null,_scS=null;
+function sceneCats(){
+  if(_scL===S.lang&&_scS)return _scS;
+  _scS=new Set();_scL=S.lang;
+  VOLUME3.pages.forEach(p=>{if(p.type==="cena"&&pageInLang(p))(p.themes||[]).forEach(t=>_scS.add(t));});
+  return _scS;
+}
+const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!==_themeOK&&sceneCats().has(refCat(r));
+const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const up=lessonPath().find(eligible)||null;
@@ -147,12 +158,12 @@ function nextNewPage(){
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
-  _bookOK=isBookPage(p);
+  _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{
     const up=(i>=0&&L.slice(i+1).find(eligible))||L.find(eligible)||null;
     if(S.sq>=2&&!_bookOK&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
     return up;
-  }finally{_bookOK=false;}
+  }finally{_bookOK=false;_themeOK=null;}
 }
 const canGoNext=()=>!!P&&P.type!=="revisao"&&P.type!=="treino"&&isDone(P)&&!!nextAfter(P);
 $("#sheet-next").addEventListener("click",()=>{
@@ -183,6 +194,7 @@ function todayPlan(){
   const r=nextNewPage();return r?{kind:"lesson",ref:r}:{kind:"done",gated:gatedLeft()};
 }
 function lessonName(r){
+  if(r.page.type==="cena")return "cena «"+(r.page.sub||"")+"»";
   const V=VOLUMES.find(v=>v.id===r.vol),t=V.types.find(x=>x[0]===r.page.type);
   return V.title.replace(/^Volume \d · /,"")+" · "+(t?t[2]:"")+" #"+r.page.n+(r.page.sub?" · "+r.page.sub:"");
 }

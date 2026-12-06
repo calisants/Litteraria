@@ -19,48 +19,11 @@
   };
   const CD=()=>({cafe:D.coffee,the:(typeof DRAW!=="undefined"&&DRAW.en&&DRAW.en.tea)||"",lait:D.milk,sucre:D.sugar,croissant:ND.croissant,gateau:D.cake,tasse:ND.tasse,verre:D.glass,carafe:ND.carafe,carte:D.menu,addition:ND.addition,monnaie:D.coin,comptoir:ND.comptoir,terrasse:ND.terrasse});
   /* palavras do café que já têm aquarela (img/d) */
-  const IMGK={cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
+  const IMGK={tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
   const dsvg=k=>{if(IMGK[k])k="img:"+IMGK[k];if(k&&k.indexOf("img:")===0)return '<img class="wdraw-img" src="img/d/'+k.slice(4)+'.webp" alt="" loading="lazy" decoding="async">';const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
 
-  /* ---------- ilustração da cena: fachada de um café (SVG original; traço fixo para valer em claro e escuro) ---------- */
-  function sceneSvg(){
-    const ST='stroke="#6b5a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
-    const at=a=>Object.keys(a).map(k=>k+'="'+a[k]+'"').join(" ");
-    const sh=(tag,col,a)=>"<"+tag+" "+at(a)+' fill="'+col+'" transform="translate(1.6 1.6)"/><'+tag+" "+at(a)+' fill="none" '+ST+"/>";
-    const ol=(tag,col,a)=>"<"+tag+" "+at(a)+' fill="'+col+'" '+ST+"/>";
-    const ln=d=>'<path d="'+d+'" fill="none" '+ST+"/>";
-    const cup=(x,y)=>'<path d="M'+(x-6)+" "+(y-7)+"H"+(x+6)+"V"+(y-3)+"Q"+(x+6)+" "+y+" "+x+" "+y+"Q"+(x-6)+" "+y+" "+(x-6)+" "+(y-3)+'Z" fill="#fbf8f1" '+ST+"/>"+ln("M"+(x+6)+" "+(y-6)+"Q"+(x+10)+" "+(y-6)+" "+(x+9)+" "+(y-3)+"Q"+(x+8)+" "+(y-1)+" "+(x+5.5)+" "+(y-2));
-    const bd=(n,x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="#fff" '+ST+'/><text x="'+x+'" y="'+(y+3.6)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#5b4a3a">'+n+"</text>";
-    let s='<svg viewBox="0 0 320 240" role="img" aria-label="Ilustração: fachada de um café com toldo listrado, balcão na vitrine, mesas na calçada e lousa com o cardápio">';
-    s+='<rect width="320" height="240" rx="14" fill="#dcecf8"/>';
-    s+='<g fill="#fbf8f1"><ellipse cx="52" cy="16" rx="22" ry="7"/><ellipse cx="68" cy="12" rx="14" ry="6"/><ellipse cx="262" cy="14" rx="20" ry="6"/><ellipse cx="276" cy="10" rx="12" ry="5"/></g>';
-    s+='<path d="M0 162H320V226Q320 240 306 240H14Q0 240 0 226Z" fill="#eadfca"/><path d="M0 190H320M0 216H320" stroke="#dcccb0" stroke-width="1" fill="none"/>'+ln("M0 162H320");
-    s+=sh("rect",PE,{x:16,y:34,width:288,height:128,rx:3});
-    s+=sh("rect",LI,{x:118,y:26,width:84,height:22,rx:7})+'<text x="160" y="41.5" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#5b4a3a">café</text>';
-    for(let i=0;i<8;i++){const x=16+i*36;s+=ol("path",i%2?"#fbf8f1":"#fbc3d0",{d:"M"+x+" 56H"+(x+36)+"V76A18 9 0 0 1 "+x+" 76Z"});}
-    s+=ol("rect","#f4a3a3",{x:12,y:52,width:296,height:6,rx:3});
-    s+=sh("rect","#e6f2fb",{x:28,y:94,width:128,height:52,rx:4})+ln("M92 94V146")+'<path d="M38 100H48M36 106H42" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>';
-    s+=ol("rect",WD,{x:32,y:124,width:120,height:18})+ln("M32 124H152");
-    s+=cup(48,120)+cup(108,120);
-    s+=ol("rect",GR,{x:126,y:104,width:22,height:20,rx:3})+ln("M130 112H144")+'<circle cx="137" cy="118" r="2" fill="#6b5a4a"/>';
-    s+='<path d="M62 124Q62 108 76 108Q90 108 90 124Z" fill="#e6f2fb" '+ST+'/><path d="M68 123Q70 115 76 115Q82 115 84 123Q80 119 76 119Q72 119 68 123Z" fill="#f2c27e" '+ST+"/>";
-    s+=sh("rect",SK,{x:232,y:92,width:44,height:70})+ol("rect","#e6f2fb",{x:238,y:98,width:32,height:34,rx:2})+'<circle cx="270" cy="142" r="2.2" fill="#6b5a4a"/>';
-    s+=sh("path","#8fb0a4",{d:"M184 162L190 120H210L216 162Z"})+'<path d="M193 130H207M192 138H208M191 146H209" stroke="#fbf8f1" stroke-width="1.2" stroke-linecap="round" fill="none"/>';
-    /* mesa 1 com xícara e croissant */
-    s+=ol("ellipse","#e8b9c0",{cx:36,cy:208,rx:11,ry:4})+ln("M26 208Q22 196 28 188M29 211V226M43 211V226");
-    s+=ol("ellipse","#e8b9c0",{cx:148,cy:208,rx:11,ry:4})+ln("M158 208Q162 196 156 188M141 211V226M155 211V226");
-    s+=ln("M92 201V226")+ol("ellipse",GR,{cx:92,cy:228,rx:15,ry:4})+sh("ellipse","#fbf8f1",{cx:92,cy:192,rx:38,ry:9});
-    s+=ol("ellipse","#fbf8f1",{cx:76,cy:191,rx:10,ry:3})+'<path d="M70 183H82V187Q82 191 76 191Q70 191 70 187Z" fill="#fbf8f1" '+ST+'/><ellipse cx="76" cy="183" rx="6" ry="1.4" fill="#a9754a"/>'+ln("M82 184Q87 184 86 188Q85 190 82 189")+ln("M74 179Q72 176 74 173M78 179Q76 176 78 173");
-    s+=ol("ellipse","#fbf8f1",{cx:108,cy:192,rx:12,ry:3.2})+'<path d="M99 190Q102 179 108 179Q114 179 117 190Q112 186 108 186Q104 186 99 190Z" fill="#f2c27e" '+ST+"/>"+ln("M104 182L105 187M108 180V186M112 182L111 187");
-    /* mesa 2 com jarra e copo */
-    s+=ol("ellipse","#e8b9c0",{cx:290,cy:212,rx:11,ry:4})+ln("M300 212Q304 200 298 192M283 215V230M297 215V230");
-    s+=ln("M240 212V230")+ol("ellipse",GR,{cx:240,cy:231,rx:12,ry:3.5})+sh("ellipse","#fbf8f1",{cx:240,cy:204,rx:34,ry:8});
-    s+=sh("path",SK,{d:"M227 174H231V181Q237 185 237 192V201Q237 204 234 204H224Q221 204 221 201V192Q221 185 227 181Z"})+ln("M221 192Q226 190 229 192T237 192");
-    s+=sh("path","#e6f2fb",{d:"M246 192H259L257 204H248Z"});
-    s+=bd(1,38,106)+bd(2,22,176)+bd(3,62,178)+bd(4,124,176)+bd(5,200,110)+bd(6,214,176);
-    s+=spark(296,30,4)+spark(12,70,3,"#9ec5e8")+spark(176,70,3);
-    return s+"</svg>";
-  }
+  /* (v1.89) a ilustração vetorial antiga do café saiu: todas as cenas têm imagem em aquarela (img/cenas) */
+
 
   /* ---------- conteúdo ---------- */
   const SRC_CM="Conferido: Connexion France, «Grand crème, café crème, au lait: how to order coffee in France?» (connexionfrance.com), página aberta em 05/12/2026.";
@@ -1128,7 +1091,7 @@
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
-    VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:j+1,langs:[lang],themes:c.cats.slice(),sub:c.pt,meta:"Cena · "+c.pt,cn:k});
+    VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:j+1,langs:[lang],themes:c.cats.slice(),sub:c.pt,meta:"Cena do dia a dia",cn:k});
   }));
 
   /* ---------- tela ---------- */
@@ -1153,14 +1116,14 @@
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
   /* cena em aquarela: imagem img/cenas/<arquivo>.webp com os números por cima (pins em % da largura/altura) */
-  const sceneHtml=c=>c.img?'<div class="cn-pic"><img src="img/cenas/'+c.img+'.webp" alt="'+esc(c.alt||c.pt)+'" decoding="async">'+(c.pins||[]).map((p,i)=>'<span class="cn-bd cn-pin" style="left:'+p[0]+'%;top:'+p[1]+'%">'+(i+1)+"</span>").join("")+"</div>":(c.svg||sceneSvg)();
+  const sceneHtml=c=>c.img?'<div class="cn-pic"><img src="img/cenas/'+c.img+'.webp" alt="'+esc(c.alt||c.pt)+'" decoding="async">'+(c.pins||[]).map((p,i)=>'<span class="cn-bd cn-pin" style="left:'+p[0]+'%;top:'+p[1]+'%">'+(i+1)+"</span>").join("")+"</div>":"";
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
-    h+='<p class="help"><b>'+esc(c.t)+"</b> · "+esc(s.n)+"</p>";
+    h+='<p class="help cn-step">Passo '+(cn.i+1)+" de "+N+" · "+esc(s.n)+"</p>";$("#g-new").hidden=s.k!=="fim";
     let nav="",next="Continuar";
     if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"<small>"+esc(c.pt)+"</small></h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      h+='<h3 class="cn-t">'+esc(c.t)+"</h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
@@ -1225,7 +1188,7 @@
   const hasW=(txt,w)=>{const t=" "+String(txt||"").toLowerCase().replace(/[.,!?;:«»"()]/g," ").replace(/[’']/g,"' ")+" ";return t.indexOf(" "+w.toLowerCase()+" ")>=0||t.indexOf("'"+w.toLowerCase()+" ")>=0;};
   function recWords(r,ok){
     const e=r.e,txt=e.t==="ordenar"?e.s:(e.t==="ver"?r.opts[r.ans]:(e.fr||r.opts[r.ans]));
-    vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||cn.recd[w.w])return;cn.recd[w.w]=1;
+    vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||(cn.recd[w.w]||0)>=2)return;cn.recd[w.w]=(cn.recd[w.w]||0)+1;
       window.GDFORM=e.t==="ver"?0:3;try{skRec(w.w,"cena",ok);}finally{window.GDFORM=undefined;}});
   }
   /* no fim, as palavras do vocabulário que a cena mostrou e ainda não estão na fila voltam no Ciclo da palavra (amanhã as não praticadas, em 2 dias as acertadas) */
@@ -1263,7 +1226,7 @@
       if(s.k==="fim"){
         scheduleScene();markDone();sfx("done");
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
-        openSheet("Cena concluída: "+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+cn.c.phrases.map(p=>'<div class="srow"><span class="pt"><b>'+esc(p[0])+"</b><br><small>"+esc(p[1])+"</small></span>"+speakBtn(p[0])+"</div>").join("")+'<p class="help">'+esc(cn.c.srcP)+"</p>",true);
+        openSheet("Cena concluída: "+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+'<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"As frases desta cena voltam na sua revisão.")+" As palavras entram no Ciclo da palavra nos próximos dias.</p>",true);
         return;
       }
       cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);return;
@@ -1277,6 +1240,22 @@
     const un=ev.target.closest("[data-cu]");
     if(un){r.pick.splice(+un.dataset.cu,1);renderCena();return;}
     if(ev.target.closest("#cn-check")){answer(r.pick.map(i=>r.tk[i]).join(" ")===r.e.s);}
+  });
+  /* (v1.89) retomar no passo em que parou, se o Android descartar a página no meio da cena */
+  RESUME.reg("cena",{
+    get(){if(!cn||P.type!=="cena"||cn.i===0||cn.st[cn.i].k==="fim")return null;
+      return {c:cn.c.id,n:cn.st.length,i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,ex:cn.ex.map(r=>({o:r.opts||null,a:r.ans,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok}))};},
+    set(st){
+      if(!cn||!st||st.c!==cn.c.id||st.n!==cn.st.length||!Array.isArray(st.ex)||st.ex.length!==cn.ex.length)return;
+      const okA=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.slice().sort().join("|")===b.slice().sort().join("|");
+      if(!st.ex.every((x,k)=>{const r=cn.ex[k];return r.opts?okA(x.o,r.opts):okA(x.tk,r.tk);}))return;
+      st.ex.forEach((x,k)=>{const r=cn.ex[k];
+        if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else{r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
+        r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;});
+      cn.i=Math.max(0,Math.min(cn.st.length-2,+st.i||0));cn.pts=Math.max(0,Math.min(cn.ex.length,+st.pts||0));
+      cn.rev=st.rev&&typeof st.rev==="object"?st.rev:{};cn.recd=st.recd&&typeof st.recd==="object"?st.recd:{};
+      renderCena();
+    }
   });
   window.__cnState=()=>cn;window.__cenaData=CENAS;
 })();

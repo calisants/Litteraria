@@ -320,7 +320,7 @@ window.addEventListener("resize",()=>{if(fitFn)fitFn();});
 /* ----- páginas do caderno ----- */
 let P=null;
 const curVol=()=>VOLUMES.find(v=>v.id===S.vol)||VOLUMES[0];
-const pageTitle=p=>curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
+const pageTitle=p=>p.type==="cena"&&p.sub?p.sub:curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
 const pageMeta=p=>p.meta||"";
 const doneKey=p=>S.lang+":"+p.id;
 const isDone=p=>!!S.done[doneKey(p)];
@@ -368,7 +368,7 @@ function go(name){
 $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)));
 $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
-$("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame="all";save();go("index");});
+$("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
 $("#go-profile").addEventListener("click",()=>go("profile"));
 $("#go-stats").addEventListener("click",()=>go("stats"));
 $("#go-settings").addEventListener("click",()=>go("settings"));
@@ -588,6 +588,7 @@ function startPage(id){
   $("#kb-toggle").hidden=P.type!=="cross";
   $("#zoom-toggle").hidden=!(P.type==="cross"||P.type==="search");
   applyKb();
+  $("#g-new").hidden=false;
   newGame();
   applyGridZoom();
 }
