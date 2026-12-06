@@ -104,6 +104,10 @@
   const SRC_BAG="Conferido: GOV.UK, «10p plastic bag charge introduced in England» (gov.uk, 21/05/2021), página aberta em 06/12/2026.";
   const SRC_DTF="Conferido: Wikipédia em inglês, «Date and time notation in France» (en.wikipedia.org), página aberta em 06/12/2026.";
   const SRC_QCH="Conferido: UFC-Que Choisir, «SNCF : ce qui change avec la disparition des bornes de compostage» (quechoisir.org, 07/02/2023), página aberta em 06/12/2026.";
+  const SRC_DTI="Conferido: Wikipédia em inglês, «Date and time notation in Italy» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_TRN="Conferido: Trenitalia, «Viaggiare con il Regionale» (trenitalia.com), página aberta em 06/12/2026.";
+  const SRC_BAL="Conferido: Balarm, «Sali sul treno e non convalidi il biglietto: le novità» (balarm.it, 16/09/2024), página aberta em 06/12/2026.";
+  const SRC_DTU="Conferido: Wikipédia em inglês, «Date and time notation in the United Kingdom» (en.wikipedia.org), página aberta em 06/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -721,6 +725,62 @@
       {t:"cultura",q:"Na banca de frutas, você vê os pêssegos que quer. O que faz?",o:["Pede à feirante, que escolhe e põe no saco.","Pega você mesmo(a) e aperta para ver se estão maduros.","Leva e paga depois.","Pede desconto antes."],why:"Na feira, quem pega as frutas é o feirante; tocar antes de pagar é malvisto.",src:SRC_ILG},
       {t:"cultura",q:"Na feira, a conta das frutas deu 6,20 euros. Você deve pechinchar?",o:["Não: na comida se paga o preço marcado.","Sim, sempre pela metade.","Sim, é falta de educação não pechinchar.","Só se pagar com cartão."],why:"Pechinchar é mais aceito em bancas de roupas, não nas de comida.",src:SRC_ILG}
     ]
+  },{
+    id:"stazione",t:"In stazione",pt:"Na estação de trem",who:"Ferroviere",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-stazione",alt:"Ilustração em aquarela: a plataforma de uma estação de trem italiana antiga, com arcos, paredes ocre e teto de ferro e vidro; um relógio redondo preso à parede; uma viajante de mochila e mala de rodinhas conversa com um ferroviário de uniforme azul-escuro e quepe, que aponta para a plataforma; à esquerda, um banco de madeira e uma oliveira num vaso; à direita, um trem regional vermelho e branco e uma máquina verde de validar bilhetes",pins:[[35,22],[43,62],[33,72],[88,50],[22,72],[82,66]],
+    intro:"Você está numa estação de trem italiana de manhã. Pergunta as horas, a que horas sai o trem para Florença e de qual plataforma, e aprende a dizer os dias.",
+    legend:[[1,"l'orologio","o relógio"],[2,"il ferroviere","o ferroviário (funcionário da estação)"],[3,"la viaggiatrice","a viajante"],[4,"il treno","o trem"],[5,"la panchina","o banco"],[6,"l'obliteratrice","a máquina de validar o bilhete"]],
+    words:[
+      {a:"la",w:"stazione",pt:"estação",d:"img:station"},{a:"il",w:"treno",pt:"trem",d:"img:train"},{a:"il",w:"biglietto",pt:"bilhete, passagem",d:"img:ticket"},{a:"la",w:"valigia",pt:"mala",d:"img:suitcase"},
+      {a:"il",w:"binario",pt:"plataforma, linha (onde o trem para)",d:""},{a:"l'",w:"orologio",pt:"relógio",d:"img:clock"},{a:"l'",w:"ora",pt:"hora",d:""},{a:"il",w:"minuto",pt:"minuto",d:""},
+      {a:"il",w:"quarto",pt:"quarto (15 minutos)",d:""},{a:"",w:"oggi",pt:"hoje",d:""},{a:"",w:"domani",pt:"amanhã",d:""},{a:"la",w:"mattina",pt:"manhã",d:"img:sun"},
+      {a:"la",w:"sera",pt:"noite (o começo da noite)",d:"img:moon"},{a:"la",w:"settimana",pt:"semana",d:""}
+    ],
+    srcW:"Stazione, treno, biglietto, valigia, ora, oggi, domani, mattina, sera e settimana já estão no vocabulário do app. Gênero e tradução de binario, orologio, minuto e quarto: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Che ore sono?","Que horas são?","Para perguntar as horas."],
+      ["Sono le nove.","São nove horas.","Com o artigo «le» antes do número."],
+      ["Sono le nove e un quarto.","São nove e quinze.","«Un quarto» = quinze minutos."],
+      ["Sono le nove e mezza.","São nove e meia.","«Mezza» = meia."],
+      ["Sono le dieci meno cinque.","São cinco para as dez.","«Meno» = menos: dez menos cinco."],
+      ["È l'una.","É uma hora.","Com uma hora o verbo fica no singular: «è»."],
+      ["A che ora parte il treno per Firenze?","A que horas sai o trem para Florença?","Para saber o horário de saída."],
+      ["Da quale binario parte?","De qual plataforma ele sai?","Para saber onde embarcar."],
+      ["Che giorno è oggi?","Que dia é hoje?","Resposta: «Oggi è lunedì.» (Hoje é segunda.)"]
+    ],
+    dlg:[
+      ["c","Scusi, che ore sono?","Com licença, que horas são?"],
+      ["s","Sono le dieci meno cinque.","São cinco para as dez."],
+      ["c","Grazie. A che ora parte il treno per Firenze?","Obrigada. A que horas sai o trem para Florença?"],
+      ["s","Alle dieci e un quarto.","Às dez e quinze."],
+      ["c","Da quale binario?","De qual plataforma?"],
+      ["s","Dal binario tre.","Da plataforma três."],
+      ["c","E a che ora arriva a Firenze?","E a que horas chega a Florença?"],
+      ["s","A mezzogiorno e mezzo.","Ao meio-dia e meia."],
+      ["c","Perfetto, grazie mille!","Perfeito, muito obrigada!"],
+      ["s","Prego. Buon viaggio!","De nada. Boa viagem!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"No papel, as horas vão até 24.",x:"O horário oficial é sempre escrito no relógio de 24 horas, com ponto ou dois-pontos: 14.05 ou 14:05. A vírgula (14,05) é comum, mas considerada errada.",s:SRC_DTI},
+      {t:"Na conversa, «le tre», sem a.m./p.m.",x:"Falando, o mais comum é o relógio de 12 horas, porque o de 24 soa muito formal. A hora vem com o artigo: «le tre e diciotto» (três e dezoito). Nunca se usa a.m. ou p.m.",s:SRC_DTI},
+      {t:"Guarde o bilhete até sair.",x:"A Trenitalia pede que você tenha um bilhete válido e o guarde até sair da estação de chegada.",s:SRC_TRN}
+    ],
+    cult:[
+      {t:"A semana começa na segunda",x:"Na Itália, o primeiro dia da semana é a segunda-feira (lunedì); para a Igreja, é o domingo.",s:SRC_DTI},
+      {t:"Dias com letra minúscula",x:"Os dias da semana e os meses são escritos com letra minúscula, porque não são nomes próprios: «martedì 2 giugno».",s:SRC_DTI},
+      {t:"Bilhete digital sem check-in",x:"Desde 21/09/2024, o bilhete regional digital da Trenitalia (site ou app) é validado sozinho no horário de partida; o bilhete de papel continua existindo.",s:SRC_BAL}
+    ],
+    ex:[
+      {t:"ver",d:"img:clock",o:["l'orologio","il biglietto","il treno","la valigia"],why:"É um relógio: «l'orologio».",fr:"l'orologio",pt:"o relógio"},
+      {t:"ver",d:"img:ticket",o:["il biglietto","il binario","la stazione","l'ora"],why:"É um bilhete: «il biglietto».",fr:"il biglietto",pt:"o bilhete"},
+      {t:"situacao",q:"O relógio marca 9h30. Como você diz?",o:["Sono le nove e mezza.","Sono le nove e un quarto.","Sono le dieci meno un quarto.","È l'una."],why:"«E mezza» é «e meia»; «e un quarto» seria 9h15.",fr:"Sono le nove e mezza.",pt:"São nove e meia."},
+      {t:"lacuna",h:"O relógio marca 9h55.",s:"Sono le dieci ___ cinque.",o:["meno","e","quarto","mezza"],why:"Em italiano se diz «dez menos cinco»: «le dieci meno cinque».",fr:"Sono le dieci meno cinque.",pt:"São cinco para as dez."},
+      {t:"ordenar",s:"A che ora parte il treno?",why:"Começa com «A che ora» (a que horas), depois o verbo e o trem.",pt:"A que horas sai o trem?"},
+      {t:"situacao",q:"Você quer saber de onde sai o trem. O que pergunta?",o:["Da quale binario parte?","Che ore sono?","Che giorno è oggi?","Quanto costa?"],why:"«Binario» é a plataforma onde o trem para.",fr:"Da quale binario parte?",pt:"De qual plataforma ele sai?"},
+      {t:"cultura",q:"Como um italiano escreve o horário de duas e cinco da tarde num documento?",o:["14.05 ou 14:05","2.05 p.m.","2,05 pm","14h05m"],why:"O horário oficial usa o relógio de 24 horas, com ponto ou dois-pontos; a.m. e p.m. não são usados.",src:SRC_DTI},
+      {t:"cultura",q:"Como se escreve «terça-feira» numa data em italiano?",o:["martedì, com minúscula","Martedì, sempre com maiúscula","MARTEDÌ","Mar."],why:"Dias e meses vão em minúscula: não são nomes próprios.",src:SRC_DTI}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -997,6 +1057,62 @@
       {t:"situacao",q:"Você quer saber se as peras estão boas para comer hoje. O que pergunta?",o:["Are they ripe?","How much are they?","That's all.","Can I pay by card?"],why:"«Ripe» é maduro: «Are they ripe?» = «Estão maduras?».",fr:"Are they ripe?",pt:"Estão maduras?"},
       {t:"cultura",q:"Na placa da banca está escrito o preço por quilo e, menor, por libra-peso. Isso está certo?",o:["Sim: o quilo é obrigatório e a libra-peso pode vir ao lado, sem destaque maior.","Não: só pode haver libra-peso.","Não: é proibido mostrar libra-peso.","Só vale para leite."],why:"O que é vendido a granel é pesado em gramas e quilos; a medida antiga pode aparecer ao lado.",src:SRC_GWM},
       {t:"cultura",q:"Você esqueceu a sacola e pede uma de plástico numa loja na Inglaterra. O que deve acontecer?",o:["Cobram no mínimo 10 pence pela sacola.","A sacola é sempre de graça.","Sacola de plástico é proibida.","Só cobram em supermercado grande."],why:"Desde 2021 a cobrança mínima de 10p vale para todas as lojas, não só as grandes.",src:SRC_BAG}
+    ]
+  },{
+    id:"station",t:"At the station",pt:"Na estação de trem",who:"Station worker",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
+    img:"en-station",alt:"Ilustração em aquarela: uma estação de trem vitoriana na Inglaterra, com teto curvo de ferro e vidro e paredes de tijolo; um grande relógio redondo sem números pendurado no teto; uma viajante de mochila e mala de rodinhas conversa com uma funcionária de colete laranja refletivo, que aponta para a plataforma; ao lado, um trem azul, catracas de bilhete, um banco de madeira e passageiros com guarda-chuvas",pins:[[36,22],[57,72],[45,74],[85,60],[19,79],[31,67]],
+    intro:"Você está numa estação de trem britânica de manhã. Pergunta as horas, a que horas sai o trem para Oxford e de qual plataforma, e aprende o jeito britânico de dizer as horas.",
+    legend:[[1,"the clock","o relógio"],[2,"the station worker","a funcionária da estação"],[3,"the traveller","a viajante (traveler, nos EUA)"],[4,"the train","o trem"],[5,"the bench","o banco"],[6,"the ticket gates","as catracas de bilhete"]],
+    words:[
+      {a:"the",w:"station",pt:"estação",d:"img:station"},{a:"the",w:"train",pt:"trem",d:"img:train"},{a:"a",w:"ticket",pt:"bilhete, passagem",d:"img:ticket"},{a:"a",w:"suitcase",pt:"mala",d:"img:suitcase"},
+      {a:"the",w:"platform",pt:"plataforma",d:""},{a:"the",w:"clock",pt:"relógio (de parede ou de mesa)",d:"img:clock"},{a:"an",w:"hour",pt:"hora",d:""},{a:"a",w:"minute",pt:"minuto",d:""},
+      {a:"a",w:"quarter",pt:"quarto (15 minutos)",d:""},{a:"",w:"today",pt:"hoje",d:""},{a:"",w:"tomorrow",pt:"amanhã",d:""},{a:"the",w:"morning",pt:"manhã",d:"img:sun"},
+      {a:"the",w:"evening",pt:"noite (o começo da noite)",d:"img:moon"},{a:"a",w:"week",pt:"semana",d:""}
+    ],
+    srcW:"Station, train, ticket, suitcase, hour, today, tomorrow, morning, evening e week já estão no vocabulário do app. Platform, clock, minute e quarter: traduções de Claude, sem fonte conferida.",
+    phrases:[
+      ["What time is it?","Que horas são?","Para perguntar as horas."],
+      ["It's nine o'clock.","São nove horas.","Hora certa: número + «o'clock»."],
+      ["It's quarter past nine.","São nove e quinze.","«Past» = passado de: um quarto passado das nove."],
+      ["It's half past nine.","São nove e meia.","«Half past» = meia passada de."],
+      ["It's five to ten.","São cinco para as dez.","«To» = para: cinco para as dez."],
+      ["It's ten in the morning.","São dez da manhã.","«In the morning / in the evening» diz se é manhã ou noite."],
+      ["What time does the train to Oxford leave?","A que horas sai o trem para Oxford?","Para saber o horário de saída."],
+      ["Which platform is it?","Qual é a plataforma?","Para saber onde embarcar."],
+      ["What day is it today?","Que dia é hoje?","Resposta: «It's Monday.» (É segunda.)"]
+    ],
+    dlg:[
+      ["c","Excuse me, what time is it?","Com licença, que horas são?"],
+      ["s","It's five to ten.","São cinco para as dez."],
+      ["c","Thanks. What time does the train to Oxford leave?","Obrigada. A que horas sai o trem para Oxford?"],
+      ["s","At quarter past ten.","Às dez e quinze."],
+      ["c","Which platform is it?","Qual é a plataforma?"],
+      ["s","Platform three, just over there.","Plataforma três, logo ali."],
+      ["c","And what time does it get to Oxford?","E a que horas chega a Oxford?"],
+      ["s","Half eleven.","Às onze e meia."],
+      ["c","Lovely, thank you!","Ótimo, obrigada!"],
+      ["s","No worries. Have a good trip!","Imagina. Boa viagem!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. «Half eleven», na fala do funcionário, é o jeito britânico informal de dizer 11h30 (veja «Cuidado»).",
+    care:[
+      {t:"«Half nine» é 9h30, não 8h30.",x:"No inglês britânico informal, «half» + a hora seguinte quer dizer meia hora DEPOIS: «half ten» = 10h30. Em várias línguas europeias, a mesma forma quer dizer meia hora ANTES, e isso confunde estrangeiros.",s:SRC_DTU},
+      {t:"No dia a dia, 12 horas; no horário do trem, 24.",x:"O relógio de 12 horas ainda é muito usado no dia a dia; o de 24 horas aparece nos horários de trem e de transporte, na maioria dos documentos e dos relógios digitais.",s:SRC_DTU},
+      {t:"Ponto ou dois-pontos",x:"13:45 e 13.45 são aceitos. A BBC usa dois-pontos; o jornal The Guardian prefere o ponto.",s:SRC_DTU}
+    ],
+    cult:[
+      {t:"A semana costuma começar na segunda",x:"No Reino Unido, a segunda-feira costuma ser tratada como o primeiro dia da semana, mas alguns calendários tradicionais começam no domingo.",s:SRC_DTU},
+      {t:"Dia antes do mês",x:"A ordem mais comum é dia/mês/ano (31/12/99), como no Brasil. Na fala e em alguns jornais, o mês às vezes vem primeiro.",s:SRC_DTU},
+      {t:"Dias com letra maiúscula",x:"Em inglês, os dias da semana são escritos com letra maiúscula: Monday, Tuesday. (Em português, francês e italiano, com minúscula.)",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:clock",o:["the clock","the ticket","the train","the platform"],why:"É um relógio: «the clock».",fr:"the clock",pt:"o relógio"},
+      {t:"ver",d:"img:suitcase",o:["a suitcase","a ticket","a station","a week"],why:"É uma mala: «a suitcase».",fr:"a suitcase",pt:"uma mala"},
+      {t:"situacao",q:"O relógio marca 9h15. Como você diz?",o:["It's quarter past nine.","It's quarter to nine.","It's half past nine.","It's nine to fifteen."],why:"«Past» = depois: um quarto depois das nove. «Quarter to nine» seria 8h45.",fr:"It's quarter past nine.",pt:"São nove e quinze."},
+      {t:"lacuna",h:"O relógio marca 9h55.",s:"It's five ___ ten.",o:["to","past","half","quarter"],why:"«Five to ten» = cinco para as dez.",fr:"It's five to ten.",pt:"São cinco para as dez."},
+      {t:"ordenar",s:"Which platform is it?",why:"Pergunta com «Which» (qual) no começo, depois o substantivo.",pt:"Qual é a plataforma?"},
+      {t:"situacao",q:"Você quer saber que dia da semana é hoje. O que pergunta?",o:["What day is it today?","What time is it?","Which platform is it?","How much is it?"],why:"«What day» é «que dia».",fr:"What day is it today?",pt:"Que dia é hoje?"},
+      {t:"cultura",q:"Um amigo britânico diz: «See you at half nine». A que horas é o encontro?",o:["Às 9h30.","Às 8h30.","Às 9h00.","Às 21h00 em ponto."],why:"No inglês britânico informal, «half nine» = meia hora depois das nove.",src:SRC_DTU},
+      {t:"cultura",q:"No painel de partidas da estação, em que formato aparecem as horas?",o:["No relógio de 24 horas (ex.: 14:30).","Só com a.m. e p.m.","Por extenso, em palavras.","Só em minutos."],why:"Os horários de trem e de transporte usam o relógio de 24 horas.",src:SRC_DTU}
     ]
   }]};
 
