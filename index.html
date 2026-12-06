@@ -5966,6 +5966,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   const SRC_WIR="Conferido: Wanted in Rome, «Shopping etiquette Italian style» (wantedinrome.com, 30/04/2002: texto antigo), página aberta em 06/12/2026.";
   const SRC_GWM="Conferido: GOV.UK, «Weights and measures: the law – Units of measurement» (gov.uk), página aberta em 06/12/2026.";
   const SRC_BAG="Conferido: GOV.UK, «10p plastic bag charge introduced in England» (gov.uk, 21/05/2021), página aberta em 06/12/2026.";
+  const SRC_DTF="Conferido: Wikipédia em inglês, «Date and time notation in France» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_QCH="Conferido: UFC-Que Choisir, «SNCF : ce qui change avec la disparition des bornes de compostage» (quechoisir.org, 07/02/2023), página aberta em 06/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -6246,6 +6248,62 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       {t:"situacao",q:"Você está olhando a banca, mas ainda não quer comprar. O feirante olha para você. O que diz?",o:["On regarde seulement, merci.","Ce sera tout, merci.","Un kilo, s'il vous plaît.","Elles sont mûres ?"],why:"«On regarde seulement» é «só estamos olhando».",fr:"On regarde seulement, merci.",pt:"Só estamos olhando, obrigado(a).",src:SRC_CF5},
       {t:"cultura",q:"Na feira, quem costuma pegar e escolher as frutas?",o:["O feirante, a não ser que os clientes estejam escolhendo sozinhos ou haja cestinhas para isso.","Sempre o cliente.","Ninguém: as frutas já vêm em saquinhos fechados.","Um funcionário da prefeitura."],why:"O costume é deixar o feirante escolher, salvo se os outros clientes estiverem pegando sozinhos.",src:SRC_CF5},
       {t:"cultura",q:"Por que quase não se vê saquinho de plástico fino na feira na França?",o:["Porque são proibidos desde 2016 (caixa) e 2017 (frutas e legumes).","Porque são muito caros.","Porque o plástico estraga as frutas.","Porque é falta de educação usar."],why:"A lei proibiu os sacos plásticos finos de uso único.",src:SRC_PSP}
+    ]
+  },{
+    id:"gare",t:"À la gare",pt:"Na estação de trem",who:"Agent",place:"a França",cultT:"O que muda na França",
+    img:"gare",alt:"Ilustração em aquarela: o saguão de uma estação de trem francesa antiga, com teto de ferro e vidro; um grande relógio redondo sem números marca cinco para as dez; uma viajante de mochila e mala pergunta algo a um funcionário de uniforme azul-marinho, que aponta para a plataforma; ao lado, um banco de madeira, uma máquina amarela de validar bilhetes e um trem regional",pins:[[41,27],[57,70],[36,68],[83,57],[69,82],[79,74]],
+    intro:"Você chega à estação de manhã cedo. Pergunta as horas, a que horas sai o seu trem e de qual linha, e descobre se precisa validar o bilhete.",
+    legend:[[1,"l'horloge","o relógio (grande, de parede ou de estação)"],[2,"l'agent","o funcionário da estação"],[3,"la voyageuse","a viajante"],[4,"le train","o trem"],[5,"le banc","o banco"],[6,"le composteur","a máquina de validar o bilhete"]],
+    words:[
+      {a:"la",w:"gare",pt:"estação de trem",d:"img:station"},{a:"le",w:"train",pt:"trem",d:"img:train"},{a:"le",w:"billet",pt:"bilhete, passagem",d:"img:ticket"},{a:"la",w:"valise",pt:"mala",d:"img:suitcase"},
+      {a:"la",w:"voie",pt:"linha (o trilho onde o trem para)",d:""},{a:"l'",w:"horloge",pt:"relógio (grande, de parede)",d:"img:clock"},{a:"l'",w:"heure",pt:"hora",d:""},{a:"la",w:"minute",pt:"minuto",d:""},
+      {a:"le",w:"quart",pt:"quarto (15 minutos)",d:""},{a:"",w:"aujourd'hui",pt:"hoje",d:""},{a:"",w:"demain",pt:"amanhã",d:""},{a:"le",w:"matin",pt:"manhã",d:"img:sun"},
+      {a:"le",w:"soir",pt:"noite (o começo da noite)",d:"img:moon"},{a:"la",w:"semaine",pt:"semana",d:""}
+    ],
+    srcW:"Gare, train, billet, valise, heure, aujourd'hui, demain, matin, soir e semaine já estão no vocabulário do app. Gênero e tradução de voie, horloge, minute e quart: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Quelle heure est-il ?","Que horas são?","Para perguntar as horas."],
+      ["Il est neuf heures.","São nove horas.","Hora certa: número + «heures»."],
+      ["Il est neuf heures et quart.","São nove e quinze.","«Et quart» = e quinze."],
+      ["Il est neuf heures et demie.","São nove e meia.","«Et demie» = e meia."],
+      ["Il est dix heures moins cinq.","São cinco para as dez.","«Moins» = menos: dez horas menos cinco minutos."],
+      ["Il est midi.","É meio-dia.","Ao meio-dia não se diz «douze heures» na conversa."],
+      ["À quelle heure part le train pour Lyon ?","A que horas sai o trem para Lyon?","Para saber o horário de saída."],
+      ["Le train part de quelle voie ?","O trem sai de qual linha?","Para saber onde embarcar."],
+      ["On est quel jour aujourd'hui ?","Que dia é hoje?","Resposta: «On est lundi.» (É segunda.)"]
+    ],
+    dlg:[
+      ["c","Pardon, monsieur. Quelle heure est-il ?","Com licença, senhor. Que horas são?"],
+      ["s","Il est dix heures moins cinq.","São cinco para as dez."],
+      ["c","Merci. À quelle heure part le train pour Lyon ?","Obrigada. A que horas sai o trem para Lyon?"],
+      ["s","À dix heures et quart, voie trois.","Às dez e quinze, linha três."],
+      ["c","Et il arrive à quelle heure ?","E ele chega a que horas?"],
+      ["s","À midi et demi.","Ao meio-dia e meia."],
+      ["c","Je dois composter mon billet ?","Preciso validar meu bilhete?"],
+      ["s","Non, ce n'est plus nécessaire.","Não, não é mais necessário."],
+      ["c","Merci beaucoup, bonne journée !","Muito obrigada, bom dia!"],
+      ["s","Bonne journée, et bon voyage !","Bom dia, e boa viagem!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"No papel, as horas vão até 24.",x:"Na escrita, a França usa o relógio de 24 horas, com um «h» minúsculo: 14 h 30 (ou 14h30) são duas e meia da tarde.",s:SRC_DTF},
+      {t:"Na conversa, de manhã ou de noite.",x:"Falando, às vezes se usa o relógio de 12 horas, só em situações informais, e se explica com «du matin» (da manhã) ou «du soir» (da noite): «neuf heures du soir» são 21 h.",s:SRC_DTF},
+      {t:"A máquina amarela está sumindo.",x:"Nos trens regionais (TER), validar o bilhete deixou de ser obrigatório em 1º/01/2022 na maior parte das regiões, porque o bilhete vale só para um dia. Em algumas linhas a regra continuou; as máquinas estão sendo retiradas desde 2023.",s:SRC_QCH}
+    ],
+    cult:[
+      {t:"A semana começa na segunda",x:"Na França, o primeiro dia da semana é a segunda-feira (lundi), não o domingo.",s:SRC_DTF},
+      {t:"Dia antes do mês",x:"As datas vêm na ordem dia/mês/ano, como no Brasil: 31/12/1992.",s:SRC_DTF},
+      {t:"Quase tudo é digital",x:"Segundo a SNCF, de 96% a 99% dos bilhetes já são digitais, dependendo da linha; por isso as máquinas de validar estão saindo das estações.",s:SRC_QCH}
+    ],
+    ex:[
+      {t:"ver",d:"img:clock",o:["l'horloge","le billet","le train","la valise"],why:"É um relógio grande: «l'horloge».",fr:"l'horloge",pt:"o relógio"},
+      {t:"ver",d:"img:train",o:["le train","la gare","la voie","le banc"],why:"É um trem: «le train».",fr:"le train",pt:"o trem"},
+      {t:"situacao",q:"O relógio marca 9h30. Como você diz?",o:["Il est neuf heures et demie.","Il est neuf heures et quart.","Il est dix heures moins le quart.","Il est trois heures."],why:"«Et demie» é «e meia»; «et quart» seria 9h15.",fr:"Il est neuf heures et demie.",pt:"São nove e meia."},
+      {t:"lacuna",h:"O relógio marca 9h55.",s:"Il est dix heures ___ cinq.",o:["moins","et","quart","demie"],why:"Em francês se diz «dez horas menos cinco»: «dix heures moins cinq».",fr:"Il est dix heures moins cinq.",pt:"São cinco para as dez."},
+      {t:"ordenar",s:"À quelle heure part le train ?",why:"Começa com «À quelle heure» (a que horas), depois o verbo e o trem.",pt:"A que horas sai o trem?"},
+      {t:"situacao",q:"Você quer saber que dia da semana é hoje. O que pergunta?",o:["On est quel jour aujourd'hui ?","Quelle heure est-il ?","À quelle heure part le train ?","Le train part de quelle voie ?"],why:"«Quel jour» é «que dia».",fr:"On est quel jour aujourd'hui ?",pt:"Que dia é hoje?"},
+      {t:"cultura",q:"No painel da estação está escrito «Départ 14 h 30». Que horas são essas?",o:["Duas e meia da tarde.","Duas e meia da madrugada.","Quatro e meia da tarde.","Quatorze minutos depois das três."],why:"Na escrita a França usa o relógio de 24 horas: 14 h 30 = 14h30.",src:SRC_DTF},
+      {t:"cultura",q:"Na França, qual é o primeiro dia da semana?",o:["A segunda-feira (lundi).","O domingo (dimanche).","O sábado (samedi).","Depende do mês."],why:"Na França a semana começa na segunda-feira.",src:SRC_DTF}
     ]
   }]
   ,it:[{
@@ -6813,8 +6871,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
