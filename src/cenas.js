@@ -88,6 +88,13 @@
   const SRC_WML="Conferido: Wikipédia em inglês, «Whole wheat bread» (en.wikipedia.org), página aberta em 06/12/2026.";
   const SRC_CWB="Conferido: Wikipédia em inglês, «Chorleywood bread process» (en.wikipedia.org), página aberta em 06/12/2026.";
   const SRC_HCB="Conferido: Wikipédia em inglês, «Hot cross bun» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_LF="Conferido: Lawless French, «Meals and Menus» (lawlessfrench.com), página aberta em 06/12/2026.";
+  const SRC_STK="Conferido: FrenchEntrée, «How to Order a Steak in France: Essential French Phrases» (frenchentree.com, atualizado em 01/04/2024), página aberta em 06/12/2026.";
+  const SRC_NT2="Conferido: Service-Public (service-public.gouv.fr, ficha F34287, atualizada em 18/02/2025), página aberta em 06/12/2026.";
+  const SRC_TLC="Conferido: The Local Italy, «Explained: The etiquette around paying your restaurant bill in Italy» (thelocal.it, 12/06/2024), página aberta em 06/12/2026.";
+  const SRC_IHB="Conferido: Italy Handbook, «Restaurant Etiquette in Italy: Coperto, Courses, and the Bill» (italyhandbook.com, 2026), página aberta em 06/12/2026.";
+  const SRC_FTW="Conferido: Freeths, «Free tap water – obligations for pubs and restaurants» (freeths.co.uk, 19/06/2024), página aberta em 06/12/2026.";
+  const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
     img:"cafe",alt:"Ilustração em aquarela: um café em Paris, com o balcão e a máquina de café, uma mesa redonda no terraço com xícara, croissant e jarra de água, e uma lousa na parede",pins:[[12,60],[42,33],[36,57],[56,62],[86,28],[51,43]],
@@ -255,6 +262,62 @@
       {t:"cultura",q:"Você está em Toulouse e quer um pão de chocolate. Que nome você mais vai ouvir lá?",o:["chocolatine","croissant","ficelle","tarte"],why:"No sudoeste da França, o mais comum é «chocolatine».",src:SRC_CH},
       {t:"cultura",q:"O que pode ir na massa da baguete «de tradition»?",o:["Farinha de trigo, água, fermento e sal (e quase nada além disso).","Qualquer aditivo que o padeiro quiser.","Leite, ovos e açúcar.","Só farinha e água."],why:"O decreto de 1993 limita a receita a esses ingredientes, mais três em quantidade mínima.",src:SRC_WB},
       {t:"situacao",q:"O padeiro pergunta «Je vous mets un petit sac ?», mas você trouxe sua sacola. O que diz?",o:["Pas besoin de sachet, merci.","Une baguette bien cuite.","Bonsoir madame.","Et avec ceci ?"],why:"Ela ofereceu um saquinho; você agradece e diz que não precisa.",fr:"Pas besoin de sachet, merci.",pt:"Não precisa de saquinho, obrigado(a)."}
+    ]
+  },{
+    id:"restaurant",t:"Au restaurant",pt:"No restaurante",who:"Serveur",
+    img:"restaurant",alt:"Ilustração em aquarela: um bistrô em Paris, com um garçom de colete e avental branco entregando o cardápio a uma cliente sentada, uma mesa com toalha xadrez, pratos, uma jarra de água e uma cesta de pão, um quadro-negro na parede e o balcão com garrafas e a máquina de café ao fundo",pins:[[61,40],[49,63],[14,25],[30,76],[43,78],[34,68]],
+    intro:"Você chega a um bistrô francês na hora do almoço, pede uma mesa, escolhe entre o «menu» e a carta, diz como quer a carne e pede a conta.",
+    legend:[[1,"le serveur","o garçom"],[2,"la carte","o cardápio (a lista completa)"],[3,"l'ardoise","o quadro-negro (com os pratos do dia)"],[4,"l'assiette","o prato (a louça)"],[5,"la corbeille à pain","a cesta de pão"],[6,"la carafe d'eau","a jarra de água"]],
+    words:[
+      {a:"le",w:"serveur",pt:"garçom (la serveuse: garçonete)",d:"img:waiter"},{a:"la",w:"table",pt:"mesa",d:"img:table"},{a:"la",w:"réservation",pt:"reserva",d:""},{a:"le",w:"menu",pt:"menu: refeição de preço fixo, com poucas opções",d:""},
+      {a:"la",w:"formule",pt:"fórmula: outro nome do «menu» de preço fixo, muito comum no almoço",d:""},{a:"l'",w:"entrée",pt:"entrada (o primeiro prato, antes do principal)",d:"img:salad"},{a:"le",w:"plat",pt:"prato (a comida); «le plat principal» é o prato principal",d:"img:meal"},{a:"le",w:"dessert",pt:"sobremesa",d:"img:dessert"},
+      {a:"l'",w:"assiette",pt:"prato (a louça)",d:"img:plate"},{a:"la",w:"fourchette",pt:"garfo",d:"img:fork"},{a:"le",w:"couteau",pt:"faca",d:"img:knife"},{a:"la",w:"viande",pt:"carne",d:"img:meat"},
+      {a:"l'",w:"ardoise",pt:"quadro-negro (onde se escrevem os pratos do dia)",d:""},{a:"",w:"à point",pt:"ao ponto (para a carne; na França, ainda bem rosada)",d:""}
+    ],
+    srcW:"Serveur, assiette, fourchette, couteau, menu, dessert, réservation e viande já estão no vocabulário do app. O sentido de «menu», «formule», «entrée», «plat principal» e «ardoise» segue o Lawless French (página aberta em 06/12/2026). Gênero de table, formule, entrée, plat e ardoise: de Claude, sem fonte conferida. As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour, une table pour deux, s'il vous plaît.","Boa tarde, uma mesa para dois, por favor.","Ao chegar, para pedir uma mesa."],
+      ["J'ai réservé au nom de Silva.","Fiz uma reserva no nome de Silva.","Quando você reservou antes."],
+      ["Je vais prendre le menu à vingt euros.","Vou querer o menu de vinte euros.","Para escolher a refeição de preço fixo."],
+      ["En entrée, la soupe, et en plat, le poulet.","De entrada, a sopa, e de prato principal, o frango.","Para pedir prato por prato."],
+      ["Qu'est-ce que vous me conseillez ?","O que o senhor me recomenda?","Quando não sabe o que escolher."],
+      ["À point, s'il vous plaît.","Ao ponto, por favor.","Quando perguntam como você quer a carne."],
+      ["Bien cuit, s'il vous plaît.","Bem passado, por favor.","Se você não gosta de carne rosada."],
+      ["Je suis allergique aux noix.","Sou alérgico(a) a nozes.","Para avisar de uma alergia."],
+      ["C'était très bon, merci.","Estava muito bom, obrigado(a).","Quando o garçom pergunta se gostou."]
+    ],
+    dlg:[
+      ["s","Bonjour madame, vous avez réservé ?","Boa tarde, senhora, tem reserva?"],
+      ["c","Non. Une table pour une personne, s'il vous plaît.","Não. Uma mesa para uma pessoa, por favor."],
+      ["s","Bien sûr, suivez-moi. Voici la carte. Le plat du jour est sur l'ardoise.","Claro, venha comigo. Aqui está o cardápio. O prato do dia está no quadro."],
+      ["c","Merci. Je vais prendre la formule entrée-plat.","Obrigada. Vou querer a fórmula entrada e prato."],
+      ["s","Très bien. En entrée ?","Muito bem. De entrada?"],
+      ["c","La salade de chèvre, et en plat, le steak-frites.","A salada de queijo de cabra, e de prato principal, o bife com fritas."],
+      ["s","Quelle cuisson pour le steak ?","Qual o ponto do bife?"],
+      ["c","À point, s'il vous plaît. Et une carafe d'eau.","Ao ponto, por favor. E uma jarra de água."],
+      ["s","Tout s'est bien passé ?","Correu tudo bem?"],
+      ["c","Oui, c'était très bon, merci. L'addition, s'il vous plaît.","Sim, estava muito bom, obrigada. A conta, por favor."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude. A pergunta do garçom «Quelle cuisson… ?» segue o artigo da FrenchEntrée sobre como pedir um bife (página aberta em 06/12/2026).",
+    care:[
+      {t:"«Le menu» não é o cardápio.",x:"Em francês, «le menu» é uma refeição de preço fixo com poucas opções (entrada, prato e sobremesa, por exemplo). A lista completa dos pratos é «la carte»; pedir prato por prato é pedir «à la carte». «La formule» é outro nome para o menu de preço fixo, comum no almoço.",s:SRC_LF},
+      {t:"A carne vem menos passada do que no Brasil.",x:"Os pontos são «bleu» (quase crua), «saignant» (malpassada), «à point» e «bien cuit». O «à point» francês ainda é bem rosado, e mesmo o «bien cuit» pode vir com um pouco de rosa no meio.",s:SRC_STK},
+      {t:"«L'entrée» é a entrada.",x:"Em francês, «entrée» é o primeiro prato, antes do principal. Nos Estados Unidos a mesma palavra quer dizer o prato principal: em francês, não.",s:SRC_LF}
+    ],
+    cult:[
+      {t:"O cardápio do lado de fora",x:"Enquanto o restaurante atende, os menus e o prato do dia devem ficar à vista do lado de fora, com preço. Assim você pode ver os preços antes de entrar.",s:SRC_NT2},
+      {t:"Bebida incluída ou não",x:"Um menu de preço fixo deve dizer se a bebida está incluída («boisson comprise») ou não («boisson non comprise»).",s:SRC_NT2},
+      {t:"O quadro-negro",x:"Em muitos lugares, as opções do dia ficam escritas num quadro, «l'ardoise», em vez de (ou além de) um cardápio de papel.",s:SRC_LF}
+    ],
+    ex:[
+      {t:"ver",d:"img:fork",o:["la fourchette","le couteau","l'assiette","la carte"],why:"É um garfo: «la fourchette».",fr:"la fourchette",pt:"o garfo"},
+      {t:"ver",d:"img:plate",o:["l'assiette","le plat","la table","l'ardoise"],why:"A louça é «l'assiette». «Le plat» é a comida que vem nela.",fr:"l'assiette",pt:"o prato (a louça)"},
+      {t:"situacao",q:"Você quer ver a lista completa dos pratos, não a refeição de preço fixo. O que pede?",o:["La carte, s'il vous plaît.","Le menu, s'il vous plaît.","L'addition, s'il vous plaît.","L'ardoise, s'il vous plaît."],why:"A lista completa é «la carte». «Le menu» é a refeição de preço fixo.",fr:"La carte, s'il vous plaît.",pt:"O cardápio, por favor.",src:SRC_LF},
+      {t:"lacuna",h:"O garçom quer saber o ponto da carne.",s:"Quelle ___ pour le steak ?",o:["cuisson","carte","table","entrée"],why:"«Quelle cuisson ?» pergunta como você quer a carne.",fr:"Quelle cuisson pour le steak ?",pt:"Qual o ponto do bife?"},
+      {t:"ordenar",s:"Une table pour deux, s'il vous plaît.",why:"Primeiro o que você quer (uma mesa), depois para quantas pessoas, e por fim «s'il vous plaît».",pt:"Uma mesa para dois, por favor."},
+      {t:"situacao",q:"No Brasil você gosta da carne ao ponto, ainda um pouco rosada, mas não sangrando. Na França, qual pedido chega mais perto?",o:["À point, s'il vous plaît.","Bleu, s'il vous plaît.","Saignant, s'il vous plaît.","Froid, s'il vous plaît."],why:"«Bleu» e «saignant» vêm bem crus por dentro. O «à point» francês já é rosado; se quiser menos rosa ainda, peça «bien cuit».",fr:"À point, s'il vous plaît.",pt:"Ao ponto, por favor.",src:SRC_STK},
+      {t:"cultura",q:"O que é «l'entrée» num restaurante francês?",o:["O primeiro prato, antes do principal.","O prato principal.","A sobremesa.","A porta do restaurante."],why:"Em francês, «entrée» é a entrada, o prato antes do principal.",src:SRC_LF},
+      {t:"cultura",q:"Você quer saber os preços antes de entrar no restaurante. Onde olha?",o:["No cardápio exposto do lado de fora.","Só dá para saber pedindo a conta.","No site do governo.","Em lugar nenhum: o preço é surpresa."],why:"Os menus e o prato do dia devem ficar à vista do lado de fora, com preço, durante o atendimento.",src:SRC_NT2}
     ]
   }]
   ,it:[{
@@ -424,6 +487,62 @@
       {t:"cultura",q:"O que é diferente no pão tradicional da Toscana?",o:["Não leva sal.","Leva muito açúcar.","É sempre preto.","Só é vendido à noite."],why:"O pane sciocco toscano é feito sem sal.",src:SRC_WTU},
       {t:"situacao",q:"Você quer só a metade de uma pagnotta. O que diz?",o:["Mezza pagnotta, per favore.","Una pagnotta e mezza, per favore.","Due pagnotte, per favore.","Basta così."],why:"«Mezza» é metade. O pão é vendido por peso, então dá para pedir só uma parte.",fr:"Mezza pagnotta, per favore.",pt:"Meia pagnotta, por favor."}
     ]
+  },{
+    id:"ristorante",t:"In trattoria",pt:"No restaurante",who:"Cameriere",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-ristorante",alt:"Ilustração em aquarela: uma trattoria em Roma, com paredes de pedra, vigas de madeira e réstias de alho; um garçom anota o pedido de um cliente que segura o cardápio; na mesa xadrez há um prato de espaguete, uma garrafa de água, azeite e uma cesta de pão; numa mesa vizinha, a conta num pratinho",pins:[[40,45],[25,62],[13,76],[29,83],[36,75],[63,65]],
+    intro:"Você almoça numa trattoria em Roma: escolhe os pratos na ordem italiana, decide a água, toma o café no fim e pede a conta.",
+    legend:[[1,"il cameriere","o garçom"],[2,"il menu","o cardápio"],[3,"l'acqua","a água (em garrafa)"],[4,"il primo","o primeiro prato (aqui, massa)"],[5,"il cestino del pane","a cestinha de pão"],[6,"il conto","a conta"]],
+    words:[
+      {a:"il",w:"cameriere",pt:"garçom (la cameriera: garçonete)",d:"img:waiter"},{a:"il",w:"tavolo",pt:"mesa",d:"img:table"},{a:"la",w:"prenotazione",pt:"reserva",d:""},{a:"il",w:"menu",pt:"cardápio",d:"img:menu"},
+      {a:"l'",w:"antipasto",pt:"entrada (antes do primeiro prato)",d:""},{a:"il",w:"primo",pt:"primeiro prato: massa, risoto ou sopa",d:"img:pasta"},{a:"il",w:"secondo",pt:"segundo prato: carne ou peixe, sem acompanhamento",d:"img:meat"},{a:"il",w:"contorno",pt:"acompanhamento, pedido à parte (salada, legumes)",d:"img:salad"},
+      {a:"il",w:"dolce",pt:"sobremesa (e também «doce»)",d:"img:dessert"},{a:"il",w:"piatto",pt:"prato",d:"img:plate"},{a:"la",w:"forchetta",pt:"garfo",d:"img:fork"},{a:"il",w:"coperto",pt:"taxa fixa por pessoa à mesa",d:""},
+      {a:"il",w:"conto",pt:"conta",d:"img:receipt"},{a:"",w:"frizzante",pt:"com gás (a água); «naturale» é sem gás",d:"img:water"}
+    ],
+    srcW:"Cameriere, tavolo, prenotazione, menu, piatto, forchetta, conto e dolce já estão no vocabulário do app. O sentido de antipasto, primo, secondo, contorno e coperto segue o Italy Handbook e o The Local Italy (páginas abertas em 06/12/2026). Gênero de antipasto, primo, secondo, contorno e coperto: de Claude, sem fonte conferida. As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Buongiorno, un tavolo per due, per favore.","Bom dia, uma mesa para dois, por favor.","Ao chegar, para pedir uma mesa."],
+      ["Ho prenotato a nome Silva.","Fiz uma reserva no nome de Silva.","Quando você reservou antes."],
+      ["Come primo, gli spaghetti al pomodoro.","De primeiro prato, o espaguete ao sugo.","Para pedir o primeiro prato."],
+      ["Come secondo, il pollo, con un contorno di patate.","De segundo, o frango, com acompanhamento de batatas.","Para pedir o segundo prato e o acompanhamento."],
+      ["Cosa mi consiglia?","O que o senhor me recomenda?","Quando não sabe o que escolher."],
+      ["Acqua naturale, per favore.","Água sem gás, por favor.","Quando perguntam que água você quer."],
+      ["Sono allergico alle noci.","Sou alérgico a nozes.","Para avisar de uma alergia (mulher diz «allergica»)."],
+      ["Un caffè, per favore.","Um café, por favor.","Depois da sobremesa."],
+      ["Possiamo avere il conto?","Pode nos trazer a conta?","Quando quiser pagar: em geral a conta só vem se você pedir."]
+    ],
+    dlg:[
+      ["s","Buongiorno! Avete prenotato?","Bom dia! Vocês têm reserva?"],
+      ["c","No. Un tavolo per uno, per favore.","Não. Uma mesa para um, por favor."],
+      ["s","Prego, si accomodi. Ecco il menu. Acqua naturale o frizzante?","Por favor, sente-se. Aqui está o cardápio. Água sem gás ou com gás?"],
+      ["c","Naturale, grazie.","Sem gás, obrigado."],
+      ["s","Cosa le porto?","O que lhe trago?"],
+      ["c","Come primo, gli spaghetti al pomodoro. Cosa mi consiglia come secondo?","De primeiro, o espaguete ao sugo. O que o senhor me recomenda de segundo?"],
+      ["s","Oggi abbiamo il saltimbocca alla romana, molto buono.","Hoje temos saltimbocca à romana, muito bom."],
+      ["c","Va bene, il saltimbocca, con un contorno di insalata.","Está bem, o saltimbocca, com um acompanhamento de salada."],
+      ["s","Tutto bene? Un dolce, un caffè?","Tudo bem? Uma sobremesa, um café?"],
+      ["c","Un caffè, grazie. E possiamo avere il conto?","Um café, obrigado. E pode trazer a conta?"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude. «Acqua naturale o frizzante?» segue o Italy Handbook e «Possiamo avere il conto?» segue o The Local Italy (páginas abertas em 06/12/2026).",
+    care:[
+      {t:"Primo e secondo não são entrada e prato principal.",x:"A ordem tradicional é antipasto (entrada), primo (massa, risoto ou sopa), secondo (carne ou peixe, que vem sozinho), contorno (acompanhamento pedido à parte) e dolce (sobremesa). Não é preciso pedir tudo: só um primo e um contorno no almoço é normal.",s:SRC_IHB},
+      {t:"A conta não vem sozinha.",x:"Na maioria dos lugares, o garçom só traz a conta quando você pede, e ficar à mesa depois de comer é normal. Peça: «Possiamo avere il conto?».",s:SRC_TLC},
+      {t:"Cappuccino é de manhã.",x:"Depois da refeição, o costume é um café expresso, servido depois da sobremesa. O cappuccino é visto como bebida do café da manhã; muitos lugares servem assim mesmo, mas ele marca você como turista.",s:SRC_IHB}
+    ],
+    cult:[
+      {t:"O «coperto»",x:"Muitos restaurantes cobram o «coperto», uma taxa fixa por pessoa sentada à mesa (em geral de 2 a 4 euros). No Lazio, a região de Roma, uma lei regional de 2006 a proíbe, e ela às vezes aparece como cobrança de pão ou de serviço.",s:SRC_TLC},
+      {t:"Gorjeta",x:"A gorjeta é opcional: os garçons recebem salário, e muitos italianos só dão gorjeta quando o serviço foi excelente. Se a conta não tem «servizio», deixar 1 ou 2 euros por pessoa é uma opção.",s:SRC_TLC},
+      {t:"Água de garrafa",x:"O garçom costuma perguntar «naturale o frizzante?». A água vem em garrafa fechada e é cobrada; água da torneira em geral só vem se você pedir, e nem sempre.",s:SRC_IHB}
+    ],
+    ex:[
+      {t:"ver",d:"img:pasta",o:["il primo","il secondo","il contorno","il conto"],why:"Massa é um «primo», o primeiro prato.",fr:"il primo",pt:"o primeiro prato"},
+      {t:"ver",d:"img:receipt",o:["il conto","il menu","il coperto","il tavolo"],why:"É a conta.",fr:"il conto",pt:"a conta"},
+      {t:"situacao",q:"O garçom pergunta «Acqua naturale o frizzante?». Você quer água sem gás. O que responde?",o:["Naturale, grazie.","Frizzante, grazie.","Il conto, grazie.","Un caffè, grazie."],why:"«Naturale» é sem gás; «frizzante» é com gás.",fr:"Naturale, grazie.",pt:"Sem gás, obrigado(a).",src:SRC_IHB},
+      {t:"lacuna",h:"Você quer pedir a conta.",s:"Possiamo avere il ___?",o:["conto","coperto","contorno","cameriere"],why:"«Il conto» é a conta. «Coperto» é a taxa por pessoa.",fr:"Possiamo avere il conto?",pt:"Pode nos trazer a conta?"},
+      {t:"ordenar",s:"Un tavolo per due, per favore.",why:"Primeiro o que você quer (uma mesa), depois para quantos, e por fim «per favore».",pt:"Uma mesa para dois, por favor."},
+      {t:"situacao",q:"Você pediu bife (secondo) e quer batatas junto. O que pede?",o:["Un contorno di patate.","Un primo di patate.","Un coperto di patate.","Un antipasto di patate."],why:"O secondo vem sozinho; o acompanhamento é o «contorno», pedido à parte.",fr:"Un contorno di patate.",pt:"Um acompanhamento de batatas.",src:SRC_IHB},
+      {t:"cultura",q:"Você terminou de comer há meia hora e a conta não chegou. O que isso quer dizer?",o:["Nada demais: na Itália a conta em geral só vem quando você pede.","Que esqueceram de você.","Que a refeição é de graça.","Que você precisa ir ao caixa sem falar nada."],why:"Ficar à mesa é normal; peça «Possiamo avere il conto?».",src:SRC_TLC},
+      {t:"cultura",q:"O que é o «coperto»?",o:["Uma taxa fixa por pessoa sentada à mesa.","A gorjeta obrigatória.","O prato do dia.","A sobremesa da casa."],why:"É uma cobrança fixa por pessoa; no Lazio (Roma) é proibida por lei regional desde 2006.",src:SRC_TLC}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -589,6 +708,62 @@
       {t:"cultura",q:"Quando o «hot cross bun» é tradicionalmente comido?",o:["Na Sexta-feira Santa.","No Natal.","No aniversário da rainha.","Em todo café da manhã."],why:"A tradição é a Sexta-feira Santa, mas hoje se vende o ano todo.",src:SRC_HCB},
       {t:"situacao",q:"Você quer saber se ainda há scones. O que pergunta?",o:["Have you got any scones left?","Can I have a white loaf?","Sliced or unsliced?","How much is that?"],why:"«Have you got any … left?» pergunta se ainda sobrou.",fr:"Have you got any scones left?",pt:"Ainda tem scones?"}
     ]
+  },{
+    id:"restaurant",t:"At the restaurant",pt:"No restaurante",who:"Waitress",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
+    img:"en-restaurant",alt:"Ilustração em aquarela: um restaurante aconchegante em Londres à noite, com lareira, painéis de madeira e chuva na janela; uma garçonete segura a maquininha de cartão ao lado de dois clientes; na mesa, peixe com fritas, uma torta, uma jarra de água da torneira e guardanapos; lá fora, um táxi preto",pins:[[76,48],[64,54],[49,71],[55,81],[15,72],[21,55]],
+    intro:"Você janta num restaurante em Londres: pede uma mesa, escolhe entrada e prato principal, pede água da torneira e paga a conta, olhando a taxa de serviço.",
+    legend:[[1,"the waitress","a garçonete"],[2,"the card machine","a maquininha de cartão"],[3,"a pie","uma torta (aqui, salgada)"],[4,"fish and chips","peixe empanado com batata frita"],[5,"tap water","água da torneira"],[6,"the fireplace","a lareira"]],
+    words:[
+      {a:"the",w:"waiter",pt:"garçom (waitress: garçonete)",d:"img:waiter"},{a:"a",w:"table",pt:"mesa",d:"img:table"},{a:"a",w:"reservation",pt:"reserva (também se diz «booking»)",d:""},{a:"the",w:"menu",pt:"cardápio",d:"img:menu"},
+      {a:"a",w:"starter",pt:"entrada (o primeiro prato)",d:"img:salad"},{a:"the",w:"main course",pt:"prato principal (ou só «main»)",d:"img:meal"},{a:"a",w:"dessert",pt:"sobremesa (no Reino Unido também «pudding»)",d:"img:dessert"},{a:"a",w:"plate",pt:"prato",d:"img:plate"},
+      {a:"a",w:"fork",pt:"garfo",d:"img:fork"},{a:"a",w:"knife",pt:"faca",d:"img:knife"},{a:"a",w:"napkin",pt:"guardanapo",d:"img:napkin"},{a:"",w:"tap water",pt:"água da torneira",d:"img:water"},
+      {a:"the",w:"bill",pt:"conta (nos Estados Unidos, «check»)",d:"img:receipt"},{a:"a",w:"tip",pt:"gorjeta",d:"img:coin"}
+    ],
+    srcW:"Waiter, table, reservation, menu, dessert, plate, fork, knife, napkin, bill e tip já estão no vocabulário do app. Starter, main course, pudding, tap water e o uso de «check» nos Estados Unidos: de Claude, sem fonte conferida. As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Hi, a table for two, please.","Oi, uma mesa para dois, por favor.","Ao chegar, para pedir uma mesa."],
+      ["I've got a reservation under Silva.","Tenho uma reserva no nome de Silva.","Quando você reservou antes."],
+      ["Could we see the menu, please?","Podemos ver o cardápio, por favor?","Para pedir o cardápio."],
+      ["I'll have the soup to start, and the fish for my main.","Vou querer a sopa de entrada e o peixe de prato principal.","Para pedir prato por prato."],
+      ["What would you recommend?","O que você recomenda?","Quando não sabe o que escolher."],
+      ["Could we have some tap water, please?","Pode nos trazer água da torneira, por favor?","Para pedir água de graça."],
+      ["I'm allergic to nuts.","Sou alérgico(a) a nozes.","Para avisar de uma alergia."],
+      ["Could we have the bill, please?","Pode trazer a conta, por favor?","Quando quiser pagar."],
+      ["Can I pay by card?","Posso pagar com cartão?","Na hora de pagar."]
+    ],
+    dlg:[
+      ["s","Good evening! Have you booked?","Boa noite! Vocês reservaram?"],
+      ["c","No, sorry. Have you got a table for two?","Não, desculpe. Tem uma mesa para dois?"],
+      ["s","Yes, of course. Follow me. Here are your menus. Can I get you any drinks?","Sim, claro. Venham comigo. Aqui estão os cardápios. Querem algo para beber?"],
+      ["c","Could we have some tap water, please?","Pode nos trazer água da torneira, por favor?"],
+      ["s","Sure. Are you ready to order?","Claro. Já querem pedir?"],
+      ["c","Yes. I'll have the fish and chips, please.","Sim. Vou querer o fish and chips, por favor."],
+      ["s","Lovely. Would you like a starter?","Ótimo. Querem uma entrada?"],
+      ["c","No, thanks. Just the main.","Não, obrigado. Só o prato principal."],
+      ["s","How was everything?","Estava tudo bem?"],
+      ["c","Delicious, thanks. Could we have the bill, please?","Delicioso, obrigado. Pode trazer a conta, por favor?"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Bill» é a conta.",x:"No Reino Unido se pede «the bill». «Check» é a palavra dos Estados Unidos. E «bill» também é a nota de dinheiro nos Estados Unidos, mas não no Reino Unido.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Entrée» não é entrada em inglês americano.",x:"Nos Estados Unidos, «entree» quer dizer o prato principal. No Reino Unido, a entrada é «starter» e o prato principal é «main» ou «main course».",s:SRC_LF+" (sentido americano de «entree»). «Starter» e «main»: Claude, sem fonte conferida."},
+      {t:"Olhe a taxa de serviço antes de dar gorjeta.",x:"Muitos restaurantes já põem na conta uma taxa de serviço, em geral de 10% a 20%. Se ela está lá, não é preciso deixar outra gorjeta.",s:SRC_SUK+" A frase «não é preciso deixar outra gorjeta» é de Claude."}
+    ],
+    cult:[
+      {t:"Água da torneira de graça",x:"Na Inglaterra e no País de Gales, os lugares com licença para vender bebida alcoólica devem dar água da torneira de graça a quem pedir, quando houver como servir.",s:SRC_FTW},
+      {t:"Taxa de serviço opcional",x:"Se a conta diz que a taxa de serviço é «discretionary» (opcional), você pode pedir para tirá-la antes de pagar, mesmo que o atendimento tenha sido bom.",s:SRC_SUK},
+      {t:"A gorjeta vai para quem atende",x:"Desde outubro de 2024, uma lei (Employment (Allocation of Tips) Act 2023) exige que gorjetas e taxas de serviço vão inteiras para os funcionários, só com desconto de impostos.",s:SRC_SUK}
+    ],
+    ex:[
+      {t:"ver",d:"img:receipt",o:["the bill","the menu","the tip","the starter"],why:"É a conta: «the bill».",fr:"the bill",pt:"a conta"},
+      {t:"ver",d:"img:napkin",o:["a napkin","a knife","a plate","a fork"],why:"É um guardanapo.",fr:"a napkin",pt:"um guardanapo"},
+      {t:"situacao",q:"Você quer água, mas não quer pagar por água em garrafa. O que pede?",o:["Could we have some tap water, please?","Could we have the bill, please?","A table for two, please.","I'll have the starter."],why:"«Tap water» é a água da torneira, que deve ser servida de graça em lugares que vendem bebida alcoólica.",fr:"Could we have some tap water, please?",pt:"Pode nos trazer água da torneira, por favor?",src:SRC_FTW},
+      {t:"lacuna",h:"Você quer pagar.",s:"Could we have the ___, please?",o:["bill","menu","starter","table"],why:"«The bill» é a conta.",fr:"Could we have the bill, please?",pt:"Pode trazer a conta, por favor?"},
+      {t:"ordenar",s:"A table for two, please.",why:"Primeiro o que você quer (uma mesa), depois para quantos, e por fim «please».",pt:"Uma mesa para dois, por favor."},
+      {t:"situacao",q:"A garçonete pergunta «Would you like a starter?» e você só quer o prato principal. O que responde?",o:["No, thanks. Just the main.","Yes, the bill, please.","Tap water, please.","A table for two."],why:"«Starter» é a entrada; «just the main» é «só o prato principal».",fr:"No, thanks. Just the main.",pt:"Não, obrigado(a). Só o prato principal."},
+      {t:"cultura",q:"A conta tem «12.5% discretionary service charge». O que isso quer dizer?",o:["É uma taxa de serviço opcional: você pode pedir para tirar.","É um imposto obrigatório do governo.","É o preço da água.","É uma multa por atraso."],why:"«Discretionary» quer dizer opcional; dá para pedir que seja retirada antes de pagar.",src:SRC_SUK},
+      {t:"cultura",q:"Para onde vai a gorjeta num restaurante inglês?",o:["Para os funcionários: a lei exige isso desde 2024.","Para o dono do restaurante.","Para o governo.","Para a cozinha só."],why:"Desde outubro de 2024, gorjetas e taxas de serviço devem ir para os funcionários.",src:SRC_SUK}
+    ]
   }]};
 
 
@@ -598,8 +773,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];

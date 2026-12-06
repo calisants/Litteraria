@@ -7,7 +7,7 @@ const RAW={
   familia:["mère|la|mãe","père|le|pai","frère|le|irmão","sœur|la|irmã","fils|le|filho","fille|la|filha","oncle|l'|tio","tante|la|tia","cousin|le|primo","grand-père|le|avô"],
   descricoes:["heureux||feliz","triste||triste","fatigué||cansado","grand||grande","petit||pequeno","beau||bonito","bon||bom","mauvais||ruim","facile||fácil","difficile||difícil"],
   comida:["pomme|la|maçã","pain|le|pão","fromage|le|queijo","lait|le|leite","poisson|le|peixe","riz|le|arroz","gâteau|le|bolo","fraise|la|morango","poulet|le|frango","sucre|le|açúcar"],
-  restaurante:["menu|le|cardápio","addition|l'|conta","serveur|le|garçom","eau|l'|água","vin|le|vinho","café|le|café","bière|la|cerveja","assiette|l'|prato","verre|le|copo","fourchette|la|garfo"],
+  restaurante:["menu|le|menu (refeição de preço fixo)","addition|l'|conta","serveur|le|garçom","eau|l'|água","vin|le|vinho","café|le|café","bière|la|cerveja","assiette|l'|prato","verre|le|copo","fourchette|la|garfo"],
   compras:["argent|l'|dinheiro","prix|le|preço","magasin|le|loja","cher||caro","gratuit||grátis","monnaie|la|troco","panier|le|cesta","taille|la|tamanho","reçu|le|recibo","caisse|la|caixa"],
   casa:["porte|la|porta","fenêtre|la|janela","table|la|mesa","chaise|la|cadeira","lit|le|cama","cuisine|la|cozinha","salon|le|sala de estar","jardin|le|jardim","toit|le|telhado","mur|le|parede"],
   roupas:["chemise|la|camisa","pantalon|le|calça","robe|la|vestido","jupe|la|saia","manteau|le|casaco","chapeau|le|chapéu","chaussure|la|sapato","chaussette|la|meia","veste|la|jaqueta","sac|le|bolsa"],
