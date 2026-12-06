@@ -1157,7 +1157,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.86.0",d:"2026-12-06"};
+const APP_REL={v:"1.87.0",d:"2026-12-06"};
 
 
 const RAW={
@@ -5958,6 +5958,14 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   const SRC_TLC="Conferido: The Local Italy, «Explained: The etiquette around paying your restaurant bill in Italy» (thelocal.it, 12/06/2024), página aberta em 06/12/2026.";
   const SRC_IHB="Conferido: Italy Handbook, «Restaurant Etiquette in Italy: Coperto, Courses, and the Bill» (italyhandbook.com, 2026), página aberta em 06/12/2026.";
   const SRC_FTW="Conferido: Freeths, «Free tap water – obligations for pubs and restaurants» (freeths.co.uk, 19/06/2024), página aberta em 06/12/2026.";
+  const SRC_CF5="Conferido: Connexion France, «Five things they do not tell you about… shopping in France» (connexionfrance.com, 23/09/2024), página aberta em 06/12/2026.";
+  const SRC_PSP="Conferido: Prefeitura de Paris, «La fin des sacs plastiques sur les marchés parisiens» (paris.fr, atualizada em 19/12/2016), página aberta em 06/12/2026.";
+  const SRC_LIV="Conferido: Wikcionário, «livre» (fr.wiktionary.org), página aberta em 06/12/2026.";
+  const SRC_FEM="Conferido: FrenchEntrée, «How to get the most from markets in France» (frenchentree.com), página aberta em 06/12/2026.";
+  const SRC_ILG="Conferido: Italylogue, «Italian Food Markets: Rules, Vocabulary, & Market Days in Italy» (italylogue.com, atualizado em 09/2026), página aberta em 06/12/2026.";
+  const SRC_WIR="Conferido: Wanted in Rome, «Shopping etiquette Italian style» (wantedinrome.com, 30/04/2002: texto antigo), página aberta em 06/12/2026.";
+  const SRC_GWM="Conferido: GOV.UK, «Weights and measures: the law – Units of measurement» (gov.uk), página aberta em 06/12/2026.";
+  const SRC_BAG="Conferido: GOV.UK, «10p plastic bag charge introduced in England» (gov.uk, 21/05/2021), página aberta em 06/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -6183,6 +6191,62 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       {t:"cultura",q:"O que é «l'entrée» num restaurante francês?",o:["O primeiro prato, antes do principal.","O prato principal.","A sobremesa.","A porta do restaurante."],why:"Em francês, «entrée» é a entrada, o prato antes do principal.",src:SRC_LF},
       {t:"cultura",q:"Você quer saber os preços antes de entrar no restaurante. Onde olha?",o:["No cardápio exposto do lado de fora.","Só dá para saber pedindo a conta.","No site do governo.","Em lugar nenhum: o preço é surpresa."],why:"Os menus e o prato do dia devem ficar à vista do lado de fora, com preço, durante o atendimento.",src:SRC_NT2}
     ]
+  },{
+    id:"marche",t:"Au marché",pt:"Na feira",who:"Marchand",
+    img:"marche",alt:"Ilustração em aquarela: uma feira numa praça de cidadezinha francesa, com toldos listrados; o feirante de boné põe tomates num saco de papel, ao lado de uma balança antiga; caixotes de tomates, maçãs, morangos, alho-poró, cenouras e alfaces; uma cliente com cesta de vime e porta-moedas",pins:[[30,45],[42,51],[11,75],[22,74],[39,85],[67,81]],
+    intro:"Sábado de manhã, você vai à feira da praça: cumprimenta o feirante, pede frutas e legumes por peso ou por unidade e paga.",
+    legend:[[1,"le marchand","o feirante"],[2,"la balance","a balança"],[3,"les tomates","os tomates"],[4,"les pommes","as maçãs"],[5,"les carottes","as cenouras"],[6,"le panier","a cesta"]],
+    words:[
+      {a:"le",w:"marché",pt:"feira, mercado",d:"img:market"},{a:"le",w:"marchand",pt:"feirante, vendedor (la marchande: feirante mulher)",d:""},{a:"la",w:"tomate",pt:"tomate",d:"img:tomato"},{a:"la",w:"pomme",pt:"maçã",d:"img:apple"},
+      {a:"la",w:"fraise",pt:"morango",d:"img:strawberry"},{a:"la",w:"carotte",pt:"cenoura",d:"img:carrot"},{a:"la",w:"salade",pt:"alface, salada",d:"img:lettuce"},{a:"le",w:"légume",pt:"legume",d:""},
+      {a:"le",w:"fruit",pt:"fruta",d:"img:fruit"},{a:"le",w:"kilo",pt:"quilo",d:""},{a:"la",w:"livre",pt:"meio quilo (500 g, na fala do dia a dia)",d:""},{a:"le",w:"panier",pt:"cesta",d:"img:basket"},
+      {a:"le",w:"prix",pt:"preço",d:"img:pricetag"},{a:"",w:"mûr",pt:"maduro (mûre, no feminino)",d:""}
+    ],
+    srcW:"Marché, pomme, fraise, salade, légume, fruit, panier, prix e monnaie já estão no vocabulário do app. «Livre» (meio quilo, feminino) conferido no Wikcionário em 06/12/2026. Gênero de marchand, tomate, carotte e kilo: de Claude, sem fonte conferida. As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour monsieur !","Bom dia, senhor!","Ao chegar à banca, antes de pedir."],
+      ["Un kilo de tomates, s'il vous plaît.","Um quilo de tomates, por favor.","Para pedir por peso."],
+      ["Une livre de fraises, s'il vous plaît.","Meio quilo de morangos, por favor.","«Une livre» é meio quilo."],
+      ["Trois pommes, s'il vous plaît.","Três maçãs, por favor.","Para pedir por unidade."],
+      ["Elles sont mûres ?","Estão maduras?","Para saber se as frutas estão boas para comer."],
+      ["C'est combien le kilo ?","Quanto é o quilo?","Para saber o preço."],
+      ["On regarde seulement, merci.","Só estamos olhando, obrigado(a).","Quando você ainda não quer comprar."],
+      ["Ce sera tout, merci.","É só isso, obrigado(a).","Quando não quer mais nada."],
+      ["J'ai mon panier, merci.","Tenho minha cesta, obrigado(a).","Quando não precisa de saco."]
+    ],
+    dlg:[
+      ["c","Bonjour monsieur !","Bom dia, senhor!"],
+      ["s","Bonjour madame ! Qu'est-ce qu'il vous faut ?","Bom dia, senhora! Do que a senhora precisa?"],
+      ["c","Un kilo de tomates, s'il vous plaît.","Um quilo de tomates, por favor."],
+      ["s","Voilà. Et avec ça ?","Aqui está. E o que mais?"],
+      ["c","Une livre de fraises. Elles sont bonnes ?","Meio quilo de morangos. Estão bons?"],
+      ["s","Très bonnes, elles viennent de ce matin.","Muito bons, chegaram hoje de manhã."],
+      ["c","Parfait. Et trois pommes, s'il vous plaît.","Perfeito. E três maçãs, por favor."],
+      ["s","Ce sera tout ?","Só isso?"],
+      ["c","Oui, ce sera tout. C'est combien ?","Sim, é só isso. Quanto é?"],
+      ["s","Huit euros cinquante. Merci, bonne journée !","Oito euros e cinquenta. Obrigado, tenha um bom dia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude. «On regarde seulement» segue o artigo da Connexion France (página aberta em 06/12/2026).",
+    care:[
+      {t:"Não pegue as frutas sozinho(a).",x:"Na feira, quem escolhe e pega as frutas e os legumes costuma ser o feirante. Só pegue você mesmo(a) se os outros clientes estiverem escolhendo ou se houver cestinhas de plástico para isso.",s:SRC_CF5},
+      {t:"«Une livre» não é um livro.",x:"No feminino, «une livre» é meio quilo (500 g), muito usado para comprar comida. «Un livre», no masculino, é um livro.",s:SRC_LIV},
+      {t:"Ainda não sabe o que quer?",x:"Se chegou a sua vez e você ainda não decidiu, pode dar um passo atrás e deixar a próxima pessoa ser atendida. Para dizer que só está olhando: «On regarde seulement».",s:SRC_FEM+" «On regarde seulement»: "+SRC_CF5}
+    ],
+    cult:[
+      {t:"Bonjour antes de tudo",x:"Nas lojas pequenas, o dono espera um «bonjour» ao entrar e um «au revoir» ao sair. Sem isso, o atendimento pode ser frio.",s:SRC_CF5},
+      {t:"Sem saquinho de plástico",x:"Desde 1º de julho de 2016, os sacos plásticos finos de caixa são proibidos na França; desde 1º de janeiro de 2017, também os de frutas e legumes. Na feira, os sacos são de papel, de pano ou compostáveis, e muita gente leva a própria cesta.",s:SRC_PSP},
+      {t:"Converse com o feirante",x:"A feira não é lugar de pressa: trocar umas palavras com o feirante faz parte da visita.",s:SRC_CF5}
+    ],
+    ex:[
+      {t:"ver",d:"img:tomato",o:["la tomate","la pomme","la fraise","la carotte"],why:"É um tomate: «la tomate».",fr:"la tomate",pt:"o tomate"},
+      {t:"ver",d:"img:basket",o:["le panier","le prix","le kilo","le marché"],why:"É uma cesta: «le panier».",fr:"le panier",pt:"a cesta"},
+      {t:"situacao",q:"Você quer 500 gramas de morangos. O que pede?",o:["Une livre de fraises, s'il vous plaît.","Un livre de fraises, s'il vous plaît.","Un kilo de fraises, s'il vous plaît.","Deux kilos de fraises, s'il vous plaît."],why:"«Une livre» (feminino) é meio quilo. «Un livre» é um livro.",fr:"Une livre de fraises, s'il vous plaît.",pt:"Meio quilo de morangos, por favor.",src:SRC_LIV},
+      {t:"lacuna",h:"O feirante pergunta se você quer mais alguma coisa, e você não quer.",s:"Ce sera ___, merci.",o:["tout","tous","rien","bien"],why:"«Ce sera tout» quer dizer «é só isso».",fr:"Ce sera tout, merci.",pt:"É só isso, obrigado(a)."},
+      {t:"ordenar",s:"Un kilo de tomates, s'il vous plaît.",why:"Primeiro a quantidade, depois «de» e o que você quer, e por fim «s'il vous plaît».",pt:"Um quilo de tomates, por favor."},
+      {t:"situacao",q:"Você está olhando a banca, mas ainda não quer comprar. O feirante olha para você. O que diz?",o:["On regarde seulement, merci.","Ce sera tout, merci.","Un kilo, s'il vous plaît.","Elles sont mûres ?"],why:"«On regarde seulement» é «só estamos olhando».",fr:"On regarde seulement, merci.",pt:"Só estamos olhando, obrigado(a).",src:SRC_CF5},
+      {t:"cultura",q:"Na feira, quem costuma pegar e escolher as frutas?",o:["O feirante, a não ser que os clientes estejam escolhendo sozinhos ou haja cestinhas para isso.","Sempre o cliente.","Ninguém: as frutas já vêm em saquinhos fechados.","Um funcionário da prefeitura."],why:"O costume é deixar o feirante escolher, salvo se os outros clientes estiverem pegando sozinhos.",src:SRC_CF5},
+      {t:"cultura",q:"Por que quase não se vê saquinho de plástico fino na feira na França?",o:["Porque são proibidos desde 2016 (caixa) e 2017 (frutas e legumes).","Porque são muito caros.","Porque o plástico estraga as frutas.","Porque é falta de educação usar."],why:"A lei proibiu os sacos plásticos finos de uso único.",src:SRC_PSP}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -6407,6 +6471,62 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       {t:"cultura",q:"Você terminou de comer há meia hora e a conta não chegou. O que isso quer dizer?",o:["Nada demais: na Itália a conta em geral só vem quando você pede.","Que esqueceram de você.","Que a refeição é de graça.","Que você precisa ir ao caixa sem falar nada."],why:"Ficar à mesa é normal; peça «Possiamo avere il conto?».",src:SRC_TLC},
       {t:"cultura",q:"O que é o «coperto»?",o:["Uma taxa fixa por pessoa sentada à mesa.","A gorjeta obrigatória.","O prato do dia.","A sobremesa da casa."],why:"É uma cobrança fixa por pessoa; no Lazio (Roma) é proibida por lei regional desde 2006.",src:SRC_TLC}
     ]
+  },{
+    id:"mercato",t:"Al mercato",pt:"Na feira",who:"Fruttivendola",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-mercato",alt:"Ilustração em aquarela: uma feira numa pracinha de Roma, com guarda-sóis brancos e prédios ocre de janelas verdes; a feirante põe laranjas num saco de papel ao lado de uma balança; caixotes de tomates, abobrinhas, laranjas, limões, alcachofras e manjericão; um cliente com sacola de pano",pins:[[31,52],[16,52],[13,74],[31,68],[40,77],[51,78]],
+    intro:"De manhã, você vai à feira da praça: espera a sua vez, pede frutas e verduras por peso e paga, sem pegar nada com as mãos.",
+    legend:[[1,"la fruttivendola","a feirante (de frutas e verduras)"],[2,"la bilancia","a balança"],[3,"i pomodori","os tomates"],[4,"le arance","as laranjas"],[5,"i limoni","os limões"],[6,"la borsa di stoffa","a sacola de pano"]],
+    words:[
+      {a:"il",w:"mercato",pt:"feira, mercado",d:"img:market"},{a:"il",w:"fruttivendolo",pt:"feirante de frutas e verduras (la fruttivendola, se é mulher)",d:""},{a:"il",w:"pomodoro",pt:"tomate",d:"img:tomato"},{a:"l'",w:"arancia",pt:"laranja",d:"img:orange"},
+      {a:"il",w:"limone",pt:"limão (o siciliano, amarelo)",d:"img:lemon"},{a:"la",w:"zucchina",pt:"abobrinha",d:""},{a:"il",w:"carciofo",pt:"alcachofra",d:""},{a:"il",w:"basilico",pt:"manjericão",d:""},
+      {a:"la",w:"frutta",pt:"fruta (as frutas, em geral)",d:"img:fruit"},{a:"la",w:"verdura",pt:"verdura, legumes",d:""},{a:"il",w:"chilo",pt:"quilo",d:""},{a:"l'",w:"etto",pt:"cem gramas",d:""},
+      {a:"la",w:"borsa",pt:"sacola, bolsa",d:"img:bag"},{a:"",w:"maturo",pt:"maduro (matura, no feminino)",d:""}
+    ],
+    srcW:"Mercato, frutta, verdura e prezzo já estão no vocabulário do app. «Etto» (um décimo de quilo) segue o Italylogue (página aberta em 06/12/2026). Gênero de fruttivendolo, pomodoro, arancia, limone, zucchina, carciofo, basilico, chilo, etto e borsa: de Claude, sem fonte conferida. As traduções são de Claude, sem fonte conferida.",
+    phrases:[
+      ["Buongiorno!","Bom dia!","Ao chegar à banca."],
+      ["Un chilo di pomodori, per favore.","Um quilo de tomates, por favor.","Para pedir por peso."],
+      ["Mezzo chilo di arance, per favore.","Meio quilo de laranjas, por favor.","Meio quilo são 500 gramas."],
+      ["Due etti di olive, per favore.","Duzentos gramas de azeitonas, por favor.","Um «etto» são 100 gramas."],
+      ["Tre limoni, per favore.","Três limões, por favor.","Para pedir por unidade."],
+      ["Quanto costano i carciofi?","Quanto custam as alcachofras?","Para saber o preço."],
+      ["Sono maturi?","Estão maduros?","Para saber se estão bons para comer."],
+      ["Basta così, grazie.","É só isso, obrigado(a).","Quando não quer mais nada."],
+      ["Ho la mia borsa, grazie.","Tenho minha sacola, obrigado(a).","Quando não precisa de saco."]
+    ],
+    dlg:[
+      ["c","Buongiorno!","Bom dia!"],
+      ["s","Buongiorno! Cosa le do?","Bom dia! O que vai ser?"],
+      ["c","Un chilo di pomodori, per favore.","Um quilo de tomates, por favor."],
+      ["s","Ecco. Altro?","Aqui estão. Mais alguma coisa?"],
+      ["c","Mezzo chilo di arance. Sono dolci?","Meio quilo de laranjas. Estão doces?"],
+      ["s","Dolcissime, vengono dalla Sicilia.","Docíssimas, vêm da Sicília."],
+      ["c","Benissimo. E tre limoni, per favore.","Ótimo. E três limões, por favor."],
+      ["s","Altro?","Mais alguma coisa?"],
+      ["c","No, basta così, grazie. Quant'è?","Não, é só isso, obrigado. Quanto é?"],
+      ["s","Sei euro e venti. Grazie, buona giornata!","Seis euros e vinte. Obrigada, tenha um bom dia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Não toque nas frutas.",x:"Na feira, diga à feirante o que você quer: em geral é ela quem escolhe e pega. Pegar as frutas antes de pagar é malvisto.",s:SRC_ILG+" "+SRC_WIR},
+      {t:"«Un etto» são 100 gramas.",x:"Um «etto» é um décimo de quilo, ou seja, 100 g. «Due etti» são 200 g. É muito usado para azeitonas, queijos e frios.",s:SRC_ILG},
+      {t:"Não pechinche a comida.",x:"Na banca de comida, pague o preço marcado; o feirante pode arredondar a conta. Pechinchar é mais aceito nas bancas de roupas.",s:SRC_ILG}
+    ],
+    cult:[
+      {t:"Dia de feira",x:"As cidades pequenas costumam ter feira uma vez por semana; as grandes têm vários dias de feira, em bairros diferentes.",s:SRC_ILG},
+      {t:"Fila comprida, boa banca",x:"Uma fila longa numa banca costuma ser sinal de que ali estão os melhores produtos.",s:SRC_ILG},
+      {t:"Leve sua sacola",x:"Vale levar uma sacola de pano ou uma mochila. Os saquinhos de papel ou de plástico para cada produto são dados de graça pelos feirantes.",s:SRC_ILG}
+    ],
+    ex:[
+      {t:"ver",d:"img:lemon",o:["il limone","l'arancia","il pomodoro","il carciofo"],why:"É um limão: «il limone».",fr:"il limone",pt:"o limão"},
+      {t:"ver",d:"img:orange",o:["l'arancia","il limone","la zucchina","il basilico"],why:"É uma laranja: «l'arancia».",fr:"l'arancia",pt:"a laranja"},
+      {t:"situacao",q:"Você quer 200 gramas de azeitonas. O que pede?",o:["Due etti di olive, per favore.","Due chili di olive, per favore.","Un etto di olive, per favore.","Mezzo chilo di olive, per favore."],why:"Um «etto» são 100 g; então 200 g são «due etti».",fr:"Due etti di olive, per favore.",pt:"Duzentos gramas de azeitonas, por favor.",src:SRC_ILG},
+      {t:"lacuna",h:"A feirante pergunta «Altro?» e você não quer mais nada.",s:"No, basta ___, grazie.",o:["così","bene","tutto","poco"],why:"«Basta così» quer dizer «é só isso».",fr:"No, basta così, grazie.",pt:"Não, é só isso, obrigado(a)."},
+      {t:"ordenar",s:"Un chilo di pomodori, per favore.",why:"Primeiro a quantidade, depois «di» e o que você quer, e por fim «per favore».",pt:"Um quilo de tomates, por favor."},
+      {t:"situacao",q:"Você quer saber se os tomates estão bons para comer hoje. O que pergunta?",o:["Sono maturi?","Quant'è?","Basta così.","Ho la mia borsa."],why:"«Maturo» é maduro: «Sono maturi?» = «Estão maduros?».",fr:"Sono maturi?",pt:"Estão maduros?"},
+      {t:"cultura",q:"Na banca de frutas, você vê os pêssegos que quer. O que faz?",o:["Pede à feirante, que escolhe e põe no saco.","Pega você mesmo(a) e aperta para ver se estão maduros.","Leva e paga depois.","Pede desconto antes."],why:"Na feira, quem pega as frutas é o feirante; tocar antes de pagar é malvisto.",src:SRC_ILG},
+      {t:"cultura",q:"Na feira, a conta das frutas deu 6,20 euros. Você deve pechinchar?",o:["Não: na comida se paga o preço marcado.","Sim, sempre pela metade.","Sim, é falta de educação não pechinchar.","Só se pagar com cartão."],why:"Pechinchar é mais aceito em bancas de roupas, não nas de comida.",src:SRC_ILG}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -6628,6 +6748,62 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       {t:"cultura",q:"A conta tem «12.5% discretionary service charge». O que isso quer dizer?",o:["É uma taxa de serviço opcional: você pode pedir para tirar.","É um imposto obrigatório do governo.","É o preço da água.","É uma multa por atraso."],why:"«Discretionary» quer dizer opcional; dá para pedir que seja retirada antes de pagar.",src:SRC_SUK},
       {t:"cultura",q:"Para onde vai a gorjeta num restaurante inglês?",o:["Para os funcionários: a lei exige isso desde 2024.","Para o dono do restaurante.","Para o governo.","Para a cozinha só."],why:"Desde outubro de 2024, gorjetas e taxas de serviço devem ir para os funcionários.",src:SRC_SUK}
     ]
+  },{
+    id:"market",t:"At the market",pt:"Na feira",who:"Stallholder",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
+    img:"en-market",alt:"Ilustração em aquarela: uma feira de rua em Londres, com toldos verdes e casas de tijolo; o feirante, de gorro, entrega um saco de papel com maçãs a uma cliente que paga com o celular na maquininha; na banca, balança e tigelas de maçãs, peras, bananas e ameixas; caixotes de batatas, repolhos e cenouras",pins:[[37,52],[25,76],[34,70],[48,72],[16,90],[70,74]],
+    intro:"Num sábado de manhã, você passeia por uma feira de rua em Londres: pede frutas e legumes ao feirante, por quilo ou por unidade, e paga em dinheiro ou com cartão.",
+    legend:[[1,"the stallholder","o feirante"],[2,"the scales","a balança"],[3,"the apples","as maçãs"],[4,"the bananas","as bananas"],[5,"the potatoes","as batatas"],[6,"the tote bag","a sacola de pano"]],
+    words:[
+      {a:"the",w:"market",pt:"feira, mercado",d:"img:market"},{a:"a",w:"stall",pt:"banca, barraca",d:""},{a:"the",w:"stallholder",pt:"feirante (dono da banca)",d:""},{a:"an",w:"apple",pt:"maçã",d:"img:apple"},
+      {a:"a",w:"banana",pt:"banana",d:"img:banana"},{a:"a",w:"pear",pt:"pera",d:""},{a:"a",w:"potato",pt:"batata",d:"img:potato"},{a:"a",w:"carrot",pt:"cenoura",d:"img:carrot"},
+      {a:"a",w:"cabbage",pt:"repolho",d:"img:cabbage"},{a:"a",w:"kilo",pt:"quilo",d:""},{a:"the",w:"price",pt:"preço",d:""},{a:"",w:"ripe",pt:"maduro",d:""},
+      {a:"a",w:"bag",pt:"saco, sacola",d:"img:bag"},{a:"",w:"cash",pt:"dinheiro vivo",d:"img:money"}
+    ],
+    srcW:"Market, apple, price, bag e cash já estão no vocabulário do app. Stall, stallholder, banana, pear, potato, carrot, cabbage, kilo e ripe: traduções de Claude, sem fonte conferida.",
+    phrases:[
+      ["Morning!","Bom dia!","Cumprimento curto e comum, de manhã."],
+      ["Can I have a kilo of apples, please?","Pode me ver um quilo de maçãs, por favor?","Para pedir por peso."],
+      ["Half a kilo of carrots, please.","Meio quilo de cenouras, por favor.","Meio quilo são 500 gramas."],
+      ["Four bananas, please.","Quatro bananas, por favor.","Para pedir por unidade."],
+      ["How much are the pears?","Quanto custam as peras?","Para saber o preço."],
+      ["Are they ripe?","Estão maduras?","Para saber se estão boas para comer."],
+      ["That's all, thanks.","É só isso, obrigado(a).","Quando não quer mais nada."],
+      ["Can I pay by card?","Posso pagar com cartão?","Para perguntar se aceita cartão."],
+      ["I've got my own bag, thanks.","Tenho minha sacola, obrigado(a).","Quando não precisa de saco."]
+    ],
+    dlg:[
+      ["c","Morning!","Bom dia!"],
+      ["s","Morning! What can I get you?","Bom dia! O que vai ser?"],
+      ["c","Can I have a kilo of apples, please?","Pode me ver um quilo de maçãs, por favor?"],
+      ["s","There you go. Anything else?","Aqui está. Mais alguma coisa?"],
+      ["c","How much are the pears?","Quanto custam as peras?"],
+      ["s","Two pounds a kilo. They're lovely and ripe.","Duas libras o quilo. Estão bem maduras."],
+      ["c","Half a kilo, then. And four bananas, please.","Então meio quilo. E quatro bananas, por favor."],
+      ["s","Anything else?","Mais alguma coisa?"],
+      ["c","No, that's all, thanks. Can I pay by card?","Não, é só isso, obrigado(a). Posso pagar com cartão?"],
+      ["s","Course you can. That's four fifty, please. Cheers!","Claro que pode. São quatro e cinquenta, por favor. Valeu!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. «Pounds» no diálogo é a moeda (a libra esterlina), não o peso.",
+    care:[
+      {t:"O peso é em quilos.",x:"Na Inglaterra, na Escócia e no País de Gales, o que é vendido a granel tem de ser pesado em gramas e quilos. A placa pode mostrar libras-peso ao lado, mas nunca em destaque maior que o quilo.",s:SRC_GWM},
+      {t:"«Pound» tem dois sentidos.",x:"«Pound» é a moeda (£, libra esterlina) e também uma medida de peso antiga (cerca de 450 g). Em «two pounds a kilo», é a moeda: duas libras por quilo.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Pint só em alguns casos.",x:"As únicas coisas que podem ser vendidas em medidas antigas são cerveja e sidra de barril e leite em garrafa retornável (por pint) e metais preciosos (por onça troy).",s:SRC_GWM}
+    ],
+    cult:[
+      {t:"Sacola de plástico custa",x:"Desde 21/05/2021, toda loja na Inglaterra cobra no mínimo 10 pence por sacola plástica descartável (antes eram 5 pence, só nas grandes). Leve a sua.",s:SRC_BAG},
+      {t:"Funcionou",x:"Segundo o governo, a venda dessas sacolas nos grandes supermercados caiu 95% desde 2015; uma família média passou de cerca de 140 por ano para 4.",s:SRC_BAG},
+      {t:"Só na Inglaterra?",x:"As regras de pesos valem para Inglaterra, Escócia e País de Gales; a Irlanda do Norte tem regras próprias.",s:SRC_GWM}
+    ],
+    ex:[
+      {t:"ver",d:"img:carrot",o:["a carrot","a potato","a cabbage","a pear"],why:"É uma cenoura: «a carrot».",fr:"a carrot",pt:"uma cenoura"},
+      {t:"ver",d:"img:cabbage",o:["a cabbage","a carrot","an apple","a banana"],why:"É um repolho: «a cabbage».",fr:"a cabbage",pt:"um repolho"},
+      {t:"situacao",q:"Você quer 500 gramas de cenouras. O que pede?",o:["Half a kilo of carrots, please.","A kilo of carrots, please.","Two kilos of carrots, please.","Half a carrot, please."],why:"500 g é meio quilo: «half a kilo».",fr:"Half a kilo of carrots, please.",pt:"Meio quilo de cenouras, por favor."},
+      {t:"lacuna",h:"O feirante pergunta «Anything else?» e você não quer mais nada.",s:"No, that's ___, thanks.",o:["all","much","ripe","else"],why:"«That's all» quer dizer «é só isso».",fr:"No, that's all, thanks.",pt:"Não, é só isso, obrigado(a)."},
+      {t:"ordenar",s:"Can I pay by card?",why:"Pergunta com «Can I» no começo; «pay by card» é «pagar com cartão».",pt:"Posso pagar com cartão?"},
+      {t:"situacao",q:"Você quer saber se as peras estão boas para comer hoje. O que pergunta?",o:["Are they ripe?","How much are they?","That's all.","Can I pay by card?"],why:"«Ripe» é maduro: «Are they ripe?» = «Estão maduras?».",fr:"Are they ripe?",pt:"Estão maduras?"},
+      {t:"cultura",q:"Na placa da banca está escrito o preço por quilo e, menor, por libra-peso. Isso está certo?",o:["Sim: o quilo é obrigatório e a libra-peso pode vir ao lado, sem destaque maior.","Não: só pode haver libra-peso.","Não: é proibido mostrar libra-peso.","Só vale para leite."],why:"O que é vendido a granel é pesado em gramas e quilos; a medida antiga pode aparecer ao lado.",src:SRC_GWM},
+      {t:"cultura",q:"Você esqueceu a sacola e pede uma de plástico numa loja na Inglaterra. O que deve acontecer?",o:["Cobram no mínimo 10 pence pela sacola.","A sacola é sempre de graça.","Sacola de plástico é proibida.","Só cobram em supermercado grande."],why:"Desde 2021 a cobrança mínima de 10p vale para todas as lojas, não só as grandes.",src:SRC_BAG}
+    ]
   }]};
 
 
@@ -6637,8 +6813,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -9022,6 +9198,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{v:"1.87.0",d:"2026-12-06",t:["Cena nova nos três idiomas: a feira. «Au marché» (França: não pegue as frutas sem pedir, pesos em quilo e «une livre» = meio quilo), «Al mercato» (Roma: quem escolhe é a feirante, «un etto» são 100 gramas, não se pechincha a comida) e «At the market» (Londres: tudo é pesado em quilos, «pound» é moeda e peso, sacola plástica custa 10 pence)","Os costumes foram conferidos em páginas oficiais e guias (fonte em cada cartão); frases e diálogos são de Claude, sem fonte conferida"]},
 {v:"1.86.0",d:"2026-12-06",t:["Cena nova nos três idiomas: o restaurante. «Au restaurant» (bistrô em Paris: «le menu» é a refeição de preço fixo e «la carte» é o cardápio; os pontos da carne, que na França vêm menos passados), «In trattoria» (Roma: antipasto, primo, secondo e contorno; água com ou sem gás; o «coperto»; a conta só vem quando você pede) e «At the restaurant» (Londres: água da torneira de graça, taxa de serviço opcional, «bill» e «starter»)","Os costumes foram conferidos em Service-Public, Lawless French, FrenchEntrée, The Local Italy, Italy Handbook, Freeths e Startups.co.uk, com a fonte na tela; frases e traduções são de Claude, sem fonte conferida","Fundos novos em aquarela nos estilos Rua de Baker Street (Sherlock) e Noite de Tempestade (Frankenstein)","Correção: no vocabulário de francês, «le menu» agora diz «menu (refeição de preço fixo)», e não «cardápio»"]},
 {v:"1.85.0",d:"2026-12-06",t:["Fundos novos em aquarela nos estilos visuais (Ajustes → Aparência): Horta do Peter, País das Maravilhas, Céu estrelado, Volta ao Mundo, Capa e Espada, Salão das Fadas, Oficina de Pinóquio, Torres de Florença, Círculos do Paraíso, Contos à Luz de Vela e Beira do Rio","A pintura fica embaixo e o meio da tela fica limpo, para os botões continuarem fáceis de ler; no modo escuro a mesma pintura aparece escurecida","Os outros estilos (Sherlock, Frankenstein, Grimm e os básicos) ganham o fundo novo nas próximas versões"]},
 {v:"1.84.0",d:"2026-12-06",t:["Mais 48 ilustrações em aquarela, no mesmo estilo das outras: agora nenhuma palavra dos três idiomas usa mais o desenho antigo de linha fina (ex.: prato, coelho, estrela, lápis, navio, fogo, vela, sapo, bolso, repolho, portão, carrinho de mão, xícara de chá)","Algumas palavras passaram a usar aquarelas que já existiam: mundo (globo), carta (envelope), vela de barco, degrau (escada), figura (quadro) e almoço/jantar/«mets» (refeição)"]},
