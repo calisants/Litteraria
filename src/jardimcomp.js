@@ -47,10 +47,10 @@
   const fb=t=>{const e=document.getElementById("jc-fb");if(e)e.textContent=t;};
   /* ---- imagem ---- */
   function cardImage(name){
-    return new Promise((res,rej)=>{
+    const L0=window.gdLast(),svg0=window.gdSceneSvg(L0.cnt).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="439" ');
+    return (window.gdInlineImgs?window.gdInlineImgs(svg0):Promise.resolve(svg0)).then(svg=>new Promise((res,rej)=>{
       const L=window.gdLast(),W=1080,H=1350,cs=getComputedStyle(document.documentElement);
       const bg=(cs.getPropertyValue("--bg")||"#fff8e2").trim(),ink=(cs.getPropertyValue("--ink")||"#222").trim(),acc=(cs.getPropertyValue("--accent")||"#1f3d7a").trim(),mut=(cs.getPropertyValue("--muted")||"#666").trim();
-      let svg=window.gdSceneSvg(L.cnt).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="439" ');
       const img=new Image();
       img.onload=()=>{
         const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
@@ -67,7 +67,7 @@
       };
       img.onerror=()=>rej(new Error("img"));
       img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
-    });
+    }));
   }
   function download(blob,fn){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
   /* ---- cliques ---- */

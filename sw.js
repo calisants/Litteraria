@@ -1,6 +1,6 @@
 // Service worker do Litteraria: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do index.html, troque o número em CACHE (v6 -> v7, e APP_VERSION no index.html).
-const CACHE = "mots-parole-v133"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
+const CACHE = "mots-parole-v134"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
 // Ilustrações (v1.79): guardadas à parte, na 1ª vez que aparecem; não se apagam a cada versão.
 const IMGCACHE = "litt-img-v1";
 const ASSETS = [
@@ -67,7 +67,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin === self.location.origin && (url.pathname.indexOf("/img/d/") >= 0 || url.pathname.indexOf("/img/cenas/") >= 0)) {
+  if (url.origin === self.location.origin && (url.pathname.indexOf("/img/d/") >= 0 || url.pathname.indexOf("/img/cenas/") >= 0 || url.pathname.indexOf("/img/jardim/") >= 0)) {
     event.respondWith(
       caches.open(IMGCACHE).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }))
