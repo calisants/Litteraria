@@ -1,3 +1,4 @@
+import os
 """Gera os papéis de parede (SVG original em data-URI) dos estilos de livro e reescreve o bloco entre
 /* BEGIN wallpapers */ e /* END wallpapers */ em ../p1.html. Desenhos genéricos: nenhum personagem nem ilustração dos livros.
 Uso (em src/tools): python3 -I mk_wallpapers.py"""
@@ -356,8 +357,13 @@ css=["/* BEGIN wallpapers */"]
 for k,f in ST.items():
     i=ID[k]
     css.append(f':root[data-style="{i}"]{{--radius:16px;--bw:1px;--font-title:"Newsreader",Georgia,serif;--font-body:"Atkinson Hyperlegible",system-ui,sans-serif}}')
-    css.append(f':root[data-style="{i}"] body::before{{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:url("{uri(f(False))}") center/cover no-repeat}}')
-    css.append(f':root[data-style="{i}"][data-appmode="dark"] body::before{{opacity:.8;background-image:url("{uri(f(True))}")}}')
+    if os.path.exists(f"../../img/fundos/{i}.webp"):
+        # fundo em aquarela (v1.84.0): mesma pintura nos dois modos; no escuro, escurecida
+        css.append(f':root[data-style="{i}"] body::before{{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;background:linear-gradient(to bottom,transparent 50%,color-mix(in srgb,var(--bg) 65%,transparent) 82%),url("img/fundos/{i}.webp") center bottom/cover no-repeat}}')
+        css.append(f':root[data-style="{i}"][data-appmode="dark"] body::before{{opacity:.6;filter:brightness(.4) saturate(.8)}}')
+    else:
+        css.append(f':root[data-style="{i}"] body::before{{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:url("{uri(f(False))}") center/cover no-repeat}}')
+        css.append(f':root[data-style="{i}"][data-appmode="dark"] body::before{{opacity:.8;background-image:url("{uri(f(True))}")}}')
     css.append(f':root[data-style="{i}"] .tile,:root[data-style="{i}"] .rule,:root[data-style="{i}"] .stats{{box-shadow:0 2px 14px -6px color-mix(in srgb,var(--accent) 50%,transparent)}}')
     css.append(f':root[data-style="{i}"] .hero .brand{{font-weight:500;letter-spacing:.02em}}')
     css.append(f':root[data-style="{i}"] .lab,:root[data-style="{i}"] .stats h3{{letter-spacing:.14em}}')
