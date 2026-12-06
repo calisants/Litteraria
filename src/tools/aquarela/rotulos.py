@@ -46,4 +46,10 @@ L.update({
 "MAHc4bqvY2U":"bag belt boots cap hat scarf shorts glasses",
 "MAHc4dsqw-s":"hand foot mouth face roof ceiling meat euro",
 "MAHc4ZIxRQ4":"doctor dentist waiter meeting chest cheek nurse -",
+"MAHc6qJrh5Q":"plate rabbit star pencil paper poison ship fire",
+"MAHc6xHcHYY":"boat signpost sledge smoke pocket crumb candle frog",
+"MAHc6w4r5XU":"tail branch hole music fan pie box puddle",
+"MAHc62_echk":"crab rose stick list cabbage radish pea blackberry",
+"MAHc7PoqDsw":"pipe chimney button gate rake wheelbarrow loaf bun",
+"MAHc7MehSRw":"pot cucumber jar bench goose teacup teardrop sunbeam",
 })
