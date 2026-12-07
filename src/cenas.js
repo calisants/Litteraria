@@ -90,6 +90,8 @@
   const SRC_WST="Conferido: Wikipédia em inglês, «Storey» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TXS="Conferido: Service-Public, «Taxe de séjour» (service-public.gouv.fr, ficha F2048), página aberta em 07/12/2026.";
   const SRC_CLH="Conferido: Service-Public, classificação dos hotéis de turismo (service-public.gouv.fr, ficha F2050), página aberta em 07/12/2026.";
+  const SRC_WBB="Conferido: Wikipédia em inglês, «Bed and breakfast» (lida pelo espelho wikiwand.com), página aberta em 07/12/2026.";
+  const SRC_WFB="Conferido: Wikipédia em inglês, «Full breakfast» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1546,6 +1548,62 @@
       {t:"cultura",q:"Você entrou no metrô com o celular e quer sair. Com o que deve passar na catraca?",o:["Com o mesmo celular que usou para entrar.","Com qualquer cartão.","Com nada: só se paga na entrada.","Com um bilhete de papel."],why:"Use sempre o mesmo cartão ou aparelho na entrada e na saída.",src:SRC_TFV},
       {t:"cultura",q:"Quando abriu a primeira linha do que hoje é o metrô de Londres?",o:["Em 1863, a primeira ferrovia subterrânea de passageiros do mundo.","Em 1900.","Em 1955.","Em 1066."],why:"A Metropolitan Railway abriu em 10/01/1863.",src:SRC_WLU}
     ]
+  },{
+    id:"hotel",t:"At the hotel",pt:"No hotel",who:"Receptionist",place:"a Inglaterra",cultT:"O que muda na Inglaterra",
+    img:"en-hotel",alt:"Ilustração em aquarela: a recepção de um pequeno hotel de família em Londres num dia de chuva; um recepcionista de colete de tweed entrega a chave do quarto a uma hóspede de capa bege e cachecol xadrez, com uma mala verde ao lado; atrás dele, um armário de madeira com as chaves penduradas; no balcão, uma campainha de metal, um vaso de flores e o livro de hóspedes aberto; à esquerda, uma escada com carpete; pela janela grande, casas de tijolo vermelho e um poste de luz; num canto, uma mesinha com bule, xícara e torradas",pins:[[4,14],[34,4],[31,59],[46,59],[84,78],[91,40]],
+    intro:"Você chega a um hotelzinho de família em Londres. Diz que tem uma reserva, mostra o passaporte, pergunta sobre o café da manhã e em que andar fica o quarto.",
+    legend:[[1,"the stairs","a escada"],[2,"the keys","as chaves"],[3,"the bell","a campainha"],[4,"the guest book","o livro de hóspedes"],[5,"the suitcase","a mala"],[6,"breakfast","o café da manhã"]],
+    words:[
+      {a:"a",w:"hotel",pt:"hotel",d:"img:hotel"},{a:"a",w:"room",pt:"quarto",d:"img:bedroom"},{a:"a",w:"key",pt:"chave",d:"img:key"},{a:"a",w:"booking",pt:"reserva (também «reservation»)",d:""},
+      {a:"a",w:"night",pt:"noite",d:"img:moon"},{a:"a",w:"bed",pt:"cama",d:"img:bed"},{a:"the",w:"stairs",pt:"escada",d:"img:stairs"},{a:"the",w:"lift",pt:"elevador (nos EUA: elevator)",d:""},
+      {a:"the",w:"floor",pt:"andar (e também chão)",d:""},{a:"a",w:"suitcase",pt:"mala",d:"img:suitcase"},{a:"a",w:"passport",pt:"passaporte",d:"img:passport"},{a:"the",w:"breakfast",pt:"café da manhã",d:"img:coffee"},
+      {a:"the",w:"shower",pt:"chuveiro",d:""},{a:"the",w:"bell",pt:"campainha",d:"img:bell"}
+    ],
+    srcW:"Hotel, key, night, bed, stairs, suitcase e passport já estão no vocabulário do app. Tradução de room, booking, lift, floor, breakfast, shower e bell: de Claude, sem fonte conferida.",
+    phrases:[
+      ["I have a booking under the name Silva.","Tenho uma reserva em nome de Silva.","Para fazer o check-in. «Under the name» = em nome de."],
+      ["How many nights?","Quantas noites?","O recepcionista pergunta."],
+      ["For two nights.","Para duas noites.","Plural regular: night → nights."],
+      ["Do you have a double room?","Vocês têm um quarto de casal?","Quando não tem reserva."],
+      ["Is breakfast included?","O café da manhã está incluído?","«Included» = incluído."],
+      ["What time is breakfast?","A que horas é o café da manhã?","Para saber o horário."],
+      ["Which floor is my room on?","Em que andar fica o meu quarto?","Em inglês a preposição «on» vai para o fim da pergunta."],
+      ["It's on the first floor.","Fica no primeiro andar.","Na Inglaterra, como no Brasil, o térreo é o «ground floor» e o «first floor» é o andar de cima."],
+      ["There's no hot water.","Não tem água quente.","Para reclamar de um problema no quarto."]
+    ],
+    dlg:[
+      ["c","Good evening! I have a booking under the name Silva.","Boa noite! Tenho uma reserva em nome de Silva."],
+      ["s","Good evening! How many nights?","Boa noite! Quantas noites?"],
+      ["c","For two nights.","Para duas noites."],
+      ["s","Lovely. Could I see your passport, please?","Ótimo. Posso ver o seu passaporte, por favor?"],
+      ["c","Here you are. Is breakfast included?","Aqui está. O café da manhã está incluído?"],
+      ["s","Yes, it is. From seven to ten, in the dining room.","Sim, está. Das sete às dez, na sala de refeições."],
+      ["c","Which floor is my room on?","Em que andar fica o meu quarto?"],
+      ["s","It's on the first floor. I'm afraid there's no lift.","Fica no primeiro andar. Infelizmente não tem elevador."],
+      ["c","That's fine. Thank you!","Tudo bem. Obrigada!"],
+      ["s","Here's your key. Enjoy your stay!","Aqui está a sua chave. Boa estadia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. «Lovely» e «I'm afraid» (= infelizmente, sinto muito) são muito usados no inglês britânico.",
+    care:[
+      {t:"First floor não é o térreo.",x:"No Reino Unido, o andar da rua é o «ground floor»; o «first floor» é o de cima. Nos Estados Unidos é diferente: lá o andar da rua já é o «first floor».",s:SRC_WST},
+      {t:"Lift ou elevator?",x:"Na Inglaterra se diz «lift»; «elevator» é a palavra dos Estados Unidos. Os dois querem dizer elevador.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Bed and breakfast».",x:"Um «B&B» oferece pernoite e café da manhã. No Reino Unido, a maioria tem banheiro privativo no quarto («en suite»).",s:SRC_WBB}
+    ],
+    cult:[
+      {t:"O café da manhã inglês",x:"O «full English breakfast» costuma ter bacon, salsichas, ovos, tomate, cogumelos, feijão cozido e torrada. Não há um cardápio fixo: muda de lugar para lugar.",s:SRC_WFB},
+      {t:"Estrelas nos B&Bs",x:"No Reino Unido, os B&Bs recebem estrelas da VisitBritain e da AA (associação de motoristas), como os hotéis.",s:SRC_WBB},
+      {t:"Andares de baixo",x:"Um subsolo muitas vezes aparece como «lower ground floor» nos prédios britânicos.",s:SRC_WST}
+    ],
+    ex:[
+      {t:"ver",d:"img:key",o:["a key","a suitcase","a bed","a passport"],why:"É uma chave: «a key».",fr:"a key",pt:"uma chave"},
+      {t:"ver",d:"img:bed",o:["a bed","a night","a floor","a shower"],why:"É uma cama: «a bed».",fr:"a bed",pt:"uma cama"},
+      {t:"situacao",q:"Você chega ao hotel e já tem reserva. O que diz?",o:["I have a booking under the name Silva.","How many nights?","There's no hot water.","Enjoy your stay!"],why:"«I have a booking» = tenho uma reserva.",fr:"I have a booking under the name Silva.",pt:"Tenho uma reserva em nome de Silva."},
+      {t:"lacuna",h:"Você quer saber se o café da manhã está incluído.",s:"Is breakfast ___?",o:["included","first","afraid","lovely"],why:"«Included» = incluído.",fr:"Is breakfast included?",pt:"O café da manhã está incluído?"},
+      {t:"ordenar",s:"Which floor is my room on?",why:"«Which floor» (que andar) + «is my room» (é o meu quarto) + «on» no fim.",pt:"Em que andar fica o meu quarto?"},
+      {t:"situacao",q:"No quarto, o chuveiro só sai frio. O que diz na recepção?",o:["There's no hot water.","Is breakfast included?","For two nights.","It's on the first floor."],why:"«Hot water» = água quente.",fr:"There's no hot water.",pt:"Não tem água quente."},
+      {t:"cultura",q:"Num hotel de Londres, o seu quarto fica no «first floor». Onde é?",o:["Um andar acima do térreo.","No térreo, no andar da rua.","No subsolo.","No último andar."],why:"No Reino Unido o térreo é o «ground floor»; o «first floor» é o andar de cima.",src:SRC_WST},
+      {t:"cultura",q:"O que costuma vir num «full English breakfast»?",o:["Ovos, bacon, salsichas, feijão e torrada.","Só café e croissant.","Pão de queijo e suco.","Arroz e peixe."],why:"Bacon, salsichas, ovos, tomate, cogumelos, feijão e torrada são o mais comum.",src:SRC_WFB}
+    ]
   }]};
 
 
@@ -1615,7 +1673,8 @@
     "it:metro":["prep-1","Com nome de estação ou de cidade usa-se «a»: «scenda a Ottaviano», «deve cambiare a Termini». Com artigo, a preposição se junta a ele: a + i = «ai» («per andare ai Musei Vaticani»)."],
     "en:tube":["prep-1","Para dizer onde descer ou trocar de linha usa-se «at» + o nome da estação: «get off at Russell Square», «change at Holborn». Para o destino, «to»: «how do I get to the British Museum?»."],
     "fr:hotel":["negacao-1","«Il n'y a pas d'eau chaude»: a negação francesa tem duas partes, «ne … pas», em volta do verbo («n'» antes de vogal). Depois da negação, «de l'eau» vira só «d'eau»."],
-    "it:albergo":["negacao-1","«Non c'è acqua calda»: em italiano a negação é só «non», antes do verbo. «C'è» (= ci è) quer dizer «há, tem»; «non c'è» = «não tem»."]
+    "it:albergo":["negacao-1","«Non c'è acqua calda»: em italiano a negação é só «non», antes do verbo. «C'è» (= ci è) quer dizer «há, tem»; «non c'è» = «não tem»."],
+    "en:hotel":["negacao-1","«There's no hot water»: «there is» (curto: there's) quer dizer «há, tem». Para negar, «there's no» + o substantivo, ou «there isn't any hot water»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
