@@ -110,6 +110,9 @@
   const SRC_PHF="Conferido: NHS England, «Pharmacy First» (england.nhs.uk), página aberta em 07/12/2026.";
   const SRC_111="Conferido: NHS, «When to use 111» (nhs.uk), página aberta em 07/12/2026.";
   const SRC_OCH="Conferido: Oxford Learner's Dictionaries, «chemist» (oxfordlearnersdictionaries.com), página aberta em 07/12/2026.";
+  const SRC_LIQ="Conferido: Service-Public.fr, «Vol en avion : quels sont les objets interdits en cabine ?» (F16085), página aberta em 07/12/2026.";
+  const SRC_EES="Conferido: Comissão Europeia (Migração e Assuntos Internos), «Entry/Exit System» (home-affairs.ec.europa.eu), página aberta em 07/12/2026.";
+  const SRC_CDG="Conferido: Wikipédia em inglês, «Charles de Gaulle Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -728,6 +731,62 @@
       {t:"situacao",q:"A farmacêutica pergunta se você tem febre. Você não tem. O que responde?",o:["Non, je n'ai pas de fièvre.","Oui, j'ai un rhume.","Trois fois par jour.","Il faut une ordonnance ?"],why:"«Je n'ai pas de fièvre» = não tenho febre.",fr:"Non, je n'ai pas de fièvre.",pt:"Não, não estou com febre."},
       {t:"cultura",q:"É domingo à noite e a farmácia do bairro está fechada. Onde você descobre qual está aberta?",o:["Na lista afixada na porta da farmácia mais próxima.","Em lugar nenhum: farmácias não abrem à noite.","Só no hospital.","No ponto de ônibus."],why:"A «pharmacie de garde» do momento aparece na porta da farmácia mais próxima (ou pelo 32 37).",src:SRC_GLY},
       {t:"cultura",q:"Qual é o número de emergência médica na França?",o:["15","190","911","32 37"],why:"O 15 chama o SAMU, para emergências médicas.",src:SRC_GLY}
+    ]
+  },{
+    id:"aeroport",t:"À l'aéroport",pt:"No aeroporto",who:"Agente",place:"a França",cultT:"O que muda na França",
+    img:"aeroport",alt:"Ilustração em aquarela: o saguão de check-in de um aeroporto de Paris em dia de chuva; uma jovem de casaco azul-marinho, cachecol vermelho e mochila verde, com uma mala de rodinhas, entrega o passaporte a uma agente sorridente de uniforme azul-marinho atrás de um balcão de madeira; ao lado, uma mala na esteira de bagagens; atrás, janelões com um avião parado e uma ponte de embarque, viajantes com carrinhos de malas e um grande relógio redondo na parede",pins:[[50,22],[54,44],[44,70],[84,22],[17,52],[78,95]],
+    intro:"Você vai embarcar no aeroporto Charles de Gaulle, em Paris. No balcão da companhia aérea, faz o check-in, despacha a mala, escolhe o assento e pergunta onde fica o portão de embarque.",
+    legend:[[1,"l'avion","o avião"],[2,"le passeport","o passaporte"],[3,"la valise","a mala"],[4,"l'horloge","o relógio"],[5,"le sac à dos","a mochila"],[6,"le tapis à bagages","a esteira de bagagens"]],
+    words:[
+      {a:"l'",w:"aéroport",pt:"aeroporto",d:"img:airport"},{a:"l'",w:"avion",pt:"avião",d:"img:plane"},{a:"le",w:"passeport",pt:"passaporte",d:"img:passport"},{a:"la",w:"valise",pt:"mala",d:"img:suitcase"},
+      {a:"le",w:"billet",pt:"bilhete / passagem",d:"img:ticket"},{a:"la",w:"carte d'embarquement",pt:"cartão de embarque",d:""},{a:"la",w:"porte d'embarquement",pt:"portão de embarque",d:""},{a:"le",w:"vol",pt:"voo (também quer dizer roubo)",d:""},
+      {a:"le",w:"bagage",pt:"bagagem (uma mala ou bolsa)",d:"img:bag"},{a:"l'",w:"enregistrement",pt:"check-in (despachar a bagagem)",d:""},{a:"le",w:"retard",pt:"atraso",d:"img:clock"},{a:"le",w:"hublot",pt:"janela do avião",d:"img:window"},
+      {a:"le",w:"couloir",pt:"corredor",d:""},{a:"la",w:"douane",pt:"alfândega",d:""}
+    ],
+    srcW:"Aéroport, avion, passeport, valise, billet, vol, retard e douane já estão no vocabulário do app. Gênero e tradução de carte d'embarquement, porte d'embarquement, bagage, enregistrement, hublot e couloir: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour, je voudrais enregistrer ma valise.","Bom dia, eu queria despachar a minha mala.","«Enregistrer» = fazer o check-in, despachar."],
+      ["Votre passeport, s'il vous plaît.","Seu passaporte, por favor.","O que a agente pede primeiro."],
+      ["Vous avez un bagage en cabine ?","Você tem bagagem de mão?","«En cabine» = dentro do avião, com você."],
+      ["Je voudrais une place côté hublot.","Eu queria um lugar na janela.","«Côté couloir» = no corredor."],
+      ["Voici votre carte d'embarquement.","Aqui está o seu cartão de embarque.","«Voici» = aqui está."],
+      ["Le vol a du retard ?","O voo está atrasado?","«Avoir du retard» = estar atrasado."],
+      ["L'embarquement commence à dix heures.","O embarque começa às dez horas.","Na França as horas vão de 0 a 23."],
+      ["Où est la porte d'embarquement ?","Onde fica o portão de embarque?","Para achar o portão."],
+      ["Bon voyage !","Boa viagem!","Despedida de quem fica."]
+    ],
+    dlg:[
+      ["c","Bonjour, je voudrais enregistrer ma valise.","Bom dia, eu queria despachar a minha mala."],
+      ["s","Bonjour. Votre passeport, s'il vous plaît.","Bom dia. Seu passaporte, por favor."],
+      ["c","Voilà.","Aqui está."],
+      ["s","Merci. Vous avez un bagage en cabine ?","Obrigada. Você tem bagagem de mão?"],
+      ["c","Oui, ce sac à dos.","Sim, esta mochila."],
+      ["s","Très bien. Vous préférez une place côté hublot ou côté couloir ?","Muito bem. Prefere um lugar na janela ou no corredor?"],
+      ["c","Côté hublot, s'il vous plaît. Le vol a du retard ?","Na janela, por favor. O voo está atrasado?"],
+      ["s","Non, il est à l'heure. Voici votre carte d'embarquement. L'embarquement commence à dix heures, porte K32.","Não, está no horário. Aqui está o seu cartão de embarque. O embarque começa às dez horas, portão K32."],
+      ["c","Merci beaucoup. Où est la porte K32 ?","Muito obrigada. Onde fica o portão K32?"],
+      ["s","Après le contrôle de sécurité, à droite. Bon voyage !","Depois do controle de segurança, à direita. Boa viagem!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O portão e o horário do diálogo são só um exemplo.",
+    care:[
+      {t:"Líquidos na bagagem de mão: até 100 ml.",x:"Na bagagem de mão, cada líquido ou aerossol vai num frasco de até 100 ml, todos juntos num saco plástico transparente que fecha, de no máximo 1 litro (cerca de 20 x 20 cm). Um saco por pessoa. A companhia pode ter regras mais rígidas.",s:SRC_LIQ},
+      {t:"Remédio ou bebê: avise.",x:"Se você precisa levar líquidos fora dessas regras, por exemplo por causa de um bebê ou de uma receita médica, é preciso justificar no controle.",s:SRC_LIQ},
+      {t:"Na fronteira: digitais e foto.",x:"Desde 12 de outubro de 2025 a Europa usa o EES: quem não é da União Europeia, como os brasileiros, registra o passaporte, as impressões digitais e uma foto do rosto ao entrar e sair. Desde 10 de abril de 2026 ele substitui o carimbo no passaporte.",s:SRC_EES}
+    ],
+    cult:[
+      {t:"Roissy",x:"O aeroporto Charles de Gaulle fica em Roissy-en-France, a cerca de 23 km do centro de Paris, e por isso também é chamado de Roissy. O trem RER B liga o aeroporto a Paris.",s:SRC_CDG},
+      {t:"Dois aeroportos grandes",x:"Paris tem outro aeroporto grande, Orly, ao sul da cidade. Confira no bilhete de qual deles o seu voo sai.",s:SRC_CDG},
+      {t:"«Vol» tem dois sentidos",x:"Em francês, «le vol» é o voo e também o roubo, porque «voler» quer dizer voar e roubar. O contexto mostra qual é.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:passport",o:["le passeport","le billet","la valise","le hublot"],why:"É um passaporte: «le passeport».",fr:"le passeport",pt:"o passaporte"},
+      {t:"ver",d:"img:suitcase",o:["la valise","l'avion","la douane","le couloir"],why:"É uma mala: «la valise».",fr:"la valise",pt:"a mala"},
+      {t:"situacao",q:"Você quer sentar na janela. O que pede?",o:["Je voudrais une place côté hublot.","Je voudrais une place côté couloir.","Le vol a du retard ?","Bon voyage !"],why:"«Côté hublot» = do lado da janela do avião.",fr:"Je voudrais une place côté hublot.",pt:"Eu queria um lugar na janela."},
+      {t:"lacuna",h:"Você chega ao balcão e quer despachar a mala.",s:"Bonjour, je voudrais ___ ma valise.",o:["enregistrer","voler","commencer","préférer"],why:"«Enregistrer» = despachar, fazer o check-in.",fr:"Bonjour, je voudrais enregistrer ma valise.",pt:"Bom dia, eu queria despachar a minha mala."},
+      {t:"ordenar",s:"Où est la porte d'embarquement ?",why:"«Où est» (onde fica) + «la porte d'embarquement» (o portão de embarque).",pt:"Onde fica o portão de embarque?"},
+      {t:"situacao",q:"A agente pergunta se você tem bagagem de mão. O que ela disse?",o:["Vous avez un bagage en cabine ?","Votre passeport, s'il vous plaît.","Voici votre carte d'embarquement.","Le vol a du retard ?"],why:"«Bagage en cabine» = bagagem de mão.",fr:"Vous avez un bagage en cabine ?",pt:"Você tem bagagem de mão?"},
+      {t:"cultura",q:"Qual é o limite de cada líquido na bagagem de mão?",o:["100 ml por frasco, num saco transparente de até 1 litro.","500 ml por frasco.","Não há limite.","Líquidos são proibidos."],why:"Cada frasco tem até 100 ml, todos num saco transparente de no máximo 1 litro.",src:SRC_LIQ},
+      {t:"cultura",q:"O que acontece na fronteira desde o EES?",o:["Registram o passaporte, as digitais e uma foto do rosto.","Ninguém olha o passaporte.","Só carimbam o passaporte, como antes.","É preciso mostrar a mala aberta."],why:"O EES registra os dados do passaporte, as impressões digitais e a imagem do rosto de quem não é da União Europeia.",src:SRC_EES}
     ]
   }]
   ,it:[{
@@ -1967,8 +2026,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2034,7 +2093,8 @@
     "en:directions":["presente-1","«Go straight on», «turn left», «take the second right»: o imperativo em inglês é só o verbo, sem «to» e sem sujeito, igual para uma ou várias pessoas. Para soar mais gentil na pergunta: «Could you…?»."],
     "fr:pharmacie":["negacao-1","«Je n'ai pas de fièvre»: a negação «ne … pas» fica em volta do verbo (n' antes de vogal) e, depois dela, «de la fièvre» vira só «de fièvre»."],
     "it:farmacia":["negacao-1","«Non ho la febbre»: em italiano a negação é só «non», logo antes do verbo. Não há segunda palavra como no francês."],
-    "en:pharmacy":["presente-1","«I've got a cold»: em inglês britânico, «have got» é um jeito comum de dizer «ter». Na pergunta, «got» fica depois do sujeito: «Have you got a temperature?»; na resposta curta, «No, I haven't»."]
+    "en:pharmacy":["presente-1","«I've got a cold»: em inglês britânico, «have got» é um jeito comum de dizer «ter». Na pergunta, «got» fica depois do sujeito: «Have you got a temperature?»; na resposta curta, «No, I haven't»."],
+    "fr:aeroport":["condicional-1","«Je voudrais une place côté hublot»: «je voudrais» (eu queria) é o condicional de «vouloir» e é o jeito educado de pedir."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
