@@ -134,6 +134,15 @@
   const SRC_RIC="Conferido: Wikipédia em inglês, «Royal Institution Christmas Lectures», página aberta em 07/12/2026.";
   const SRC_UNR="Conferido: UNESCO, «Le repas gastronomique des Français» (ich.unesco.org), página aberta em 07/12/2026.";
   const SRC_IMS="Conferido: Wikipédia em inglês, «Italian meal structure», página aberta em 07/12/2026.";
+  const SRC_PDA="Conferido: Wikipédia em inglês, «Pont des Arts», página aberta em 07/12/2026.";
+  const SRC_BQN="Conferido: Prefeitura de Paris, «Les bouquinistes et Paris, histoire d'amour en capitale» (paris.fr), página aberta em 07/12/2026.";
+  const SRC_BISE="Conferido: Lawless French, «Combien de bises ?», página aberta em 07/12/2026.";
+  const SRC_JUL="Conferido: Região do Vêneto, «Juliet's Club» (venetoaroundme.regione.veneto.it), página aberta em 07/12/2026.";
+  const SRC_CGI="Conferido: italia.it (site oficial de turismo da Itália), «Casa di Giulietta», página aberta em 07/12/2026.";
+  const SRC_BACI="Conferido: Wikipédia em inglês, «Perugina» (pelo Wikiwand), página aberta em 07/12/2026.";
+  const SRC_POF="Conferido: Wikipédia em inglês, «Parlement of Foules», página aberta em 07/12/2026.";
+  const SRC_VAL="Conferido: Wikipédia em inglês, «Valentine's Day», página aberta em 07/12/2026.";
+  const SRC_GDU="Conferido: Wikipédia em inglês, «Going Dutch», página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1033,6 +1042,62 @@
       {t:"cultura",q:"Em que ano a UNESCO reconheceu a refeição festiva dos franceses?",o:["2010","1990","2022","1945"],why:"Foi inscrita em 2010.",src:SRC_UNR},
       {t:"cultura",q:"Segundo a UNESCO, como começa essa refeição festiva?",o:["Com um aperitivo.","Com a sobremesa.","Com o queijo.","Com o café."],why:"Começa com um aperitivo e termina com um digestivo.",src:SRC_UNR}
     ]
+  },{
+    id:"rendezvous",t:"Un rendez-vous à Paris",pt:"O encontro de casal",who:"Hugo",place:"a França",cultT:"Romance em Paris",
+    img:"rendezvous",alt:"Aquarela: um casal num encontro ao entardecer, sentado a uma mesinha redonda no terraço de um café à beira do Sena. Ele entrega uma rosa a ela; na mesa, uma jarra de água, copos, um vasinho com flor e uma vela acesa. Ao fundo, uma ponte de pedra, postes de luz, as caixas verdes dos livreiros no cais e a Torre Eiffel ao longe.",pins:[[57,44],[51,79],[45,64],[20,38],[18,20],[91,25]],
+    intro:"Você combinou um encontro com o Hugo, que conheceu num curso de francês. Ele escolheu um café no cais do Sena, ao pôr do sol. É a primeira vez que vocês saem juntos: receber um elogio, pedir uma bebida, falar da conta e combinar de se ver de novo.",
+    legend:[[1,"la rose","a rosa"],[2,"la bougie","a vela"],[3,"la carafe d'eau","a jarra de água"],[4,"le pont","a ponte"],[5,"la tour Eiffel","a Torre Eiffel"],[6,"les bouquinistes","os livreiros do cais"]],
+    words:[
+      {a:"le",w:"rendez-vous",pt:"encontro (marcado)",d:""},{a:"la",w:"rose",pt:"rosa (flor)",d:"img:rose"},{a:"la",w:"bougie",pt:"vela",d:"img:candle"},{a:"la",w:"carafe",pt:"jarra",d:"img:pitcher"},
+      {a:"le",w:"pont",pt:"ponte",d:"img:bridge"},{a:"le",w:"quai",pt:"cais",d:""},{a:"le",w:"coucher de soleil",pt:"pôr do sol",d:"img:sun"},{a:"le",w:"sourire",pt:"sorriso",d:""},
+      {a:"le",w:"cœur",pt:"coração",d:"img:heart"},{a:"la",w:"promenade",pt:"passeio",d:"img:park"},{a:"le",w:"cinéma",pt:"cinema",d:""},{a:"le",w:"dessert",pt:"sobremesa",d:"img:dessert"},
+      {a:"l'",w:"addition",pt:"conta (do restaurante)",d:"img:receipt"},{a:"la",w:"soirée",pt:"noite (o tempo que se passa à noite)",d:"img:moon"}
+    ],
+    srcW:"Tradução e gênero das palavras: de Claude, sem fonte conferida. As palavras que já estavam no vocabulário do app mantêm a tradução de lá.",
+    phrases:[
+      ["Merci, c'est gentil !","Obrigada, que gentil!","Para agradecer um elogio."],
+      ["Quelle belle vue !","Que vista linda!","«Quel/quelle» + adjetivo + nome = que…!"],
+      ["Je passe une très bonne soirée.","Estou tendo uma noite muito boa.","Um elogio à noite, sem pressionar a outra pessoa."],
+      ["On partage l'addition ?","Vamos dividir a conta?","«Partager» = dividir."],
+      ["C'est moi qui t'invite.","Hoje eu convido (eu pago).","«Inviter» também quer dizer pagar a conta de alguém."],
+      ["Tu veux faire une promenade sur les quais ?","Quer dar um passeio pelo cais?","«Faire une promenade» = dar um passeio."],
+      ["Ça te dirait d'aller au cinéma ?","Você toparia ir ao cinema?","«Ça te dirait de…» = você toparia…"],
+      ["J'aimerais bien te revoir.","Eu gostaria muito de te ver de novo.","«J'aimerais» é o condicional de «aimer»: mais suave."],
+      ["Avec plaisir !","Com prazer!","Para aceitar um convite."]
+    ],
+    dlg:[
+      ["s","Salut ! Tu es très jolie ce soir.","Oi! Você está muito bonita esta noite."],
+      ["c","Merci, c'est gentil ! Tu es élégant aussi.","Obrigada, que gentil! Você também está elegante."],
+      ["s","Tiens, une rose pour toi.","Tome, uma rosa para você."],
+      ["c","Oh, elle est magnifique ! Merci.","Ah, que linda! Obrigada."],
+      ["s","Tu veux boire quelque chose ? Un verre de vin, un jus ?","Quer beber alguma coisa? Uma taça de vinho, um suco?"],
+      ["c","Un jus d'orange, s'il te plaît. Quelle belle vue !","Um suco de laranja, por favor. Que vista linda!"],
+      ["s","Oui, j'adore le coucher de soleil sur la Seine.","Sim, adoro o pôr do sol no Sena."],
+      ["c","Je passe une très bonne soirée. On partage l'addition ?","Estou tendo uma noite muito boa. Vamos dividir a conta?"],
+      ["s","Non, ce soir c'est moi qui t'invite. Ça te dirait d'aller au cinéma samedi ?","Não, hoje eu convido. Você toparia ir ao cinema no sábado?"],
+      ["c","Avec plaisir ! J'aimerais bien te revoir.","Com prazer! Eu gostaria muito de te ver de novo."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Tu» ou «vous»?",x:"Num encontro entre pessoas jovens, o «tu» costuma vir logo. Com alguém mais velho ou num contexto formal, comece com «vous» e espere a outra pessoa propor o «tu» («on se tutoie ?»).",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Je t'aime bien» é mais fraco",x:"«Je t'aime» é «eu te amo». Com «bien» a frase fica MAIS fraca: «je t'aime bien» é «gosto de você» (como amigo). Para dizer que a pessoa te atrai: «tu me plais».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"A bise",x:"A «bise» (beijinho no rosto) é um cumprimento comum na França. O mais frequente são duas, uma em cada bochecha; na Provença, o costume é dar três.",s:SRC_BISE}
+    ],
+    cult:[
+      {t:"Os cadeados do Pont des Arts",x:"A partir do fim de 2008, casais passaram a prender cadeados nas grades do Pont des Arts e a jogar a chave no Sena. Em junho de 2014 um pedaço do parapeito caiu com o peso; a partir de 1º de junho de 2015 a prefeitura retirou os cadeados, mais de um milhão.",s:SRC_PDA},
+      {t:"Os livreiros do cais",x:"As caixas verdes nos cais do Sena são dos «bouquinistes», vendedores de livros usados: cerca de 3 km de livros, da Pont Marie à Pont Royal. Cada livreiro pode ter até quatro caixas, todas do mesmo verde.",s:SRC_BQN},
+      {t:"Um ofício antigo",x:"O comércio dos bouquinistes vem do século XVI. Em 1891 a cidade passou a permitir que eles deixassem os livros nas caixas durante a noite.",s:SRC_BQN}
+    ],
+    ex:[
+      {t:"ver",d:"img:rose",o:["la rose","la bougie","la carafe","le pont"],why:"É uma rosa: «la rose».",fr:"la rose",pt:"a rosa"},
+      {t:"ver",d:"img:bridge",o:["le pont","le quai","le cinéma","le dessert"],why:"É uma ponte: «le pont».",fr:"le pont",pt:"a ponte"},
+      {t:"situacao",q:"O Hugo diz que você está bonita. O que você responde?",o:["Merci, c'est gentil !","On partage l'addition ?","Ça te dirait d'aller au cinéma ?","Tiens, une rose pour toi."],why:"«Merci, c'est gentil» = obrigada, que gentil.",fr:"Merci, c'est gentil !",pt:"Obrigada, que gentil!"},
+      {t:"lacuna",h:"Você quer ver o Hugo de novo e diz isso com delicadeza.",s:"J'___ bien te revoir.",o:["aimerais","aime","aimer","aimé"],why:"«J'aimerais» é o condicional: mais suave que «j'aime».",fr:"J'aimerais bien te revoir.",pt:"Eu gostaria muito de te ver de novo."},
+      {t:"ordenar",s:"Je passe une très bonne soirée.",why:"«Je passe» (eu passo) + «une très bonne soirée» (uma noite muito boa).",pt:"Estou tendo uma noite muito boa."},
+      {t:"situacao",q:"A conta chegou e você quer propor dividir. O que diz?",o:["On partage l'addition ?","C'est moi qui t'invite.","Quelle belle vue !","Avec plaisir !"],why:"«Partager l'addition» = dividir a conta.",fr:"On partage l'addition ?",pt:"Vamos dividir a conta?"},
+      {t:"cultura",q:"O que a prefeitura de Paris fez com os cadeados do Pont des Arts em 2015?",o:["Retirou os cadeados.","Pintou os cadeados de verde.","Levou os cadeados para um museu.","Proibiu os casais na ponte."],why:"A partir de 1º de junho de 2015, os cadeados foram cortados e retirados.",src:SRC_PDA},
+      {t:"cultura",q:"Quantas «bises» são o mais comum na França?",o:["Duas","Uma","Cinco","Nenhuma"],why:"Duas é o mais comum; na Provença, três.",src:SRC_BISE}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -1929,6 +1994,62 @@
       {t:"cultura",q:"Na refeição italiana, o que é o «secondo»?",o:["O prato de carne ou peixe.","A sobremesa.","A massa.","O café."],why:"O primo é massa, risoto ou sopa; o secondo, carne ou peixe.",src:SRC_IMS},
       {t:"cultura",q:"Quando costuma aparecer a refeição italiana completa, com todos os pratos?",o:["Nas festas e ocasiões especiais.","Todo dia no almoço.","Só no café da manhã.","Nunca, é só uma lenda."],why:"A estrutura completa é usada sobretudo em festas.",src:SRC_IMS}
     ]
+  },{
+    id:"appuntamento",t:"Un appuntamento a Roma",pt:"O encontro de casal",who:"Luca",place:"a Itália",cultT:"Romance na Itália",
+    img:"it-appuntamento",alt:"Aquarela: um casal passeia de braços dados por uma pracinha de pedra de Trastevere, em Roma, no começo da noite, cada um com uma casquinha de sorvete. Ao redor, casas cor de ocre com hera e janelas verdes, varais de luzinhas acesas, vasos de flores, uma lambreta estacionada e uma pequena fonte de pedra.",pins:[[27,56],[87,62],[59,75],[55,36],[7,64],[92,24]],
+    intro:"Você saiu com o Luca, um amigo de um amigo, para um passeio à noite no bairro de Trastevere, em Roma. Vocês tomam um sorvete e caminham pelas pracinhas: receber um elogio, escolher o sabor, decidir quem paga e combinar o próximo encontro.",
+    legend:[[1,"il gelato","o sorvete"],[2,"la fontana","a fonte"],[3,"il motorino","a lambreta"],[4,"le lucine","as luzinhas"],[5,"il portone","o portão do prédio"],[6,"i fiori","as flores"]],
+    words:[
+      {a:"l'",w:"appuntamento",pt:"encontro (marcado)",d:""},{a:"il",w:"gelato",pt:"sorvete",d:""},{a:"il",w:"cono",pt:"casquinha",d:""},{a:"il",w:"gusto",pt:"sabor",d:""},
+      {a:"la",w:"fragola",pt:"morango",d:"img:strawberry"},{a:"il",w:"pistacchio",pt:"pistache",d:""},{a:"la",w:"fontana",pt:"fonte",d:"img:fountain"},{a:"la",w:"piazza",pt:"praça",d:""},
+      {a:"la",w:"passeggiata",pt:"passeio, volta a pé",d:"img:street"},{a:"il",w:"motorino",pt:"lambreta, moto pequena",d:""},{a:"la",w:"sera",pt:"noite (começo da noite)",d:"img:moon"},{a:"il",w:"sorriso",pt:"sorriso",d:""},
+      {a:"il",w:"cuore",pt:"coração",d:"img:heart"},{a:"il",w:"fiore",pt:"flor",d:"img:flower"}
+    ],
+    srcW:"Tradução e gênero das palavras: de Claude, sem fonte conferida. As palavras que já estavam no vocabulário do app mantêm a tradução de lá.",
+    phrases:[
+      ["Grazie, sei gentile!","Obrigada, que gentil!","Para agradecer um elogio."],
+      ["Ti va un gelato?","Topa um sorvete?","«Ti va…?» = você topa…? (informal)."],
+      ["Volentieri!","Com prazer!","Para aceitar um convite."],
+      ["Che gusto mi consigli?","Que sabor você me recomenda?","«Consigliare» = recomendar."],
+      ["Offro io!","Eu pago! (eu convido)","«Offrire» = oferecer, pagar para alguém."],
+      ["Facciamo una passeggiata?","Vamos dar uma volta?","«Fare una passeggiata» = dar um passeio a pé."],
+      ["Mi piace tanto questa piazza.","Gosto muito desta praça.","«Mi piace» = eu gosto (literalmente, me agrada)."],
+      ["Mi piacerebbe rivederti.","Eu gostaria de te ver de novo.","Condicional de «piacere»: mais delicado."],
+      ["Ti andrebbe di uscire sabato?","Você toparia sair no sábado?","Condicional de «ti va»: convite mais suave."]
+    ],
+    dlg:[
+      ["s","Ciao! Che bello vederti. Sei bellissima stasera.","Oi! Que bom te ver. Você está linda esta noite."],
+      ["c","Grazie, sei gentile! Anche tu stai benissimo.","Obrigada, que gentil! Você também está ótimo."],
+      ["s","Ti va un gelato? Qui vicino c'è una gelateria buonissima.","Topa um sorvete? Aqui perto tem uma sorveteria ótima."],
+      ["c","Volentieri! Che gusto mi consigli?","Com prazer! Que sabor você me recomenda?"],
+      ["s","Il pistacchio è il mio preferito. E per te?","O de pistache é o meu preferido. E para você?"],
+      ["c","Per me fragola e cioccolato. Offro io!","Para mim, morango e chocolate. Eu pago!"],
+      ["s","No, dai, offro io. Facciamo una passeggiata fino alla fontana?","Não, que isso, eu pago. Vamos dar uma volta até a fonte?"],
+      ["c","Sì! Mi piace tanto questa piazza.","Sim! Gosto muito desta praça."],
+      ["s","Mi piacerebbe rivederti. Ti andrebbe di uscire sabato?","Eu gostaria de te ver de novo. Você toparia sair no sábado?"],
+      ["c","Mi farebbe molto piacere! A sabato, allora.","Eu ia adorar! Até sábado, então."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Ti amo» e «ti voglio bene»",x:"«Ti amo» é o amor romântico, forte. «Ti voglio bene» é carinho: diz-se à família, aos amigos e também ao namorado. Num primeiro encontro, nenhum dos dois: prefira «mi piaci» (gosto de você) ou «sto bene con te» (me sinto bem com você).",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Sei bella» ou «stai bene»?",x:"«Sei bella» elogia a pessoa; «stai bene» elogia como ela está hoje (a roupa, o jeito). Os dois são educados. Atenção ao gênero: «sei bello» para um homem, «sei bella» para uma mulher.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Quem paga?",x:"Quem convida costuma dizer «offro io». Se quiser dividir, diga «facciamo a metà» (vamos dividir ao meio).",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"As cartas para Julieta",x:"Em Verona, a cidade de «Romeu e Julieta», o Club di Giulietta existe desde 1972: um grupo de voluntários lê e responde, em nome de Julieta, as milhares de cartas de amor que chegam do mundo todo.",s:SRC_JUL},
+      {t:"A casa de Julieta",x:"A «Casa di Giulietta», em Verona, é do século XIII e tem o famoso balcão. A estátua de Julieta no pátio é a cópia de uma obra de 1969, e a tradição diz que tocá-la dá sorte.",s:SRC_CGI},
+      {t:"Os «Baci»",x:"Os Baci («beijos») da Perugina, chocolates lançados em 1922, vêm embrulhados com um bilhetinho de amor escrito em vários idiomas.",s:SRC_BACI}
+    ],
+    ex:[
+      {t:"ver",d:"img:fountain",o:["la fontana","la piazza","il gelato","il cono"],why:"É uma fonte: «la fontana».",fr:"la fontana",pt:"a fonte"},
+      {t:"ver",d:"img:strawberry",o:["la fragola","il pistacchio","il cuore","la sera"],why:"É um morango: «la fragola».",fr:"la fragola",pt:"o morango"},
+      {t:"situacao",q:"O Luca pergunta se você topa um sorvete. Você aceita. O que diz?",o:["Volentieri!","Offro io!","A sabato!","Mi piace tanto questa piazza."],why:"«Volentieri» = com prazer.",fr:"Volentieri!",pt:"Com prazer!"},
+      {t:"lacuna",h:"O Luca diz, com delicadeza, que quer te ver de novo.",s:"Mi ___ rivederti.",o:["piacerebbe","piace","piaceva","piacere"],why:"«Mi piacerebbe» é o condicional: mais delicado que «mi piace».",fr:"Mi piacerebbe rivederti.",pt:"Eu gostaria de te ver de novo."},
+      {t:"ordenar",s:"Facciamo una passeggiata?",why:"«Facciamo» (vamos fazer) + «una passeggiata» (um passeio).",pt:"Vamos dar uma volta?"},
+      {t:"situacao",q:"Você quer pagar o sorvete dos dois. O que diz?",o:["Offro io!","Ti va un gelato?","Che gusto mi consigli?","Grazie, sei gentile!"],why:"«Offro io» = eu pago, eu convido.",fr:"Offro io!",pt:"Eu pago!"},
+      {t:"cultura",q:"O que fazem os voluntários do Club di Giulietta, em Verona?",o:["Respondem às cartas enviadas a Julieta.","Vendem chocolates.","Guiam passeios de lambreta.","Organizam casamentos."],why:"Eles leem e respondem às cartas em nome de Julieta.",src:SRC_JUL},
+      {t:"cultura",q:"O que vem junto de cada chocolate Bacio Perugina?",o:["Um bilhetinho de amor.","Uma rosa.","Um cadeado.","Uma moeda."],why:"Cada Bacio vem com um bilhetinho de amor em vários idiomas.",src:SRC_BACI}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -2766,6 +2887,62 @@
       {t:"cultura",q:"Desde quando existem as Christmas Lectures da Royal Institution?",o:["Desde 1825.","Desde 1966.","Desde 1999.","Desde 1700."],why:"A série começou em 1825.",src:SRC_RIC},
       {t:"cultura",q:"Sobre o que era a série famosa de Faraday?",o:["A história química de uma vela.","A história do relógio.","A química do chá.","Os planetas."],why:"«The Chemical History of a Candle», de 1848 e 1860.",src:SRC_RIC}
     ]
+  },{
+    id:"date",t:"A date in London",pt:"O encontro de casal",who:"Tom",place:"a Inglaterra",cultT:"Romance na Inglaterra",
+    img:"en-date",alt:"Aquarela: um casal faz um piquenique numa toalha xadrez sobre a grama, no alto de uma colina de um parque de Londres, no fim da tarde. Ele serve chá de uma garrafa térmica e os dois riem; ao lado, uma cesta de vime aberta, morangos, scones e canecas. Ao fundo, árvores, uma pessoa passeando com um cachorro e a silhueta da cidade com a cúpula da Catedral de São Paulo.",pins:[[73,72],[70,58],[61,40],[56,92],[17,90],[90,15]],
+    intro:"Você combinou um encontro com o Tom, um colega do curso de inglês. Ele preparou um piquenique no alto de uma colina, num parque de Londres, no fim da tarde. Vocês conversam, tomam chá, falam de quem paga da próxima vez e combinam de sair de novo.",
+    legend:[[1,"the picnic basket","a cesta de piquenique"],[2,"the strawberries","os morangos"],[3,"the flask","a garrafa térmica"],[4,"the scones","os scones"],[5,"the blanket","a toalha (manta)"],[6,"St Paul's Cathedral","a Catedral de São Paulo"]],
+    words:[
+      {a:"a",w:"date",pt:"encontro (romântico)",d:""},{a:"a",w:"picnic",pt:"piquenique",d:"img:basket"},{a:"a",w:"blanket",pt:"manta, toalha de piquenique",d:"img:blanket"},{a:"a",w:"basket",pt:"cesta",d:"img:basket"},
+      {a:"a",w:"strawberry",pt:"morango",d:"img:strawberry"},{a:"a",w:"sandwich",pt:"sanduíche",d:""},{a:"a",w:"flask",pt:"garrafa térmica",d:""},{a:"a",w:"mug",pt:"caneca",d:"img:teacup"},
+      {a:"a",w:"hill",pt:"colina",d:"img:hill"},{a:"a",w:"park",pt:"parque",d:"img:park"},{a:"the",w:"view",pt:"vista",d:""},{a:"a",w:"sunset",pt:"pôr do sol",d:"img:sun"},
+      {a:"a",w:"smile",pt:"sorriso",d:""},{a:"a",w:"heart",pt:"coração",d:"img:heart"}
+    ],
+    srcW:"Tradução das palavras: de Claude, sem fonte conferida. As palavras que já estavam no vocabulário do app mantêm a tradução de lá. «Flask», no inglês britânico, é a garrafa térmica (e também o frasco de laboratório).",
+    phrases:[
+      ["Thank you, that's really sweet!","Obrigada, que gentil!","«Sweet» aqui = gentil, fofo."],
+      ["What a lovely view!","Que vista linda!","«Lovely» é muito usado na Inglaterra."],
+      ["Would you like some tea?","Você quer um pouco de chá?","«Would you like» = forma educada de oferecer."],
+      ["Yes, please!","Sim, por favor!","Para aceitar algo oferecido."],
+      ["I'm having a really nice time.","Estou gostando muito (deste momento).","Elogio ao encontro, sem pressionar."],
+      ["Let's split the bill next time.","Da próxima vez a gente divide a conta.","«Split the bill» = dividir a conta."],
+      ["It's my treat.","Eu que convido (eu pago).","«Treat» = algo que você oferece a alguém."],
+      ["Do you fancy going to the cinema?","Você topa ir ao cinema?","«Do you fancy…?» = você topa…? (britânico, informal)."],
+      ["I'd love to see you again.","Eu adoraria te ver de novo.","«I'd love» = I would love: condicional, mais suave."]
+    ],
+    dlg:[
+      ["s","Hi! You look lovely. I brought a picnic.","Oi! Você está linda. Eu trouxe um piquenique."],
+      ["c","Thank you, that's really sweet! What a lovely view!","Obrigada, que gentil! Que vista linda!"],
+      ["s","Would you like some tea? There are scones and strawberries too.","Você quer um pouco de chá? Tem scones e morangos também."],
+      ["c","Yes, please! I love scones.","Sim, por favor! Eu adoro scones."],
+      ["s","Milk in your tea?","Leite no seu chá?"],
+      ["c","Just a little, thanks. I'm having a really nice time.","Só um pouquinho, obrigada. Estou gostando muito."],
+      ["s","Me too. Do you fancy going to the cinema on Saturday?","Eu também. Você topa ir ao cinema no sábado?"],
+      ["c","I'd love to see you again! But it's my treat next time.","Eu adoraria te ver de novo! Mas da próxima vez eu convido."],
+      ["s","Or we could split the bill. Deal?","Ou a gente pode dividir a conta. Combinado?"],
+      ["c","Deal! See you on Saturday, then.","Combinado! Até sábado, então."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«I fancy you»",x:"Na Inglaterra, «Do you fancy a cup of tea?» é só «quer uma xícara de chá?». Mas «I fancy you» quer dizer «eu estou a fim de você». O mesmo verbo, dois sentidos.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Lovely» e «sweet»",x:"«Lovely» (lindo, ótimo) e «sweet» (fofo, gentil) aparecem o tempo todo no inglês britânico, para pessoas, lugares e gestos. «That's really sweet of you» = que gentileza sua.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Going Dutch»",x:"Quando cada pessoa paga a sua parte, diz-se «going Dutch». A expressão é antiga e tinha tom de deboche: vem da rivalidade entre ingleses e holandeses no século XVII.",s:SRC_GDU}
+    ],
+    cult:[
+      {t:"O Dia dos Namorados de Chaucer",x:"O poema «Parlement of Foules», de Geoffrey Chaucer, escrito por volta de 1381-1382, tem uma das referências mais antigas ao dia de São Valentim (14 de fevereiro) como um dia dos namorados.",s:SRC_POF},
+      {t:"Cartões aos milhões",x:"O Valentine's Day é 14 de fevereiro (no Brasil, o Dia dos Namorados é 12 de junho). Na Inglaterra, os cartões de «valentine» ficaram populares no século XVIII; em 1835 o correio do Reino Unido levou 60 mil deles, e com o selo barato de 1840 o número foi a 400 mil.",s:SRC_VAL},
+      {t:"Dividir a conta",x:"«Going Dutch» quer dizer que cada pessoa paga a sua parte, em vez de uma pessoa pagar tudo.",s:SRC_GDU}
+    ],
+    ex:[
+      {t:"ver",d:"img:strawberry",o:["a strawberry","a scone","a blanket","a hill"],why:"É um morango: «a strawberry».",fr:"a strawberry",pt:"um morango"},
+      {t:"ver",d:"img:basket",o:["a basket","a flask","a mug","a park"],why:"É uma cesta: «a basket».",fr:"a basket",pt:"uma cesta"},
+      {t:"situacao",q:"O Tom diz que você está linda e trouxe um piquenique. O que você responde?",o:["Thank you, that's really sweet!","Let's split the bill next time.","Milk in your tea?","Deal!"],why:"«That's really sweet» = que gentil.",fr:"Thank you, that's really sweet!",pt:"Obrigada, que gentil!"},
+      {t:"lacuna",h:"Você quer dizer, com delicadeza, que gostaria de ver o Tom de novo.",s:"I'd ___ to see you again.",o:["love","loved","loving","loves"],why:"«I'd» = I would; depois de «would» vem o verbo na forma básica: «love».",fr:"I'd love to see you again.",pt:"Eu adoraria te ver de novo."},
+      {t:"ordenar",s:"Would you like some tea?",why:"«Would you like» (você gostaria de) + «some tea» (um pouco de chá).",pt:"Você quer um pouco de chá?"},
+      {t:"situacao",q:"O Tom pergunta se você topa ir ao cinema. Qual frase ele usa?",o:["Do you fancy going to the cinema?","What a lovely view!","It's my treat.","Yes, please!"],why:"«Do you fancy…?» = você topa…?",fr:"Do you fancy going to the cinema?",pt:"Você topa ir ao cinema?"},
+      {t:"cultura",q:"Em que dia é o Valentine's Day na Inglaterra?",o:["14 de fevereiro","12 de junho","25 de dezembro","1º de maio"],why:"É o dia de São Valentim, 14 de fevereiro.",src:SRC_VAL},
+      {t:"cultura",q:"O que quer dizer «going Dutch»?",o:["Cada pessoa paga a sua parte.","Viajar para a Holanda.","Pedir comida holandesa.","Uma pessoa paga tudo."],why:"«Going Dutch» = cada um paga o seu.",src:SRC_GDU}
+    ]
   }]};
 
 
@@ -2775,8 +2952,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2856,7 +3033,10 @@
     "it:chimica":["passado-1","«Ho finito»: o passato prossimo é «avere» no presente (ho) + o particípio (finito). Repare também em «Oggi facciamo un esperimento»: em italiano o presente já serve para o futuro próximo."],
     "en:lab":["futuro-1","«We're going to do an experiment»: «be going to» + verbo fala de um plano para logo mais. Compare com «I've finished» (present perfect: have + particípio), que diz que algo acabou de terminar."],
     "fr:famille":["possessivos-1","«Mon mari», «ma fille», «mes petits-enfants»: o possessivo combina com a coisa possuída (masculino, feminino ou plural), não com quem fala. Por isso a avó diz «mon mari» e um avô diria igual «ma femme»."],
-    "it:famiglia":["possessivos-1","«Mio marito», «mia figlia», mas «i miei nipoti»: com um parente no singular e sem adjetivo, o possessivo italiano vem sem artigo; no plural, ou com adjetivo («il mio caro marito»), o artigo volta."]
+    "it:famiglia":["possessivos-1","«Mio marito», «mia figlia», mas «i miei nipoti»: com um parente no singular e sem adjetivo, o possessivo italiano vem sem artigo; no plural, ou com adjetivo («il mio caro marito»), o artigo volta."],
+    "fr:rendezvous":["condicional-1","«J'aimerais bien te revoir», «ça te dirait d'aller au cinéma ?»: o condicional deixa o desejo e o convite mais suaves que o presente («j'aime», «ça te dit»). Forma: o radical do futuro + as terminações do imperfeito (j'aimer-ais, ça te dir-ait)."],
+    "it:appuntamento":["condicional-1","«Mi piacerebbe rivederti», «ti andrebbe di uscire?»: o condizionale deixa o desejo e o convite mais delicados que o presente («mi piace», «ti va»)."],
+    "en:date":["condicional-1","«I'd love to see you again», «would you like some tea?»: «would» (abreviado «'d») + verbo deixa o desejo e a oferta mais educados que «I want» ou «do you want»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
