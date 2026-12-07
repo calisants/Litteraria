@@ -79,6 +79,14 @@
   const SRC_WJU="Conferido: Wiktionary em inglês, «jumper» (en.wiktionary.org), página aberta em 06/12/2026.";
   const SRC_CAD="Conferido: Citizens Advice, «Changing your mind about something you've bought» (citizensadvice.org.uk), página aberta em 06/12/2026.";
   const SRC_PRI="Conferido: Primark, tabela de tamanhos de vestidos femininos (primark.com/en-gb), página aberta em 06/12/2026.";
+  const SRC_RAT="Conferido: RATP, «Ticketing revolution 2025 – Simplified fare structures» (ratp.fr), página aberta em 07/12/2026.";
+  const SRC_SPT="Conferido: Service-Public, notícia A17851 sobre os bilhetes de transporte na Île-de-France desde 1º/01/2025 (service-public.gouv.fr), página aberta em 07/12/2026.";
+  const SRC_WPM="Conferido: Wikipédia em inglês, «Paris Métro» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_ATB="Conferido: ATAC Roma, «BIT» (atac.roma.it, bilhetes e passes), página aberta em 07/12/2026.";
+  const SRC_ATS="Conferido: ATAC Roma, «Sales channels» (atac.roma.it), página aberta em 07/12/2026.";
+  const SRC_WRM="Conferido: Wikipédia em inglês, «Rome Metro» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_TFV="Conferido: Transport for London, «Best ways for visitors to pay» (tfl.gov.uk), página aberta em 07/12/2026.";
+  const SRC_WLU="Conferido: Wikipédia em inglês, «London Underground» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -472,6 +480,62 @@
       {t:"cultura",q:"Quando começam as «soldes» de inverno na França?",o:["Na 2ª quarta-feira de janeiro, às 8 da manhã (salvo ajustes e algumas regiões).","Sempre no dia 1º de janeiro.","Quando cada loja quiser.","Na Black Friday."],why:"As datas são fixadas pelas regras: inverno na 2ª quarta de janeiro, verão na última quarta de junho.",src:SRC_SOL},
       {t:"cultura",q:"O suéter não tem defeito, mas não ficou bom. A loja é obrigada a trocar?",o:["Não: a troca é um gesto da loja, que decide as condições.","Sim, em até 30 dias.","Sim, mas só nas soldes.","Só se você pagou em dinheiro."],why:"Sem defeito, troca e reembolso não são obrigação da loja física.",src:SRC_INC}
     ]
+  },{
+    id:"metro",t:"Dans le métro",pt:"No metrô",who:"Monsieur",place:"a França",cultT:"O que muda na França",
+    img:"metro",alt:"Ilustração em aquarela: a plataforma de uma estação antiga do metrô de Paris, com abóbada de azulejos brancos, ferro verde e luminárias redondas; uma jovem de mochila olha um mapa das linhas na parede e um senhor de boina aponta para o trem verde que chega com as portas abertas; ao lado, uma máquina de bilhetes, um banco de madeira, catracas, um relógio pendurado, a escada que sobe para a rua e um músico com acordeão",pins:[[47,31],[24,53],[64,63],[85,40],[11,41],[71,88]],
+    intro:"Você está na estação Bastille, em Paris, e quer ir ao Louvre. Pergunta a um senhor qual linha pegar, para que lado, onde descer e se precisa trocar de linha.",
+    legend:[[1,"le plan","o mapa (das linhas)"],[2,"le distributeur","a máquina de bilhetes"],[3,"le tourniquet","a catraca"],[4,"la rame","o trem do metrô"],[5,"l'escalier","a escada"],[6,"le quai","a plataforma"]],
+    words:[
+      {a:"le",w:"métro",pt:"metrô",d:"img:subway"},{a:"la",w:"station",pt:"estação (de metrô)",d:"img:station"},{a:"le",w:"ticket",pt:"bilhete (de metrô, ônibus)",d:"img:ticket"},{a:"le",w:"plan",pt:"mapa",d:"img:map"},
+      {a:"la",w:"ligne",pt:"linha",d:""},{a:"le",w:"quai",pt:"plataforma",d:""},{a:"la",w:"direction",pt:"sentido, direção",d:"img:arrow"},{a:"la",w:"correspondance",pt:"baldeação, troca de linha",d:""},
+      {a:"l'",w:"arrêt",pt:"parada",d:""},{a:"la",w:"sortie",pt:"saída",d:"img:door"},{a:"l'",w:"escalier",pt:"escada",d:"img:stairs"},{a:"le",w:"bus",pt:"ônibus",d:"img:bus"},
+      {a:"le",w:"banc",pt:"banco (de sentar)",d:"img:bench"},{a:"l'",w:"horloge",pt:"relógio (grande)",d:"img:clock"}
+    ],
+    srcW:"Métro, plan e bus já estão no vocabulário do app. Gênero e tradução de station, ticket, ligne, quai, direction, correspondance, arrêt, sortie, escalier, banc e horloge: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Pardon, pour aller au Louvre, s'il vous plaît ?","Com licença, para ir ao Louvre, por favor?","Para pedir o caminho."],
+      ["Prenez la ligne 1.","Pegue a linha 1.","As linhas do metrô de Paris têm número."],
+      ["Direction La Défense.","Sentido La Défense.","O sentido do trem é dado pelo nome da última estação."],
+      ["Descendez à Palais-Royal.","Desça em Palais-Royal.","«Descendre» = descer do trem."],
+      ["Il faut changer à Châtelet.","É preciso trocar de linha em Châtelet.","Quando há baldeação."],
+      ["C'est direct.","É direto.","Quando não precisa trocar de linha."],
+      ["C'est combien d'arrêts ?","São quantas paradas?","Para saber se é perto."],
+      ["Où est la sortie ?","Onde é a saída?","Para sair da estação."],
+      ["Ce métro va à Châtelet ?","Este metrô vai a Châtelet?","Para confirmar antes de entrar."]
+    ],
+    dlg:[
+      ["c","Pardon, monsieur. Pour aller au Louvre, s'il vous plaît ?","Com licença, senhor. Para ir ao Louvre, por favor?"],
+      ["s","Prenez la ligne 1, direction La Défense.","Pegue a linha 1, sentido La Défense."],
+      ["c","C'est combien d'arrêts ?","São quantas paradas?"],
+      ["s","Cinq arrêts. Descendez à Palais-Royal – Musée du Louvre.","Cinco paradas. Desça em Palais-Royal – Musée du Louvre."],
+      ["c","Il faut changer ?","Preciso trocar de linha?"],
+      ["s","Non, c'est direct.","Não, é direto."],
+      ["c","Et le ticket, je l'achète où ?","E o bilhete, eu compro onde?"],
+      ["s","Au distributeur, là-bas, à côté du banc.","Na máquina, ali, do lado do banco."],
+      ["c","Merci beaucoup, monsieur !","Muito obrigada, senhor!"],
+      ["s","Je vous en prie. Bonne visite !","De nada. Bom passeio!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Metrô e ônibus: bilhetes diferentes.",x:"Desde 1º/01/2025, na região de Paris há um bilhete para metrô, trem e RER e outro para ônibus e bonde. Para ir do metrô para o ônibus, são dois bilhetes, um de cada.",s:SRC_RAT},
+      {t:"Quanto tempo o bilhete vale.",x:"O bilhete de metrô, trem e RER vale até 2 horas depois da primeira validação; o de ônibus e bonde, até 1h30.",s:SRC_SPT},
+      {t:"Aeroporto é à parte.",x:"O bilhete comum de metrô, trem e RER não vale nas estações dos aeroportos (Orly e Roissy-Charles de Gaulle): para eles existe um bilhete próprio.",s:SRC_RAT}
+    ],
+    cult:[
+      {t:"Desde 1900",x:"A primeira linha do metrô de Paris abriu em 19 de julho de 1900, durante a Exposição Universal, sem cerimônia.",s:SRC_WPM},
+      {t:"16 linhas",x:"São 16 linhas, numeradas de 1 a 14, mais a 3bis e a 7bis.",s:SRC_WPM},
+      {t:"Entradas Art Nouveau",x:"As entradas das estações em estilo Art Nouveau, com ferro verde e formas de planta, foram desenhadas por Hector Guimard.",s:SRC_WPM}
+    ],
+    ex:[
+      {t:"ver",d:"img:subway",o:["le métro","le bus","le plan","le quai"],why:"É o metrô: «le métro».",fr:"le métro",pt:"o metrô"},
+      {t:"ver",d:"img:map",o:["le plan","le ticket","la sortie","le banc"],why:"É um mapa: «le plan».",fr:"le plan",pt:"o mapa"},
+      {t:"situacao",q:"Você desceu do trem e quer sair da estação. O que pergunta?",o:["Où est la sortie ?","C'est direct ?","Prenez la ligne 1.","Direction La Défense."],why:"«La sortie» é a saída.",fr:"Où est la sortie ?",pt:"Onde é a saída?"},
+      {t:"lacuna",h:"O senhor diz qual linha você deve pegar.",s:"Prenez la ___ 1.",o:["ligne","sortie","station","direction"],why:"«La ligne» é a linha.",fr:"Prenez la ligne 1.",pt:"Pegue a linha 1."},
+      {t:"ordenar",s:"Il faut changer à Châtelet.",why:"«Il faut» (é preciso) + «changer» (trocar) + «à» + o nome da estação.",pt:"É preciso trocar de linha em Châtelet."},
+      {t:"situacao",q:"Você quer saber se a viagem é longa. O que pergunta?",o:["C'est combien d'arrêts ?","Où est la sortie ?","Il faut changer à Châtelet.","Bonne visite !"],why:"«Combien d'arrêts» = quantas paradas.",fr:"C'est combien d'arrêts ?",pt:"São quantas paradas?"},
+      {t:"cultura",q:"Você vai do metrô para o ônibus em Paris. Quantos bilhetes simples precisa?",o:["Dois: um de metrô e um de ônibus.","Um só, que vale para tudo.","Nenhum: a baldeação é grátis para todos.","Três."],why:"Desde 2025 são bilhetes diferentes; a troca entre metrô e ônibus pede um de cada.",src:SRC_RAT},
+      {t:"cultura",q:"Quando abriu a primeira linha do metrô de Paris?",o:["Em 1900, durante a Exposição Universal.","Em 1789.","Em 1950.","Em 2000."],why:"A primeira linha abriu em 19/07/1900.",src:SRC_WPM}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -864,6 +928,62 @@
       {t:"cultura",q:"O paletó não tem defeito, mas não ficou bom. A loja é obrigada a trocar?",o:["Não: depende da política da loja (mas, se ela anunciou a troca, tem de cumprir).","Sim, sempre em até 14 dias.","Sim, mas só nos saldi.","Só se você pagou com cartão."],why:"Sem defeito, não há lei que obrigue a loja física a aceitar a devolução.",src:SRC_ALC},
       {t:"cultura",q:"Nos saldi da Lombardia, o que a etiqueta precisa mostrar?",o:["O preço inicial e a porcentagem de desconto.","Só o preço final.","Nada: a etiqueta é opcional.","O preço em liras."],why:"É obrigatório mostrar o preço inicial e a porcentagem; o preço final é opcional.",src:SRC_LOM}
     ]
+  },{
+    id:"metro",t:"In metro",pt:"No metrô",who:"Signora",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-metro",alt:"Ilustração em aquarela: a plataforma de uma estação do metrô de Roma, com paredes cor de travertino; um trem vermelho e prateado está parado com as portas abertas; um rapaz de mochila, com um mapa dobrado na mão, pede informação a uma senhora de óculos escuros na cabeça, que aponta para o caminho; ao fundo, um mapa com três linhas na parede, uma máquina de bilhetes, uma banca de revistas, um relógio pendurado, a escada rolante e um senhor lendo jornal num banco",pins:[[16,32],[66,22],[74,60],[84,36],[95,25],[95,73]],
+    intro:"Você está na estação Termini, em Roma, e quer ir aos Museus do Vaticano. Pergunta a uma senhora qual linha pegar, onde descer e onde comprar o bilhete.",
+    legend:[[1,"la metro","o metrô"],[2,"la mappa","o mapa (das linhas)"],[3,"la macchinetta","a máquina de bilhetes"],[4,"l'edicola","a banca de jornais"],[5,"la scala mobile","a escada rolante"],[6,"la panchina","o banco"]],
+    words:[
+      {a:"la",w:"metro",pt:"metrô",d:"img:subway"},{a:"la",w:"stazione",pt:"estação",d:"img:station"},{a:"il",w:"biglietto",pt:"bilhete",d:"img:ticket"},{a:"la",w:"mappa",pt:"mapa",d:"img:map"},
+      {a:"la",w:"linea",pt:"linha",d:""},{a:"la",w:"banchina",pt:"plataforma",d:""},{a:"la",w:"direzione",pt:"sentido, direção",d:"img:arrow"},{a:"la",w:"fermata",pt:"parada",d:""},
+      {a:"l'",w:"uscita",pt:"saída",d:"img:door"},{a:"la",w:"scala",pt:"escada",d:"img:stairs"},{a:"l'",w:"edicola",pt:"banca de jornais",d:"img:newspaper"},{a:"la",w:"panchina",pt:"banco (de sentar)",d:"img:bench"},
+      {a:"l'",w:"orologio",pt:"relógio",d:"img:clock"},{a:"il",w:"treno",pt:"trem",d:"img:train"}
+    ],
+    srcW:"Metro, stazione, biglietto, mappa e treno já estão no vocabulário do app. Gênero e tradução de linea, banchina, direzione, fermata, uscita, scala, edicola, panchina e orologio: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Scusi, per andare ai Musei Vaticani?","Com licença, para ir aos Museus do Vaticano?","Para pedir o caminho («scusi» é o formal)."],
+      ["Prenda la linea A.","Pegue a linha A.","As linhas do metrô de Roma têm letras."],
+      ["Direzione Battistini.","Sentido Battistini.","O sentido é dado pelo nome da última estação."],
+      ["Scenda a Ottaviano.","Desça em Ottaviano.","«Scendere» = descer do trem."],
+      ["Deve cambiare a Termini.","Precisa trocar de linha em Termini.","Termini é onde as linhas A e B se cruzam."],
+      ["È diretta.","É direto.","Quando não precisa trocar de linha."],
+      ["Quante fermate sono?","São quantas paradas?","Para saber se é perto."],
+      ["Dov'è l'uscita?","Onde é a saída?","Para sair da estação."],
+      ["Dove compro il biglietto?","Onde compro o bilhete?","Antes de passar pela catraca."]
+    ],
+    dlg:[
+      ["c","Scusi, signora. Per andare ai Musei Vaticani?","Com licença, senhora. Para ir aos Museus do Vaticano?"],
+      ["s","Prenda la linea A, direzione Battistini.","Pegue a linha A, sentido Battistini."],
+      ["c","Quante fermate sono?","São quantas paradas?"],
+      ["s","Sei fermate. Scenda a Ottaviano.","Seis paradas. Desça em Ottaviano."],
+      ["c","Devo cambiare?","Preciso trocar de linha?"],
+      ["s","No, è diretta. Ha già il biglietto?","Não, é direto. Você já tem o bilhete?"],
+      ["c","No. Dove lo compro?","Não. Onde eu compro?"],
+      ["s","Alla macchinetta, lì, o in tabaccheria.","Na máquina, ali, ou na tabacaria."],
+      ["c","Grazie mille, signora!","Muito obrigado, senhora!"],
+      ["s","Prego. Buona visita!","De nada. Boa visita!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"100 minutos, mas uma viagem de metrô.",x:"O bilhete simples de Roma (BIT) vale 100 minutos depois da primeira validação, em ônibus, bonde e metrô; no metrô, vale para uma única viagem (pode trocar de linha nela).",s:SRC_ATB},
+      {t:"Valide e guarde.",x:"Valide o bilhete no começo e de novo ao trocar de veículo ou entrar no metrô. Guarde-o até o fim da viagem: na fiscalização, mostra-se com um documento.",s:SRC_ATB},
+      {t:"Onde comprar.",x:"Em tabacarias e bancas autorizadas, nas máquinas das estações, nos guichês da ATAC ou pelo celular. Também dá para passar o cartão de crédito ou débito por aproximação direto na catraca do metrô.",s:SRC_ATS}
+    ],
+    cult:[
+      {t:"O mais antigo da Itália",x:"O metrô de Roma começou a funcionar em 1955, com a linha que hoje se chama B: é o mais antigo do país. As letras A e B só vieram quando a segunda linha abriu.",s:SRC_WRM},
+      {t:"Três linhas e uma ramificação",x:"A (laranja), B (azul, com a ramificação B1) e C (verde).",s:SRC_WRM},
+      {t:"Ruínas no caminho",x:"Construir metrô em Roma é lento porque as obras encontram achados arqueológicos com frequência.",s:SRC_WRM}
+    ],
+    ex:[
+      {t:"ver",d:"img:subway",o:["la metro","la panchina","la mappa","l'edicola"],why:"É o metrô: «la metro» (de «metropolitana»).",fr:"la metro",pt:"o metrô"},
+      {t:"ver",d:"img:bench",o:["la panchina","la banchina","la fermata","l'uscita"],why:"É um banco de sentar: «la panchina». Cuidado: «la banchina» é a plataforma.",fr:"la panchina",pt:"o banco"},
+      {t:"situacao",q:"Você desceu do trem e quer sair da estação. O que pergunta?",o:["Dov'è l'uscita?","È diretta?","Prenda la linea A.","Direzione Battistini."],why:"«L'uscita» é a saída.",fr:"Dov'è l'uscita?",pt:"Onde é a saída?"},
+      {t:"lacuna",h:"A senhora diz em que estação você deve descer.",s:"___ a Ottaviano.",o:["Scenda","Prenda","Compri","Cambi"],why:"«Scenda» (desça) é o imperativo formal de «scendere».",fr:"Scenda a Ottaviano.",pt:"Desça em Ottaviano."},
+      {t:"ordenar",s:"Deve cambiare a Termini.",why:"«Deve» (precisa) + «cambiare» (trocar) + «a» + o nome da estação.",pt:"Precisa trocar de linha em Termini."},
+      {t:"situacao",q:"Você quer saber se a viagem é longa. O que pergunta?",o:["Quante fermate sono?","Dov'è l'uscita?","Deve cambiare a Termini.","Buona visita!"],why:"«Quante fermate» = quantas paradas.",fr:"Quante fermate sono?",pt:"São quantas paradas?"},
+      {t:"cultura",q:"Com um bilhete BIT de 100 minutos, quantas viagens de metrô você pode fazer em Roma?",o:["Uma (trocando de linha nela, se precisar).","Quantas quiser em 100 minutos.","Nenhuma: ele só vale no ônibus.","Duas."],why:"No metrô, o BIT vale para uma única viagem.",src:SRC_ATB},
+      {t:"cultura",q:"Por que o metrô de Roma demora tanto para crescer?",o:["Porque as obras encontram muitos achados arqueológicos.","Porque é proibido cavar em Roma.","Porque ninguém usa metrô em Roma.","Porque só funciona no verão."],why:"Os achados arqueológicos frequentes atrasam as obras.",src:SRC_WRM}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -1253,6 +1373,62 @@
       {t:"cultura",q:"Você veste 40 no tamanho europeu. Que número procurar num vestido no Reino Unido?",o:["12","40","8","16"],why:"Na tabela consultada, UK 12 = EU 40 (o europeu menos 28).",src:SRC_PRI},
       {t:"cultura",q:"A blusa não tem defeito, você só mudou de ideia. A loja tem de devolver o dinheiro?",o:["Não: depende da política da loja.","Sim, sempre em até 30 dias.","Sim, mas só na liquidação.","Só se você pagou em dinheiro."],why:"Sem defeito, não há direito automático ao reembolso.",src:SRC_CAD}
     ]
+  },{
+    id:"tube",t:"On the Tube",pt:"No metrô",who:"Station worker",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
+    img:"en-tube",alt:"Ilustração em aquarela: a plataforma de uma estação do metrô de Londres, com teto curvo em forma de túnel e azulejos creme; um trem vermelho chega com os faróis acesos; uma jovem de casaco mostarda e bolsa de pano pede informação a um funcionário de uniforme azul-marinho e colete laranja, que aponta para o trem; ao redor, a faixa amarela na beira da plataforma, um relógio pendurado, um mapa das linhas na parede, um passageiro lendo e um banco de madeira",pins:[[27,52],[47,18],[91,28],[92,82],[22,90],[62,85]],
+    intro:"Você está na estação King's Cross, em Londres, e quer ir ao British Museum. Pergunta a um funcionário qual linha pegar, onde descer e como pagar.",
+    legend:[[1,"the train","o trem"],[2,"the clock","o relógio"],[3,"the map","o mapa (das linhas)"],[4,"the bench","o banco"],[5,"the yellow line","a faixa amarela (não passe dela)"],[6,"the platform","a plataforma"]],
+    words:[
+      {a:"the",w:"Tube",pt:"o metrô de Londres (apelido)",d:"img:subway"},{a:"a",w:"station",pt:"estação",d:"img:station"},{a:"a",w:"ticket",pt:"bilhete",d:"img:ticket"},{a:"a",w:"map",pt:"mapa",d:"img:map"},
+      {a:"a",w:"line",pt:"linha",d:""},{a:"a",w:"platform",pt:"plataforma",d:""},{a:"a",w:"train",pt:"trem",d:"img:train"},{a:"a",w:"stop",pt:"parada",d:""},
+      {a:"the",w:"gap",pt:"o vão (entre o trem e a plataforma)",d:""},{a:"the",w:"way out",pt:"a saída (inglês britânico)",d:"img:door"},{a:"the",w:"stairs",pt:"a escada",d:"img:stairs"},{a:"a",w:"bench",pt:"banco (de sentar)",d:"img:bench"},
+      {a:"a",w:"clock",pt:"relógio (de parede)",d:"img:clock"},{a:"a",w:"card",pt:"cartão",d:"img:card"}
+    ],
+    srcW:"Subway, station, ticket, map e train já estão no vocabulário do app («Tube» é o apelido do metrô de Londres). Tradução de line, platform, stop, gap, way out, stairs, bench, clock e card: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Excuse me, how do I get to the British Museum?","Com licença, como chego ao British Museum?","Para pedir o caminho."],
+      ["Which line is it?","Qual é a linha?","As linhas de Londres têm nomes (Piccadilly, Central…)."],
+      ["Take the Piccadilly line.","Pegue a linha Piccadilly.","Para dizer qual linha pegar."],
+      ["Get off at Russell Square.","Desça em Russell Square.","«Get off» = descer do trem."],
+      ["You need to change at Holborn.","Você precisa trocar de linha em Holborn.","Quando há baldeação."],
+      ["How many stops is it?","São quantas paradas?","Para saber se é perto."],
+      ["Is this the right platform for Heathrow?","Esta é a plataforma certa para Heathrow?","Para confirmar antes de embarcar."],
+      ["Where's the way out?","Onde é a saída?","No metrô de Londres, a saída é «way out»."],
+      ["Mind the gap!","Cuidado com o vão!","O aviso famoso: cuidado com o espaço entre o trem e a plataforma."]
+    ],
+    dlg:[
+      ["c","Excuse me, how do I get to the British Museum?","Com licença, como chego ao British Museum?"],
+      ["s","Take the Piccadilly line, towards Heathrow.","Pegue a linha Piccadilly, sentido Heathrow."],
+      ["c","Is it far?","É longe?"],
+      ["s","No, it's just one stop. Get off at Russell Square.","Não, é só uma parada. Desça em Russell Square."],
+      ["c","Do I need to change?","Preciso trocar de linha?"],
+      ["s","No, it's direct. Have you got a ticket?","Não, é direto. Você tem bilhete?"],
+      ["c","I've got a contactless card.","Tenho um cartão por aproximação."],
+      ["s","Great. Just touch in and out with the same card.","Ótimo. É só passar o mesmo cartão na entrada e na saída."],
+      ["c","Thanks so much!","Muito obrigada!"],
+      ["s","You're welcome. And mind the gap!","De nada. E cuidado com o vão!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"O mesmo cartão na entrada e na saída.",x:"Dá para pagar com cartão por aproximação, celular ou relógio. No metrô, use sempre o mesmo cartão ou aparelho para entrar e para sair, senão a tarifa sai errada.",s:SRC_TFV},
+      {t:"No ônibus, só na entrada.",x:"Nos ônibus e bondes de Londres, você só passa o cartão ao entrar.",s:SRC_TFV},
+      {t:"Bilhete de papel sai mais caro.",x:"Pagar por aproximação («pay as you go») é mais barato do que comprar bilhetes simples.",s:SRC_TFV}
+    ],
+    cult:[
+      {t:"O primeiro do mundo",x:"A origem do metrô de Londres é a Metropolitan Railway, aberta em 10 de janeiro de 1863 como a primeira ferrovia subterrânea de passageiros do mundo.",s:SRC_WLU},
+      {t:"Por que «Tube»",x:"O apelido vem dos túneis profundos e redondos, como tubos.",s:SRC_WLU},
+      {t:"Onze linhas",x:"São 11 linhas, com cerca de 402 km no total.",s:SRC_WLU}
+    ],
+    ex:[
+      {t:"ver",d:"img:subway",o:["the Tube","the bench","the map","the clock"],why:"É o metrô; em Londres, «the Tube».",fr:"the Tube",pt:"o metrô de Londres"},
+      {t:"ver",d:"img:map",o:["a map","a ticket","a card","a platform"],why:"É um mapa: «a map».",fr:"a map",pt:"um mapa"},
+      {t:"situacao",q:"Você desceu do trem em Londres e quer sair da estação. O que pergunta?",o:["Where's the way out?","Mind the gap!","Take the Piccadilly line.","Is it far?"],why:"No metrô de Londres, a saída é «way out».",fr:"Where's the way out?",pt:"Onde é a saída?"},
+      {t:"lacuna",h:"O funcionário diz em que estação você deve descer.",s:"Get ___ at Russell Square.",o:["off","on","in","out"],why:"«Get off» é descer do trem; «get on» é subir.",fr:"Get off at Russell Square.",pt:"Desça em Russell Square."},
+      {t:"ordenar",s:"How many stops is it?",why:"«How many stops» (quantas paradas) + «is it» (são).",pt:"São quantas paradas?"},
+      {t:"situacao",q:"Você quer saber se vai precisar trocar de linha. O que pergunta?",o:["Do I need to change?","Where's the way out?","Have you got a ticket?","Mind the gap!"],why:"«Change» aqui é trocar de linha.",fr:"Do I need to change?",pt:"Preciso trocar de linha?"},
+      {t:"cultura",q:"Você entrou no metrô com o celular e quer sair. Com o que deve passar na catraca?",o:["Com o mesmo celular que usou para entrar.","Com qualquer cartão.","Com nada: só se paga na entrada.","Com um bilhete de papel."],why:"Use sempre o mesmo cartão ou aparelho na entrada e na saída.",src:SRC_TFV},
+      {t:"cultura",q:"Quando abriu a primeira linha do que hoje é o metrô de Londres?",o:["Em 1863, a primeira ferrovia subterrânea de passageiros do mundo.","Em 1900.","Em 1955.","Em 1066."],why:"A Metropolitan Railway abriu em 10/01/1863.",src:SRC_WLU}
+    ]
   }]};
 
 
@@ -1262,8 +1438,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1317,7 +1493,10 @@
     "en:station":["prep-1","Nas horas, past = depois de e to = antes de: «quarter past nine» (9h15), «five to ten» (9h55)."],
     "fr:vetements":["classes-3","«Je peux l'essayer ?»: «l'» é um pronome que substitui a roupa (le pull → je peux l'essayer). Em francês esse pronome vem antes do verbo."],
     "it:negozio":["classes-3","«Posso provarla?»: «la» substitui «la giacca» e se junta ao fim do infinitivo (provare → provarla). Para uma palavra masculina seria «provarlo»."],
-    "en:shop":["classes-3","«Can I try it on?»: «it» substitui a roupa. Com verbos de duas partes, como try on, o pronome fica no meio: try it on (e não try on it)."]
+    "en:shop":["classes-3","«Can I try it on?»: «it» substitui a roupa. Com verbos de duas partes, como try on, o pronome fica no meio: try it on (e não try on it)."],
+    "fr:metro":["prep-1","Com nome de estação ou de cidade usa-se «à»: «descendez à Palais-Royal», «il faut changer à Châtelet». Antes de palavra masculina com artigo, à + le vira «au»: «pour aller au Louvre»."],
+    "it:metro":["prep-1","Com nome de estação ou de cidade usa-se «a»: «scenda a Ottaviano», «deve cambiare a Termini». Com artigo, a preposição se junta a ele: a + i = «ai» («per andare ai Musei Vaticani»)."],
+    "en:tube":["prep-1","Para dizer onde descer ou trocar de linha usa-se «at» + o nome da estação: «get off at Russell Square», «change at Holborn». Para o destino, «to»: «how do I get to the British Museum?»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
