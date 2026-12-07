@@ -187,9 +187,18 @@ function refresher(){
   let h=0;const k=ymd()+S.lang;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
   return pool[h%pool.length];
 }
+/* v1.91 (auditoria): «Revisitar a Cena» — depois de 4, 10 e 30 dias (julgamento de Claude, sem fonte) a cena volta só com os exercícios, sorteados de novo. */
+const CRV_DAYS=[4,10,30];
+function dueScene(){
+  const now=Date.now();let best=null;
+  for(const k in (S.crv||{})){if(k.indexOf(S.lang+":")!==0)continue;const v=S.crv[k];if(!(v[0]<=now))continue;
+    const p=VOLUME3.pages.find(x=>x.type==="cena"&&S.lang+":"+x.id===k);if(p&&(!best||v[0]<best[1]))best=[p,v[0]];}
+  return best&&best[0];
+}
 function todayPlan(){
   const d=dueCount();if(d)return{kind:"review",n:d};
   const w=weakWords().length;if(w>=WEAK_MIN)return{kind:"weak",n:w};
+  const sc=dueScene();if(sc)return{kind:"revisit",ref:{vol:3,page:sc,cena:true}};
   const rf=refresher();if(rf)return{kind:"refresh",ref:rf};
   const r=nextNewPage();return r?{kind:"lesson",ref:r}:{kind:"done",gated:gatedLeft()};
 }
@@ -200,6 +209,6 @@ function lessonName(r){
 }
 function planText(){
   const p=todayPlan();
-  return p.kind==="review"?p.n+" para revisar"+(typeof gdWiltCount==="function"&&gdWiltCount()?" ("+gdWiltCount()+" precisa"+(gdWiltCount()>1?"m":"")+" de água)":""):p.kind==="weak"?"reforçar "+p.n+" palavras que errou":p.kind==="refresh"?"rever: "+lessonName(p.ref):p.kind==="lesson"?"próxima: "+lessonName(p.ref):p.gated?"aprenda mais palavras para liberar a gramática":"tudo em dia";
+  return p.kind==="review"?p.n+" para revisar"+(typeof gdWiltCount==="function"&&gdWiltCount()?" ("+gdWiltCount()+" precisa"+(gdWiltCount()>1?"m":"")+" de água)":""):p.kind==="weak"?"reforçar "+p.n+" palavras que errou":p.kind==="revisit"?"revisitar a cena «"+(p.ref.page.sub||"")+"»":p.kind==="refresh"?"rever: "+lessonName(p.ref):p.kind==="lesson"?"próxima: "+lessonName(p.ref):p.gated?"aprenda mais palavras para liberar a gramática":"tudo em dia";
 }
 function startLesson(r){S.vol=r.vol;S.fGame="all";S.fTheme="all";save();startPage(r.page.id);}

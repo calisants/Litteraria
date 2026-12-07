@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t31` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t52` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -465,3 +465,11 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 - `ctxFor` (`p11.js`) cai em `sceneCtx` (frase útil ou do diálogo de uma cena) quando não há frase do Wikcionário nem de Claude.
 - **Treino** (`openTrainMenu`, `p10.js`): `#train-now` (palavras vencidas → Ciclo; senão → Só 5 minutos) e o resto em `<details class="trmore">`. `sessao5.js` e `noite.js` não embrulham mais `openTrainMenu`. Testes abrem os `details` antes de procurar botões.
 - `.cn-b.me{display:block}` (a classe global `.me` da tela inicial deixava a fala «Você» em flex). `window.__cnGo(i)` vai a um passo (testes). Cache `mots-parole-v141`.
+
+## v1.91.0 (07/12/2026): auditoria, fase 3
+- **Cena volta no «Hoje»** (revisitar): `S.crv["idioma:cena-…"]=[vence, passo]` (validado no `load` de `p3.js`, máx. 60). Concluir a cena pela 1ª vez agenda para 4 dias; cada revisita sobe um passo (`CRV_DAYS=[4,10,30]` em `p13.js`) e a 3ª tira da fila. `todayPlan` → `{kind:"revisit"}` depois da revisão vencida e das palavras fracas; `startToday` marca `window.__cnRevisit` e a cena abre com o passo «rv» (introdução) e os exercícios de todos os grupos. Intervalos: julgamento de Claude, sem fonte.
+- **Regra única da revisão espaçada**: `srsNext(cur,ok,key)`, `srsApply(T,key,ok)` e `srsCad(o,ok)` em `p9.js`; `rvUpdate`, `cartoes.js`, `ciclo.js` e `jardimtela.js` usam essas funções (comportamento igual ao de antes). `livros2.js` (`S.qrv`) ainda tem a sua.
+- **Notas antigas fora do app**: `novidades.js` guarda só as ~6 versões mais novas; as outras ficam em `src/novidades_antigas.js` (`window.NOVIDADES_OLD`), copiado por `build.py` para `../novidades_antigas.js` e carregado por `renderNews` só ao abrir Novidades (está em ASSETS do `sw.js`). De tempos em tempos, mova as entradas mais velhas de `NOVIDADES` para lá.
+- Treino sem os botões da Lição do Jardim (R7): as páginas continuam em Lições → Volume 5 (`nextJardimPage`/`nextJardimTema` seguem existindo).
+- **Não feitos, de propósito** (risco maior que o ganho agora): parar de carregar os SVG antigos de `desenhos*.js` (O4; `DRAW` ainda é usado pela memória e pelo mapa de imagens) e trocar os embrulhos em cadeia (`go`, `save`, `markDone`, `skRec`) por eventos (O7). Ficam para uma versão dedicada, com testes antes.
+- Teste novo: `t52.py`. Cache `mots-parole-v142`.

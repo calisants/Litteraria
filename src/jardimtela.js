@@ -145,7 +145,7 @@
       const ok=v===n2(e.w)||v===n2(full(e));
       const key=S.lang+":v|"+e.w.toLowerCase(),cur=S.rvv[key];
       window.GDFORM=2;try{skRec(e.w,e.pt,ok);}finally{window.GDFORM=undefined;}
-      if(ok&&cur){const st=cur[1]+1;if(st>=RV_STEPS.length)delete S.rvv[key];else S.rvv[key]=[rvDue(rvIvl(st,cur[2]||0)),st,cur[2]||0];save();}
+      if(ok&&cur){srsApply(S.rvv,key,true);save();}
       const res=document.getElementById("gd-res");
       res.textContent=ok?"Certo! A planta recebeu água.":"Quase. Era «"+full(e)+"». Ela volta para a fila de revisão.";
       q.querySelector("[data-gdw=ok]").hidden=true;

@@ -122,8 +122,6 @@ function openTrainMenu(){
     '<button type="button" class="btn wide" id="train-cards" style="margin-bottom:8px"'+(due?"":" disabled")+'>Cartões: Fácil / Preciso rever ('+due+")</button>"+
     '<button type="button" class="btn wide" id="train-mem" style="margin-bottom:8px">Memória das palavras em revisão</button>'+
     '<button type="button" class="btn wide" data-train="r" style="margin-bottom:8px"'+(nw?"":" disabled")+'>Revisar palavras que errei ('+nw+")</button>"+
-    '<button type="button" class="btn wide" id="train-garden" style="margin-bottom:8px">Lição do Jardim: trecho de um livro</button>'+
-    '<button type="button" class="btn wide" id="train-garden-t" style="margin-bottom:8px">Lição do Jardim: palavras de um tema</button>'+
     (due?"":'<p class="help">Nada vencido para revisar hoje: o Ciclo e os Cartões voltam quando houver.</p>')+
     '<h3 class="lab trh">Digitar</h3>'+
     '<button type="button" class="btn wide" data-train="w" style="margin-bottom:8px">Palavras: português → '+esc(LNAME[S.lang])+"</button>"+
@@ -145,6 +143,7 @@ function startToday(){
   const pl=todayPlan();
   if(pl.kind==="review")return startReview();
   if(pl.kind==="weak")return startDrill("r");
+  if(pl.kind==="revisit"){window.__cnRevisit=true;return startLesson(pl.ref);}
   if(pl.kind==="refresh"){S.rfd=ymd();save();return startLesson(pl.ref);}
   if(pl.kind==="lesson")return startLesson(pl.ref);
   if(pl.gated)return openSheet("Mais palavras primeiro","<p class=\"help\">Por enquanto você fez todas as lições de palavras e jogos disponíveis em "+esc(LNAME[S.lang])+". Ainda restam "+pl.gated+" páginas de gramática e frases, que abrem aos poucos conforme você acerta mais palavras. Treine e revise as palavras (menu Treino) e elas vão aparecendo. Você pode abri-las quando quiser em Lições.</p>",false);

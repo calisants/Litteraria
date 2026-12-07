@@ -21,14 +21,21 @@ function shufItem(it){
   for(let k=ix.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ix[k],ix[j]]=[ix[j],ix[k]];}
   return Object.assign({},it,{o:ix.map(k=>it.o[k]),a:ix.indexOf(it.a)});
 }
+// Próximo passo da revisão espaçada (um só lugar para a regra).
+// cur=[vence,degrau,lapsos]; devolve a entrada nova ou null (terminou a fila).
+function srsNext(cur,ok,key){
+  const lp=cur[2]||0;
+  if(ok){const st=cur[1]+1;return st>=RV_STEPS.length?null:[rvDue(rvIvl(st,lp)),st,lp];}
+  return [rvDue(1),Math.max(0,cur[1]-(key&&typeof gdDrop==="function"?gdDrop(key):2)),Math.min(99,lp+1)];
+}
+function srsApply(T,key,ok){const cur=T[key];if(!cur)return;const n=srsNext(cur,ok,key);if(n)T[key]=n;else delete T[key];}
+function srsCad(o,ok){const n=srsNext([o.d,o.s,0],ok,null);if(!n){const i=S.cad.indexOf(o);if(i>=0)S.cad.splice(i,1);}else{o.d=n[0];o.s=n[1];}}
 function rvUpdate(ok){
   if(gm.drill)return;
   const id=gm.ids[gm.i],T=id.indexOf("v|")===0?S.rvv:S.rv,key=S.lang+":"+id,cur=T[key];
   if(gm.review){
     if(!cur)return;
-    const lp=cur[2]||0;
-    if(ok){const st=cur[1]+1;if(st>=RV_STEPS.length)delete T[key];else T[key]=[rvDue(rvIvl(st,lp)),st,lp];}
-    else T[key]=[rvDue(1),Math.max(0,cur[1]-(typeof gdDrop==="function"?gdDrop(key):2)),Math.min(99,lp+1)];
+    srsApply(T,key,ok);
   }else if(!ok){T[key]=[rvDue(1),0,cur?Math.min(99,(cur[2]||0)+1):0];}
   save();
 }

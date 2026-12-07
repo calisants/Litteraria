@@ -8,15 +8,10 @@
   };
   function grade(card,ok){
     if(card.t==="c"){
-      const o=card.o,lp=0;
-      if(ok){const st=o.s+1;if(st>=RV_STEPS.length){const i=S.cad.indexOf(o);if(i>=0)S.cad.splice(i,1);}else{o.s=st;o.d=rvDue(rvIvl(st,lp));}}
-      else{o.s=Math.max(0,o.s-2);o.d=rvDue(1);}
-      save();return;
+      srsCad(card.o,ok);save();return;
     }
-    const key=card.k,cur=S.rvv[key];if(!cur)return;
-    const lp=cur[2]||0;
-    if(ok){const st=cur[1]+1;if(st>=RV_STEPS.length)delete S.rvv[key];else S.rvv[key]=[rvDue(rvIvl(st,lp)),st,lp];}
-    else S.rvv[key]=[rvDue(1),Math.max(0,cur[1]-(typeof gdDrop==="function"?gdDrop(key):2)),Math.min(99,lp+1)];
+    const key=card.k;if(!S.rvv[key])return;
+    srsApply(S.rvv,key,ok);
     {const m=/^(fr|it|en):v\|(.+)$/.exec(key);if(m&&typeof gdRec==="function")gdRec(m[1],m[2],ok,0);}
     save();
   }

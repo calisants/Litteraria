@@ -14,4 +14,5 @@ idx = r('../index.html')
 new = (idx[:idx.index('<title>')] + built.rstrip('\n') + '\n\n'
        + idx[idx.index('<script>\nif("serviceWorker"'):])
 open('../index.html', 'w', encoding='utf8').write(new)
+open('../novidades_antigas.js', 'w', encoding='utf8').write(r('novidades_antigas.js'))  # notas antigas, carregadas sob demanda
 print('ok', len(new), 'bytes')

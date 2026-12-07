@@ -1175,12 +1175,13 @@
     return ids;
   }
   /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
-  function buildSteps(ex){
+  function buildSteps(ex,rv){
     const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
     const push=(k,n)=>st.push({k:k,n:n});
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
-    push("cena","A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
-    ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});
+    if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
+    else{push("cena","A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
+    ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
     push("fim","Pronto");return st;
   }
@@ -1191,8 +1192,9 @@
   function startCena(){
     seedNow();fitFn=null;
     const c=CENAS[S.lang][P.cn];
+    const rv=!!window.__cnRevisit;window.__cnRevisit=false;
     const ids=orderIds(c,pickIds(c)),ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
-    cn={c:c,st:buildSteps(ex),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false};renderCena();
+    cn={c:c,st:buildSteps(ex,rv),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
@@ -1228,7 +1230,10 @@
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
     h+='<p class="help cn-step">Passo '+(cn.i+1)+" de "+N+" · "+esc(s.n)+"</p>";$("#g-new").hidden=s.k!=="fim";
     let nav="",next="Continuar";
-    if(s.k==="cena"){
+    if(s.k==="rv"){
+      h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      next="Começar";
+    }else if(s.k==="cena"){
       h+='<h3 class="cn-t">'+esc(c.t)+"</h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
@@ -1318,6 +1323,13 @@
       const a=sk[k];S.rvv[key]=a&&a[0]>=1?[rvDue(2),1,0]:[rvDue(1),0,0];});
     save();
   }
+  /* v1.91: agenda a próxima revisita (4, 10 e 30 dias; depois da 3ª, sai da fila) */
+  function sceneRevisit(){
+    if(!S.crv)S.crv={};
+    const k=S.lang+":"+P.id,v=S.crv[k];
+    if(cn.revisit){const n=(v?v[1]:0)+1;if(n>=CRV_DAYS.length)delete S.crv[k];else S.crv[k]=[rvDue(CRV_DAYS[n]),n];}
+    else if(!v&&Object.keys(S.crv).length<60)S.crv[k]=[rvDue(CRV_DAYS[0]),0];
+  }
   function answer(ok){
     const r=cn.ex[cn.st[cn.i].i];r.ok=ok;if(ok)cn.pts++;
     recWords(r,ok);
@@ -1366,10 +1378,10 @@
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
       if(s.k==="fim"){
-        scheduleScene();markDone();sfx("done");
+        scheduleScene();sceneRevisit();markDone();sfx("done");
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
         const es=estrOf(cn.c);
-        openSheet("Cena concluída: "+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
+        openSheet((cn.revisit?"Cena revisitada: ":"Cena concluída: ")+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
           (es?'<div class="note"><b>Estrutura desta cena</b><br><small>'+esc(es.t)+'</small><div class="row cn-more"><button type="button" class="btn" data-cngram="'+es.pg.id+'">Gramática: '+esc(es.name)+"</button></div></div>":"")+
           '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta cena voltam no Ciclo da palavra nos próximos dias.</p>",true);
         return;
@@ -1394,7 +1406,7 @@
      Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
   RESUME.reg("cena",{
     get(){if(!cn||P.type!=="cena"||cn.st[cn.i].k==="fim")return null;
-      return {c:cn.c.id,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
+      return {c:cn.c.id,rv:!!cn.revisit,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
         ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show}))};},
     set(st){
       if(!cn||!st||st.c!==cn.c.id||!Array.isArray(st.ids)||!Array.isArray(st.ex)||st.ids.length!==st.ex.length)return;
@@ -1408,7 +1420,7 @@
       st.ex.forEach((x,k)=>{const r=ex[k];
         if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else if(r.tk){r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
         r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;r.inp=String(x.inp||"").slice(0,80);r.acc=!!x.acc;if(x.sh)r.show=true;});
-      const stp=buildSteps(ex);
+      const stp=buildSteps(ex,!!st.rv);cn.revisit=!!st.rv;
       const dlo={};if(st.dlo&&typeof st.dlo==="object")Object.keys(st.dlo).forEach(i=>{const a=st.dlo[i],l=c.dlg[+i];if(l&&Array.isArray(a)&&a.length&&a.length<=3&&a.indexOf(l[1])>=0&&a.every(x=>typeof x==="string"))dlo[+i]=a;});
       const dl={};if(st.dl&&typeof st.dl==="object")Object.keys(st.dl).forEach(i=>{const j=st.dl[i];if(dlo[+i]&&Number.isInteger(j)&&j>=0&&j<dlo[+i].length)dl[+i]=j;});
       cn.ex=ex;cn.st=stp;cn.dlo=dlo;cn.dl=dl;cn.dskip=!!st.dskip;

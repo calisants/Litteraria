@@ -74,7 +74,7 @@ try:
     pth=d.path();assert _os.path.getsize(pth)>20000
     assert open(pth,'rb').read(8)==b'\x89PNG\r\n\x1a\n'
     # novidades
-    pg.evaluate("()=>{closeSheet();go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");pg.click('#open-news');pg.wait_for_timeout(100)
+    pg.evaluate("()=>{closeSheet();go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");pg.click('#open-news');pg.wait_for_function("()=>!!window.NOVIDADES_OLD&&!document.querySelector('#news-more')",timeout=8000)
     t=pg.inner_text('#news-list');assert 'Versão 1.42.0' in t
     print('erros:',errs);assert not errs
     print('OK t23')

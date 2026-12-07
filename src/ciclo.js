@@ -16,15 +16,10 @@
   }
   function grade(cd,good){
     if(cd.t==="c"){
-      const o=cd.o;
-      if(good){const st=o.s+1;if(st>=RV_STEPS.length){const i=S.cad.indexOf(o);if(i>=0)S.cad.splice(i,1);}else{o.s=st;o.d=rvDue(rvIvl(st,0));}}
-      else{o.s=Math.max(0,o.s-2);o.d=rvDue(1);}
-      save();return;
+      srsCad(cd.o,good);save();return;
     }
-    const c=S.rvv[cd.k];if(!c)return;
-    const lp=c[2]||0;
-    if(good){const st=c[1]+1;if(st>=RV_STEPS.length)delete S.rvv[cd.k];else S.rvv[cd.k]=[rvDue(rvIvl(st,lp)),st,lp];}
-    else S.rvv[cd.k]=[rvDue(1),Math.max(0,c[1]-(typeof gdDrop==="function"?gdDrop(cd.k):2)),Math.min(99,lp+1)];
+    if(!S.rvv[cd.k])return;
+    srsApply(S.rvv,cd.k,good);
     save();
   }
   function build(cd){
