@@ -127,6 +127,10 @@
   const SRC_VOT="Conferido: Wikipédia em inglês, «Academic grading in Italy» (pelo wikiwand), página aberta em 07/12/2026.";
   const SRC_LVS="Conferido: GOV.UK, «School leaving age» (gov.uk/know-when-you-can-leave-school), página aberta em 07/12/2026.";
   const SRC_GCS="Conferido: GOV.UK (Ofqual), «GCSE 9 to 1 grade scale explained», página aberta em 07/12/2026.";
+  const SRC_LAV="Conferido: Wikipédia em inglês, «Antoine Lavoisier», página aberta em 07/12/2026.";
+  const SRC_CUR="Conferido: Wikipédia em inglês, «Marie Curie», página aberta em 07/12/2026.";
+  const SRC_AVO="Conferido: Wikipédia em inglês, «Amedeo Avogadro», página aberta em 07/12/2026.";
+  const SRC_PLV="Conferido: Wikipédia em inglês, «The Periodic Table (short story collection)», página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -914,6 +918,62 @@
       {t:"cultura",q:"Na França, as notas da escola costumam ir de 0 a quanto?",o:["20","10","100","5"],why:"A escala francesa vai de 0 a 20.",src:SRC_NOT},
       {t:"cultura",q:"Até que idade a instrução é obrigatória na França?",o:["16 anos.","12 anos.","14 anos.","21 anos."],why:"A instrução é obrigatória dos 3 aos 16 anos.",src:SRC_ESC}
     ]
+  },{
+    id:"labo",t:"Au labo de chimie",pt:"O laboratório de química",who:"Professeure",place:"a França",cultT:"Química na França",
+    img:"labo",alt:"Ilustração em aquarela: um laboratório de química de um liceu em Paris; uma professora de cabelo branco, de jaleco e óculos de proteção, despeja um líquido azul de um béquer num tubo de ensaio que uma aluna segura; três alunos de jaleco e óculos observam; na bancada de azulejos brancos, um bico de Bunsen com chama azul, um suporte com tubos de ensaio coloridos, um frasco Erlenmeyer com líquido azul, um par de luvas azuis e uma balança de precisão; ao fundo, armários de vidro cheios de frascos sem rótulo e uma janela com prédios de Paris",pins:[[61,44],[16,55],[47,80],[73,90],[92,93],[74,9]],
+    intro:"Você faz um intercâmbio num liceu de Paris e hoje tem aula prática de química. Antes de começar, a professora explica as regras de segurança; depois, você mistura dois líquidos e observa o que acontece.",
+    legend:[[1,"le bécher","o béquer"],[2,"les tubes à essai","os tubos de ensaio"],[3,"la flamme","a chama"],[4,"les gants","as luvas"],[5,"la balance","a balança"],[6,"les flacons","os frascos"]],
+    words:[
+      {a:"le",w:"laboratoire",pt:"laboratório",d:"img:laboratory"},{a:"la",w:"chimie",pt:"química",d:"img:flask"},{a:"l'",w:"expérience",pt:"experimento",d:"img:microscope"},{a:"la",w:"blouse",pt:"jaleco",d:""},
+      {a:"les",w:"lunettes de protection",pt:"óculos de proteção",d:"img:glasses"},{a:"les",w:"gants",pt:"luvas",d:"img:glove"},{a:"le",w:"tube à essai",pt:"tubo de ensaio",d:""},{a:"le",w:"bécher",pt:"béquer",d:""},
+      {a:"le",w:"flacon",pt:"frasco",d:"img:bottle"},{a:"le",w:"liquide",pt:"líquido",d:"img:drop"},{a:"la",w:"flamme",pt:"chama",d:"img:flame"},{a:"la",w:"balance",pt:"balança",d:""},
+      {a:"le",w:"mélange",pt:"mistura",d:""},{a:"l'",w:"acide",pt:"ácido",d:""}
+    ],
+    srcW:"Laboratoire, chimie, expérience, mélange e acide já estão no vocabulário do app. Tradução e gênero de blouse, lunettes de protection, gants, tube à essai, bécher, flacon, liquide, flamme e balance: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Mettez vos blouses et vos lunettes.","Vistam os jalecos e os óculos.","«Mettre» = pôr, vestir."],
+      ["On va faire une expérience.","Vamos fazer um experimento.","«On va» + infinitivo: futuro próximo."],
+      ["Qu'est-ce que je dois faire ?","O que eu devo fazer?","«Devoir» = dever, ter de."],
+      ["Versez doucement.","Despeje devagar.","«Doucement» = devagar, com cuidado."],
+      ["Attention, c'est chaud !","Cuidado, está quente!","«Attention» = cuidado."],
+      ["Ne touchez pas !","Não toque!","Ordem negativa: ne + verbo + pas."],
+      ["La couleur change !","A cor muda!","Para contar o que você observa."],
+      ["Qu'est-ce qui se passe ?","O que está acontecendo?","Pergunta muito comum."],
+      ["J'ai fini.","Terminei.","Passado composto de «finir»."]
+    ],
+    dlg:[
+      ["s","Bonjour ! Aujourd'hui, on va faire une expérience. Mettez vos blouses et vos lunettes.","Bom dia! Hoje vamos fazer um experimento. Vistam os jalecos e os óculos."],
+      ["c","Et les gants aussi ?","E as luvas também?"],
+      ["s","Oui, les gants aussi. On ne touche jamais les produits avec les mains.","Sim, as luvas também. Nunca se toca nos produtos com as mãos."],
+      ["c","D'accord. Qu'est-ce que je dois faire ?","Certo. O que eu devo fazer?"],
+      ["s","Prenez le bécher et versez doucement le liquide dans le tube à essai.","Pegue o béquer e despeje devagar o líquido no tubo de ensaio."],
+      ["c","Comme ça ?","Assim?"],
+      ["s","Parfait. Maintenant, ajoutez trois gouttes avec la pipette.","Perfeito. Agora, acrescente três gotas com a pipeta."],
+      ["c","Oh ! La couleur change ! Qu'est-ce qui se passe ?","Oh! A cor muda! O que está acontecendo?"],
+      ["s","C'est une réaction chimique. Notez le résultat dans votre cahier.","É uma reação química. Anote o resultado no seu caderno."],
+      ["c","J'ai fini. Je range le matériel ?","Terminei. Guardo o material?"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O experimento é só uma situação de conversa: não é uma receita para repetir em casa.",
+    care:[
+      {t:"«Expérience» é experimento.",x:"«Une expérience» é um experimento (e também uma experiência de vida). Para «experiência profissional» também se usa «expérience».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Blouse» não é blusa.",x:"No laboratório, «la blouse» é o jaleco (o avental comprido). A blusa de roupa costuma ser «le chemisier» ou «le haut».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Ordens com «vous».",x:"A professora dá ordens com a forma de «vous», sem o pronome: «mettez», «versez», «prenez». Na negativa: «ne touchez pas».",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"«Nada se perde…»",x:"Antoine Lavoisier, químico de Paris, mostrou com medidas precisas que a massa total não muda numa reação química. A ideia ficou conhecida como «nada se perde, nada se cria, tudo se transforma».",s:SRC_LAV},
+      {t:"Quem deu nome ao oxigênio",x:"Lavoisier deu o nome ao oxigênio em 1778 e reconheceu o hidrogênio como elemento em 1783. Foi guilhotinado em Paris em 1794, durante o Terror.",s:SRC_LAV},
+      {t:"Dois prêmios Nobel",x:"Marie Curie, que trabalhou em Paris, ganhou o Nobel de Física em 1903 e o de Química em 1911, pela descoberta do rádio e do polônio. Foi a primeira mulher a ganhar um Nobel.",s:SRC_CUR}
+    ],
+    ex:[
+      {t:"ver",d:"img:flame",o:["la flamme","le flacon","la balance","le liquide"],why:"É uma chama: «la flamme».",fr:"la flamme",pt:"a chama"},
+      {t:"ver",d:"img:glove",o:["les gants","la blouse","les lunettes de protection","le bécher"],why:"São luvas: «les gants».",fr:"les gants",pt:"as luvas"},
+      {t:"situacao",q:"A professora vê um aluno perto do bico aceso. O que ela diz?",o:["Attention, c'est chaud !","J'ai fini.","La couleur change !","Comme ça ?"],why:"«Attention, c'est chaud !» = cuidado, está quente!",fr:"Attention, c'est chaud !",pt:"Cuidado, está quente!"},
+      {t:"lacuna",h:"A professora anuncia o que a turma vai fazer.",s:"On ___ faire une expérience.",o:["va","vas","vais","allons"],why:"Com «on», o verbo aller fica «va»: on va faire.",fr:"On va faire une expérience.",pt:"Vamos fazer um experimento."},
+      {t:"ordenar",s:"Qu'est-ce que je dois faire ?",why:"«Qu'est-ce que» (o que) + «je dois» (eu devo) + «faire» (fazer).",pt:"O que eu devo fazer?"},
+      {t:"situacao",q:"No laboratório francês, alguém fala de «la blouse». O que é?",o:["O jaleco.","Uma blusa de roupa.","A balança.","O frasco."],why:"No laboratório, «la blouse» é o jaleco.",fr:"la blouse",pt:"o jaleco do laboratório"},
+      {t:"cultura",q:"Que elemento Lavoisier batizou em 1778?",o:["O oxigênio.","O rádio.","O ferro.","O ouro."],why:"Lavoisier deu o nome ao oxigênio em 1778.",src:SRC_LAV},
+      {t:"cultura",q:"Em que ano Marie Curie ganhou o Nobel de Química?",o:["1911","1903","1850","1945"],why:"Física em 1903 e Química em 1911.",src:SRC_CUR}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -1697,6 +1757,62 @@
       {t:"situacao",q:"O professor diz «I compiti sono per lunedì». O que ele quer dizer?",o:["Que a lição de casa é para segunda-feira.","Que a aula de segunda foi cancelada.","Que a prova é na segunda.","Que os livros chegam na segunda."],why:"«I compiti» = a lição de casa; «lunedì» = segunda-feira.",fr:"I compiti sono per lunedì.",pt:"A lição de casa é para segunda."},
       {t:"cultura",q:"Na escola italiana, qual é a nota mínima para passar?",o:["6","5","7","10"],why:"As notas vão de 1 a 10, e o 6 é o mínimo para passar.",src:SRC_VOT},
       {t:"cultura",q:"Por quantos anos a instrução é obrigatória na Itália?",o:["10 anos (dos 6 aos 16).","8 anos (dos 6 aos 14).","12 anos (dos 6 aos 18).","5 anos (dos 6 aos 11)."],why:"São 10 anos, dos 6 aos 16.",src:SRC_EUR}
+    ]
+  },{
+    id:"chimica",t:"In laboratorio di chimica",pt:"O laboratório de química",who:"Professoressa",place:"a Itália",cultT:"Química na Itália",
+    img:"it-chimica",alt:"Ilustração em aquarela: o laboratório de química de um liceo antigo em Turim, com teto abobadado e paredes cor de ocre; uma professora de cabelo preto curto, de jaleco e óculos de proteção, segura um béquer com líquido verde; uma aluna de luvas levanta um tubo de ensaio cor-de-rosa e um aluno de cabelo cacheado observa ao lado de um microscópio antigo de latão; na bancada de mármore, frascos Erlenmeyer, um almofariz, uma pipeta e um bico de Bunsen; ao fundo, armário com frascos âmbar sem rótulo e uma janela em arco com a cúpula de uma igreja",pins:[[40,63],[51,25],[80,48],[38,90],[18,96],[14,8]],
+    intro:"Você faz um intercâmbio num liceo de Turim e hoje tem aula prática de química. Antes de começar, a professora explica as regras de segurança; depois, você mistura dois líquidos e observa o que acontece.",
+    legend:[[1,"il becher","o béquer"],[2,"la provetta","o tubo de ensaio"],[3,"il microscopio","o microscópio"],[4,"il mortaio","o almofariz"],[5,"la beuta","o frasco Erlenmeyer"],[6,"la finestra","a janela"]],
+    words:[
+      {a:"il",w:"laboratorio",pt:"laboratório",d:"img:laboratory"},{a:"la",w:"chimica",pt:"química",d:"img:flask"},{a:"l'",w:"esperimento",pt:"experimento",d:"img:microscope"},{a:"il",w:"camice",pt:"jaleco",d:""},
+      {a:"gli",w:"occhiali protettivi",pt:"óculos de proteção",d:"img:glasses"},{a:"i",w:"guanti",pt:"luvas",d:"img:glove"},{a:"la",w:"provetta",pt:"tubo de ensaio",d:""},{a:"il",w:"becher",pt:"béquer",d:""},
+      {a:"la",w:"boccetta",pt:"frasquinho",d:"img:bottle"},{a:"il",w:"liquido",pt:"líquido",d:"img:drop"},{a:"la",w:"fiamma",pt:"chama",d:"img:flame"},{a:"la",w:"bilancia",pt:"balança",d:""},
+      {a:"la",w:"miscela",pt:"mistura",d:""},{a:"l'",w:"acido",pt:"ácido",d:""}
+    ],
+    srcW:"Laboratorio, chimica, esperimento, boccetta, fiamma, bilancia, miscela e acido já estão no vocabulário do app. Tradução e gênero de camice, occhiali protettivi, guanti, provetta, becher e liquido: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Mettete il camice e gli occhiali.","Vistam o jaleco e os óculos.","«Mettere» = pôr, vestir."],
+      ["Oggi facciamo un esperimento.","Hoje vamos fazer um experimento.","Em italiano o presente serve para o futuro próximo."],
+      ["Che cosa devo fare?","O que eu devo fazer?","«Dovere» = dever, ter de."],
+      ["Versa piano.","Despeje devagar.","«Piano» = devagar, com cuidado."],
+      ["Attenzione, scotta!","Cuidado, está muito quente!","«Scottare» = queimar, estar pelando."],
+      ["Non toccare!","Não toque!","Com «tu», a ordem negativa usa o infinitivo."],
+      ["Il colore cambia!","A cor muda!","Para contar o que você observa."],
+      ["Che cosa succede?","O que está acontecendo?","Pergunta muito comum."],
+      ["Ho finito.","Terminei.","Passado próximo de «finire»."]
+    ],
+    dlg:[
+      ["s","Buongiorno! Oggi facciamo un esperimento. Mettete il camice e gli occhiali.","Bom dia! Hoje vamos fazer um experimento. Vistam o jaleco e os óculos."],
+      ["c","Anche i guanti?","As luvas também?"],
+      ["s","Sì, anche i guanti. Non si toccano mai i prodotti con le mani.","Sim, as luvas também. Nunca se tocam os produtos com as mãos."],
+      ["c","Va bene. Che cosa devo fare?","Está bem. O que eu devo fazer?"],
+      ["s","Prendi il becher e versa piano il liquido nella provetta.","Pegue o béquer e despeje devagar o líquido no tubo de ensaio."],
+      ["c","Così?","Assim?"],
+      ["s","Perfetto. Adesso aggiungi tre gocce con la pipetta.","Perfeito. Agora acrescente três gotas com a pipeta."],
+      ["c","Oh! Il colore cambia! Che cosa succede?","Oh! A cor muda! O que está acontecendo?"],
+      ["s","È una reazione chimica. Scrivi il risultato sul quaderno.","É uma reação química. Escreva o resultado no caderno."],
+      ["c","Ho finito. Metto a posto il materiale?","Terminei. Guardo o material?"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O experimento é só uma situação de conversa: não é uma receita para repetir em casa. Na Itália o professor costuma tratar os alunos por «tu».",
+    care:[
+      {t:"«Scotta!»",x:"Para algo que está quente a ponto de queimar, o italiano diz «scotta!». «È caldo» é só «está quente».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Non toccare!»",x:"Com «tu», a ordem negativa usa «non» + infinitivo: «non toccare», «non versare». Com «voi»: «non toccate».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Esperimento», não «esperienza».",x:"O experimento de laboratório é «l'esperimento». «L'esperienza» é a experiência de vida.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Avogadro, de Turim",x:"Amedeo Avogadro nasceu em Turim em 1776 e publicou em 1811 a hipótese que hoje se chama lei de Avogadro. Foi professor de física na Universidade de Turim.",s:SRC_AVO},
+      {t:"A constante de Avogadro",x:"A constante de Avogadro, usada em toda aula de química para contar moléculas, recebeu esse nome em homenagem a ele.",s:SRC_AVO},
+      {t:"Um livro de química e de vida",x:"O químico e escritor Primo Levi, de Turim, publicou em 1975 «Il sistema periodico»: 21 contos, cada um com o nome de um elemento químico. Em 2006 a Royal Institution o chamou de melhor livro de ciência já escrito.",s:SRC_PLV}
+    ],
+    ex:[
+      {t:"ver",d:"img:flame",o:["la fiamma","la boccetta","la bilancia","il liquido"],why:"É uma chama: «la fiamma».",fr:"la fiamma",pt:"a chama"},
+      {t:"ver",d:"img:glove",o:["i guanti","il camice","gli occhiali protettivi","il becher"],why:"São luvas: «i guanti».",fr:"i guanti",pt:"as luvas"},
+      {t:"situacao",q:"A professora vê um aluno perto do bico aceso. O que ela diz?",o:["Attenzione, scotta!","Ho finito.","Il colore cambia!","Così?"],why:"«Attenzione, scotta!» = cuidado, está pelando!",fr:"Attenzione, scotta!",pt:"Cuidado, está muito quente!"},
+      {t:"lacuna",h:"Você terminou o experimento.",s:"Ho ___.",o:["finito","finisco","finire","finita"],why:"Passado próximo: «ho» + particípio «finito».",fr:"Ho finito.",pt:"Terminei."},
+      {t:"ordenar",s:"Che cosa devo fare?",why:"«Che cosa» (o que) + «devo» (devo) + «fare» (fazer).",pt:"O que eu devo fazer?"},
+      {t:"situacao",q:"A professora diz «Non toccare!». O que ela quer?",o:["Que você não toque em nada.","Que você toque o sino.","Que você lave as mãos.","Que você comece agora."],why:"«Non toccare» = não toque.",fr:"Non toccare!",pt:"Não toque!"},
+      {t:"cultura",q:"Em que cidade nasceu Amedeo Avogadro?",o:["Turim.","Roma.","Nápoles.","Veneza."],why:"Avogadro nasceu em Turim, em 1776.",src:SRC_AVO},
+      {t:"cultura",q:"Quantos contos tem «Il sistema periodico», de Primo Levi?",o:["21, um para cada elemento do título.","118, um por elemento da tabela.","7, um por dia da semana.","3."],why:"São 21 contos, cada um com o nome de um elemento químico.",src:SRC_PLV}
     ]
   }]
   ,en:[{
@@ -2488,8 +2604,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2564,7 +2680,9 @@
     "en:morning":["presente-1","«I wake up», «I get dressed»: a rotina em inglês usa o presente simples, sem pronome como «me» ou «se»."],
     "fr:classe":["passado-1","«J'ai oublié mon cahier» usa o passado composto: o verbo «avoir» no presente (j'ai) + o particípio (oublié). É o tempo mais comum para contar o que já aconteceu."],
     "it:lezione":["passado-1","«Ho dimenticato il quaderno», «non ho capito»: o passato prossimo é feito com «avere» no presente (ho) + o particípio (dimenticato, capito). É o tempo mais comum para contar o que já aconteceu."],
-    "en:classroom":["passado-1","«I've forgotten my notebook»: o present perfect (have + particípio) fala de algo que acabou de acontecer e ainda importa agora: o caderno não está aqui."]
+    "en:classroom":["passado-1","«I've forgotten my notebook»: o present perfect (have + particípio) fala de algo que acabou de acontecer e ainda importa agora: o caderno não está aqui."],
+    "fr:labo":["futuro-1","«On va faire une expérience» é o futuro próximo: aller (ir) no presente + verbo no infinitivo, como «vamos fazer» em português. Com «on», o verbo fica «va»."],
+    "it:chimica":["passado-1","«Ho finito»: o passato prossimo é «avere» no presente (ho) + o particípio (finito). Repare também em «Oggi facciamo un esperimento»: em italiano o presente já serve para o futuro próximo."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
