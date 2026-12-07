@@ -115,6 +115,9 @@
   const SRC_CDG="Conferido: Wikipédia em inglês, «Charles de Gaulle Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_YEL="Conferido: Your Europe (União Europeia), «Restrictions applicables aux bagages» (europa.eu), página aberta em 07/12/2026.";
   const SRC_FCO="Conferido: Wikipédia em inglês, «Rome Fiumicino Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_GHL="Conferido: GOV.UK, «Hand luggage restrictions at UK airports: liquids» (gov.uk), página aberta em 07/12/2026.";
+  const SRC_ETA="Conferido: GOV.UK, «Check if you need a UK visa» (resposta para Brasil, turismo) (gov.uk), página aberta em 07/12/2026.";
+  const SRC_LHR="Conferido: Wikipédia em inglês, «Heathrow Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -2075,6 +2078,62 @@
       {t:"cultura",q:"Na Inglaterra, você está com dor de garganta. Onde pode ser atendida sem marcar consulta?",o:["Numa farmácia, pelo serviço «Pharmacy First».","Só no hospital.","Só com receita do médico.","Em nenhum lugar: é preciso marcar."],why:"Desde 2024 o farmacêutico pode tratar dor de garganta pelo «Pharmacy First», sem consulta marcada.",src:SRC_PHF},
       {t:"cultura",q:"Para que serve o 111 no Reino Unido?",o:["Ajuda médica rápida quando não é emergência.","Emergências que ameaçam a vida.","Chamar a polícia.","Pedir um táxi."],why:"O 111 é para quando você precisa de ajuda logo, mas não é emergência; para emergências é o 999.",src:SRC_111}
     ]
+  },{
+    id:"airport",t:"At the airport",pt:"No aeroporto",who:"Security officer",place:"a Inglaterra",cultT:"O que muda na Inglaterra",
+    img:"en-airport",alt:"Ilustração em aquarela: o controle de segurança de um aeroporto de Londres; uma jovem de casaco azul-marinho e cachecol vinho coloca a bolsa de couro numa bandeja cinza sobre a esteira de rolos; na bandeja, um casaco dobrado e um saquinho plástico transparente com frascos pequenos; um funcionário sorridente de suéter escuro e gravata indica o que fazer; atrás, o pórtico do detector de metais, passageiros esperando na fila e, pelas janelas, um céu cinzento e aviões na pista",pins:[[80,70],[55,88],[38,62],[70,45],[12,16],[95,18]],
+    intro:"Você está no aeroporto de Heathrow, em Londres, e vai voltar para casa. No controle de segurança, um funcionário explica o que fazer com a bagagem de mão, os líquidos e o casaco.",
+    legend:[[1,"the tray","a bandeja"],[2,"the liquids","os líquidos (no saquinho transparente)"],[3,"the handbag","a bolsa"],[4,"the security officer","o funcionário da segurança"],[5,"the queue","a fila"],[6,"the plane","o avião"]],
+    words:[
+      {a:"the",w:"airport",pt:"aeroporto",d:"img:airport"},{a:"the",w:"plane",pt:"avião",d:"img:plane"},{a:"the",w:"passport",pt:"passaporte",d:"img:passport"},{a:"the",w:"suitcase",pt:"mala",d:"img:suitcase"},
+      {a:"the",w:"boarding pass",pt:"cartão de embarque",d:""},{a:"the",w:"gate",pt:"portão",d:""},{a:"the",w:"flight",pt:"voo",d:""},{a:"the",w:"hand luggage",pt:"bagagem de mão",d:"img:bag"},
+      {a:"",w:"security",pt:"segurança (o controle do aeroporto)",d:""},{a:"the",w:"tray",pt:"bandeja",d:""},{a:"the",w:"liquids",pt:"líquidos",d:""},{a:"",w:"delayed",pt:"atrasado",d:"img:clock"},
+      {a:"the",w:"seat",pt:"assento",d:""},{a:"the",w:"aisle",pt:"corredor (do avião)",d:""}
+    ],
+    srcW:"Airport, plane, passport, suitcase, gate, flight e seat já estão no vocabulário do app. Tradução de boarding pass, hand luggage, security, tray, liquids, delayed e aisle: de Claude, sem fonte conferida. «Aisle» se pronuncia como «ail» (o «s» é mudo).",
+    phrases:[
+      ["Here's my boarding pass.","Aqui está o meu cartão de embarque.","«Here's» = here is (aqui está)."],
+      ["Please put your bag in the tray.","Por favor, coloque a sua bolsa na bandeja.","O que o funcionário pede."],
+      ["Do I need to take out my liquids?","Preciso tirar os meus líquidos?","«Take out» = tirar (de dentro)."],
+      ["Could you take off your coat, please?","Poderia tirar o casaco, por favor?","«Take off» = tirar (roupa)."],
+      ["Is the flight delayed?","O voo está atrasado?","«Delayed» = atrasado."],
+      ["Which gate is it?","Qual é o portão?","Para achar o portão."],
+      ["Could I have an aisle seat?","Eu poderia ficar num assento no corredor?","Na janela: «a window seat»."],
+      ["Mind the step.","Cuidado com o degrau.","«Mind» = cuidado com."],
+      ["Have a safe flight!","Boa viagem!","Literalmente: tenha um voo seguro."]
+    ],
+    dlg:[
+      ["s","Good morning. Boarding pass, please.","Bom dia. Cartão de embarque, por favor."],
+      ["c","Here you are.","Aqui está."],
+      ["s","Thanks. Please put your bag and your coat in the tray.","Obrigado. Por favor, coloque a bolsa e o casaco na bandeja."],
+      ["c","Do I need to take out my liquids?","Preciso tirar os meus líquidos?"],
+      ["s","Yes, please. In a clear plastic bag, on their own.","Sim, por favor. Num saco plástico transparente, separados."],
+      ["c","Okay. And my laptop?","Tudo bem. E o meu notebook?"],
+      ["s","That can stay in your bag. Walk through, please.","Esse pode ficar na bolsa. Pode passar, por favor."],
+      ["c","Sorry, do you know which gate it is for the Lisbon flight?","Desculpe, sabe qual é o portão do voo para Lisboa?"],
+      ["s","Check the screens after security. Have a safe flight!","Confira nas telas depois da segurança. Boa viagem!"],
+      ["c","Thank you!","Obrigada!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O que tirar da bolsa muda de aeroporto para aeroporto: o diálogo é só um exemplo.",
+    care:[
+      {t:"Líquidos: cada aeroporto tem a sua regra.",x:"Na maioria dos aeroportos do Reino Unido, frascos com mais de 100 ml não passam na segurança, mesmo meio vazios. Alguns aeroportos aceitam frascos de até 2 litros. Confira as regras de cada aeroporto por onde você passa.",s:SRC_GHL},
+      {t:"O saquinho de 1 litro.",x:"Onde pedem os líquidos separados, eles vão num saco plástico transparente que fecha, de até 1 litro (cerca de 20 x 20 cm), um por pessoa. Remédios essenciais e comida de bebê podem passar em frascos de até 2 litros.",s:SRC_GHL},
+      {t:"Brasileiros precisam de ETA.",x:"Para visitar o Reino Unido como turista, quem tem passaporte brasileiro precisa pedir antes uma autorização eletrônica de viagem (ETA) ou um visto de visitante.",s:SRC_ETA}
+    ],
+    cult:[
+      {t:"Heathrow",x:"Heathrow fica a cerca de 23 km a oeste do centro de Londres e em 2025 foi o aeroporto com mais passageiros da Europa.",s:SRC_LHR},
+      {t:"Três jeitos de ir de trem",x:"O Heathrow Express vai sem paradas até Paddington em cerca de 15 minutos; a Elizabeth line e a linha Piccadilly do metrô também chegam ao centro, mais devagar.",s:SRC_LHR},
+      {t:"«Have a safe flight»",x:"Em inglês se deseja um voo seguro («safe flight») ou uma boa viagem («have a good trip»); as duas formas são comuns.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:plane",o:["the plane","the tray","the aisle","the gate"],why:"É um avião: «the plane».",fr:"the plane",pt:"o avião"},
+      {t:"ver",d:"img:suitcase",o:["the suitcase","the passport","the seat","the flight"],why:"É uma mala: «the suitcase».",fr:"the suitcase",pt:"a mala"},
+      {t:"situacao",q:"Na segurança, você não sabe se precisa tirar os líquidos da bolsa. O que pergunta?",o:["Do I need to take out my liquids?","Is the flight delayed?","Could I have an aisle seat?","Have a safe flight!"],why:"«Take out» = tirar de dentro.",fr:"Do I need to take out my liquids?",pt:"Preciso tirar os meus líquidos?"},
+      {t:"lacuna",h:"O funcionário pede para você colocar a bolsa na bandeja.",s:"Please put your bag in the ___.",o:["tray","aisle","gate","seat"],why:"«Tray» = bandeja.",fr:"Please put your bag in the tray.",pt:"Por favor, coloque a sua bolsa na bandeja."},
+      {t:"ordenar",s:"Is the flight delayed?",why:"Na pergunta, «is» vem antes: «Is the flight delayed?».",pt:"O voo está atrasado?"},
+      {t:"situacao",q:"Você quer um assento no corredor. O que pede?",o:["Could I have an aisle seat?","Could I have a window seat?","Which gate is it?","Here's my boarding pass."],why:"«Aisle seat» = assento no corredor.",fr:"Could I have an aisle seat?",pt:"Eu poderia ficar num assento no corredor?"},
+      {t:"cultura",q:"Você vai viajar como turista para o Reino Unido com passaporte brasileiro. O que precisa pedir antes?",o:["Uma ETA (autorização eletrônica) ou um visto de visitante.","Nada: basta o passaporte.","Só a passagem de volta.","Um visto de trabalho."],why:"O governo britânico diz que brasileiros turistas precisam de ETA ou de visto de visitante.",src:SRC_ETA},
+      {t:"cultura",q:"Qual trem vai sem paradas de Heathrow a Paddington em cerca de 15 minutos?",o:["Heathrow Express","Leonardo Express","RER B","Eurostar"],why:"O Heathrow Express vai direto até Paddington.",src:SRC_LHR}
+    ]
   }]};
 
 
@@ -2084,8 +2143,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2153,7 +2212,8 @@
     "it:farmacia":["negacao-1","«Non ho la febbre»: em italiano a negação é só «non», logo antes do verbo. Não há segunda palavra como no francês."],
     "en:pharmacy":["presente-1","«I've got a cold»: em inglês britânico, «have got» é um jeito comum de dizer «ter». Na pergunta, «got» fica depois do sujeito: «Have you got a temperature?»; na resposta curta, «No, I haven't»."],
     "fr:aeroport":["condicional-1","«Je voudrais une place côté hublot»: «je voudrais» (eu queria) é o condicional de «vouloir» e é o jeito educado de pedir."],
-    "it:aeroporto":["prep-1","«In ritardo», «al gate», «vicino al finestrino»: a preposição junta-se ao artigo (a + il = al)."]
+    "it:aeroporto":["prep-1","«In ritardo», «al gate», «vicino al finestrino»: a preposição junta-se ao artigo (a + il = al)."],
+    "en:airport":["condicional-1","«Could I have an aisle seat?»: «could» é o jeito educado de pedir (mais gentil que «can»)."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
