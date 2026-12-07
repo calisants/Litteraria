@@ -108,6 +108,14 @@
   const SRC_TRN="Conferido: Trenitalia, «Viaggiare con il Regionale» (trenitalia.com), página aberta em 06/12/2026.";
   const SRC_BAL="Conferido: Balarm, «Sali sul treno e non convalidi il biglietto: le novità» (balarm.it, 16/09/2024), página aberta em 06/12/2026.";
   const SRC_DTU="Conferido: Wikipédia em inglês, «Date and time notation in the United Kingdom» (en.wikipedia.org), página aberta em 06/12/2026.";
+  const SRC_SOL="Conferido: Service-Public, «Soldes : règles à respecter» (service-public.gouv.fr, ficha F24037), página aberta em 06/12/2026.";
+  const SRC_INC="Conferido: Institut national de la consommation, «Puis-je exiger le remboursement d'un produit acheté dans un magasin ?» (inc-conso.fr), página aberta em 06/12/2026.";
+  const SRC_ALC="Conferido: Altroconsumo, guia sobre troca de roupas compradas em loja (altroconsumo.it, «negozi-cambio-vestiti»), página aberta em 06/12/2026.";
+  const SRC_LOM="Conferido: Regione Lombardia, «Date e regole dei saldi» (regione.lombardia.it), página aberta em 06/12/2026.";
+  const SRC_WPA="Conferido: Wiktionary em inglês, «pants» (en.wiktionary.org), página aberta em 06/12/2026.";
+  const SRC_WJU="Conferido: Wiktionary em inglês, «jumper» (en.wiktionary.org), página aberta em 06/12/2026.";
+  const SRC_CAD="Conferido: Citizens Advice, «Changing your mind about something you've bought» (citizensadvice.org.uk), página aberta em 06/12/2026.";
+  const SRC_PRI="Conferido: Primark, tabela de tamanhos de vestidos femininos (primark.com/en-gb), página aberta em 06/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -445,6 +453,62 @@
       {t:"cultura",q:"No painel da estação está escrito «Départ 14 h 30». Que horas são essas?",o:["Duas e meia da tarde.","Duas e meia da madrugada.","Quatro e meia da tarde.","Quatorze minutos depois das três."],why:"Na escrita a França usa o relógio de 24 horas: 14 h 30 = 14h30.",src:SRC_DTF},
       {t:"cultura",q:"Na França, qual é o primeiro dia da semana?",o:["A segunda-feira (lundi).","O domingo (dimanche).","O sábado (samedi).","Depende do mês."],why:"Na França a semana começa na segunda-feira.",src:SRC_DTF}
     ]
+  },{
+    id:"vetements",t:"Dans une boutique",pt:"Na loja de roupas",who:"Vendeuse",place:"a França",cultT:"O que muda na França",
+    img:"vetements",alt:"Ilustração em aquarela: uma pequena loja de roupas em Paris, com piso de madeira e janela para prédios antigos; uma cliente segura um suéter listrado diante de um espelho de moldura dourada enquanto a vendedora, com uma fita métrica no pescoço, mostra um cachecol vermelho; ao fundo, uma arara de casacos e vestidos, um cabideiro com boina e chapéu de palha, botas e tênis no chão, uma prateleira de roupas dobradas, o provador com cortina e o balcão com a maquininha de cartão",pins:[[43,60],[62,57],[50,27],[9,36],[85,30],[9,80]],
+    intro:"Você entra numa lojinha de roupas em Paris. Cumprimenta a vendedora, diz o que procura e o seu tamanho, experimenta no provador e paga.",
+    legend:[[1,"le pull","o suéter"],[2,"l'écharpe","o cachecol"],[3,"le miroir","o espelho"],[4,"le manteau","o casaco"],[5,"la cabine d'essayage","o provador"],[6,"les bottes","as botas"]],
+    words:[
+      {a:"le",w:"pull",pt:"suéter, blusa de lã",d:"img:sweater"},{a:"l'",w:"écharpe",pt:"cachecol",d:"img:scarf"},{a:"le",w:"manteau",pt:"casaco",d:"img:coat"},{a:"la",w:"robe",pt:"vestido",d:"img:dress"},
+      {a:"la",w:"chemise",pt:"camisa",d:"img:shirt"},{a:"le",w:"jean",pt:"calça jeans",d:"img:trousers"},{a:"la",w:"jupe",pt:"saia",d:"img:skirt"},{a:"le",w:"chapeau",pt:"chapéu",d:"img:hat"},
+      {a:"le",w:"béret",pt:"boina",d:"img:beret"},{a:"la",w:"botte",pt:"bota",d:"img:boots"},{a:"la",w:"chaussure",pt:"sapato",d:"img:shoe"},{a:"le",w:"miroir",pt:"espelho",d:"img:mirror"},
+      {a:"la",w:"taille",pt:"tamanho (de roupa)",d:""},{a:"le",w:"ticket de caisse",pt:"cupom do caixa, recibo",d:"img:receipt"}
+    ],
+    srcW:"Chemise, robe, jupe, manteau, chapeau e chaussure já estão no vocabulário do app. Gênero e tradução de pull, écharpe, jean, béret, botte, miroir, taille e ticket de caisse: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour, je peux vous aider ?","Bom dia, posso ajudar?","O que a vendedora costuma dizer quando você entra."],
+      ["On regarde seulement, merci.","Só estamos olhando, obrigado(a).","Quando ainda não quer comprar nada."],
+      ["Je cherche un pull.","Estou procurando um suéter.","Para dizer o que você quer."],
+      ["Vous l'avez en bleu ?","Vocês têm em azul?","Para pedir outra cor."],
+      ["Vous faites quelle taille ?","Que tamanho você veste?","A vendedora pergunta o seu tamanho."],
+      ["Je fais du 38.","Eu visto 38.","Para dizer o seu tamanho: «je fais du» + número."],
+      ["Je peux l'essayer ?","Posso experimentar?","Para ir ao provador."],
+      ["C'est un peu grand.","Está um pouco grande.","Ou «un peu petit»: um pouco pequeno."],
+      ["Je le prends.","Vou levar.","Quando decide comprar (com «la» se a peça for feminina: «je la prends»)."]
+    ],
+    dlg:[
+      ["s","Bonjour, je peux vous aider ?","Bom dia, posso ajudar?"],
+      ["c","Bonjour ! Je cherche un pull.","Bom dia! Estou procurando um suéter."],
+      ["s","Vous faites quelle taille ?","Que tamanho você veste?"],
+      ["c","Je fais du 38. Je peux l'essayer ?","Visto 38. Posso experimentar?"],
+      ["s","Bien sûr, la cabine est là-bas.","Claro, o provador é ali."],
+      ["c","Il est un peu grand. Vous l'avez en 36 ?","Está um pouco grande. Vocês têm no 36?"],
+      ["s","Oui, voilà. Et avec cette écharpe rouge ?","Sim, aqui está. E com este cachecol vermelho?"],
+      ["c","Elle est jolie ! Je prends les deux.","É bonito! Vou levar os dois."],
+      ["s","Très bien. Vous payez par carte ?","Muito bem. Vai pagar com cartão?"],
+      ["c","Oui. Merci, au revoir !","Sim. Obrigada, tchau!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Bonjour ao entrar, au revoir ao sair.",x:"Nas lojinhas, quem atende muitas vezes é o próprio dono, e espera um «bonjour» quando você entra e um «au revoir» quando sai. Sem isso, o atendimento pode ficar frio.",s:SRC_CF5},
+      {t:"Só olhando? Diga.",x:"Se você só quer olhar, é educado dizer «On regarde seulement». Algumas lojas tradicionais têm na porta «Entrée libre»: pode entrar sem obrigação de comprar.",s:SRC_CF5},
+      {t:"Troca não é obrigatória.",x:"Na loja física, se a peça não tem defeito e só não serviu ou não agradou, a loja não é obrigada a trocar nem a devolver o dinheiro. Se aceitar, ela decide as condições. Guarde o «ticket de caisse».",s:SRC_INC}
+    ],
+    cult:[
+      {t:"Liquidação com data marcada",x:"As «soldes» acontecem duas vezes por ano, no inverno e no verão, em datas fixadas pelas regras do governo, e cada período dura 4 semanas.",s:SRC_SOL},
+      {t:"Começam numa quarta, às 8 h",x:"As de inverno começam na 2ª quarta-feira de janeiro e as de verão na última quarta-feira de junho, às 8 da manhã (há ajustes de data e algumas regiões têm datas próprias).",s:SRC_SOL},
+      {t:"Abaixo do custo, só nas soldes",x:"Durante as soldes a loja pode vender com prejuízo («revente à perte»), o que é proibido numa promoção comum, salvo exceções.",s:SRC_SOL}
+    ],
+    ex:[
+      {t:"ver",d:"img:scarf",o:["l'écharpe","le pull","la robe","le béret"],why:"É um cachecol: «l'écharpe».",fr:"l'écharpe",pt:"o cachecol"},
+      {t:"ver",d:"img:coat",o:["le manteau","la chemise","la jupe","la botte"],why:"É um casaco: «le manteau».",fr:"le manteau",pt:"o casaco"},
+      {t:"situacao",q:"Você gostou de um suéter e quer vesti-lo antes de comprar. O que diz?",o:["Je peux l'essayer ?","Je le prends.","On regarde seulement, merci.","Vous payez par carte ?"],why:"«Essayer» é experimentar.",fr:"Je peux l'essayer ?",pt:"Posso experimentar?"},
+      {t:"lacuna",h:"A vendedora quer saber o seu tamanho.",s:"Vous faites quelle ___ ?",o:["taille","heure","carte","voie"],why:"«Taille» é o tamanho da roupa.",fr:"Vous faites quelle taille ?",pt:"Que tamanho você veste?"},
+      {t:"ordenar",s:"Vous l'avez en bleu ?",why:"«Vous l'avez» (vocês o têm) e depois «en» + a cor.",pt:"Vocês têm em azul?"},
+      {t:"situacao",q:"Você entrou só para dar uma olhada. A vendedora pergunta se pode ajudar. O que responde?",o:["On regarde seulement, merci.","Je fais du 38.","Je le prends.","C'est un peu grand."],why:"«On regarde seulement» é «só estamos olhando».",fr:"On regarde seulement, merci.",pt:"Só estamos olhando, obrigado(a).",src:SRC_CF5},
+      {t:"cultura",q:"Quando começam as «soldes» de inverno na França?",o:["Na 2ª quarta-feira de janeiro, às 8 da manhã (salvo ajustes e algumas regiões).","Sempre no dia 1º de janeiro.","Quando cada loja quiser.","Na Black Friday."],why:"As datas são fixadas pelas regras: inverno na 2ª quarta de janeiro, verão na última quarta de junho.",src:SRC_SOL},
+      {t:"cultura",q:"O suéter não tem defeito, mas não ficou bom. A loja é obrigada a trocar?",o:["Não: a troca é um gesto da loja, que decide as condições.","Sim, em até 30 dias.","Sim, mas só nas soldes.","Só se você pagou em dinheiro."],why:"Sem defeito, troca e reembolso não são obrigação da loja física.",src:SRC_INC}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -781,6 +845,62 @@
       {t:"cultura",q:"Como um italiano escreve o horário de duas e cinco da tarde num documento?",o:["14.05 ou 14:05","2.05 p.m.","2,05 pm","14h05m"],why:"O horário oficial usa o relógio de 24 horas, com ponto ou dois-pontos; a.m. e p.m. não são usados.",src:SRC_DTI},
       {t:"cultura",q:"Como se escreve «terça-feira» numa data em italiano?",o:["martedì, com minúscula","Martedì, sempre com maiúscula","MARTEDÌ","Mar."],why:"Dias e meses vão em minúscula: não são nomes próprios.",src:SRC_DTI}
     ]
+  },{
+    id:"negozio",t:"In negozio",pt:"Na loja de roupas",who:"Commessa",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-negozio",alt:"Ilustração em aquarela: uma loja de roupas elegante em Milão, com teto abobadado, piso de terracota e uma janela em arco para uma rua de prédios amarelos; um rapaz experimenta um paletó azul-marinho diante de um espelho alto enquanto a vendedora mostra uma camisa branca; ao redor, uma arara de casacos, prateleiras com suéteres e jeans dobrados, uma mesa com gravatas e cintos, sapatos e botas num banco baixo, o provador com cortina e o balcão com a maquininha de cartão e uma sacola de papel",pins:[[47,47],[56,58],[34,30],[25,78],[44,90],[85,30]],
+    intro:"Você entra numa loja de roupas em Milão. A vendedora oferece ajuda, você diz o que procura e o seu tamanho, experimenta no provador e paga.",
+    legend:[[1,"la giacca","o paletó"],[2,"la camicia","a camisa"],[3,"lo specchio","o espelho"],[4,"la cravatta","a gravata"],[5,"le scarpe","os sapatos"],[6,"il camerino","o provador"]],
+    words:[
+      {a:"la",w:"giacca",pt:"paletó, jaqueta",d:""},{a:"la",w:"camicia",pt:"camisa",d:"img:shirt"},{a:"il",w:"cappotto",pt:"casaco",d:"img:coat"},{a:"il",w:"vestito",pt:"vestido",d:"img:dress"},
+      {a:"la",w:"gonna",pt:"saia",d:"img:skirt"},{a:"i",w:"pantaloni",pt:"calça",d:"img:trousers"},{a:"la",w:"cravatta",pt:"gravata",d:"img:tie"},{a:"la",w:"cintura",pt:"cinto",d:"img:belt"},
+      {a:"la",w:"scarpa",pt:"sapato",d:"img:shoe"},{a:"lo",w:"stivale",pt:"bota",d:"img:boots"},{a:"lo",w:"specchio",pt:"espelho",d:"img:mirror"},{a:"il",w:"camerino",pt:"provador",d:""},
+      {a:"la",w:"taglia",pt:"tamanho (de roupa)",d:""},{a:"lo",w:"scontrino",pt:"recibo, cupom do caixa",d:"img:receipt"}
+    ],
+    srcW:"Giacca, camicia, cappotto, vestito, gonna, pantaloni, scarpa e scontrino já estão no vocabulário do app. Gênero e tradução de cravatta, cintura, stivale, specchio, camerino e taglia: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Buongiorno, posso aiutarla?","Bom dia, posso ajudar?","O que a vendedora diz quando você entra (com «Lei», o tratamento formal)."],
+      ["Sto solo guardando, grazie.","Só estou olhando, obrigado(a).","Quando ainda não quer comprar nada."],
+      ["Cerco una giacca.","Estou procurando um paletó.","Para dizer o que você quer."],
+      ["Ce l'ha in blu?","Tem em azul?","Para pedir outra cor."],
+      ["Che taglia porta?","Que tamanho você usa?","A vendedora pergunta o seu tamanho."],
+      ["Porto la 48.","Uso 48.","Para dizer o seu tamanho: «porto la» + número."],
+      ["Posso provarla?","Posso experimentar?","«-la» porque «giacca» é feminino; para «cappotto», «posso provarlo?»."],
+      ["È un po' stretta.","Está um pouco apertada.","Ou «un po' larga»: um pouco larga."],
+      ["La prendo.","Vou levar.","Quando decide comprar («lo prendo» para palavra masculina)."]
+    ],
+    dlg:[
+      ["s","Buongiorno, posso aiutarla?","Bom dia, posso ajudar?"],
+      ["c","Buongiorno! Cerco una giacca blu.","Bom dia! Estou procurando um paletó azul."],
+      ["s","Che taglia porta?","Que tamanho você usa?"],
+      ["c","La 48, credo. Posso provarla?","O 48, acho. Posso experimentar?"],
+      ["s","Certo, il camerino è lì.","Claro, o provador é ali."],
+      ["c","È un po' stretta. Ce l'ha nella 50?","Está um pouco apertado. Tem no 50?"],
+      ["s","Sì, eccola. E con questa camicia bianca?","Sim, aqui está. E com esta camisa branca?"],
+      ["c","Sta bene! Prendo tutte e due.","Fica bem! Vou levar as duas."],
+      ["s","Perfetto. Paga con la carta?","Perfeito. Vai pagar com cartão?"],
+      ["c","Sì. Grazie, arrivederci!","Sim. Obrigado, até logo!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Troca não é obrigatória.",x:"Se a peça não tem defeito e só não serviu, não existe lei que obrigue a loja a aceitar a devolução: depende da política de cada loja.",s:SRC_ALC},
+      {t:"Mas o que a loja promete vale.",x:"Se a loja anuncia a troca (num cartaz ou no recibo), ela tem de cumprir. Nos saldi, algumas lojas não trocam peças com desconto.",s:SRC_ALC},
+      {t:"Com defeito, a garantia vale sempre.",x:"Se a peça tem defeito, a garantia legal vale mesmo na liquidação: conserto, troca ou, em alguns casos, reembolso. Guarde o «scontrino».",s:SRC_ALC}
+    ],
+    cult:[
+      {t:"Liquidação marcada pela região",x:"Na Lombardia (a região de Milão), os «saldi» de inverno começam no primeiro dia útil antes da Epifania (em 2027, terça, 5 de janeiro) e duram no máximo 60 dias; os de verão começam no primeiro sábado de julho.",s:SRC_LOM},
+      {t:"Nada de promoção antes",x:"Na Lombardia, nos 30 dias antes dos saldi de inverno a loja não pode fazer vendas promocionais.",s:SRC_LOM},
+      {t:"A etiqueta mostra o desconto",x:"Nos saldi, ao lado da peça é obrigatório mostrar o preço inicial e a porcentagem de desconto; mostrar o preço final é opcional.",s:SRC_LOM}
+    ],
+    ex:[
+      {t:"ver",d:"img:tie",o:["la cravatta","la cintura","la camicia","la gonna"],why:"É uma gravata: «la cravatta».",fr:"la cravatta",pt:"a gravata"},
+      {t:"ver",d:"img:mirror",o:["lo specchio","lo stivale","il camerino","lo scontrino"],why:"É um espelho: «lo specchio».",fr:"lo specchio",pt:"o espelho"},
+      {t:"situacao",q:"Você quer vestir o paletó antes de comprar. O que diz?",o:["Posso provarla?","La prendo.","Sto solo guardando, grazie.","Paga con la carta?"],why:"«Provare» é experimentar; «-la» se refere a «la giacca».",fr:"Posso provarla?",pt:"Posso experimentar?"},
+      {t:"lacuna",h:"A vendedora quer saber o seu tamanho.",s:"Che ___ porta?",o:["taglia","ora","carta","stazione"],why:"«Taglia» é o tamanho da roupa.",fr:"Che taglia porta?",pt:"Que tamanho você usa?"},
+      {t:"ordenar",s:"Ce l'ha in blu?",why:"«Ce l'ha» (tem) e depois «in» + a cor.",pt:"Tem em azul?"},
+      {t:"situacao",q:"Você entrou só para dar uma olhada. A vendedora pergunta se pode ajudar. O que responde?",o:["Sto solo guardando, grazie.","Porto la 48.","La prendo.","È un po' stretta."],why:"«Sto solo guardando» é «só estou olhando».",fr:"Sto solo guardando, grazie.",pt:"Só estou olhando, obrigado(a)."},
+      {t:"cultura",q:"O paletó não tem defeito, mas não ficou bom. A loja é obrigada a trocar?",o:["Não: depende da política da loja (mas, se ela anunciou a troca, tem de cumprir).","Sim, sempre em até 14 dias.","Sim, mas só nos saldi.","Só se você pagou com cartão."],why:"Sem defeito, não há lei que obrigue a loja física a aceitar a devolução.",src:SRC_ALC},
+      {t:"cultura",q:"Nos saldi da Lombardia, o que a etiqueta precisa mostrar?",o:["O preço inicial e a porcentagem de desconto.","Só o preço final.","Nada: a etiqueta é opcional.","O preço em liras."],why:"É obrigatório mostrar o preço inicial e a porcentagem; o preço final é opcional.",src:SRC_LOM}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -1114,6 +1234,62 @@
       {t:"cultura",q:"Um amigo britânico diz: «See you at half nine». A que horas é o encontro?",o:["Às 9h30.","Às 8h30.","Às 9h00.","Às 21h00 em ponto."],why:"No inglês britânico informal, «half nine» = meia hora depois das nove.",src:SRC_DTU},
       {t:"cultura",q:"No painel de partidas da estação, em que formato aparecem as horas?",o:["No relógio de 24 horas (ex.: 14:30).","Só com a.m. e p.m.","Por extenso, em palavras.","Só em minutos."],why:"Os horários de trem e de transporte usam o relógio de 24 horas.",src:SRC_DTU}
     ]
+  },{
+    id:"shop",t:"In a clothes shop",pt:"Na loja de roupas",who:"Shop assistant",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
+    img:"en-shop",alt:"Ilustração em aquarela: uma lojinha de roupas em Londres num dia de chuva, com prateleiras de madeira verde-escura e uma janela grande para casas de tijolo vermelho e um ônibus vermelho de dois andares; uma cliente segura uma blusa de lã cinza diante de um espelho alto enquanto o vendedor, de cardigã, traz no braço um cachecol xadrez e uma calça; ao redor, uma arara de capas de chuva e vestidos, prateleiras de suéteres dobrados, um cabideiro com boné de tweed e gorro de lã, galochas e tênis no chão, um porta-guarda-chuvas, o provador com cortina verde e o balcão com a maquininha de cartão e uma sacola de papel",pins:[[36,46],[69,58],[31,24],[7,30],[73,68],[88,30]],
+    intro:"Você entra numa lojinha de roupas em Londres num dia de chuva. O vendedor oferece ajuda, você diz o que procura e o seu tamanho, experimenta no provador e paga.",
+    legend:[[1,"the jumper","a blusa de lã"],[2,"the scarf","o cachecol"],[3,"the mirror","o espelho"],[4,"the flat cap","o boné de tweed"],[5,"the wellies","as galochas (botas de borracha)"],[6,"the fitting room","o provador"]],
+    words:[
+      {a:"a",w:"jumper",pt:"suéter, blusa de lã (inglês britânico)",d:"img:sweater"},{a:"a",w:"scarf",pt:"cachecol",d:"img:scarf"},{a:"a",w:"coat",pt:"casaco",d:"img:coat"},{a:"a",w:"dress",pt:"vestido",d:"img:dress"},
+      {a:"a",w:"shirt",pt:"camisa",d:"img:shirt"},{a:"",w:"trousers",pt:"calça (inglês britânico)",d:"img:trousers"},{a:"a",w:"skirt",pt:"saia",d:"img:skirt"},{a:"a",w:"hat",pt:"chapéu",d:"img:hat"},
+      {a:"a",w:"cap",pt:"boné, boina",d:"img:cap"},{a:"",w:"boots",pt:"botas",d:"img:boots"},{a:"",w:"trainers",pt:"tênis (inglês britânico)",d:""},{a:"a",w:"mirror",pt:"espelho",d:"img:mirror"},
+      {a:"a",w:"size",pt:"tamanho",d:""},{a:"a",w:"receipt",pt:"recibo, cupom do caixa",d:"img:receipt"}
+    ],
+    srcW:"Shirt, trousers, dress, skirt, coat e hat já estão no vocabulário do app. «Jumper» como blusa de lã é uso sobretudo britânico (Wiktionary, «jumper», página aberta em 06/12/2026). Tradução de scarf, cap, boots, trainers, mirror, size e receipt: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Hi, can I help you?","Oi, posso ajudar?","O que o vendedor costuma dizer quando você entra."],
+      ["I'm just looking, thanks.","Só estou olhando, obrigado(a).","Quando ainda não quer comprar nada."],
+      ["I'm looking for a jumper.","Estou procurando uma blusa de lã.","Para dizer o que você quer."],
+      ["Have you got this in blue?","Vocês têm esta em azul?","Para pedir outra cor («have you got» é bem britânico)."],
+      ["What size are you?","Que tamanho você veste?","O vendedor pergunta o seu tamanho."],
+      ["I'm a size 12.","Eu visto 12.","Para dizer o seu tamanho: «I'm a size» + número."],
+      ["Can I try it on?","Posso experimentar?","Para ir ao provador («try on» = experimentar roupa)."],
+      ["It's a bit small.","Está um pouco pequena.","Ou «a bit big»: um pouco grande."],
+      ["I'll take it.","Vou levar.","Quando decide comprar."]
+    ],
+    dlg:[
+      ["s","Hi there, can I help you?","Oi, posso ajudar?"],
+      ["c","Hi! I'm looking for a jumper.","Oi! Estou procurando uma blusa de lã."],
+      ["s","What size are you?","Que tamanho você veste?"],
+      ["c","I'm a size 12. Can I try this one on?","Visto 12. Posso experimentar esta?"],
+      ["s","Of course, the fitting room's just there.","Claro, o provador é logo ali."],
+      ["c","It's a bit big. Have you got it in a 10?","Está um pouco grande. Vocês têm no 10?"],
+      ["s","Yes, here you go. And how about this scarf?","Tenho, aqui está. E que tal este cachecol?"],
+      ["c","It's lovely! I'll take both.","É lindo! Vou levar os dois."],
+      ["s","Great. Are you paying by card?","Ótimo. Vai pagar com cartão?"],
+      ["c","Yes. Thanks, bye!","Sim. Obrigada, tchau!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Pants» não é calça.",x:"No Reino Unido, «pants» quer dizer sobretudo roupa de baixo (cueca ou calcinha). A calça é «trousers». Nos Estados Unidos, «pants» é a calça.",s:SRC_WPA},
+      {t:"«Jumper» é a blusa de lã.",x:"No inglês britânico, o suéter de tricô se chama «jumper» (também se ouve «sweater»).",s:SRC_WJU},
+      {t:"Troca não é direito automático.",x:"Se a peça não tem defeito e você só mudou de ideia, a loja não é obrigada a devolver o dinheiro. Muitas aceitam a devolução em 14 ou 30 dias, com a peça sem uso, e algumas dão menos prazo na liquidação.",s:SRC_CAD}
+    ],
+    cult:[
+      {t:"Outro número de tamanho",x:"Na tabela de vestidos femininos de uma loja britânica, o tamanho do Reino Unido é o europeu menos 28: UK 10 = EU 38, UK 12 = EU 40. As medidas variam por modelo.",s:SRC_PRI},
+      {t:"Com defeito, você está protegido",x:"Se a peça tem defeito, os direitos são outros: você sempre tem proteção, mesmo sem a política de trocas da loja.",s:SRC_CAD},
+      {t:"Guarde o recibo",x:"A política de trocas costuma estar no recibo ou no site da loja. Para trocar com mais facilidade, leve o recibo e a peça na embalagem original.",s:SRC_CAD}
+    ],
+    ex:[
+      {t:"ver",d:"img:sweater",o:["a jumper","a shirt","a skirt","a cap"],why:"É uma blusa de lã: no Reino Unido, «a jumper».",fr:"a jumper",pt:"uma blusa de lã"},
+      {t:"ver",d:"img:boots",o:["boots","trainers","trousers","a scarf"],why:"São botas: «boots».",fr:"boots",pt:"botas"},
+      {t:"situacao",q:"Você quer vestir a blusa antes de comprar. O que diz?",o:["Can I try it on?","I'll take it.","I'm just looking, thanks.","Are you paying by card?"],why:"«Try on» é experimentar roupa.",fr:"Can I try it on?",pt:"Posso experimentar?"},
+      {t:"lacuna",h:"O vendedor quer saber o seu tamanho.",s:"What ___ are you?",o:["size","time","card","colour"],why:"«Size» é o tamanho.",fr:"What size are you?",pt:"Que tamanho você veste?"},
+      {t:"ordenar",s:"Have you got this in blue?",why:"«Have you got» (vocês têm), «this» (isto) e depois «in» + a cor.",pt:"Vocês têm esta em azul?"},
+      {t:"situacao",q:"Em Londres, você quer comprar uma calça. O que pede?",o:["I'm looking for some trousers.","I'm looking for some pants.","I'm looking for a jumper.","I'm looking for a scarf."],why:"No Reino Unido, «pants» é roupa de baixo; a calça é «trousers».",fr:"I'm looking for some trousers.",pt:"Estou procurando uma calça.",src:SRC_WPA},
+      {t:"cultura",q:"Você veste 40 no tamanho europeu. Que número procurar num vestido no Reino Unido?",o:["12","40","8","16"],why:"Na tabela consultada, UK 12 = EU 40 (o europeu menos 28).",src:SRC_PRI},
+      {t:"cultura",q:"A blusa não tem defeito, você só mudou de ideia. A loja tem de devolver o dinheiro?",o:["Não: depende da política da loja.","Sim, sempre em até 30 dias.","Sim, mas só na liquidação.","Só se você pagou em dinheiro."],why:"Sem defeito, não há direito automático ao reembolso.",src:SRC_CAD}
+    ]
   }]};
 
 
@@ -1123,8 +1299,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
