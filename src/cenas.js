@@ -90,6 +90,8 @@
   const SRC_WST="Conferido: Wikipédia em inglês, «Storey» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TXS="Conferido: Service-Public, «Taxe de séjour» (service-public.gouv.fr, ficha F2048), página aberta em 07/12/2026.";
   const SRC_CLH="Conferido: Service-Public, classificação dos hotéis de turismo (service-public.gouv.fr, ficha F2050), página aberta em 07/12/2026.";
+  const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
+  const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -1043,6 +1045,62 @@
       {t:"cultura",q:"Com um bilhete BIT de 100 minutos, quantas viagens de metrô você pode fazer em Roma?",o:["Uma (trocando de linha nela, se precisar).","Quantas quiser em 100 minutos.","Nenhuma: ele só vale no ônibus.","Duas."],why:"No metrô, o BIT vale para uma única viagem.",src:SRC_ATB},
       {t:"cultura",q:"Por que o metrô de Roma demora tanto para crescer?",o:["Porque as obras encontram muitos achados arqueológicos.","Porque é proibido cavar em Roma.","Porque ninguém usa metrô em Roma.","Porque só funciona no verão."],why:"Os achados arqueológicos frequentes atrasam as obras.",src:SRC_WRM}
     ]
+  },{
+    id:"albergo",t:"In albergo",pt:"No hotel",who:"Receptionist",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-albergo",alt:"Ilustração em aquarela: a recepção de uma pensão de família em Florença; um jovem de mochila e casaco mostarda entrega o passaporte a uma recepcionista de cabelos grisalhos e cardigã verde, que lhe dá a chave do quarto; atrás dela, um armário de madeira com as chaves penduradas; no balcão, uma campainha de metal e um livro de registro; à esquerda, uma escada de pedra em caracol e um limoeiro num vaso; no chão, uma bolsa de viagem; pela janela em arco, os telhados vermelhos e a cúpula da catedral; num canto, uma mesinha com cappuccino e croissant",pins:[[13,12],[49,6],[40,39],[47,53],[18,70],[82,62]],
+    intro:"Você chega a uma pensão de família em Florença. Diz que tem uma reserva, entrega o passaporte, pergunta sobre o café da manhã e em que andar fica o quarto.",
+    legend:[[1,"la scala","a escada"],[2,"le chiavi","as chaves"],[3,"il passaporto","o passaporte"],[4,"il campanello","a campainha"],[5,"la borsa da viaggio","a bolsa de viagem"],[6,"la colazione","o café da manhã"]],
+    words:[
+      {a:"l'",w:"albergo",pt:"hotel",d:"img:hotel"},{a:"la",w:"camera",pt:"quarto",d:"img:bedroom"},{a:"la",w:"chiave",pt:"chave",d:"img:key"},{a:"la",w:"prenotazione",pt:"reserva",d:""},
+      {a:"la",w:"notte",pt:"noite",d:"img:moon"},{a:"il",w:"letto",pt:"cama",d:"img:bed"},{a:"la",w:"scala",pt:"escada",d:"img:stairs"},{a:"l'",w:"ascensore",pt:"elevador",d:""},
+      {a:"il",w:"piano",pt:"andar",d:""},{a:"la",w:"valigia",pt:"mala",d:"img:suitcase"},{a:"il",w:"passaporto",pt:"passaporte",d:"img:passport"},{a:"la",w:"colazione",pt:"café da manhã",d:"img:coffee"},
+      {a:"la",w:"doccia",pt:"chuveiro",d:""},{a:"il",w:"campanello",pt:"campainha",d:"img:bell"}
+    ],
+    srcW:"Albergo, camera, chiave, prenotazione, notte, letto, scala, valigia e passaporto já estão no vocabulário do app. Gênero e tradução de ascensore, piano, colazione, doccia e campanello: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Ho una prenotazione a nome Rossi.","Tenho uma reserva em nome de Rossi.","Para fazer o check-in."],
+      ["Per quante notti?","Para quantas noites?","A recepcionista pergunta."],
+      ["Per due notti.","Para duas noites.","«Notte» é feminino: una notte, due notti."],
+      ["Avete una camera doppia?","Vocês têm um quarto duplo?","Quando não tem reserva."],
+      ["La colazione è compresa?","O café da manhã está incluído?","«Compresa» = incluída."],
+      ["A che ora è la colazione?","A que horas é o café da manhã?","Para saber o horário."],
+      ["A che piano è la camera?","Em que andar fica o quarto?","Para saber onde é o quarto."],
+      ["Al secondo piano.","No segundo andar.","O térreo é o «piano terra»; os andares se contam acima dele."],
+      ["Non c'è acqua calda.","Não tem água quente.","Para reclamar de um problema no quarto."]
+    ],
+    dlg:[
+      ["c","Buonasera! Ho una prenotazione a nome Rossi.","Boa noite! Tenho uma reserva em nome de Rossi."],
+      ["s","Buonasera! Per quante notti?","Boa noite! Para quantas noites?"],
+      ["c","Per due notti.","Para duas noites."],
+      ["s","Perfetto. Mi serve un documento, per favore.","Perfeito. Preciso de um documento, por favor."],
+      ["c","Ecco il passaporto. La colazione è compresa?","Aqui está o passaporte. O café da manhã está incluído?"],
+      ["s","Sì, è compresa. Dalle sette alle dieci.","Sim, está incluído. Das sete às dez."],
+      ["c","A che piano è la camera?","Em que andar fica o quarto?"],
+      ["s","Al secondo piano. Mi dispiace, l'ascensore non c'è.","No segundo andar. Sinto muito, não tem elevador."],
+      ["c","Non fa niente. Grazie!","Não tem problema. Obrigado!"],
+      ["s","Ecco la chiave. Buon soggiorno!","Aqui está a chave. Boa estadia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. «Rossi» é um sobrenome comum na Itália, usado como exemplo.",
+    care:[
+      {t:"Sem documento, sem quarto.",x:"Na Itália, toda hospedagem precisa enviar os dados dos hóspedes à polícia, pela internet, em até 24 horas depois da chegada, qualquer que seja o tempo de estadia. Por isso o hotel pede o documento no check-in.",s:SRC_TNA},
+      {t:"Taxa de turismo à parte.",x:"Em Florença, a «imposta di soggiorno» é cobrada por pessoa e por noite, até 7 noites seguidas; menores de 12 anos não pagam. (perguntas frequentes da prefeitura, de 2023).",s:SRC_FIT},
+      {t:"Andares como no Brasil.",x:"O térreo é o «piano terra»; o «primo piano» é o andar logo acima, como no Brasil (nos Estados Unidos o térreo já é o «first floor»).",s:SRC_WST}
+    ],
+    cult:[
+      {t:"O andar nobre",x:"Nos palácios antigos da Itália, o primeiro andar se chama «piano nobile»: era o andar onde moravam os donos nobres.",s:SRC_WST},
+      {t:"Reserva por aplicativo",x:"Em Florença, quem reserva pelo Airbnb paga a taxa de turismo já no momento da reserva, pelo próprio site.",s:SRC_FIT},
+      {t:"Vale para qualquer hospedagem",x:"O envio dos dados à polícia vale para todo tipo de hospedagem, mesmo para uma noite só.",s:SRC_TNA}
+    ],
+    ex:[
+      {t:"ver",d:"img:key",o:["la chiave","la valigia","la camera","il letto"],why:"É uma chave: «la chiave».",fr:"la chiave",pt:"a chave"},
+      {t:"ver",d:"img:bed",o:["il letto","la notte","il piano","la doccia"],why:"É uma cama: «il letto».",fr:"il letto",pt:"a cama"},
+      {t:"situacao",q:"Você chega ao hotel e já tem reserva. O que diz?",o:["Ho una prenotazione a nome Rossi.","Per quante notti?","Non c'è acqua calda.","Buon soggiorno!"],why:"«Ho una prenotazione» = tenho uma reserva.",fr:"Ho una prenotazione a nome Rossi.",pt:"Tenho uma reserva em nome de Rossi."},
+      {t:"lacuna",h:"Você quer saber se o café da manhã está incluído.",s:"La colazione è ___?",o:["compresa","calda","seconda","quante"],why:"«Compresa» = incluída (feminino, como «colazione»).",fr:"La colazione è compresa?",pt:"O café da manhã está incluído?"},
+      {t:"ordenar",s:"A che piano è la camera?",why:"«A che piano» (em que andar) + «è la camera» (fica o quarto).",pt:"Em que andar fica o quarto?"},
+      {t:"situacao",q:"No quarto, o chuveiro só sai frio. O que diz na recepção?",o:["Non c'è acqua calda.","La colazione è compresa?","Per due notti.","Al secondo piano."],why:"«Acqua calda» = água quente (cuidado: «caldo» é quente, não frio!).",fr:"Non c'è acqua calda.",pt:"Não tem água quente."},
+      {t:"cultura",q:"Por que o hotel italiano pede o seu passaporte no check-in?",o:["Porque precisa enviar os dados dos hóspedes à polícia em até 24 horas.","Para guardar como garantia até você pagar.","Só por costume, não é obrigatório.","Para tirar uma foto para as redes sociais."],why:"A lei obriga as hospedagens a enviar os dados à polícia em até 24 horas da chegada.",src:SRC_TNA},
+      {t:"cultura",q:"Em Florença, uma família fica 10 noites num hotel. Por quantas noites paga a taxa de turismo?",o:["Por até 7 noites seguidas.","Pelas 10 noites.","Só pela primeira noite.","Por nenhuma."],why:"A taxa vale até um máximo de 7 noites seguidas.",src:SRC_FIT}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -1497,8 +1555,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1556,7 +1614,8 @@
     "fr:metro":["prep-1","Com nome de estação ou de cidade usa-se «à»: «descendez à Palais-Royal», «il faut changer à Châtelet». Antes de palavra masculina com artigo, à + le vira «au»: «pour aller au Louvre»."],
     "it:metro":["prep-1","Com nome de estação ou de cidade usa-se «a»: «scenda a Ottaviano», «deve cambiare a Termini». Com artigo, a preposição se junta a ele: a + i = «ai» («per andare ai Musei Vaticani»)."],
     "en:tube":["prep-1","Para dizer onde descer ou trocar de linha usa-se «at» + o nome da estação: «get off at Russell Square», «change at Holborn». Para o destino, «to»: «how do I get to the British Museum?»."],
-    "fr:hotel":["negacao-1","«Il n'y a pas d'eau chaude»: a negação francesa tem duas partes, «ne … pas», em volta do verbo («n'» antes de vogal). Depois da negação, «de l'eau» vira só «d'eau»."]
+    "fr:hotel":["negacao-1","«Il n'y a pas d'eau chaude»: a negação francesa tem duas partes, «ne … pas», em volta do verbo («n'» antes de vogal). Depois da negação, «de l'eau» vira só «d'eau»."],
+    "it:albergo":["negacao-1","«Non c'è acqua calda»: em italiano a negação é só «non», antes do verbo. «C'è» (= ci è) quer dizer «há, tem»; «non c'è» = «não tem»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
