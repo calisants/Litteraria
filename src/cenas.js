@@ -121,6 +121,12 @@
   const SRC_INA="Conferido: Insee, «Le temps de l'alimentation en France» (insee.fr), página aberta em 07/12/2026.";
   const SRC_IST="Conferido: Istat, tabela «Persone di 3 anni e più per stile alimentare» (2024), publicada no anuário estatístico da Região do Vale de Aosta (regione.vda.it), página aberta em 07/12/2026.";
   const SRC_ONS="Conferido: Office for National Statistics (ONS), «Time use in the UK: 23 September to 1 October 2023» (ons.gov.uk), página aberta em 07/12/2026.";
+  const SRC_ESC="Conferido: Service-Public, «Instruction obligatoire» (F1898, service-public.gouv.fr), página aberta em 07/12/2026.";
+  const SRC_NOT="Conferido: Wikipédia em inglês, «Academic grading in France» (pelo wikiwand), página aberta em 07/12/2026.";
+  const SRC_EUR="Conferido: Eurydice (Comissão Europeia), «Organizzazione e struttura del sistema educativo» da Itália (eurydice.eacea.ec.europa.eu), página aberta em 07/12/2026.";
+  const SRC_VOT="Conferido: Wikipédia em inglês, «Academic grading in Italy» (pelo wikiwand), página aberta em 07/12/2026.";
+  const SRC_LVS="Conferido: GOV.UK, «School leaving age» (gov.uk/know-when-you-can-leave-school), página aberta em 07/12/2026.";
+  const SRC_GCS="Conferido: GOV.UK (Ofqual), «GCSE 9 to 1 grade scale explained», página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -852,6 +858,62 @@
       {t:"cultura",q:"Por volta de que horas quase metade dos franceses está almoçando?",o:["Às 13 h.","Às 11 h.","Às 15 h.","Às 18 h."],why:"Às 13 h, 48% dos franceses estavam almoçando em 2010.",src:SRC_INA},
       {t:"cultura",q:"Quanto tempo por dia os adultos na França passavam comendo em 2010?",o:["Cerca de 2 h 20.","Cerca de 30 minutos.","Cerca de 1 hora.","Cerca de 4 horas."],why:"Eram 2 h 22 por dia, em média, segundo o Insee.",src:SRC_INA}
     ]
+  },{
+    id:"classe",t:"En cours de français",pt:"A sala de aula",who:"Professeure",place:"a França",cultT:"Como é a escola na França",
+    img:"classe",alt:"Ilustração em aquarela: uma sala de aula antiga em Paris, com carteiras de madeira; uma professora sorridente, de cardigã e saia vinho, está diante de um quadro-negro verde e segura um giz; alunos adultos escrevem em cadernos abertos, e uma aluna levanta a mão; ao fundo, uma estante com livros e um globo terrestre; numa carteira, livros azuis e um estojo florido; pela janela grande, telhados de Paris e a basílica de Sacré-Cœur ao longe",pins:[[92,12],[85,37],[57,9],[25,65],[62,93],[8,15]],
+    intro:"Você faz um curso de francês para estrangeiros em Paris. Chega à aula, percebe que esqueceu o caderno e precisa falar com a professora. Depois, ela explica a lição e passa a lição de casa.",
+    legend:[[1,"le tableau","o quadro"],[2,"la craie","o giz"],[3,"le globe","o globo"],[4,"le cahier","o caderno"],[5,"la trousse","o estojo"],[6,"la fenêtre","a janela"]],
+    words:[
+      {a:"le",w:"cours",pt:"aula, curso",d:"img:school"},{a:"le",w:"professeur",pt:"professor",d:""},{a:"l'",w:"étudiant",pt:"estudante",d:""},{a:"le",w:"cahier",pt:"caderno",d:"img:paper"},
+      {a:"le",w:"stylo",pt:"caneta",d:"img:pen"},{a:"le",w:"crayon",pt:"lápis",d:"img:pencil"},{a:"la",w:"gomme",pt:"borracha",d:""},{a:"la",w:"trousse",pt:"estojo",d:""},
+      {a:"le",w:"tableau",pt:"quadro",d:""},{a:"la",w:"craie",pt:"giz",d:""},{a:"le",w:"dictionnaire",pt:"dicionário",d:"img:book"},{a:"la",w:"page",pt:"página",d:"img:paper"},
+      {a:"les",w:"devoirs",pt:"lição de casa",d:""},{a:"la",w:"question",pt:"pergunta",d:""}
+    ],
+    srcW:"Professeur, étudiant, stylo, crayon, tableau e question já estão no vocabulário do app. Tradução e gênero de cours, cahier, gomme, trousse, craie, dictionnaire, page e devoirs: de Claude, sem fonte conferida.",
+    phrases:[
+      ["J'ai oublié mon cahier.","Esqueci o meu caderno.","«J'ai oublié»: passado composto de «oublier»."],
+      ["Je peux emprunter un stylo ?","Posso pegar uma caneta emprestada?","«Emprunter» = pegar emprestado."],
+      ["Je ne comprends pas.","Não entendo.","«Ne… pas» em volta do verbo."],
+      ["Vous pouvez répéter, s'il vous plaît ?","Pode repetir, por favor?","Com a professora, use «vous»."],
+      ["Comment on dit « borracha » en français ?","Como se diz «borracha» em francês?","Ótima frase para aprender palavras novas."],
+      ["Ça s'écrit comment ?","Como se escreve?","Para pedir a grafia de uma palavra."],
+      ["Ouvrez vos livres à la page dix.","Abram os livros na página dez.","Frase típica de quem dá aula."],
+      ["J'ai une question.","Tenho uma pergunta.","Para começar uma dúvida."],
+      ["Les devoirs sont pour lundi.","A lição de casa é para segunda.","«Les devoirs» fica no plural."]
+    ],
+    dlg:[
+      ["s","Bonjour ! Asseyez-vous, on commence.","Bom dia! Sente-se, vamos começar."],
+      ["c","Bonjour, madame. Excusez-moi, j'ai oublié mon cahier.","Bom dia, professora. Desculpe, esqueci o meu caderno."],
+      ["s","Ce n'est pas grave. Voilà une feuille.","Não tem problema. Aqui está uma folha."],
+      ["c","Merci. Je peux aussi emprunter un stylo ?","Obrigada. Posso pegar uma caneta emprestada também?"],
+      ["s","Bien sûr. Ouvrez vos livres à la page dix.","Claro. Abram os livros na página dez."],
+      ["c","Pardon, je ne comprends pas ce mot. Ça veut dire quoi ?","Desculpe, não entendo esta palavra. O que quer dizer?"],
+      ["s","« Gomme », c'est pour effacer. Regardez, j'écris au tableau.","«Gomme» é para apagar. Olhe, eu escrevo no quadro."],
+      ["c","Ah, d'accord ! Ça s'écrit comment ?","Ah, entendi! Como se escreve?"],
+      ["s","G, O, deux M, E. Les devoirs sont pour lundi : l'exercice trois.","G, O, dois M, E. A lição de casa é para segunda: o exercício três."],
+      ["c","Merci, madame. À lundi !","Obrigada, professora. Até segunda!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Madame», não o nome.",x:"Para chamar a professora com educação, um aluno costuma dizer «madame» (ou «monsieur», para um professor), sem o nome, e usa «vous».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Les devoirs», no plural.",x:"«Le devoir» sozinho é «o dever». A lição de casa é «les devoirs», quase sempre no plural: «faire ses devoirs».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Cours» termina em s.",x:"«Le cours» (a aula) tem s mesmo no singular: «un cours», «des cours». E o s final não se pronuncia.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Escola obrigatória dos 3 aos 16",x:"Na França a instrução é obrigatória dos 3 aos 16 anos. Dos 16 aos 18, o jovem tem a obrigação de continuar se formando.",s:SRC_ESC},
+      {t:"Notas de 0 a 20",x:"As notas na França vão de 0 a 20. A escala é usada no baccalauréat (o exame do fim do ensino médio) desde 1890.",s:SRC_NOT},
+      {t:"O 20 quase não existe",x:"Na universidade, um 20 quase nunca é dado. De 16 a 20 vale a «mention très bien» (muito bem), por exemplo no brevet, o exame do fim do ensino fundamental.",s:SRC_NOT}
+    ],
+    ex:[
+      {t:"ver",d:"img:pencil",o:["le crayon","le stylo","la gomme","la craie"],why:"É um lápis: «le crayon».",fr:"le crayon",pt:"o lápis"},
+      {t:"ver",d:"img:pen",o:["le stylo","le cahier","la trousse","le tableau"],why:"É uma caneta: «le stylo».",fr:"le stylo",pt:"a caneta"},
+      {t:"situacao",q:"Você não entendeu o que a professora disse. O que você diz?",o:["Vous pouvez répéter, s'il vous plaît ?","Les devoirs sont pour lundi.","Ouvrez vos livres.","J'ai oublié mon cahier."],why:"«Vous pouvez répéter ?» = pode repetir?",fr:"Vous pouvez répéter, s'il vous plaît ?",pt:"Pode repetir, por favor?"},
+      {t:"lacuna",h:"Você esqueceu o caderno em casa.",s:"J'ai ___ mon cahier.",o:["oublié","oublie","oublier","oubliez"],why:"No passado composto: «j'ai» + particípio «oublié».",fr:"J'ai oublié mon cahier.",pt:"Esqueci o meu caderno."},
+      {t:"ordenar",s:"Ça s'écrit comment ?",why:"«Ça s'écrit» (isso se escreve) + «comment» (como).",pt:"Como se escreve?"},
+      {t:"situacao",q:"A professora diz «Les devoirs sont pour lundi». O que ela quer dizer?",o:["Que a lição de casa é para segunda-feira.","Que a aula de segunda foi cancelada.","Que a prova é na segunda.","Que os livros chegam na segunda."],why:"«Les devoirs» = a lição de casa; «lundi» = segunda-feira.",fr:"Les devoirs sont pour lundi.",pt:"A lição de casa é para segunda."},
+      {t:"cultura",q:"Na França, as notas da escola costumam ir de 0 a quanto?",o:["20","10","100","5"],why:"A escala francesa vai de 0 a 20.",src:SRC_NOT},
+      {t:"cultura",q:"Até que idade a instrução é obrigatória na França?",o:["16 anos.","12 anos.","14 anos.","21 anos."],why:"A instrução é obrigatória dos 3 aos 16 anos.",src:SRC_ESC}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -1580,6 +1642,62 @@
       {t:"cultura",q:"Para a maioria das pessoas na Itália, qual é a refeição principal?",o:["O almoço.","O café da manhã.","O jantar.","O lanche da tarde."],why:"Para 63,3% o almoço é a refeição principal (Istat, 2024).",src:SRC_IST},
       {t:"cultura",q:"Na Itália, quantas pessoas tomam um café da manhã adequado?",o:["Cerca de 8 em cada 10.","Cerca de 2 em cada 10.","Metade.","Quase ninguém."],why:"Eram 80,7% em 2024, segundo o Istat.",src:SRC_IST}
     ]
+  },{
+    id:"lezione",t:"A lezione d'italiano",pt:"A sala de aula",who:"Professore",place:"a Itália",cultT:"Como é a escola na Itália",
+    img:"it-lezione",alt:"Ilustração em aquarela: uma sala de aula de um curso de italiano em Bolonha; um professor de cabelo grisalho e colete aponta com uma vareta para um mapa físico da Itália pendurado na parede, ao lado de uma lousa branca; alunos adultos de várias origens estão sentados em mesas claras com cadernos abertos, livros grossos, uma borracha e réguas; um aluno de costas em primeiro plano; pela janela com persianas verdes abertas, os pórticos e as torres de Bolonha",pins:[[52,8],[88,12],[30,75],[20,94],[96,86],[14,8]],
+    intro:"Você faz um curso de italiano para estrangeiros em Bolonha. Chega à aula sem o caderno e precisa falar com o professor. Depois, ele explica a lição e passa a lição de casa.",
+    legend:[[1,"la cartina","o mapa"],[2,"la lavagna","a lousa"],[3,"il dizionario","o dicionário"],[4,"la gomma","a borracha"],[5,"il righello","a régua"],[6,"la finestra","a janela"]],
+    words:[
+      {a:"la",w:"lezione",pt:"lição, aula",d:"img:school"},{a:"il",w:"professore",pt:"professor",d:""},{a:"lo",w:"studente",pt:"estudante",d:""},{a:"il",w:"quaderno",pt:"caderno",d:"img:paper"},
+      {a:"la",w:"penna",pt:"caneta",d:"img:pen"},{a:"la",w:"matita",pt:"lápis",d:"img:pencil"},{a:"la",w:"gomma",pt:"borracha",d:""},{a:"il",w:"righello",pt:"régua",d:""},
+      {a:"la",w:"lavagna",pt:"quadro, lousa",d:""},{a:"il",w:"dizionario",pt:"dicionário",d:"img:book"},{a:"la",w:"pagina",pt:"página",d:"img:paper"},{a:"i",w:"compiti",pt:"lição de casa",d:""},
+      {a:"la",w:"domanda",pt:"pergunta",d:""},{a:"la",w:"cartina",pt:"mapa (de um país)",d:"img:map"}
+    ],
+    srcW:"Lezione, professore, studente, quaderno e penna já estão no vocabulário do app. Tradução e gênero de matita, gomma, righello, lavagna, dizionario, pagina, compiti, domanda e cartina: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Ho dimenticato il quaderno.","Esqueci o caderno.","«Ho dimenticato»: passado próximo de «dimenticare»."],
+      ["Mi presta una penna?","O senhor me empresta uma caneta?","«Mi presta» com «Lei», a forma educada."],
+      ["Non ho capito.","Não entendi.","Muito mais comum que «non capisco» numa aula."],
+      ["Può ripetere, per favore?","Pode repetir, por favor?","«Può» = o senhor pode."],
+      ["Come si dice « borracha » in italiano?","Como se diz «borracha» em italiano?","Ótima frase para aprender palavras novas."],
+      ["Come si scrive?","Como se escreve?","Para pedir a grafia de uma palavra."],
+      ["Aprite il libro a pagina dieci.","Abram o livro na página dez.","Frase típica de quem dá aula."],
+      ["Ho una domanda.","Tenho uma pergunta.","Para começar uma dúvida."],
+      ["I compiti sono per lunedì.","A lição de casa é para segunda.","«I compiti» fica no plural."]
+    ],
+    dlg:[
+      ["s","Buongiorno a tutti! Cominciamo.","Bom dia a todos! Vamos começar."],
+      ["c","Buongiorno, professore. Scusi, ho dimenticato il quaderno.","Bom dia, professor. Desculpe, esqueci o caderno."],
+      ["s","Non importa. Ecco un foglio.","Não tem problema. Aqui está uma folha."],
+      ["c","Grazie. Mi presta anche una penna?","Obrigada. O senhor me empresta uma caneta também?"],
+      ["s","Certo. Aprite il libro a pagina dieci.","Claro. Abram o livro na página dez."],
+      ["c","Scusi, non ho capito questa parola. Che cosa vuol dire?","Desculpe, não entendi esta palavra. O que quer dizer?"],
+      ["s","« Gomma »: serve per cancellare. Guardi, la scrivo alla lavagna.","«Gomma»: serve para apagar. Olhe, eu escrevo na lousa."],
+      ["c","Ah, ho capito! Come si scrive?","Ah, entendi! Como se escreve?"],
+      ["s","G, O, due M, A. I compiti sono per lunedì: l'esercizio tre.","G, O, dois M, A. A lição de casa é para segunda: o exercício três."],
+      ["c","Grazie, professore. A lunedì!","Obrigada, professor. Até segunda!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Professore», sem o nome.",x:"Na Itália, para chamar o professor, um aluno costuma dizer só «professore» (ou «professoressa», para uma professora) e usa «Lei», a forma educada.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«I compiti», no plural.",x:"A lição de casa é «i compiti» (ou «i compiti a casa»), quase sempre no plural: «fare i compiti».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Non ho capito».",x:"Na aula, para dizer que não entendeu algo, os italianos usam muito o passado: «non ho capito». «Non capisco» também está certo, mas soa mais geral.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Escola obrigatória dos 6 aos 16",x:"Na Itália a instrução é obrigatória por 10 anos, dos 6 aos 16. Depois, todo jovem tem o «direito-dever» de seguir se formando: pelo menos 12 anos de estudo ou uma qualificação profissional até os 18.",s:SRC_EUR},
+      {t:"Notas de 1 a 10",x:"Na escola italiana, as notas vão de 1 a 10. O 6 é a nota mínima para passar; abaixo de 4 é considerado muito insuficiente.",s:SRC_VOT},
+      {t:"Na faculdade, de 18 a 30",x:"Nas provas da universidade a escala vai até 30: 18 é a nota mínima para passar, e um resultado excelente ganha «30 e lode» (com louvor).",s:SRC_VOT}
+    ],
+    ex:[
+      {t:"ver",d:"img:pencil",o:["la matita","la penna","la gomma","il righello"],why:"É um lápis: «la matita».",fr:"la matita",pt:"o lápis"},
+      {t:"ver",d:"img:pen",o:["la penna","il quaderno","la lavagna","la cartina"],why:"É uma caneta: «la penna».",fr:"la penna",pt:"a caneta"},
+      {t:"situacao",q:"Você não entendeu o que o professor disse. O que você diz?",o:["Può ripetere, per favore?","I compiti sono per lunedì.","Aprite il libro.","Ho dimenticato il quaderno."],why:"«Può ripetere?» = pode repetir?",fr:"Può ripetere, per favore?",pt:"Pode repetir, por favor?"},
+      {t:"lacuna",h:"Você esqueceu o caderno em casa.",s:"Ho ___ il quaderno.",o:["dimenticato","dimentico","dimenticare","dimenticate"],why:"No passado próximo: «ho» + particípio «dimenticato».",fr:"Ho dimenticato il quaderno.",pt:"Esqueci o caderno."},
+      {t:"ordenar",s:"Come si scrive?",why:"«Come» (como) + «si scrive» (se escreve).",pt:"Como se escreve?"},
+      {t:"situacao",q:"O professor diz «I compiti sono per lunedì». O que ele quer dizer?",o:["Que a lição de casa é para segunda-feira.","Que a aula de segunda foi cancelada.","Que a prova é na segunda.","Que os livros chegam na segunda."],why:"«I compiti» = a lição de casa; «lunedì» = segunda-feira.",fr:"I compiti sono per lunedì.",pt:"A lição de casa é para segunda."},
+      {t:"cultura",q:"Na escola italiana, qual é a nota mínima para passar?",o:["6","5","7","10"],why:"As notas vão de 1 a 10, e o 6 é o mínimo para passar.",src:SRC_VOT},
+      {t:"cultura",q:"Por quantos anos a instrução é obrigatória na Itália?",o:["10 anos (dos 6 aos 16).","8 anos (dos 6 aos 14).","12 anos (dos 6 aos 18).","5 anos (dos 6 aos 11)."],why:"São 10 anos, dos 6 aos 16.",src:SRC_EUR}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -2305,6 +2423,62 @@
       {t:"cultura",q:"Quanto tempo por dia os adultos no Reino Unido passavam dormindo e descansando, segundo o ONS (2023)?",o:["Cerca de 9 horas.","Cerca de 5 horas.","Cerca de 12 horas.","Cerca de 7 horas."],why:"Eram 9 h 3 min por dia, em média.",src:SRC_ONS},
       {t:"cultura",q:"Quanto tempo por dia se passava comendo no Reino Unido, segundo o ONS (2023)?",o:["Pouco mais de 1 hora.","Mais de 3 horas.","15 minutos.","Meia hora."],why:"Comer ocupava 1 h 7 min por dia.",src:SRC_ONS}
     ]
+  },{
+    id:"classroom",t:"In the English class",pt:"A sala de aula",who:"Teacher",place:"a Inglaterra",cultT:"Como é a escola na Inglaterra",
+    img:"en-classroom",alt:"Ilustração em aquarela: uma sala de aula de uma escola de inglês em Londres; uma professora ruiva, de suéter verde, sorri diante de um quadro branco com uma caneta de quadro na mão; alunos adultos de várias origens estão sentados em volta de uma mesa redonda de madeira, com cadernos abertos, canecas de chá, um estojo florido, uma borracha e uma régua; uma aluna de costas, em primeiro plano, levanta a mão; ao fundo, uma estante cheia de livros e uma janela com casas de tijolo vermelho num dia nublado",pins:[[82,14],[63,79],[66,95],[82,92],[44,24],[8,8]],
+    intro:"Você faz um curso de inglês para estrangeiros em Londres. Chega à aula sem o caderno e precisa falar com a professora. Depois, ela explica a lição e passa a lição de casa.",
+    legend:[[1,"the whiteboard","o quadro branco"],[2,"the pencil case","o estojo"],[3,"the rubber","a borracha"],[4,"the ruler","a régua"],[5,"the bookshelf","a estante"],[6,"the window","a janela"]],
+    words:[
+      {a:"",w:"lesson",pt:"lição, aula",d:"img:school"},{a:"",w:"teacher",pt:"professor, professora",d:""},{a:"",w:"student",pt:"estudante",d:""},{a:"",w:"notebook",pt:"caderno",d:"img:paper"},
+      {a:"",w:"pen",pt:"caneta",d:"img:pen"},{a:"",w:"pencil",pt:"lápis",d:"img:pencil"},{a:"",w:"rubber",pt:"borracha (no inglês britânico)",d:""},{a:"",w:"ruler",pt:"régua",d:""},
+      {a:"",w:"whiteboard",pt:"quadro branco",d:""},{a:"",w:"dictionary",pt:"dicionário",d:"img:book"},{a:"",w:"page",pt:"página",d:"img:paper"},{a:"",w:"homework",pt:"lição de casa",d:""},
+      {a:"",w:"question",pt:"pergunta",d:""},{a:"",w:"pencil case",pt:"estojo",d:""}
+    ],
+    srcW:"Lesson, teacher, student, pen, pencil, page, homework e question já estão no vocabulário do app. Tradução de notebook, rubber, ruler, whiteboard, dictionary e pencil case: de Claude, sem fonte conferida.",
+    phrases:[
+      ["I've forgotten my notebook.","Esqueci o meu caderno.","«I've forgotten»: present perfect de «forget»."],
+      ["Can I borrow a pen?","Posso pegar uma caneta emprestada?","«Borrow» = pegar emprestado."],
+      ["I don't understand.","Não entendo.","«Don't» = do not."],
+      ["Could you repeat that, please?","Você poderia repetir, por favor?","«Could» deixa o pedido mais educado."],
+      ["How do you say « borracha » in English?","Como se diz «borracha» em inglês?","Ótima frase para aprender palavras novas."],
+      ["How do you spell it?","Como se soletra?","«Spell» = soletrar, dizer as letras."],
+      ["Open your books at page ten.","Abram os livros na página dez.","Frase típica de quem dá aula."],
+      ["I've got a question.","Tenho uma pergunta.","«I've got» = I have, muito usado na Inglaterra."],
+      ["The homework is for Monday.","A lição de casa é para segunda.","«Homework» não tem plural."]
+    ],
+    dlg:[
+      ["s","Good morning, everyone! Let's start.","Bom dia, pessoal! Vamos começar."],
+      ["c","Good morning. Sorry, I've forgotten my notebook.","Bom dia. Desculpe, esqueci o meu caderno."],
+      ["s","Don't worry. Here's a sheet of paper.","Não se preocupe. Aqui está uma folha."],
+      ["c","Thank you. Can I borrow a pen too?","Obrigada. Posso pegar uma caneta emprestada também?"],
+      ["s","Of course. Open your books at page ten.","Claro. Abram os livros na página dez."],
+      ["c","Sorry, I don't understand this word. What does it mean?","Desculpe, não entendo esta palavra. O que quer dizer?"],
+      ["s","A « rubber » is for rubbing out pencil. Look, I'll write it on the board.","«Rubber» é para apagar lápis. Olhe, vou escrever no quadro."],
+      ["c","Oh, I see! How do you spell it?","Ah, entendi! Como se soletra?"],
+      ["s","R, U, double B, E, R. The homework is for Monday: exercise three.","R, U, dois B, E, R. A lição de casa é para segunda: o exercício três."],
+      ["c","Thanks. See you on Monday!","Obrigada. Até segunda!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Rubber» ou «eraser».",x:"Na Inglaterra a borracha de apagar é «rubber»; nos Estados Unidos se diz «eraser». Os dois são entendidos.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Homework» não tem plural.",x:"Não se diz «homeworks». Para contar, use «a piece of homework» ou só «homework»: «I've got a lot of homework».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Soletrar com «double».",x:"Ao soletrar, letra repetida vira «double»: «rubber» = R, U, double B, E, R.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Sair da escola aos 16",x:"Na Inglaterra, pode-se deixar a escola no fim de junho do ano em que se completa 16 anos (até o fim das férias de verão).",s:SRC_LVS},
+      {t:"Até os 18, seguir aprendendo",x:"Depois dos 16 e até os 18, é preciso continuar estudando em tempo integral, fazer um aprendizado profissional (apprenticeship) ou trabalhar (ou fazer voluntariado) 20 horas por semana junto com algum curso.",s:SRC_LVS},
+      {t:"Notas de 9 a 1",x:"Desde 2017, as notas do GCSE (exame do fim da escola obrigatória) na Inglaterra vão de 9, a mais alta, a 1. Elas substituíram as letras de A* a G.",s:SRC_GCS}
+    ],
+    ex:[
+      {t:"ver",d:"img:pencil",o:["pencil","pen","rubber","ruler"],why:"É um lápis: «pencil».",fr:"pencil",pt:"lápis"},
+      {t:"ver",d:"img:pen",o:["pen","notebook","whiteboard","pencil case"],why:"É uma caneta: «pen».",fr:"pen",pt:"caneta"},
+      {t:"situacao",q:"Você não entendeu o que a professora disse. O que você diz?",o:["Could you repeat that, please?","The homework is for Monday.","Open your books.","I've forgotten my notebook."],why:"«Could you repeat that?» = poderia repetir?",fr:"Could you repeat that, please?",pt:"Você poderia repetir, por favor?"},
+      {t:"lacuna",h:"Você esqueceu o caderno em casa.",s:"I've ___ my notebook.",o:["forgotten","forget","forgot","forgetting"],why:"No present perfect: «I've» + particípio «forgotten».",fr:"I've forgotten my notebook.",pt:"Esqueci o meu caderno."},
+      {t:"ordenar",s:"How do you spell it?",why:"«How» (como) + «do you spell» (você soletra) + «it» (isso).",pt:"Como se soletra?"},
+      {t:"situacao",q:"A professora diz «The homework is for Monday». O que ela quer dizer?",o:["Que a lição de casa é para segunda-feira.","Que a aula de segunda foi cancelada.","Que a prova é na segunda.","Que os livros chegam na segunda."],why:"«Homework» = lição de casa; «Monday» = segunda-feira.",fr:"The homework is for Monday.",pt:"A lição de casa é para segunda."},
+      {t:"cultura",q:"Nas notas do GCSE na Inglaterra, qual é a mais alta?",o:["9","1","10","A"],why:"A escala vai de 9 (a mais alta) a 1, desde 2017.",src:SRC_GCS},
+      {t:"cultura",q:"Até que idade um jovem na Inglaterra precisa continuar estudando ou se formando?",o:["Até os 18.","Até os 14.","Até os 16, e depois pode parar de vez.","Até os 21."],why:"Pode sair da escola aos 16, mas até os 18 precisa seguir estudando, fazer um apprenticeship ou trabalhar com algum curso.",src:SRC_LVS}
+    ]
   }]};
 
 
@@ -2314,8 +2488,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2387,7 +2561,10 @@
     "en:airport":["condicional-1","«Could I have an aisle seat?»: «could» é o jeito educado de pedir (mais gentil que «can»)."],
     "fr:routine":["reflexivos-1","«Je me réveille», «je m'habille»: verbos com «me, te, se», o pronome que acompanha a pessoa."],
     "it:mattina":["reflexivos-1","«Mi sveglio», «mi lavo i denti»: verbos com «mi, ti, si», o pronome que acompanha a pessoa e vem antes do verbo."],
-    "en:morning":["presente-1","«I wake up», «I get dressed»: a rotina em inglês usa o presente simples, sem pronome como «me» ou «se»."]
+    "en:morning":["presente-1","«I wake up», «I get dressed»: a rotina em inglês usa o presente simples, sem pronome como «me» ou «se»."],
+    "fr:classe":["passado-1","«J'ai oublié mon cahier» usa o passado composto: o verbo «avoir» no presente (j'ai) + o particípio (oublié). É o tempo mais comum para contar o que já aconteceu."],
+    "it:lezione":["passado-1","«Ho dimenticato il quaderno», «non ho capito»: o passato prossimo é feito com «avere» no presente (ho) + o particípio (dimenticato, capito). É o tempo mais comum para contar o que já aconteceu."],
+    "en:classroom":["passado-1","«I've forgotten my notebook»: o present perfect (have + particípio) fala de algo que acabou de acontecer e ainda importa agora: o caderno não está aqui."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
