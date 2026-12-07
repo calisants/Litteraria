@@ -87,6 +87,9 @@
   const SRC_WRM="Conferido: Wikipédia em inglês, «Rome Metro» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TFV="Conferido: Transport for London, «Best ways for visitors to pay» (tfl.gov.uk), página aberta em 07/12/2026.";
   const SRC_WLU="Conferido: Wikipédia em inglês, «London Underground» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_WST="Conferido: Wikipédia em inglês, «Storey» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_TXS="Conferido: Service-Public, «Taxe de séjour» (service-public.gouv.fr, ficha F2048), página aberta em 07/12/2026.";
+  const SRC_CLH="Conferido: Service-Public, classificação dos hotéis de turismo (service-public.gouv.fr, ficha F2050), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
@@ -535,6 +538,62 @@
       {t:"situacao",q:"Você quer saber se a viagem é longa. O que pergunta?",o:["C'est combien d'arrêts ?","Où est la sortie ?","Il faut changer à Châtelet.","Bonne visite !"],why:"«Combien d'arrêts» = quantas paradas.",fr:"C'est combien d'arrêts ?",pt:"São quantas paradas?"},
       {t:"cultura",q:"Você vai do metrô para o ônibus em Paris. Quantos bilhetes simples precisa?",o:["Dois: um de metrô e um de ônibus.","Um só, que vale para tudo.","Nenhum: a baldeação é grátis para todos.","Três."],why:"Desde 2025 são bilhetes diferentes; a troca entre metrô e ônibus pede um de cada.",src:SRC_RAT},
       {t:"cultura",q:"Quando abriu a primeira linha do metrô de Paris?",o:["Em 1900, durante a Exposição Universal.","Em 1789.","Em 1950.","Em 2000."],why:"A primeira linha abriu em 19/07/1900.",src:SRC_WPM}
+    ]
+  },{
+    id:"hotel",t:"À l'hôtel",pt:"No hotel",who:"Réceptionniste",place:"a França",cultT:"O que muda na França",
+    img:"hotel",alt:"Ilustração em aquarela: a recepção de um pequeno hotel de família em Paris, com balcão de madeira, campainha de metal, livro de registro aberto, quadro de chaves antigas, escada em caracol, elevador antigo de grade dourada e uma janela com sacada; uma hóspede de capa verde, com o passaporte na mão e uma mala rosa, recebe do recepcionista uma chave com pingente; à esquerda, uma poltrona azul e uma mesinha com café e croissants",pins:[[65,72],[56,50],[60,30],[45,28],[71,53],[9,74]],
+    intro:"Você chega a um hotelzinho em Paris. Diz que tem uma reserva, mostra o passaporte, pergunta sobre o café da manhã e em que andar fica o quarto.",
+    legend:[[1,"la réception","a recepção"],[2,"la clé","a chave"],[3,"l'ascenseur","o elevador"],[4,"l'escalier","a escada"],[5,"la sonnette","a campainha"],[6,"le petit-déjeuner","o café da manhã"]],
+    words:[
+      {a:"l'",w:"hôtel",pt:"hotel",d:"img:hotel"},{a:"la",w:"chambre",pt:"quarto",d:"img:bedroom"},{a:"la",w:"clé",pt:"chave",d:"img:key"},{a:"la",w:"réservation",pt:"reserva",d:""},
+      {a:"la",w:"nuit",pt:"noite",d:"img:moon"},{a:"le",w:"lit",pt:"cama",d:"img:bed"},{a:"l'",w:"escalier",pt:"escada",d:"img:stairs"},{a:"l'",w:"ascenseur",pt:"elevador",d:""},
+      {a:"l'",w:"étage",pt:"andar",d:""},{a:"la",w:"valise",pt:"mala",d:"img:suitcase"},{a:"le",w:"passeport",pt:"passaporte",d:"img:passport"},{a:"le",w:"petit-déjeuner",pt:"café da manhã",d:"img:coffee"},
+      {a:"la",w:"douche",pt:"chuveiro",d:""},{a:"la",w:"sonnette",pt:"campainha",d:"img:bell"}
+    ],
+    srcW:"Hôtel, chambre, clé, réservation, nuit, lit, escalier, valise e passeport já estão no vocabulário do app. Gênero e tradução de ascenseur, étage, petit-déjeuner, douche e sonnette: de Claude, sem fonte conferida.",
+    phrases:[
+      ["J'ai une réservation au nom de Martin.","Tenho uma reserva em nome de Martin.","Para fazer o check-in."],
+      ["Pour combien de nuits ?","Para quantas noites?","O recepcionista pergunta."],
+      ["Pour trois nuits.","Para três noites.","«Nuit» é feminino: une nuit, trois nuits."],
+      ["Je voudrais une chambre pour deux personnes.","Eu gostaria de um quarto para duas pessoas.","Quando não tem reserva."],
+      ["Le petit-déjeuner est compris ?","O café da manhã está incluído?","«Compris» = incluído."],
+      ["À quelle heure est le petit-déjeuner ?","A que horas é o café da manhã?","Para saber o horário."],
+      ["La chambre est à quel étage ?","O quarto fica em que andar?","Para saber onde é o quarto."],
+      ["Au troisième étage.","No terceiro andar.","Os andares se contam como no Brasil: o térreo não conta."],
+      ["Il n'y a pas d'eau chaude.","Não tem água quente.","Para reclamar de um problema no quarto."]
+    ],
+    dlg:[
+      ["c","Bonsoir ! J'ai une réservation au nom de Martin.","Boa noite! Tenho uma reserva em nome de Martin."],
+      ["s","Bonsoir, madame. Pour combien de nuits ?","Boa noite, senhora. Para quantas noites?"],
+      ["c","Pour trois nuits.","Para três noites."],
+      ["s","Très bien. Votre passeport, s'il vous plaît.","Muito bem. Seu passaporte, por favor."],
+      ["c","Voilà. Le petit-déjeuner est compris ?","Aqui está. O café da manhã está incluído?"],
+      ["s","Non, il est en supplément.","Não, é cobrado à parte."],
+      ["c","D'accord. Et la chambre est à quel étage ?","Certo. E o quarto fica em que andar?"],
+      ["s","Au troisième étage. L'ascenseur est là, à droite.","No terceiro andar. O elevador é ali, à direita."],
+      ["c","Merci beaucoup !","Muito obrigada!"],
+      ["s","Voici votre clé. Bon séjour !","Aqui está a sua chave. Boa estadia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. «Martin» é um sobrenome comum na França, usado como exemplo.",
+    care:[
+      {t:"Andares como no Brasil.",x:"Em boa parte da Europa, o andar logo acima do térreo é o «primeiro andar» (premier étage), como no Brasil. Nos Estados Unidos, o térreo já é o «first floor».",s:SRC_WST},
+      {t:"Taxa de turismo à parte.",x:"Na França, o hóspede paga a «taxe de séjour», cobrada por pessoa e por noite. Quem tem menos de 18 anos não paga. O valor varia conforme o tipo de hospedagem e deve aparecer na conta.",s:SRC_TXS},
+      {t:"Estrelas são pedidas pelo hotel.",x:"A classificação de 1 a 5 estrelas é voluntária: o próprio hotel pede, e ela vale 5 anos. O hotel classificado tem de mostrar a placa de forma visível da rua.",s:SRC_CLH}
+    ],
+    cult:[
+      {t:"Acima do 5 estrelas: Palace",x:"Só hotéis de 5 estrelas podem pedir a distinção «Palace», que é revista a cada 3 anos com critérios mais rígidos.",s:SRC_CLH},
+      {t:"A taxa vai para a cidade",x:"A «taxe de séjour» é paga ao hotel (ou ao site de reserva), que depois a repassa ao município.",s:SRC_TXS},
+      {t:"Hotel sem estrelas",x:"Como a classificação é voluntária, um hotel pode funcionar sem estrelas: só não pediu a avaliação.",s:SRC_CLH}
+    ],
+    ex:[
+      {t:"ver",d:"img:key",o:["la clé","la valise","la chambre","le lit"],why:"É uma chave: «la clé».",fr:"la clé",pt:"a chave"},
+      {t:"ver",d:"img:bed",o:["le lit","la nuit","l'étage","la douche"],why:"É uma cama: «le lit».",fr:"le lit",pt:"a cama"},
+      {t:"situacao",q:"Você chega ao hotel e já tem reserva. O que diz?",o:["J'ai une réservation au nom de Martin.","Pour combien de nuits ?","Il n'y a pas d'eau chaude.","Bon séjour !"],why:"«J'ai une réservation» = tenho uma reserva.",fr:"J'ai une réservation au nom de Martin.",pt:"Tenho uma reserva em nome de Martin."},
+      {t:"lacuna",h:"Você quer saber se o café da manhã está incluído.",s:"Le petit-déjeuner est ___ ?",o:["compris","chaud","troisième","combien"],why:"«Compris» = incluído.",fr:"Le petit-déjeuner est compris ?",pt:"O café da manhã está incluído?"},
+      {t:"ordenar",s:"La chambre est à quel étage ?",why:"«La chambre est» (o quarto fica) + «à quel étage» (em que andar).",pt:"O quarto fica em que andar?"},
+      {t:"situacao",q:"No quarto, o chuveiro só sai frio. O que diz na recepção?",o:["Il n'y a pas d'eau chaude.","Le petit-déjeuner est compris ?","Pour trois nuits.","Au troisième étage."],why:"«Eau chaude» = água quente; «il n'y a pas de…» = não tem…",fr:"Il n'y a pas d'eau chaude.",pt:"Não tem água quente."},
+      {t:"cultura",q:"Você viaja com uma amiga de 15 anos. Quem paga a «taxe de séjour»?",o:["Só você: menores de 18 anos não pagam.","As duas, igual.","Ninguém: a taxa é só para empresas.","Só ela."],why:"Menores de 18 anos são isentos da taxa.",src:SRC_TXS},
+      {t:"cultura",q:"Na França, como um hotel ganha estrelas?",o:["Ele mesmo pede a classificação, que vale 5 anos.","A prefeitura dá automaticamente.","Os hóspedes votam pela internet.","Todo hotel nasce com 3 estrelas."],why:"A classificação é voluntária e vale 5 anos.",src:SRC_CLH}
     ]
   }]
   ,it:[{
@@ -1438,8 +1497,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1496,7 +1555,8 @@
     "en:shop":["classes-3","«Can I try it on?»: «it» substitui a roupa. Com verbos de duas partes, como try on, o pronome fica no meio: try it on (e não try on it)."],
     "fr:metro":["prep-1","Com nome de estação ou de cidade usa-se «à»: «descendez à Palais-Royal», «il faut changer à Châtelet». Antes de palavra masculina com artigo, à + le vira «au»: «pour aller au Louvre»."],
     "it:metro":["prep-1","Com nome de estação ou de cidade usa-se «a»: «scenda a Ottaviano», «deve cambiare a Termini». Com artigo, a preposição se junta a ele: a + i = «ai» («per andare ai Musei Vaticani»)."],
-    "en:tube":["prep-1","Para dizer onde descer ou trocar de linha usa-se «at» + o nome da estação: «get off at Russell Square», «change at Holborn». Para o destino, «to»: «how do I get to the British Museum?»."]
+    "en:tube":["prep-1","Para dizer onde descer ou trocar de linha usa-se «at» + o nome da estação: «get off at Russell Square», «change at Holborn». Para o destino, «to»: «how do I get to the British Museum?»."],
+    "fr:hotel":["negacao-1","«Il n'y a pas d'eau chaude»: a negação francesa tem duas partes, «ne … pas», em volta do verbo («n'» antes de vogal). Depois da negação, «de l'eau» vira só «d'eau»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
