@@ -102,6 +102,8 @@
   const SRC_HC22="Conferido: GOV.UK, «The Highway Code: 8 changes you need to know from 29 January 2022» (gov.uk), página aberta em 07/12/2026.";
   const SRC_HCP="Conferido: GOV.UK, The Highway Code, «Rules for pedestrians (1 to 35)», regra 7 (gov.uk), página aberta em 07/12/2026.";
   const SRC_ZEB="Conferido: Wikipédia em inglês, «Zebra crossing» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_ANS="Conferido: ANSM (agência francesa do medicamento), «Médicaments en accès direct : informations pour les patients» (ansm.sante.fr), página aberta em 07/12/2026.";
+  const SRC_GLY="Conferido: Prefeitura de Lyon, «Pharmacies de garde» (lyon.fr), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -664,6 +666,62 @@
       {t:"situacao",q:"A explicação ficou difícil. O que você pede?",o:["Vous pouvez me montrer sur le plan ?","C'est loin d'ici ?","Tournez à gauche au feu.","Je vous en prie."],why:"«Vous pouvez me montrer…?» = pode me mostrar…?",fr:"Vous pouvez me montrer sur le plan ?",pt:"O senhor pode me mostrar no mapa?"},
       {t:"cultura",q:"Um endereço em Paris tem o código postal 75011. Em que «arrondissement» fica?",o:["No 11º.","No 75º.","No 1º.","Fora de Paris."],why:"Os dois últimos números do código postal dão o «arrondissement».",src:SRC_ARR},
       {t:"cultura",q:"O semáforo de pedestres ficou vermelho, mas você já está no meio da faixa. E agora?",o:["Os carros têm de esperar: quem já está atravessando tem a preferência.","Você tem de voltar correndo para a calçada.","Você leva multa.","Os carros podem passar."],why:"O motorista é obrigado a dar passagem ao pedestre que já está na rua, mesmo com o sinal de pedestres vermelho.",src:SRC_PIE}
+    ]
+  },{
+    id:"pharmacie",t:"À la pharmacie",pt:"Na farmácia",who:"Pharmacienne",place:"a França",cultT:"O que muda na França",
+    img:"pharmacie",alt:"Ilustração em aquarela: o interior de uma farmácia antiga de bairro em Paris; uma cliente de casaco verde-escuro e cachecol, com um lenço na mão e o nariz vermelho, conversa com uma farmacêutica sorridente de jaleco branco atrás de um balcão de madeira; no balcão, uma caixinha de remédio, um frasco de xarope âmbar, um termômetro, óculos e um livro; atrás, prateleiras com potes de vidro, uma balança dourada, um grande pote de vidro com tampa e uma cruz verde pendurada; pela janela, prédios de pedra de Paris",pins:[[24,12],[70,56],[53,83],[45,66],[90,33],[61,22]],
+    intro:"Você pegou um resfriado em Paris. Entra numa farmácia do bairro, explica o que sente e pede um remédio sem receita. A farmacêutica faz perguntas e dá conselhos.",
+    legend:[[1,"la croix verte","a cruz verde (o sinal das farmácias)"],[2,"le sirop","o xarope"],[3,"le thermomètre","o termômetro"],[4,"la boîte de comprimés","a caixa de comprimidos"],[5,"la balance","a balança"],[6,"la pharmacienne","a farmacêutica"]],
+    words:[
+      {a:"la",w:"pharmacie",pt:"farmácia",d:"img:pharmacy"},{a:"le",w:"pharmacien",pt:"farmacêutico (la pharmacienne: a farmacêutica)",d:""},{a:"le",w:"médicament",pt:"remédio",d:"img:medicine"},{a:"l'",w:"ordonnance",pt:"receita médica",d:""},
+      {a:"le",w:"rhume",pt:"resfriado",d:""},{a:"la",w:"fièvre",pt:"febre",d:"img:thermometer"},{a:"la",w:"toux",pt:"tosse",d:""},{a:"la",w:"gorge",pt:"garganta",d:""},
+      {a:"la",w:"tête",pt:"cabeça",d:"img:head"},{a:"la",w:"douleur",pt:"dor",d:""},{a:"le",w:"sirop",pt:"xarope",d:"img:bottle"},{a:"le",w:"comprimé",pt:"comprimido",d:""},
+      {a:"le",w:"thermomètre",pt:"termômetro",d:"img:thermometer"},{a:"le",w:"médecin",pt:"médico",d:"img:doctor"}
+    ],
+    srcW:"Pharmacie, médicament, ordonnance, rhume, fièvre, toux, tête, douleur e médecin já estão no vocabulário do app. Gênero e tradução de pharmacien, gorge, sirop, comprimé e thermomètre: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Bonjour, j'ai un rhume.","Bom dia, estou resfriada.","Em francês se diz «tenho um resfriado»."],
+      ["J'ai mal à la gorge.","Estou com dor de garganta.","«Avoir mal à» + parte do corpo = ter dor em."],
+      ["J'ai mal à la tête.","Estou com dor de cabeça.","«À la» porque «tête» é feminino."],
+      ["Je tousse beaucoup.","Estou tossindo muito.","Verbo «tousser» = tossir."],
+      ["Vous avez de la fièvre ?","A senhora está com febre?","A farmacêutica pergunta."],
+      ["Depuis quand ?","Desde quando?","Para saber há quantos dias."],
+      ["Depuis deux jours.","Há dois dias.","«Depuis» + tempo = há (e ainda continua)."],
+      ["Il faut une ordonnance ?","Precisa de receita?","«Il faut» = é preciso."],
+      ["Prenez un comprimé trois fois par jour.","Tome um comprimido três vezes ao dia.","«Prendre» também quer dizer tomar (remédio)."]
+    ],
+    dlg:[
+      ["c","Bonjour, madame. J'ai un rhume et j'ai mal à la gorge.","Bom dia, senhora. Estou resfriada e com dor de garganta."],
+      ["s","Bonjour. Depuis quand ?","Bom dia. Desde quando?"],
+      ["c","Depuis deux jours. Et je tousse beaucoup.","Há dois dias. E estou tossindo muito."],
+      ["s","Vous avez de la fièvre ?","A senhora está com febre?"],
+      ["c","Non, je n'ai pas de fièvre.","Não, não estou com febre."],
+      ["s","Vous prenez d'autres médicaments ?","Está tomando outros remédios?"],
+      ["c","Non, aucun. Il faut une ordonnance ?","Não, nenhum. Precisa de receita?"],
+      ["s","Non. Voici un sirop pour la toux et des pastilles pour la gorge.","Não. Aqui está um xarope para a tosse e pastilhas para a garganta."],
+      ["c","Merci. Combien de fois par jour ?","Obrigada. Quantas vezes por dia?"],
+      ["s","Trois fois par jour. Si ça ne va pas mieux dans trois jours, allez voir un médecin.","Três vezes ao dia. Se não melhorar em três dias, vá ao médico."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. Não é conselho médico: o remédio e a dose do diálogo são só um exemplo de conversa.",
+    care:[
+      {t:"Peça conselho ao farmacêutico.",x:"Na França há remédios sem receita para sintomas leves (dor, febre, resfriado, garganta), às vezes numa prateleira de acesso direto. A agência francesa do medicamento recomenda pedir ao farmacêutico que confirme a escolha, sobretudo para crianças ou na gravidez.",s:SRC_ANS},
+      {t:"Não misture remédios por conta própria.",x:"A mesma agência lembra: leia a bula, não junte vários remédios sem conselho e procure o farmacêutico ou o médico se os sintomas continuarem ou piorarem.",s:SRC_ANS},
+      {t:"Emergência é o 15.",x:"Para uma emergência médica na França, ligue 15 (SAMU).",s:SRC_GLY}
+    ],
+    cult:[
+      {t:"Farmácia de plantão",x:"À noite, aos domingos e feriados, abre a «pharmacie de garde». A lista fica afixada na porta da farmácia mais próxima; também se pode ligar para o 32 37 (pago por minuto).",s:SRC_GLY},
+      {t:"«J'ai mal à…»",x:"Para dizer onde dói, o francês usa «avoir mal à»: j'ai mal à la tête, au ventre, aux dents (à + le = au; à + les = aux).",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Prateleira de acesso direto",x:"Nem toda farmácia tem a prateleira de remédios de acesso direto: quem decide é o farmacêutico. Os remédios dela seguem as mesmas regras de qualidade dos outros.",s:SRC_ANS}
+    ],
+    ex:[
+      {t:"ver",d:"img:thermometer",o:["le thermomètre","le sirop","le comprimé","l'ordonnance"],why:"É um termômetro: «le thermomètre».",fr:"le thermomètre",pt:"o termômetro"},
+      {t:"ver",d:"img:pharmacy",o:["la pharmacie","la gorge","la toux","la tête"],why:"É uma farmácia: «la pharmacie».",fr:"la pharmacie",pt:"a farmácia"},
+      {t:"situacao",q:"Sua garganta dói. O que você diz?",o:["J'ai mal à la gorge.","J'ai mal à la tête.","Je tousse beaucoup.","Depuis deux jours."],why:"«La gorge» = a garganta.",fr:"J'ai mal à la gorge.",pt:"Estou com dor de garganta."},
+      {t:"lacuna",h:"A farmacêutica quer saber há quanto tempo você está doente.",s:"___ quand ?",o:["Depuis","Combien","Pour","Avec"],why:"«Depuis quand ?» = desde quando?",fr:"Depuis quand ?",pt:"Desde quando?"},
+      {t:"ordenar",s:"Il faut une ordonnance ?",why:"«Il faut» (é preciso) + «une ordonnance» (uma receita).",pt:"Precisa de receita?"},
+      {t:"situacao",q:"A farmacêutica pergunta se você tem febre. Você não tem. O que responde?",o:["Non, je n'ai pas de fièvre.","Oui, j'ai un rhume.","Trois fois par jour.","Il faut une ordonnance ?"],why:"«Je n'ai pas de fièvre» = não tenho febre.",fr:"Non, je n'ai pas de fièvre.",pt:"Não, não estou com febre."},
+      {t:"cultura",q:"É domingo à noite e a farmácia do bairro está fechada. Onde você descobre qual está aberta?",o:["Na lista afixada na porta da farmácia mais próxima.","Em lugar nenhum: farmácias não abrem à noite.","Só no hospital.","No ponto de ônibus."],why:"A «pharmacie de garde» do momento aparece na porta da farmácia mais próxima (ou pelo 32 37).",src:SRC_GLY},
+      {t:"cultura",q:"Qual é o número de emergência médica na França?",o:["15","190","911","32 37"],why:"O 15 chama o SAMU, para emergências médicas.",src:SRC_GLY}
     ]
   }]
   ,it:[{
@@ -1791,8 +1849,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1855,7 +1913,8 @@
     "en:hotel":["negacao-1","«There's no hot water»: «there is» (curto: there's) quer dizer «há, tem». Para negar, «there's no» + o substantivo, ou «there isn't any hot water»."],
     "fr:chemin":["presente-1","«Allez tout droit», «tournez à gauche», «prenez la rue»: para dar uma instrução com «vous», o francês usa o imperativo, que é a forma do presente com «vous» sem o pronome (vous allez → allez; vous tournez → tournez)."],
     "it:strada":["subjuntivo-1","«Vada», «giri», «prenda»: para dar instruções a um desconhecido (com «Lei»), o italiano usa as formas do congiuntivo presente (che lei vada, giri, prenda). Com um amigo seria «va', gira, prendi»."],
-    "en:directions":["presente-1","«Go straight on», «turn left», «take the second right»: o imperativo em inglês é só o verbo, sem «to» e sem sujeito, igual para uma ou várias pessoas. Para soar mais gentil na pergunta: «Could you…?»."]
+    "en:directions":["presente-1","«Go straight on», «turn left», «take the second right»: o imperativo em inglês é só o verbo, sem «to» e sem sujeito, igual para uma ou várias pessoas. Para soar mais gentil na pergunta: «Could you…?»."],
+    "fr:pharmacie":["negacao-1","«Je n'ai pas de fièvre»: a negação «ne … pas» fica em volta do verbo (n' antes de vogal) e, depois dela, «de la fièvre» vira só «de fièvre»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
