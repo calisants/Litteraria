@@ -92,6 +92,9 @@
   const SRC_CLH="Conferido: Service-Public, classificação dos hotéis de turismo (service-public.gouv.fr, ficha F2050), página aberta em 07/12/2026.";
   const SRC_WBB="Conferido: Wikipédia em inglês, «Bed and breakfast» (lida pelo espelho wikiwand.com), página aberta em 07/12/2026.";
   const SRC_WFB="Conferido: Wikipédia em inglês, «Full breakfast» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_PIE="Conferido: Prefeitura de Paris, «Piétons : nos conseils pour circuler en toute sécurité» (paris.fr), página aberta em 07/12/2026.";
+  const SRC_ARR="Conferido: Wikipédia em inglês, «Arrondissements of Paris» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_WAL="Conferido: Wikipédia em inglês, «Wallace fountain» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -598,6 +601,62 @@
       {t:"situacao",q:"No quarto, o chuveiro só sai frio. O que diz na recepção?",o:["Il n'y a pas d'eau chaude.","Le petit-déjeuner est compris ?","Pour trois nuits.","Au troisième étage."],why:"«Eau chaude» = água quente; «il n'y a pas de…» = não tem…",fr:"Il n'y a pas d'eau chaude.",pt:"Não tem água quente."},
       {t:"cultura",q:"Você viaja com uma amiga de 15 anos. Quem paga a «taxe de séjour»?",o:["Só você: menores de 18 anos não pagam.","As duas, igual.","Ninguém: a taxa é só para empresas.","Só ela."],why:"Menores de 18 anos são isentos da taxa.",src:SRC_TXS},
       {t:"cultura",q:"Na França, como um hotel ganha estrelas?",o:["Ele mesmo pede a classificação, que vale 5 anos.","A prefeitura dá automaticamente.","Os hóspedes votam pela internet.","Todo hotel nasce com 3 estrelas."],why:"A classificação é voluntária e vale 5 anos.",src:SRC_CLH}
+    ]
+  },{
+    id:"chemin",t:"Demander son chemin",pt:"Pedir informação na rua",who:"Passant",place:"a França",cultT:"O que muda na França",
+    img:"chemin",alt:"Ilustração em aquarela: uma esquina de Paris numa manhã de sol; uma turista de casaco verde e mochila segura um mapa aberto enquanto um senhor de boina e colete, com uma baguete debaixo do braço, aponta o caminho; atrás, uma padaria com toldo listrado e pães na vitrine, prédios de pedra creme com sacadas de ferro, uma fonte verde de ferro fundido, uma coluna de cartazes verde, um semáforo, a faixa de pedestres, a rua de paralelepípedos com plátanos e, lá no fim, a Torre Eiffel",pins:[[37,71],[45,40],[75,38],[88,62],[70,92],[20,30]],
+    intro:"Você está numa esquina de Paris com um mapa na mão e não acha o museu. Para alguém na rua, pede licença, pergunta o caminho e entende a resposta: à esquerda, à direita, em frente.",
+    legend:[[1,"le plan","o mapa"],[2,"la fontaine","a fonte (de água potável)"],[3,"le feu","o semáforo"],[4,"la rue","a rua"],[5,"le passage piéton","a faixa de pedestres"],[6,"la boulangerie","a padaria"]],
+    words:[
+      {a:"la",w:"rue",pt:"rua",d:"img:street"},{a:"le",w:"plan",pt:"mapa (da cidade)",d:"img:map"},{a:"",w:"à gauche",pt:"à esquerda",d:""},{a:"",w:"à droite",pt:"à direita",d:""},
+      {a:"",w:"tout droit",pt:"em frente, reto",d:"img:arrow"},{a:"le",w:"coin",pt:"esquina",d:""},{a:"le",w:"feu",pt:"semáforo (também: fogo)",d:""},{a:"le",w:"passage piéton",pt:"faixa de pedestres",d:""},
+      {a:"la",w:"place",pt:"praça",d:""},{a:"le",w:"pont",pt:"ponte",d:"img:bridge"},{a:"l'",w:"église",pt:"igreja",d:"img:church"},{a:"le",w:"musée",pt:"museu",d:"img:museum"},
+      {a:"",w:"loin",pt:"longe",d:""},{a:"",w:"près",pt:"perto",d:""}
+    ],
+    srcW:"Rue, plan, gauche, droite, coin, place, pont, église, musée, loin e près já estão no vocabulário do app. Gênero e tradução de «tout droit», «feu» (semáforo) e «passage piéton»: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Excusez-moi, monsieur.","Com licença, senhor.","Para chamar a atenção de alguém na rua, antes de perguntar."],
+      ["Je cherche le musée d'Orsay.","Estou procurando o Museu d'Orsay.","«Je cherche…» = estou procurando…"],
+      ["C'est loin d'ici ?","É longe daqui?","«Loin de» = longe de; «d'ici» = daqui."],
+      ["Allez tout droit.","Siga em frente.","«Allez» é o imperativo de «aller» com «vous»."],
+      ["Tournez à gauche au feu.","Vire à esquerda no semáforo.","«Au» = à + le."],
+      ["Prenez la deuxième rue à droite.","Pegue a segunda rua à direita.","«Prenez» = pegue (imperativo de «prendre»)."],
+      ["C'est à dix minutes à pied.","Fica a dez minutos a pé.","«À pied» = a pé."],
+      ["Vous pouvez me montrer sur le plan ?","O senhor pode me mostrar no mapa?","Quando a explicação ficou difícil."],
+      ["Merci beaucoup, bonne journée !","Muito obrigado, bom dia!","Para se despedir."]
+    ],
+    dlg:[
+      ["c","Excusez-moi, monsieur. Je cherche le musée d'Orsay.","Com licença, senhor. Estou procurando o Museu d'Orsay."],
+      ["s","Le musée d'Orsay ? Ce n'est pas loin.","O Museu d'Orsay? Não é longe."],
+      ["c","C'est loin d'ici à pied ?","É longe daqui a pé?"],
+      ["s","Non, c'est à dix minutes. Allez tout droit jusqu'au feu.","Não, fica a dez minutos. Siga em frente até o semáforo."],
+      ["c","Jusqu'au feu, d'accord.","Até o semáforo, certo."],
+      ["s","Au feu, tournez à gauche et traversez le pont.","No semáforo, vire à esquerda e atravesse a ponte."],
+      ["c","Vous pouvez me montrer sur le plan ?","O senhor pode me mostrar no mapa?"],
+      ["s","Bien sûr. Nous sommes ici. Le musée est là, après le pont, à droite.","Claro. Nós estamos aqui. O museu fica ali, depois da ponte, à direita."],
+      ["c","Merci beaucoup, bonne journée !","Muito obrigada, bom dia!"],
+      ["s","Je vous en prie. Bonne visite !","Não há de quê. Boa visita!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O caminho do diálogo é um exemplo, não um trajeto real.",
+    care:[
+      {t:"Primeiro «bonjour», depois a pergunta.",x:"Na França, começar a falar com alguém sem um «bonjour» (ou «excusez-moi») soa rude. Cumprimente primeiro e só depois pergunte o caminho.",s:SRC_ET},
+      {t:"Atravesse na faixa e com o boneco verde.",x:"Em Paris, o pedestre deve atravessar na faixa e só quando o semáforo de pedestres está verde. Quem já está atravessando tem sempre a preferência sobre os carros.",s:SRC_PIE},
+      {t:"«Feu» também é fogo.",x:"Na rua, «le feu» é o semáforo («feu rouge», «feu vert»). Em outros contextos, a mesma palavra quer dizer fogo.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Os 20 «arrondissements»",x:"Paris é dividida em 20 «arrondissements», numerados em espiral no sentido horário a partir do centro. O código postal mostra o número: 75006 é o 6º. Na fala, diz-se «le sixième».",s:SRC_ARR},
+      {t:"As fontes verdes",x:"As «fontaines Wallace», verde-escuras, dão água potável de graça desde 1872. Pagas em boa parte pelo inglês Richard Wallace, funcionam de 15 de março a 15 de novembro.",s:SRC_WAL},
+      {t:"Uma cidade a pé",x:"Em Paris, mais de 4 milhões de trajetos por dia são feitos a pé, cerca da metade de todos os deslocamentos.",s:SRC_PIE}
+    ],
+    ex:[
+      {t:"ver",d:"img:bridge",o:["le pont","la rue","la place","le coin"],why:"É uma ponte: «le pont».",fr:"le pont",pt:"a ponte"},
+      {t:"ver",d:"img:map",o:["le plan","le feu","le musée","l'église"],why:"É um mapa da cidade: «le plan».",fr:"le plan",pt:"o mapa"},
+      {t:"situacao",q:"Você quer perguntar o caminho a alguém na rua. Como começa?",o:["Excusez-moi, monsieur.","Allez tout droit.","Bonne visite !","C'est à dix minutes."],why:"Primeiro se pede licença: «Excusez-moi».",fr:"Excusez-moi, monsieur.",pt:"Com licença, senhor."},
+      {t:"lacuna",h:"A pessoa diz para você virar à esquerda no semáforo.",s:"Tournez à ___ au feu.",o:["gauche","droite","loin","pied"],why:"«À gauche» = à esquerda.",fr:"Tournez à gauche au feu.",pt:"Vire à esquerda no semáforo."},
+      {t:"ordenar",s:"Prenez la deuxième rue à droite.",why:"«Prenez» (pegue) + «la deuxième rue» (a segunda rua) + «à droite» (à direita).",pt:"Pegue a segunda rua à direita."},
+      {t:"situacao",q:"A explicação ficou difícil. O que você pede?",o:["Vous pouvez me montrer sur le plan ?","C'est loin d'ici ?","Tournez à gauche au feu.","Je vous en prie."],why:"«Vous pouvez me montrer…?» = pode me mostrar…?",fr:"Vous pouvez me montrer sur le plan ?",pt:"O senhor pode me mostrar no mapa?"},
+      {t:"cultura",q:"Um endereço em Paris tem o código postal 75011. Em que «arrondissement» fica?",o:["No 11º.","No 75º.","No 1º.","Fora de Paris."],why:"Os dois últimos números do código postal dão o «arrondissement».",src:SRC_ARR},
+      {t:"cultura",q:"O semáforo de pedestres ficou vermelho, mas você já está no meio da faixa. E agora?",o:["Os carros têm de esperar: quem já está atravessando tem a preferência.","Você tem de voltar correndo para a calçada.","Você leva multa.","Os carros podem passar."],why:"O motorista é obrigado a dar passagem ao pedestre que já está na rua, mesmo com o sinal de pedestres vermelho.",src:SRC_PIE}
     ]
   }]
   ,it:[{
@@ -1613,8 +1672,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1674,7 +1733,8 @@
     "en:tube":["prep-1","Para dizer onde descer ou trocar de linha usa-se «at» + o nome da estação: «get off at Russell Square», «change at Holborn». Para o destino, «to»: «how do I get to the British Museum?»."],
     "fr:hotel":["negacao-1","«Il n'y a pas d'eau chaude»: a negação francesa tem duas partes, «ne … pas», em volta do verbo («n'» antes de vogal). Depois da negação, «de l'eau» vira só «d'eau»."],
     "it:albergo":["negacao-1","«Non c'è acqua calda»: em italiano a negação é só «non», antes do verbo. «C'è» (= ci è) quer dizer «há, tem»; «non c'è» = «não tem»."],
-    "en:hotel":["negacao-1","«There's no hot water»: «there is» (curto: there's) quer dizer «há, tem». Para negar, «there's no» + o substantivo, ou «there isn't any hot water»."]
+    "en:hotel":["negacao-1","«There's no hot water»: «there is» (curto: there's) quer dizer «há, tem». Para negar, «there's no» + o substantivo, ou «there isn't any hot water»."],
+    "fr:chemin":["presente-1","«Allez tout droit», «tournez à gauche», «prenez la rue»: para dar uma instrução com «vous», o francês usa o imperativo, que é a forma do presente com «vous» sem o pronome (vous allez → allez; vous tournez → tournez)."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
