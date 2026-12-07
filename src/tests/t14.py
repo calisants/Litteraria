@@ -17,7 +17,7 @@ try:
     pg.click('#go-train');t=pg.inner_text('#sheet-title');print('treino:',t);assert t.startswith('Treino de ')
     pg.click('[data-trainlang=it]');assert pg.inner_text('#sheet-title')=='Treino de Italiano' and pg.evaluate("()=>S.lang")=='it'
     assert 'Italiano' in pg.inner_text('#sheet-in')
-    pg.click('[data-train=w]');pg.wait_for_timeout(200);assert 'Italiano' in pg.inner_text('#g-sub');print('sub:',pg.inner_text('#g-sub'))
+    pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");pg.click('[data-train=w]');pg.wait_for_timeout(200);assert 'Italiano' in pg.inner_text('#g-sub');print('sub:',pg.inner_text('#g-sub'))
     pg.evaluate("()=>go('home')");assert 'Italiano' in pg.inner_text('#train-sub')
     # sugestões: tela própria, sem GitHub; envio por formulário quando configurado
     pg.evaluate("()=>{go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");pg.click('#s-settings [data-feedback]');assert pg.is_visible('#s-feedback') and pg.is_visible('#fb-text')
