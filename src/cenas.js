@@ -120,6 +120,7 @@
   const SRC_LHR="Conferido: Wikipédia em inglês, «Heathrow Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_INA="Conferido: Insee, «Le temps de l'alimentation en France» (insee.fr), página aberta em 07/12/2026.";
   const SRC_IST="Conferido: Istat, tabela «Persone di 3 anni e più per stile alimentare» (2024), publicada no anuário estatístico da Região do Vale de Aosta (regione.vda.it), página aberta em 07/12/2026.";
+  const SRC_ONS="Conferido: Office for National Statistics (ONS), «Time use in the UK: 23 September to 1 October 2023» (ons.gov.uk), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -2248,6 +2249,62 @@
       {t:"cultura",q:"Você vai viajar como turista para o Reino Unido com passaporte brasileiro. O que precisa pedir antes?",o:["Uma ETA (autorização eletrônica) ou um visto de visitante.","Nada: basta o passaporte.","Só a passagem de volta.","Um visto de trabalho."],why:"O governo britânico diz que brasileiros turistas precisam de ETA ou de visto de visitante.",src:SRC_ETA},
       {t:"cultura",q:"Qual trem vai sem paradas de Heathrow a Paddington em cerca de 15 minutos?",o:["Heathrow Express","Leonardo Express","RER B","Eurostar"],why:"O Heathrow Express vai direto até Paddington.",src:SRC_LHR}
     ]
+  },{
+    id:"morning",t:"In the morning",pt:"A rotina da manhã",who:"Flatmate",place:"a Inglaterra",cultT:"O que muda na Inglaterra",
+    img:"en-morning",alt:"Ilustração em aquarela: a cozinha de uma casa antiga em York numa manhã de chuva; uma jovem de casaco azul-marinho e cachecol vinho come uma torrada às pressas; um rapaz sorridente de suéter verde despeja água quente de uma chaleira elétrica num bule de porcelana azul e branca; na mesa de madeira, canecas de chá, um porta-torradas, uma manteigueira e um pote de geleia; um guarda-chuva encostado na porta; pela janela, casas de tijolo vermelho com chaminés e um poste antigo",pins:[[52,30],[72,56],[46,92],[86,80],[12,50],[38,84]],
+    intro:"Você divide uma casa em York com um colega inglês. É de manhã: você acorda, toma banho, se veste e desce para a cozinha, onde ele está fervendo água na chaleira para o chá.",
+    legend:[[1,"the kettle","a chaleira"],[2,"the teapot","o bule"],[3,"the toast rack","o porta-torradas"],[4,"the jam","a geleia"],[5,"the umbrella","o guarda-chuva"],[6,"the mug","a caneca"]],
+    words:[
+      {a:"",w:"wake up",pt:"acordar",d:"img:sun"},{a:"",w:"get up",pt:"levantar-se",d:"img:bed"},{a:"",w:"get dressed",pt:"vestir-se",d:""},{a:"the",w:"alarm clock",pt:"despertador",d:"img:clock"},
+      {a:"the",w:"bed",pt:"cama",d:"img:bed"},{a:"the",w:"shower",pt:"chuveiro",d:""},{a:"the",w:"toothbrush",pt:"escova de dentes",d:"img:tooth"},{a:"",w:"breakfast",pt:"café da manhã",d:"img:bread"},
+      {a:"the",w:"kettle",pt:"chaleira (elétrica)",d:""},{a:"",w:"toast",pt:"torrada",d:"img:toast"},{a:"",w:"tea",pt:"chá",d:"img:teacup"},{a:"the",w:"morning",pt:"manhã",d:"img:sunbeam"},
+      {a:"",w:"early",pt:"cedo",d:""},{a:"",w:"late",pt:"tarde, atrasado",d:""}
+    ],
+    srcW:"Bed, shower, breakfast, toast, tea, morning, early e late já estão no vocabulário do app. Tradução de wake up, get up, get dressed, alarm clock, toothbrush e kettle: de Claude, sem fonte conferida.",
+    phrases:[
+      ["I wake up at seven.","Eu acordo às sete.","«Wake up» = acordar."],
+      ["I get up straight away.","Eu me levanto logo.","«Straight away» = imediatamente."],
+      ["I have a shower.","Eu tomo banho.","No inglês britânico, «have a shower»."],
+      ["I brush my teeth.","Eu escovo os dentes.","Em inglês se diz «my teeth» (os meus dentes)."],
+      ["I get dressed.","Eu me visto.","«Get dressed» = vestir-se."],
+      ["Did you sleep well?","Você dormiu bem?","Pergunta comum de manhã."],
+      ["Do you fancy a cup of tea?","Quer uma xícara de chá?","«Fancy» = estar com vontade de (britânico)."],
+      ["I'm running late!","Estou atrasado!","«Running late» = ficando atrasado."],
+      ["See you tonight!","Até a noite!","Despedida para quem você vai ver à noite."]
+    ],
+    dlg:[
+      ["s","Morning! Did you sleep well?","Bom dia! Dormiu bem?"],
+      ["c","Yes, thanks. But I didn't hear my alarm clock!","Sim, obrigada. Mas não ouvi o despertador!"],
+      ["s","Oh no. I've just boiled the kettle. Do you fancy a cup of tea?","Ah, não. Acabei de ferver a água. Quer uma xícara de chá?"],
+      ["c","Yes, please. Milk, no sugar.","Sim, por favor. Com leite, sem açúcar."],
+      ["s","There's some toast too, if you want breakfast.","Tem torrada também, se quiser café da manhã."],
+      ["c","Lovely, thanks. What time do you start work?","Que ótimo, obrigada. A que horas você começa a trabalhar?"],
+      ["s","At nine. And you?","Às nove. E você?"],
+      ["c","My class starts at half past eight. I'm running late!","Minha aula começa às oito e meia. Estou atrasada!"],
+      ["s","Take an umbrella, it's going to rain.","Leve um guarda-chuva, vai chover."],
+      ["c","Thanks! See you tonight!","Obrigada! Até a noite!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. «Morning!» é um jeito curto e informal de dizer «Good morning!».",
+    care:[
+      {t:"Sem «me» e «se».",x:"Em inglês, a rotina quase não usa pronome: «I get up», «I get dressed», «I have a shower». Não se diz «I wash me».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Get» faz muita coisa.",x:"«Get up» (levantar), «get dressed» (vestir-se), «get ready» (aprontar-se): «get» aparece em muitas expressões da rotina.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Horas com «half past».",x:"No Reino Unido se ouve muito «half past eight» (oito e meia) e «quarter to nine» (quinze para as nove).",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Nove horas descansando",x:"Numa pesquisa do ONS (escritório de estatísticas britânico) de 2023, os adultos no Reino Unido passavam em média 9 h 3 min por dia dormindo e descansando.",s:SRC_ONS},
+      {t:"Pouco mais de uma hora comendo",x:"Na mesma pesquisa, comer ocupava 1 h 7 min por dia, e preparar comida e bebida, mais 46 minutos.",s:SRC_ONS},
+      {t:"A chaleira elétrica",x:"Nas casas britânicas a chaleira elétrica («kettle») é quase obrigatória: ferver água para o chá faz parte da manhã.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:clock",o:["the alarm clock","the kettle","the toothbrush","the shower"],why:"É um despertador: «the alarm clock».",fr:"the alarm clock",pt:"o despertador"},
+      {t:"ver",d:"img:teacup",o:["tea","toast","bed","morning"],why:"É chá: «tea».",fr:"tea",pt:"chá"},
+      {t:"situacao",q:"Você quer dizer que acorda às sete. O que diz?",o:["I wake up at seven.","I brush my teeth.","I get dressed.","See you tonight!"],why:"«Wake up» = acordar.",fr:"I wake up at seven.",pt:"Eu acordo às sete."},
+      {t:"lacuna",h:"Depois do banho, você se veste.",s:"I get ___.",o:["dressed","up","late","early"],why:"«Get dressed» = vestir-se.",fr:"I get dressed.",pt:"Eu me visto."},
+      {t:"ordenar",s:"Did you sleep well?",why:"Na pergunta no passado: «Did» + «you» + «sleep» + «well».",pt:"Você dormiu bem?"},
+      {t:"situacao",q:"O colega pergunta «Do you fancy a cup of tea?». O que ele oferece?",o:["Uma xícara de chá.","Uma torrada.","Um guarda-chuva.","Uma carona."],why:"«Fancy» = ter vontade de; ele oferece chá.",fr:"Do you fancy a cup of tea?",pt:"Quer uma xícara de chá?"},
+      {t:"cultura",q:"Quanto tempo por dia os adultos no Reino Unido passavam dormindo e descansando, segundo o ONS (2023)?",o:["Cerca de 9 horas.","Cerca de 5 horas.","Cerca de 12 horas.","Cerca de 7 horas."],why:"Eram 9 h 3 min por dia, em média.",src:SRC_ONS},
+      {t:"cultura",q:"Quanto tempo por dia se passava comendo no Reino Unido, segundo o ONS (2023)?",o:["Pouco mais de 1 hora.","Mais de 3 horas.","15 minutos.","Meia hora."],why:"Comer ocupava 1 h 7 min por dia.",src:SRC_ONS}
+    ]
   }]};
 
 
@@ -2257,8 +2314,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2329,7 +2386,8 @@
     "it:aeroporto":["prep-1","«In ritardo», «al gate», «vicino al finestrino»: a preposição junta-se ao artigo (a + il = al)."],
     "en:airport":["condicional-1","«Could I have an aisle seat?»: «could» é o jeito educado de pedir (mais gentil que «can»)."],
     "fr:routine":["reflexivos-1","«Je me réveille», «je m'habille»: verbos com «me, te, se», o pronome que acompanha a pessoa."],
-    "it:mattina":["reflexivos-1","«Mi sveglio», «mi lavo i denti»: verbos com «mi, ti, si», o pronome que acompanha a pessoa e vem antes do verbo."]
+    "it:mattina":["reflexivos-1","«Mi sveglio», «mi lavo i denti»: verbos com «mi, ti, si», o pronome que acompanha a pessoa e vem antes do verbo."],
+    "en:morning":["presente-1","«I wake up», «I get dressed»: a rotina em inglês usa o presente simples, sem pronome como «me» ou «se»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
