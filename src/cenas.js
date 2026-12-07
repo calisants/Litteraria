@@ -95,6 +95,9 @@
   const SRC_PIE="Conferido: Prefeitura de Paris, «Piétons : nos conseils pour circuler en toute sécurité» (paris.fr), página aberta em 07/12/2026.";
   const SRC_ARR="Conferido: Wikipédia em inglês, «Arrondissements of Paris» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_WAL="Conferido: Wikipédia em inglês, «Wallace fountain» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_NAS="Conferido: Turismo Roma (prefeitura de Roma), «The Nasoni, the fountains of Rome» (turismoroma.it), página aberta em 07/12/2026.";
+  const SRC_C190="Conferido: ACI, Codice della strada, art. 190 «Comportamento dei pedoni» (aci.gov.it), página aberta em 07/12/2026.";
+  const SRC_C191="Conferido: ACI, Codice della strada, art. 191 «Comportamento dei conducenti nei confronti dei pedoni» (aci.gov.it), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1162,6 +1165,62 @@
       {t:"cultura",q:"Por que o hotel italiano pede o seu passaporte no check-in?",o:["Porque precisa enviar os dados dos hóspedes à polícia em até 24 horas.","Para guardar como garantia até você pagar.","Só por costume, não é obrigatório.","Para tirar uma foto para as redes sociais."],why:"A lei obriga as hospedagens a enviar os dados à polícia em até 24 horas da chegada.",src:SRC_TNA},
       {t:"cultura",q:"Em Florença, uma família fica 10 noites num hotel. Por quantas noites paga a taxa de turismo?",o:["Por até 7 noites seguidas.","Pelas 10 noites.","Só pela primeira noite.","Por nenhuma."],why:"A taxa vale até um máximo de 7 noites seguidas.",src:SRC_FIT}
     ]
+  },{
+    id:"strada",t:"Chiedere la strada",pt:"Pedir informação na rua",who:"Passante",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-strada",alt:"Ilustração em aquarela: uma pracinha de Roma numa tarde de sol; um turista de camisa clara e câmera no ombro segura um mapa aberto enquanto uma senhora de vestido florido e sacola de compras aponta o caminho; em volta, uma fonte redonda de pedra com um jato de água, um café com toldo e mesinhas de palha, prédios ocre e cor de terracota com janelas verdes, vasos de gerânios e hera, a fachada de uma igreja com campanário, um arco que leva a uma ruela e uma lambreta verde estacionada",pins:[[21,47],[38,8],[63,62],[79,76],[78,56],[12,58]],
+    intro:"Você está numa pracinha de Roma com o mapa na mão e quer chegar ao Panteão. Para alguém na rua, pede licença, pergunta o caminho e entende a resposta: à esquerda, à direita, sempre em frente.",
+    legend:[[1,"la mappa","o mapa"],[2,"la chiesa","a igreja"],[3,"la piazza","a praça"],[4,"la fontana","a fonte"],[5,"la strada","a rua (aqui, uma ruela)"],[6,"il bar","o café (com mesinhas na rua)"]],
+    words:[
+      {a:"la",w:"strada",pt:"rua, caminho",d:"img:street"},{a:"la",w:"mappa",pt:"mapa",d:"img:map"},{a:"",w:"a sinistra",pt:"à esquerda",d:""},{a:"",w:"a destra",pt:"à direita",d:""},
+      {a:"",w:"dritto",pt:"em frente, reto",d:"img:arrow"},{a:"l'",w:"angolo",pt:"esquina",d:""},{a:"il",w:"semaforo",pt:"semáforo",d:""},{a:"l'",w:"incrocio",pt:"cruzamento",d:""},
+      {a:"la",w:"piazza",pt:"praça",d:""},{a:"la",w:"chiesa",pt:"igreja",d:"img:church"},{a:"la",w:"fontana",pt:"fonte, chafariz",d:"img:fountain"},{a:"il",w:"museo",pt:"museu",d:"img:museum"},
+      {a:"il",w:"ponte",pt:"ponte",d:"img:bridge"},{a:"",w:"lontano",pt:"longe",d:""}
+    ],
+    srcW:"Strada, mappa, sinistra, destra, angolo, piazza, chiesa, museo, ponte e lontano já estão no vocabulário do app. Gênero e tradução de dritto, semaforo, incrocio e fontana: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Scusi, signora.","Com licença, senhora.","Para chamar a atenção de alguém que você não conhece («scusi» é a forma educada, com «Lei»)."],
+      ["Per andare al Pantheon?","Para ir ao Panteão?","Jeito curto e comum de perguntar o caminho."],
+      ["È lontano da qui?","É longe daqui?","«Da qui» = daqui."],
+      ["Vada sempre dritto.","Siga sempre em frente.","«Vada» = vá (forma educada, com «Lei»)."],
+      ["Giri a destra al semaforo.","Vire à direita no semáforo.","«Al» = a + il."],
+      ["Prenda la seconda strada a sinistra.","Pegue a segunda rua à esquerda.","«Prenda» = pegue (forma educada)."],
+      ["Sono cinque minuti a piedi.","São cinco minutos a pé.","«A piedi» = a pé."],
+      ["Me lo può far vedere sulla mappa?","Pode me mostrar no mapa?","Quando a explicação ficou difícil."],
+      ["Grazie mille, buona giornata!","Muito obrigado, bom dia!","Para se despedir."]
+    ],
+    dlg:[
+      ["c","Scusi, signora. Per andare al Pantheon?","Com licença, senhora. Para ir ao Panteão?"],
+      ["s","Il Pantheon? È qui vicino.","O Panteão? É aqui perto."],
+      ["c","È lontano a piedi?","É longe a pé?"],
+      ["s","No, sono cinque minuti. Vada sempre dritto fino alla chiesa.","Não, são cinco minutos. Siga sempre em frente até a igreja."],
+      ["c","Fino alla chiesa, va bene.","Até a igreja, tudo bem."],
+      ["s","Alla chiesa giri a destra e poi prenda la seconda strada a sinistra.","Na igreja vire à direita e depois pegue a segunda rua à esquerda."],
+      ["c","Me lo può far vedere sulla mappa?","Pode me mostrar no mapa?"],
+      ["s","Certo. Noi siamo qui, in questa piazza. Il Pantheon è qui.","Claro. Nós estamos aqui, nesta praça. O Panteão é aqui."],
+      ["c","Grazie mille, buona giornata!","Muito obrigado, bom dia!"],
+      ["s","Prego, buona passeggiata!","De nada, bom passeio!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O caminho do diálogo é um exemplo, não um trajeto real.",
+    care:[
+      {t:"«Scusi» com desconhecidos.",x:"Com quem você não conhece, use a forma educada: «scusi» (e não «scusa», que é para amigos). Pelo mesmo motivo as instruções vêm em «vada», «giri», «prenda».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Na faixa, o carro tem de parar.",x:"Na Itália, onde não há semáforo nem guarda, o motorista deve dar a preferência a quem está atravessando na faixa, ou prestes a atravessar, diminuindo e parando.",s:SRC_C191},
+      {t:"Faixa a mais de 100 metros.",x:"O pedestre deve atravessar na faixa, na passagem subterrânea ou na passarela. Só se a mais próxima estiver a mais de 100 metros pode atravessar fora dela, em linha reta, dando a preferência aos carros.",s:SRC_C190}
+    ],
+    cult:[
+      {t:"Os «nasoni»",x:"Roma tem quase 2.500 bebedouros de rua com água potável grátis, os «nasoni» («narigões», pela forma da bica). Existem desde 1874.",s:SRC_NAS},
+      {t:"Como beber num «nasone»",x:"Tape a saída de baixo com o dedo: a água sobe por um furinho no alto da bica e você bebe sem encostar a boca.",s:SRC_NAS},
+      {t:"Mais de 200 no centro",x:"Só no centro histórico de Roma há mais de 200 «nasoni». A água corre sem parar, por isso fica sempre fresca.",s:SRC_NAS}
+    ],
+    ex:[
+      {t:"ver",d:"img:church",o:["la chiesa","la piazza","la strada","il museo"],why:"É uma igreja: «la chiesa».",fr:"la chiesa",pt:"a igreja"},
+      {t:"ver",d:"img:fountain",o:["la fontana","il ponte","il semaforo","la mappa"],why:"É uma fonte: «la fontana».",fr:"la fontana",pt:"a fonte"},
+      {t:"situacao",q:"Você quer perguntar o caminho a uma senhora que não conhece. Como começa?",o:["Scusi, signora.","Vada sempre dritto.","Buona passeggiata!","Sono cinque minuti."],why:"Com desconhecidos: «scusi», a forma educada.",fr:"Scusi, signora.",pt:"Com licença, senhora."},
+      {t:"lacuna",h:"A pessoa diz para você virar à direita no semáforo.",s:"Giri a ___ al semaforo.",o:["destra","sinistra","piedi","lontano"],why:"«A destra» = à direita.",fr:"Giri a destra al semaforo.",pt:"Vire à direita no semáforo."},
+      {t:"ordenar",s:"Prenda la seconda strada a sinistra.",why:"«Prenda» (pegue) + «la seconda strada» (a segunda rua) + «a sinistra» (à esquerda).",pt:"Pegue a segunda rua à esquerda."},
+      {t:"situacao",q:"A explicação ficou difícil. O que você pede?",o:["Me lo può far vedere sulla mappa?","È lontano da qui?","Giri a destra al semaforo.","Prego."],why:"«Me lo può far vedere?» = pode me mostrar?",fr:"Me lo può far vedere sulla mappa?",pt:"Pode me mostrar no mapa?"},
+      {t:"cultura",q:"Como se bebe água num «nasone» de Roma?",o:["Tapando a saída de baixo com o dedo: a água sobe por um furinho.","Comprando uma ficha na banca de jornal.","Só com copo: é proibido beber direto.","A água não é potável, serve só para lavar as mãos."],why:"Tapando a saída com o dedo, a água sai para cima por um furinho na bica.",src:SRC_NAS},
+      {t:"cultura",q:"Num cruzamento sem semáforo, você já está na faixa de pedestres. O que o carro deve fazer?",o:["Diminuir e parar para você passar.","Buzinar e seguir.","Passar se estiver com pressa.","Nada: a faixa só vale com semáforo."],why:"O motorista deve dar a preferência a quem está na faixa, diminuindo e parando.",src:SRC_C191}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -1672,8 +1731,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1734,7 +1793,8 @@
     "fr:hotel":["negacao-1","«Il n'y a pas d'eau chaude»: a negação francesa tem duas partes, «ne … pas», em volta do verbo («n'» antes de vogal). Depois da negação, «de l'eau» vira só «d'eau»."],
     "it:albergo":["negacao-1","«Non c'è acqua calda»: em italiano a negação é só «non», antes do verbo. «C'è» (= ci è) quer dizer «há, tem»; «non c'è» = «não tem»."],
     "en:hotel":["negacao-1","«There's no hot water»: «there is» (curto: there's) quer dizer «há, tem». Para negar, «there's no» + o substantivo, ou «there isn't any hot water»."],
-    "fr:chemin":["presente-1","«Allez tout droit», «tournez à gauche», «prenez la rue»: para dar uma instrução com «vous», o francês usa o imperativo, que é a forma do presente com «vous» sem o pronome (vous allez → allez; vous tournez → tournez)."]
+    "fr:chemin":["presente-1","«Allez tout droit», «tournez à gauche», «prenez la rue»: para dar uma instrução com «vous», o francês usa o imperativo, que é a forma do presente com «vous» sem o pronome (vous allez → allez; vous tournez → tournez)."],
+    "it:strada":["subjuntivo-1","«Vada», «giri», «prenda»: para dar instruções a um desconhecido (com «Lei»), o italiano usa as formas do congiuntivo presente (che lei vada, giri, prenda). Com um amigo seria «va', gira, prendi»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
