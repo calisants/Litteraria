@@ -424,6 +424,15 @@ svg{display:block}
 :root[data-style="fofo"] .bar2{height:14px}
 /* Céu estrelado (inspirado em O Pequeno Príncipe; desenho original, sem personagens do livro) */
 .wdraw{display:flex;justify-content:center;margin:.3rem 0 .1rem}.wdraw-svg{width:104px;height:104px}.wdraw-sm{display:inline-block;vertical-align:middle;margin-right:.4rem}.wdraw-sm .wdraw-svg{width:34px;height:34px}
+
+/* repaginada da tela inicial (v1.98.0): ícones em aquarela */
+.menu{grid-template-columns:minmax(0,1fr)}.mrow .tt{flex:1}
+.mic{flex:none;display:block;width:44px;height:44px;border-radius:12px;object-fit:cover;background:#fdf8ea;box-shadow:0 1px 2px rgba(60,40,20,.12)}
+.mrow{min-height:62px;padding:8px 12px;gap:14px}
+#go-today{flex-direction:row;align-items:center;gap:14px;min-height:96px}#go-today .mic{width:58px;height:58px;border-radius:16px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.mb .mic{width:34px;height:34px;border-radius:10px;margin-bottom:2px}
+.mb{color:var(--ink)}
+.tile.plain:has(>.mic){flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:14px}.tile.plain>.mic{margin-right:12px}.tile.plain>.tt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* BEGIN wallpapers */
 :root[data-style="pp"]{--radius:16px;--bw:1px;--font-title:"Newsreader",Georgia,serif;--font-body:"Atkinson Hyperlegible",system-ui,sans-serif}
 :root[data-style="pp"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;background:linear-gradient(to bottom,transparent 50%,color-mix(in srgb,var(--bg) 65%,transparent) 82%),url("img/fundos/pp.webp") center bottom/cover no-repeat}
@@ -741,25 +750,25 @@ svg{display:block}
         <div class="row"><button type="button" class="btn primary" id="inst-go">Como instalar</button><button type="button" class="btn" id="inst-later">Agora não</button></div>
       </div>
       <h2 class="msec">Estudar</h2>
-      <button type="button" class="tile today" id="go-today"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span class="tt"><b>Hoje</b><small id="today-sub">Revisão e uma página nova</small></span></button>
+      <button type="button" class="tile today" id="go-today"><img class="mic" src="img/d/clock.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Hoje</b><small id="today-sub">Revisão e uma página nova</small></span></button>
       <div class="menu">
-        <button type="button" class="mrow" id="go-games"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span class="tt"><b>Lições</b><small>Cenas do dia a dia, pronúncia, palavras, jogos e gramática</small></span></button>
-        <button type="button" class="mrow" id="go-train"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg><span class="tt"><b>Treino</b><small id="train-sub">Digitar verbos e palavras</small></span></button>
+        <button type="button" class="mrow" id="go-games"><img class="mic" src="img/d/map.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Lições</b><small>Cenas do dia a dia, pronúncia, palavras, jogos e gramática</small></span></button>
+        <button type="button" class="mrow" id="go-train"><img class="mic" src="img/d/pencil.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Treino</b><small id="train-sub">Digitar verbos e palavras</small></span></button>
       </div>
       <h2 class="msec">Explorar</h2>
       <div class="menu">
-        <button type="button" class="mrow" id="go-garden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8M12 13c-3 0-4.5-2-4.5-4.5S9.5 4 12 4s4.5 2 4.5 4.5S15 13 12 13zM12 17c-2.5 0-4-1-5-3M12 18c2.5 0 4-1 5-3"/></svg><span class="tt"><b>Meu jardim</b><small>Cada palavra vira uma planta</small></span></button>
-        <button type="button" class="mrow" id="go-books"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg><span class="tt"><b>Livros</b><small>Leitura, frases e álbum</small></span></button>
-        <button type="button" class="mrow" id="go-dict"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span class="tt"><b>Dicionário</b><small>Palavras e áudio</small></span></button>
+        <button type="button" class="mrow" id="go-garden"><img class="mic" src="img/d/garden.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Meu jardim</b><small>Cada palavra vira uma planta</small></span></button>
+        <button type="button" class="mrow" id="go-books"><img class="mic" src="img/d/book.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Livros</b><small>Leitura, frases e álbum</small></span></button>
+        <button type="button" class="mrow" id="go-dict"><img class="mic" src="img/d/magnifier.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Dicionário</b><small>Palavras e áudio</small></span></button>
       </div>
       <h2 class="msec">Você</h2>
       <div class="menu">
-        <button type="button" class="mrow" id="go-friends" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.6c2.6.2 4.2 1.8 4.6 4.9"/></svg><span class="tt"><b>Amigos</b><small>Cutucar e ver a sequência</small></span></button>
+        <button type="button" class="mrow" id="go-friends" hidden><img class="mic" src="img/d/envelope.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Amigos</b><small>Cutucar e ver a sequência</small></span></button>
       </div>
       <div class="mini">
-        <button type="button" class="mb" id="go-stats"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Estatísticas</span></button>
-        <button type="button" class="mb" id="go-profile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Perfil</span></button>
-        <button type="button" class="mb" id="go-settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Ajustes</span></button>
+        <button type="button" class="mb" id="go-stats"><img class="mic" src="img/d/list.webp" alt="" aria-hidden="true" width="44" height="44"><span>Estatísticas</span></button>
+        <button type="button" class="mb" id="go-profile"><img class="mic" src="img/d/mirror.webp" alt="" aria-hidden="true" width="44" height="44"><span>Perfil</span></button>
+        <button type="button" class="mb" id="go-settings"><img class="mic" src="img/d/key.webp" alt="" aria-hidden="true" width="44" height="44"><span>Ajustes</span></button>
       </div>
     </div>
     <footer class="foot"><p class="credit" id="credit">Desenvolvido por <a href="https://github.com/calisants" target="_blank" rel="noopener">@calisants</a></p></footer>
@@ -810,12 +819,12 @@ svg{display:block}
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
       <p class="help">Comece pelas Cenas do dia a dia. Os volumes servem para praticar por assunto, na ordem que você quiser.</p>
       <div class="tiles one">
-        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><b>Cenas do dia a dia</b><small>Comece aqui: situações reais com imagem, palavras, frases úteis, diálogo e exercícios</small></button>
-        <button type="button" class="tile plain" data-pick-vol="2"><b>Volume 1 · Pronúncia</b><small>Alfabeto, sons e sons difíceis</small></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><b>Volume 2 · Vocabulário</b><small>Palavras por tema e dos livros: conhecer, reconhecer, completar e escrever</small></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><b>Volume 3 · Jogos de palavras</b><small>Intruso, conecte, caça-palavras, cruzadas, memória e citações dos livros</small></button>
-        <button type="button" class="tile plain" data-pick-vol="4"><b>Volume 4 · Gramática</b><small>Regras e exercícios: artigos, verbos e tempos, pronomes, conjunções e mais</small></button>
-        <button type="button" class="tile plain" data-pick-vol="3"><b>Volume 5 · Conversação</b><small>Frases, diálogos, respostas e leitura de trechos dos livros</small></button>
+        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas do dia a dia</b><small>Comece aqui: situações reais com imagem, palavras, frases úteis, diálogo e exercícios</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 1 · Pronúncia</b><small>Alfabeto, sons e sons difíceis</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 2 · Vocabulário</b><small>Palavras por tema e dos livros: conhecer, reconhecer, completar e escrever</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 3 · Jogos de palavras</b><small>Intruso, conecte, caça-palavras, cruzadas, memória e citações dos livros</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 4 · Gramática</b><small>Regras e exercícios: artigos, verbos e tempos, pronomes, conjunções e mais</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 5 · Conversação</b><small>Frases, diálogos, respostas e leitura de trechos dos livros</small></span></button>
       </div>
     </div>
   </section>
@@ -1160,7 +1169,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.97.1",d:"2026-12-07"};
+const APP_REL={v:"1.98.0",d:"2026-12-07"};
 
 
 const RAW={
@@ -11138,13 +11147,13 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.98.0", "d": "2026-12-07", "t": ["Tela inicial repaginada: cada atalho (Hoje, Lições, Treino, Meu jardim, Livros, Dicionário, Amigos, Estatísticas, Perfil e Ajustes) ganhou uma ilustração em aquarela, no mesmo estilo das Cenas", "Em Lições, as Cenas e os 5 volumes também ganharam ilustrações", "Corrigido: as linhas «Lições» e «Treino» passavam da borda da tela em celulares estreitos"]},
 {"v": "1.97.1", "d": "2026-12-07", "t": ["O laboratório de química chegou ao inglês: «In the chemistry lab», numa escola de Londres (bico de Bunsen, béquer, óculos de proteção e «be going to» para o que vai acontecer)", "Curiosidade com fonte conferida: as palestras de Natal da Royal Institution, que existem desde 1825"]},
 {"v": "1.97.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: o laboratório de química. «Au labo de chimie» (um liceu em Paris) e «In laboratorio di chimica» (um liceo em Turim): as regras de segurança, pôr luvas e óculos de proteção, misturar dois líquidos e dizer o que acontece", "Curiosidades com fonte conferida: Lavoisier e Marie Curie (França), Avogadro e o livro «A tabela periódica» de Primo Levi (Itália). A versão em inglês chega numa próxima atualização"]},
 {"v": "1.96.0", "d": "2026-12-07", "t": ["Cena nova nos três idiomas: a sala de aula. «En cours de français» (Paris), «A lezione d'italiano» (Bolonha) e «In the English class» (Londres): esquecer o caderno, pedir uma caneta emprestada, dizer que não entendeu, pedir para repetir e soletrar uma palavra", "Curiosidades com fonte oficial: até que idade a escola é obrigatória e como são as notas em cada país (0 a 20 na França, 1 a 10 na Itália, 9 a 1 no GCSE inglês)"]},
 {"v": "1.95.0", "d": "2026-12-07", "t": ["Cena nova nos três idiomas: a rotina da manhã. «Le matin» (Paris), «La mattina» (Bolonha) e «In the morning» (York): acordar, tomar banho, escovar os dentes, se vestir e tomar o café da manhã conversando com quem mora com você", "Em francês e italiano a cena ensina os verbos com «me/se» e «mi/si» (je me lève, mi alzo); em inglês, que não usa esse pronome (I get up). Curiosidades com dados oficiais: quanto tempo se passa comendo na França (Insee), o almoço como refeição principal na Itália (Istat) e as horas de descanso no Reino Unido (ONS)"]},
 {"v": "1.94.0", "d": "2026-12-07", "t": ["Cena nova nos três idiomas: no aeroporto. «À l'aéroport» (check-in em Paris), «All'aeroporto» (portão de embarque em Roma) e «At the airport» (controle de segurança em Londres): despachar a mala, pedir lugar na janela ou no corredor, perguntar se o voo está atrasado", "Cuidados com fonte conferida: a regra dos líquidos de 100 ml na bagagem de mão, o novo registro de digitais e foto na fronteira da Europa (EES) e a autorização eletrônica (ETA) que brasileiros precisam para visitar o Reino Unido"]},
 {"v": "1.93.0", "d": "2026-12-07", "t": ["Cena nova nos três idiomas: na farmácia. «À la pharmacie» (Paris), «In farmacia» (Milão) e «At the chemist's» (Londres): dizer o que você sente (dor de garganta, tosse, febre), perguntar se precisa de receita e entender a dose", "Cuidados com fonte conferida: remédios sem receita em cada país, farmácia de plantão à noite e os números de emergência (15 e 112 na França, 112 na Itália, 999 e 111 no Reino Unido)"]},
-{"v": "1.92.1", "d": "2026-12-07", "t": ["Ilustrações com corte errado consertadas: 24 aquarelas tinham um pedacinho do desenho vizinho na borda (por exemplo cadeira, relógio, gota, abajur, termômetro, garrafa de água, banco e passaporte). Agora mostram só o próprio objeto"]},
 ]
 function renderNews(){
   const el=$("#news-list");if(!el)return;
