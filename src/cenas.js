@@ -98,6 +98,10 @@
   const SRC_NAS="Conferido: Turismo Roma (prefeitura de Roma), «The Nasoni, the fountains of Rome» (turismoroma.it), página aberta em 07/12/2026.";
   const SRC_C190="Conferido: ACI, Codice della strada, art. 190 «Comportamento dei pedoni» (aci.gov.it), página aberta em 07/12/2026.";
   const SRC_C191="Conferido: ACI, Codice della strada, art. 191 «Comportamento dei conducenti nei confronti dei pedoni» (aci.gov.it), página aberta em 07/12/2026.";
+  const SRC_LRT="Conferido: Wikipédia em inglês, «Left- and right-hand traffic» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_HC22="Conferido: GOV.UK, «The Highway Code: 8 changes you need to know from 29 January 2022» (gov.uk), página aberta em 07/12/2026.";
+  const SRC_HCP="Conferido: GOV.UK, The Highway Code, «Rules for pedestrians (1 to 35)», regra 7 (gov.uk), página aberta em 07/12/2026.";
+  const SRC_ZEB="Conferido: Wikipédia em inglês, «Zebra crossing» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1722,6 +1726,62 @@
       {t:"cultura",q:"Num hotel de Londres, o seu quarto fica no «first floor». Onde é?",o:["Um andar acima do térreo.","No térreo, no andar da rua.","No subsolo.","No último andar."],why:"No Reino Unido o térreo é o «ground floor»; o «first floor» é o andar de cima.",src:SRC_WST},
       {t:"cultura",q:"O que costuma vir num «full English breakfast»?",o:["Ovos, bacon, salsichas, feijão e torrada.","Só café e croissant.","Pão de queijo e suco.","Arroz e peixe."],why:"Bacon, salsichas, ovos, tomate, cogumelos, feijão e torrada são o mais comum.",src:SRC_WFB}
     ]
+  },{
+    id:"directions",t:"Asking the way",pt:"Pedir informação na rua",who:"Passer-by",place:"a Inglaterra",cultT:"O que muda na Inglaterra",
+    img:"en-directions",alt:"Ilustração em aquarela: uma rua de Londres num dia claro e nublado; uma turista de capa bege e sacola de pano segura um mapa aberto enquanto um senhor de boina, paletó de tweed e guarda-chuva fechado aponta o caminho; atrás, casas brancas geminadas com grades pretas e portas coloridas, a faixa de pedestres listrada com postes pretos e brancos de globo laranja, um semáforo, um táxi preto, a grade verde de uma praça arborizada e, ao longe, a torre pontuda de uma igreja",pins:[[27,49],[60,76],[84,22],[72,30],[58,12],[92,40]],
+    intro:"Você está numa rua de Londres com o mapa na mão e quer chegar ao British Museum. Para alguém na rua, pede licença, pergunta o caminho e entende a resposta: left, right, straight on.",
+    legend:[[1,"the map","o mapa"],[2,"the zebra crossing","a faixa de pedestres"],[3,"the traffic lights","o semáforo"],[4,"a black cab","um táxi preto"],[5,"the church","a igreja"],[6,"the square","a praça"]],
+    words:[
+      {a:"the",w:"street",pt:"rua",d:"img:street"},{a:"a",w:"map",pt:"mapa",d:"img:map"},{a:"",w:"left",pt:"esquerda",d:""},{a:"",w:"right",pt:"direita",d:""},
+      {a:"",w:"straight on",pt:"em frente, reto",d:"img:arrow"},{a:"the",w:"corner",pt:"esquina",d:""},{a:"the",w:"traffic lights",pt:"semáforo",d:""},{a:"a",w:"zebra crossing",pt:"faixa de pedestres (listrada)",d:""},
+      {a:"the",w:"square",pt:"praça",d:""},{a:"the",w:"church",pt:"igreja",d:"img:church"},{a:"the",w:"bridge",pt:"ponte",d:"img:bridge"},{a:"the",w:"museum",pt:"museu",d:"img:museum"},
+      {a:"",w:"far",pt:"longe",d:""},{a:"",w:"near",pt:"perto",d:""}
+    ],
+    srcW:"Street, map, left, right, corner, square, church, bridge, museum, far e near já estão no vocabulário do app. Tradução de «straight on», «traffic lights» e «zebra crossing»: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Excuse me, sorry to bother you.","Com licença, desculpe incomodar.","Jeito educado de parar alguém na rua."],
+      ["How do I get to the British Museum?","Como eu chego ao British Museum?","«How do I get to…?» = como eu chego a…?"],
+      ["Is it far from here?","É longe daqui?","«Far from» = longe de."],
+      ["Go straight on.","Siga em frente.","No inglês britânico se diz «straight on»; nos EUA, «straight ahead»."],
+      ["Turn left at the traffic lights.","Vire à esquerda no semáforo.","«Traffic lights» vai no plural."],
+      ["Take the second right.","Pegue a segunda à direita.","Jeito curto de dizer «a segunda rua à direita»."],
+      ["It's about ten minutes' walk.","Fica a uns dez minutos a pé.","«About» = mais ou menos."],
+      ["Could you show me on the map?","O senhor poderia me mostrar no mapa?","Quando a explicação ficou difícil."],
+      ["Thanks a lot, have a nice day!","Muito obrigada, tenha um bom dia!","Para se despedir."]
+    ],
+    dlg:[
+      ["c","Excuse me, sorry to bother you. How do I get to the British Museum?","Com licença, desculpe incomodar. Como eu chego ao British Museum?"],
+      ["s","The British Museum? It's not far at all.","O British Museum? Não é nada longe."],
+      ["c","Can I walk there?","Dá para ir a pé?"],
+      ["s","Yes, it's about ten minutes' walk. Go straight on to the traffic lights.","Dá, fica a uns dez minutos a pé. Siga em frente até o semáforo."],
+      ["c","To the traffic lights, OK.","Até o semáforo, certo."],
+      ["s","Then turn left, and take the second right. You'll see it on the corner.","Depois vire à esquerda e pegue a segunda à direita. Você vai ver o museu na esquina."],
+      ["c","Sorry, could you show me on the map?","Desculpe, o senhor poderia me mostrar no mapa?"],
+      ["s","Of course. We're here, by the square. The museum is just there.","Claro. Nós estamos aqui, perto da praça. O museu fica bem ali."],
+      ["c","Thanks a lot, have a nice day!","Muito obrigada, tenha um bom dia!"],
+      ["s","You're welcome. Mind how you go!","De nada. Vá com cuidado!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O caminho do diálogo é um exemplo, não um trajeto real. «Mind how you go» é uma despedida britânica que quer dizer «vá com cuidado».",
+    care:[
+      {t:"Aqui se dirige pela esquerda.",x:"No Reino Unido os carros andam pela esquerda, ao contrário do Brasil. Ao atravessar, os carros mais próximos vêm do lado que você não espera: olhe para os dois lados.",s:SRC_LRT},
+      {t:"Na faixa listrada, o carro para.",x:"Desde 29 de janeiro de 2022, motoristas devem dar passagem a quem está numa «zebra crossing» e também, nos cruzamentos, a quem está esperando para atravessar.",s:SRC_HC22},
+      {t:"Olhe e escute antes de atravessar.",x:"O código britânico para pedestres manda parar antes do meio-fio, olhar em volta e escutar, porque o trânsito pode vir de qualquer direção, e só atravessar em linha reta, sem correr.",s:SRC_HCP}
+    ],
+    cult:[
+      {t:"As bolas laranja",x:"As faixas listradas britânicas têm postes pretos e brancos com globos laranja que piscam: os «Belisha beacons», com o nome do ministro dos Transportes Leslie Hore-Belisha. Existem desde 1934.",s:SRC_ZEB},
+      {t:"Um terço do mundo",x:"Cerca de 75 países e territórios dirigem pela esquerda, mais ou menos um terço da população do mundo.",s:SRC_LRT},
+      {t:"«Sorry» serve para tudo",x:"Os britânicos usam «sorry» também para chamar a atenção ou pedir para repetir («Sorry?»), não só para pedir desculpas.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:church",o:["the church","the square","the street","the bridge"],why:"É uma igreja: «the church».",fr:"the church",pt:"a igreja"},
+      {t:"ver",d:"img:map",o:["a map","a corner","a museum","a street"],why:"É um mapa: «a map».",fr:"a map",pt:"um mapa"},
+      {t:"situacao",q:"Você quer perguntar o caminho a alguém na rua. Como começa?",o:["Excuse me, sorry to bother you.","Go straight on.","Mind how you go!","Take the second right."],why:"Primeiro se pede licença: «Excuse me».",fr:"Excuse me, sorry to bother you.",pt:"Com licença, desculpe incomodar."},
+      {t:"lacuna",h:"A pessoa diz para você virar à esquerda no semáforo.",s:"Turn ___ at the traffic lights.",o:["left","right","far","near"],why:"«Left» = esquerda.",fr:"Turn left at the traffic lights.",pt:"Vire à esquerda no semáforo."},
+      {t:"ordenar",s:"How do I get to the British Museum?",why:"«How do I get to» (como eu chego a) + «the British Museum».",pt:"Como eu chego ao British Museum?"},
+      {t:"situacao",q:"A explicação ficou difícil. O que você pede?",o:["Could you show me on the map?","Is it far from here?","Turn left at the traffic lights.","You're welcome."],why:"«Could you show me…?» = poderia me mostrar…?",fr:"Could you show me on the map?",pt:"O senhor poderia me mostrar no mapa?"},
+      {t:"cultura",q:"Em Londres você vai atravessar a rua. Por que tomar cuidado extra?",o:["Porque os carros andam pela esquerda, ao contrário do Brasil.","Porque é proibido atravessar a pé.","Porque os carros nunca param na faixa.","Porque só se atravessa à noite."],why:"No Reino Unido se dirige pela esquerda: os carros vêm do lado que você não espera.",src:SRC_LRT},
+      {t:"cultura",q:"O que são os postes com bolas laranja nas faixas listradas?",o:["Os «Belisha beacons», que marcam a faixa de pedestres.","Postes de luz comuns.","Pontos de ônibus.","Caixas de correio."],why:"São os «Belisha beacons», usados desde 1934.",src:SRC_ZEB}
+    ]
   }]};
 
 
@@ -1731,8 +1791,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1794,7 +1854,8 @@
     "it:albergo":["negacao-1","«Non c'è acqua calda»: em italiano a negação é só «non», antes do verbo. «C'è» (= ci è) quer dizer «há, tem»; «non c'è» = «não tem»."],
     "en:hotel":["negacao-1","«There's no hot water»: «there is» (curto: there's) quer dizer «há, tem». Para negar, «there's no» + o substantivo, ou «there isn't any hot water»."],
     "fr:chemin":["presente-1","«Allez tout droit», «tournez à gauche», «prenez la rue»: para dar uma instrução com «vous», o francês usa o imperativo, que é a forma do presente com «vous» sem o pronome (vous allez → allez; vous tournez → tournez)."],
-    "it:strada":["subjuntivo-1","«Vada», «giri», «prenda»: para dar instruções a um desconhecido (com «Lei»), o italiano usa as formas do congiuntivo presente (che lei vada, giri, prenda). Com um amigo seria «va', gira, prendi»."]
+    "it:strada":["subjuntivo-1","«Vada», «giri», «prenda»: para dar instruções a um desconhecido (com «Lei»), o italiano usa as formas do congiuntivo presente (che lei vada, giri, prenda). Com um amigo seria «va', gira, prendi»."],
+    "en:directions":["presente-1","«Go straight on», «turn left», «take the second right»: o imperativo em inglês é só o verbo, sem «to» e sem sujeito, igual para uma ou várias pessoas. Para soar mais gentil na pergunta: «Could you…?»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
