@@ -113,6 +113,8 @@
   const SRC_LIQ="Conferido: Service-Public.fr, «Vol en avion : quels sont les objets interdits en cabine ?» (F16085), página aberta em 07/12/2026.";
   const SRC_EES="Conferido: Comissão Europeia (Migração e Assuntos Internos), «Entry/Exit System» (home-affairs.ec.europa.eu), página aberta em 07/12/2026.";
   const SRC_CDG="Conferido: Wikipédia em inglês, «Charles de Gaulle Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_YEL="Conferido: Your Europe (União Europeia), «Restrictions applicables aux bagages» (europa.eu), página aberta em 07/12/2026.";
+  const SRC_FCO="Conferido: Wikipédia em inglês, «Rome Fiumicino Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1404,6 +1406,62 @@
       {t:"cultura",q:"À noite em Milão, a farmácia de plantão está de porta fechada. O que fazer?",o:["Tocar a campainha: o farmacêutico atende por uma janelinha.","Voltar só de manhã: à noite não há atendimento.","Ligar para a polícia.","Entrar pela porta dos fundos."],why:"No plantão noturno muitas vezes se atende de porta fechada, pela janelinha, depois de tocar a campainha.",src:SRC_MIF},
       {t:"cultura",q:"Qual é o número de emergência na Itália?",o:["112","190","192","116117"],why:"O 112 é o número de emergência; o 116117 é para cuidados não urgentes.",src:SRC_MIF}
     ]
+  },{
+    id:"aeroporto",t:"All'aeroporto",pt:"No aeroporto",who:"Addetta",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-aeroporto",alt:"Ilustração em aquarela: a sala de embarque de um aeroporto de Roma; um rapaz de cabelo cacheado, jaqueta verde-oliva, cachecol e mochila, com uma mala azul de rodinhas, entrega o cartão de embarque a uma agente sorridente de uniforme verde atrás de um balcão de madeira; à esquerda, passageiros esperam sentados em fileiras de cadeiras, uma moça lendo um livro; pelos janelões, um avião ligado à ponte de embarque, pinheiros-mansos e, ao longe, a cidade",pins:[[62,25],[52,52],[42,90],[25,27],[6,72],[80,52]],
+    intro:"Você está no aeroporto de Fiumicino, em Roma, esperando o seu voo. No portão de embarque, mostra o cartão de embarque, pergunta se o voo está atrasado e pede para trocar de lugar.",
+    legend:[[1,"l'aereo","o avião"],[2,"la carta d'imbarco","o cartão de embarque"],[3,"la valigia","a mala"],[4,"lo zaino","a mochila"],[5,"le sedie","as cadeiras"],[6,"l'addetta","a funcionária (do aeroporto)"]],
+    words:[
+      {a:"l'",w:"aeroporto",pt:"aeroporto",d:"img:airport"},{a:"l'",w:"aereo",pt:"avião",d:"img:plane"},{a:"il",w:"passaporto",pt:"passaporte",d:"img:passport"},{a:"la",w:"valigia",pt:"mala",d:"img:suitcase"},
+      {a:"il",w:"biglietto",pt:"bilhete / passagem",d:"img:ticket"},{a:"la",w:"carta d'imbarco",pt:"cartão de embarque",d:""},{a:"il",w:"volo",pt:"voo",d:""},{a:"il",w:"bagaglio a mano",pt:"bagagem de mão",d:"img:bag"},
+      {a:"il",w:"ritardo",pt:"atraso",d:"img:clock"},{a:"l'",w:"imbarco",pt:"embarque",d:""},{a:"il",w:"posto",pt:"lugar, assento",d:""},{a:"il",w:"finestrino",pt:"janela (de avião, trem ou carro)",d:"img:window"},
+      {a:"il",w:"corridoio",pt:"corredor",d:""},{a:"la",w:"dogana",pt:"alfândega",d:""}
+    ],
+    srcW:"Aeroporto, aereo, passaporto, valigia e biglietto já estão no vocabulário do app. Gênero e tradução de carta d'imbarco, volo, bagaglio a mano, ritardo, imbarco, posto, finestrino, corridoio e dogana: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Buongiorno, è questo il gate per Lisbona?","Bom dia, é este o portão para Lisboa?","Nos aeroportos italianos se diz «gate», em inglês."],
+      ["Ecco la mia carta d'imbarco.","Aqui está o meu cartão de embarque.","«Ecco» = aqui está."],
+      ["Il volo è in ritardo?","O voo está atrasado?","«Essere in ritardo» = estar atrasado."],
+      ["Di quanto?","Quanto tempo?","Literalmente: de quanto? (o atraso)."],
+      ["A che ora comincia l'imbarco?","A que horas começa o embarque?","«A che ora» = a que horas."],
+      ["Posso cambiare posto?","Posso trocar de lugar?","«Cambiare posto» = trocar de lugar."],
+      ["Vorrei un posto vicino al finestrino.","Eu queria um lugar perto da janela.","No corredor: «sul corridoio»."],
+      ["Il bagaglio a mano va sopra.","A bagagem de mão vai em cima.","No compartimento acima dos assentos."],
+      ["Buon viaggio!","Boa viagem!","Despedida de quem fica."]
+    ],
+    dlg:[
+      ["c","Buongiorno, è questo il gate per Lisbona?","Bom dia, é este o portão para Lisboa?"],
+      ["s","Sì, è questo. Mi fa vedere la carta d'imbarco e il passaporto?","Sim, é este. Pode me mostrar o cartão de embarque e o passaporte?"],
+      ["c","Ecco. Il volo è in ritardo?","Aqui estão. O voo está atrasado?"],
+      ["s","Sì, purtroppo, di venti minuti.","Sim, infelizmente, vinte minutos."],
+      ["c","A che ora comincia l'imbarco, allora?","Então a que horas começa o embarque?"],
+      ["s","Alle undici e mezza.","Às onze e meia."],
+      ["c","Posso cambiare posto? Vorrei un posto vicino al finestrino.","Posso trocar de lugar? Eu queria um lugar perto da janela."],
+      ["s","Vediamo… sì, c'è il 14A. Ecco la nuova carta d'imbarco.","Vamos ver… sim, tem o 14A. Aqui está o novo cartão de embarque."],
+      ["c","Grazie mille!","Muito obrigado!"],
+      ["s","Prego. Buon viaggio!","De nada. Boa viagem!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O destino, o assento e os horários do diálogo são só um exemplo.",
+    care:[
+      {t:"Líquidos na bagagem de mão: até 100 ml.",x:"Nos voos que saem da União Europeia, cada líquido, gel ou creme vai num frasco de até 100 ml, todos juntos num saco plástico transparente de no máximo 1 litro. Frascos maiores vão na mala despachada. O limite não vale para remédios e comida de bebê.",s:SRC_YEL},
+      {t:"Comprou no free shop?",x:"Líquidos comprados no free shop do aeroporto podem ir no avião dentro de um saco lacrado, com o recibo. Não abra o saco antes do destino final.",s:SRC_YEL},
+      {t:"Na fronteira: digitais e foto.",x:"Desde 12 de outubro de 2025 a Europa usa o EES: quem não é da União Europeia, como os brasileiros, registra o passaporte, as impressões digitais e uma foto do rosto ao entrar e sair. Desde 10 de abril de 2026 ele substitui o carimbo no passaporte.",s:SRC_EES}
+    ],
+    cult:[
+      {t:"Fiumicino, ou «Leonardo da Vinci»",x:"O nome oficial do maior aeroporto da Itália é Aeroporto «Leonardo da Vinci», mas todo mundo diz Fiumicino, a cidade onde fica, a cerca de 30 km de Roma.",s:SRC_FCO},
+      {t:"Trem até Termini",x:"O «Leonardo Express» vai sem paradas do aeroporto até a estação Termini, no centro de Roma, em cerca de 30 minutos.",s:SRC_FCO},
+      {t:"Outro aeroporto",x:"Roma tem também o aeroporto de Ciampino, usado por algumas companhias de baixo custo. Confira de qual sai o seu voo.",s:SRC_FCO}
+    ],
+    ex:[
+      {t:"ver",d:"img:plane",o:["l'aereo","la valigia","il passaporto","il biglietto"],why:"É um avião: «l'aereo».",fr:"l'aereo",pt:"o avião"},
+      {t:"ver",d:"img:passport",o:["il passaporto","il ritardo","il corridoio","la dogana"],why:"É um passaporte: «il passaporto».",fr:"il passaporto",pt:"o passaporte"},
+      {t:"situacao",q:"Você quer saber se o voo está atrasado. O que pergunta?",o:["Il volo è in ritardo?","Posso cambiare posto?","Buon viaggio!","Ecco la mia carta d'imbarco."],why:"«In ritardo» = atrasado.",fr:"Il volo è in ritardo?",pt:"O voo está atrasado?"},
+      {t:"lacuna",h:"Você quer sentar perto da janela.",s:"Vorrei un posto vicino al ___.",o:["finestrino","corridoio","gate","ritardo"],why:"«Il finestrino» = a janela do avião.",fr:"Vorrei un posto vicino al finestrino.",pt:"Eu queria um lugar perto da janela."},
+      {t:"ordenar",s:"A che ora comincia l'imbarco?",why:"«A che ora» (a que horas) + «comincia» (começa) + «l'imbarco» (o embarque).",pt:"A que horas começa o embarque?"},
+      {t:"situacao",q:"A agente diz «Mi fa vedere la carta d'imbarco?». O que você responde?",o:["Ecco.","Di quanto?","Alle undici e mezza.","Sul corridoio."],why:"«Ecco» = aqui está, ao entregar algo.",fr:"Ecco.",pt:"Aqui está."},
+      {t:"cultura",q:"Como se chega rápido do aeroporto de Fiumicino ao centro de Roma?",o:["Com o trem «Leonardo Express», até a estação Termini.","Só de táxi.","De metrô, em 5 minutos.","Não há transporte."],why:"O «Leonardo Express» vai sem paradas até Termini em cerca de 30 minutos.",src:SRC_FCO},
+      {t:"cultura",q:"Você comprou um perfume no free shop. Como ele vai no avião?",o:["Num saco lacrado, com o recibo.","Aberto, na mão.","Não pode ir no avião.","Só na mala despachada."],why:"Líquidos do free shop vão num saco lacrado com o recibo, sem abrir até o destino final.",src:SRC_YEL}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -2026,8 +2084,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2094,7 +2152,8 @@
     "fr:pharmacie":["negacao-1","«Je n'ai pas de fièvre»: a negação «ne … pas» fica em volta do verbo (n' antes de vogal) e, depois dela, «de la fièvre» vira só «de fièvre»."],
     "it:farmacia":["negacao-1","«Non ho la febbre»: em italiano a negação é só «non», logo antes do verbo. Não há segunda palavra como no francês."],
     "en:pharmacy":["presente-1","«I've got a cold»: em inglês britânico, «have got» é um jeito comum de dizer «ter». Na pergunta, «got» fica depois do sujeito: «Have you got a temperature?»; na resposta curta, «No, I haven't»."],
-    "fr:aeroport":["condicional-1","«Je voudrais une place côté hublot»: «je voudrais» (eu queria) é o condicional de «vouloir» e é o jeito educado de pedir."]
+    "fr:aeroport":["condicional-1","«Je voudrais une place côté hublot»: «je voudrais» (eu queria) é o condicional de «vouloir» e é o jeito educado de pedir."],
+    "it:aeroporto":["prep-1","«In ritardo», «al gate», «vicino al finestrino»: a preposição junta-se ao artigo (a + il = al)."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
