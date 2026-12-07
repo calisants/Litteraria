@@ -118,6 +118,7 @@
   const SRC_GHL="Conferido: GOV.UK, «Hand luggage restrictions at UK airports: liquids» (gov.uk), página aberta em 07/12/2026.";
   const SRC_ETA="Conferido: GOV.UK, «Check if you need a UK visa» (resposta para Brasil, turismo) (gov.uk), página aberta em 07/12/2026.";
   const SRC_LHR="Conferido: Wikipédia em inglês, «Heathrow Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
+  const SRC_INA="Conferido: Insee, «Le temps de l'alimentation en France» (insee.fr), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -792,6 +793,62 @@
       {t:"situacao",q:"A agente pergunta se você tem bagagem de mão. O que ela disse?",o:["Vous avez un bagage en cabine ?","Votre passeport, s'il vous plaît.","Voici votre carte d'embarquement.","Le vol a du retard ?"],why:"«Bagage en cabine» = bagagem de mão.",fr:"Vous avez un bagage en cabine ?",pt:"Você tem bagagem de mão?"},
       {t:"cultura",q:"Qual é o limite de cada líquido na bagagem de mão?",o:["100 ml por frasco, num saco transparente de até 1 litro.","500 ml por frasco.","Não há limite.","Líquidos são proibidos."],why:"Cada frasco tem até 100 ml, todos num saco transparente de no máximo 1 litro.",src:SRC_LIQ},
       {t:"cultura",q:"O que acontece na fronteira desde o EES?",o:["Registram o passaporte, as digitais e uma foto do rosto.","Ninguém olha o passaporte.","Só carimbam o passaporte, como antes.","É preciso mostrar a mala aberta."],why:"O EES registra os dados do passaporte, as impressões digitais e a imagem do rosto de quem não é da União Europeia.",src:SRC_EES}
+    ]
+  },{
+    id:"routine",t:"Le matin",pt:"A rotina da manhã",who:"Colocataire",place:"a França",cultT:"O que muda na França",
+    img:"routine",alt:"Ilustração em aquarela: o quarto de um pequeno apartamento em Paris de manhã cedo; uma jovem de pijama florido, com o cabelo despenteado, se espreguiça e boceja ao lado da cama desfeita; no criado-mudo, um abajur, livros e um despertador antigo; pela porta aberta, um banheirinho com pia, espelho, toalha pendurada e uma escova de dentes num copo; à direita, um cantinho de cozinha com uma cafeteira italiana soltando fumaça no fogão e uma xícara; pela janela com sacada de ferro, telhados de zinco e uma igreja de cúpula branca ao longe",pins:[[13,55],[10,80],[47,66],[55,26],[90,38],[74,15]],
+    intro:"Você divide um apartamento em Paris com uma amiga francesa. São sete da manhã: você acorda, se levanta, vai ao banheiro e toma o café da manhã. Na cozinha, a sua colega de apartamento pergunta como foi a noite e o que você vai fazer hoje.",
+    legend:[[1,"le réveil","o despertador"],[2,"le lit","a cama"],[3,"le lavabo","a pia do banheiro"],[4,"la serviette de bain","a toalha de banho"],[5,"la cafetière","a cafeteira"],[6,"la fenêtre","a janela"]],
+    words:[
+      {a:"",w:"se réveiller",pt:"acordar",d:"img:sun"},{a:"",w:"se lever",pt:"levantar-se",d:"img:bed"},{a:"",w:"se laver",pt:"lavar-se",d:""},{a:"",w:"s'habiller",pt:"vestir-se",d:""},
+      {a:"le",w:"réveil",pt:"despertador",d:"img:clock"},{a:"le",w:"lit",pt:"cama",d:"img:bed"},{a:"la",w:"douche",pt:"chuveiro",d:""},{a:"la",w:"brosse à dents",pt:"escova de dentes",d:"img:tooth"},
+      {a:"le",w:"pyjama",pt:"pijama",d:""},{a:"le",w:"lavabo",pt:"pia (do banheiro)",d:"img:mirror"},{a:"le",w:"petit-déjeuner",pt:"café da manhã",d:"img:bread"},{a:"la",w:"cafetière",pt:"cafeteira",d:"img:coffee"},
+      {a:"le",w:"matin",pt:"manhã",d:"img:sunbeam"},{a:"",w:"tôt",pt:"cedo",d:""}
+    ],
+    srcW:"Lit, douche, petit-déjeuner, matin e tôt já estão no vocabulário do app. Tradução e gênero de se réveiller, se lever, se laver, s'habiller, réveil, brosse à dents, pyjama, lavabo e cafetière: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Je me réveille à sept heures.","Eu acordo às sete horas.","«Se réveiller»: o «me» mostra que a ação volta para quem faz."],
+      ["Je me lève tout de suite.","Eu me levanto logo.","«Tout de suite» = imediatamente."],
+      ["Je prends une douche.","Eu tomo banho.","Literalmente: eu pego uma ducha."],
+      ["Je me brosse les dents.","Eu escovo os dentes.","Em francês: «eu me escovo os dentes»."],
+      ["Je m'habille.","Eu me visto.","«Me» vira «m'» antes de vogal ou h mudo."],
+      ["Tu as bien dormi ?","Você dormiu bem?","Pergunta comum de manhã."],
+      ["Tu veux un café ?","Você quer um café?","«Tu» entre amigos."],
+      ["Je suis en retard !","Estou atrasada!","«En retard» = atrasado."],
+      ["À ce soir !","Até a noite!","Despedida para quem você vai ver à noite."]
+    ],
+    dlg:[
+      ["s","Salut ! Tu as bien dormi ?","Oi! Dormiu bem?"],
+      ["c","Oui, très bien, merci. Je me suis réveillée tard !","Sim, muito bem, obrigada. Acordei tarde!"],
+      ["s","Il est sept heures et demie. Tu veux un café ?","São sete e meia. Quer um café?"],
+      ["c","Oui, avec plaisir. Je prends une douche et je m'habille.","Sim, com prazer. Vou tomar banho e me vestir."],
+      ["s","D'accord. Il y a du pain et de la confiture pour le petit-déjeuner.","Tudo bem. Tem pão e geleia para o café da manhã."],
+      ["c","Super ! Tu commences à quelle heure aujourd'hui ?","Ótimo! A que horas você começa hoje?"],
+      ["s","À neuf heures. Et toi ?","Às nove. E você?"],
+      ["c","J'ai cours à neuf heures aussi. Je suis en retard !","Tenho aula às nove também. Estou atrasada!"],
+      ["s","Ne t'inquiète pas, on part ensemble.","Não se preocupe, a gente sai junto."],
+      ["c","Merci ! Je me brosse les dents et j'arrive.","Obrigada! Vou escovar os dentes e já vou."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. No diálogo, «réveillée» leva «e» porque quem fala é uma mulher.",
+    care:[
+      {t:"Verbo com «me», «te», «se».",x:"Muitas ações da rotina em francês são verbos pronominais: «je me lève», «tu te lèves», «il se lève». O pronome muda com a pessoa.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"No passado, «être».",x:"No passado composto, os verbos pronominais usam «être»: «je me suis réveillée». Por isso o particípio concorda com quem fala (réveillé, réveillée).",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Prendre» para banho e café.",x:"Em francês se «pega» o banho e o café da manhã: «prendre une douche», «prendre le petit-déjeuner».",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Mais de duas horas à mesa",x:"Segundo o Insee, em 2010 os adultos na França passavam em média 2 h 22 por dia comendo, 13 minutos a mais do que em 1986.",s:SRC_INA},
+      {t:"Almoço à uma da tarde",x:"Às 13 h, quase metade dos franceses está almoçando (48% em 2010).",s:SRC_INA},
+      {t:"Jantar lá pelas oito",x:"O pico do jantar na França fica perto das 20 h 15 (dados de 2010), um pouco mais tarde do que antes.",s:SRC_INA}
+    ],
+    ex:[
+      {t:"ver",d:"img:clock",o:["le réveil","le lit","le pyjama","la douche"],why:"É um despertador: «le réveil».",fr:"le réveil",pt:"o despertador"},
+      {t:"ver",d:"img:bed",o:["le lit","le lavabo","la cafetière","le matin"],why:"É uma cama: «le lit».",fr:"le lit",pt:"a cama"},
+      {t:"situacao",q:"Você quer dizer que acorda às sete. O que diz?",o:["Je me réveille à sept heures.","Je me brosse les dents.","Je m'habille.","Tu veux un café ?"],why:"«Je me réveille» = eu acordo.",fr:"Je me réveille à sept heures.",pt:"Eu acordo às sete horas."},
+      {t:"lacuna",h:"Depois do banho, você se veste.",s:"Je ___ habille.",o:["m'","me","te","se"],why:"Antes de vogal ou h mudo, «me» vira «m'»: je m'habille.",fr:"Je m'habille.",pt:"Eu me visto."},
+      {t:"ordenar",s:"Je me brosse les dents.",why:"«Je me brosse» (eu me escovo) + «les dents» (os dentes).",pt:"Eu escovo os dentes."},
+      {t:"situacao",q:"Sua colega pergunta «Tu as bien dormi ?». O que ela quer saber?",o:["Se você dormiu bem.","Se você quer café.","A que horas você acorda.","Se você está atrasada."],why:"«Dormir bien» = dormir bem.",fr:"Tu as bien dormi ?",pt:"Você dormiu bem?"},
+      {t:"cultura",q:"Por volta de que horas quase metade dos franceses está almoçando?",o:["Às 13 h.","Às 11 h.","Às 15 h.","Às 18 h."],why:"Às 13 h, 48% dos franceses estavam almoçando em 2010.",src:SRC_INA},
+      {t:"cultura",q:"Quanto tempo por dia os adultos na França passavam comendo em 2010?",o:["Cerca de 2 h 20.","Cerca de 30 minutos.","Cerca de 1 hora.","Cerca de 4 horas."],why:"Eram 2 h 22 por dia, em média, segundo o Insee.",src:SRC_INA}
     ]
   }]
   ,it:[{
@@ -2143,8 +2200,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2213,7 +2270,8 @@
     "en:pharmacy":["presente-1","«I've got a cold»: em inglês britânico, «have got» é um jeito comum de dizer «ter». Na pergunta, «got» fica depois do sujeito: «Have you got a temperature?»; na resposta curta, «No, I haven't»."],
     "fr:aeroport":["condicional-1","«Je voudrais une place côté hublot»: «je voudrais» (eu queria) é o condicional de «vouloir» e é o jeito educado de pedir."],
     "it:aeroporto":["prep-1","«In ritardo», «al gate», «vicino al finestrino»: a preposição junta-se ao artigo (a + il = al)."],
-    "en:airport":["condicional-1","«Could I have an aisle seat?»: «could» é o jeito educado de pedir (mais gentil que «can»)."]
+    "en:airport":["condicional-1","«Could I have an aisle seat?»: «could» é o jeito educado de pedir (mais gentil que «can»)."],
+    "fr:routine":["reflexivos-1","«Je me réveille», «je m'habille»: verbos com «me, te, se», o pronome que acompanha a pessoa."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
