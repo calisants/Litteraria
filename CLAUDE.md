@@ -456,3 +456,12 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 - Lições (`#s-vol`): tile `.cn-tile` «Cenas do dia a dia» (`data-game="cena"` → `S.fGame`).
 - Limpeza: `espeakng-*.whl` removido; `gram_gen.py`, `gram_gen2.py`, `hints.py`, `gen_bank.py` em `tools/antigos/` (não rodam: dependem de `conj`); CSS `.qod*` removido. Teste novo: `t51.py`. Cache `mots-parole-v140`.
 - Python dos testes: `pip install playwright==1.63.0` (mesma versão do Playwright do Node; usa o Chromium de /opt/pw-browsers).
+
+## v1.90.0 (07/12/2026): auditoria, fase 2
+- **Palavras das cenas no vocabulário** (`cenas.js`, logo depois do registro das páginas): cada cena ganha um tema escondido `cena_<idioma>_<id>` em `VOCAB` (fora de `CATS`, não gera lições; nome em `window.SCENECAT`, usado por `catName` em `p11.js`) só com as palavras que ainda não existiam; desenho da palavra em `DRAWIMG`/`DRAW`. Sílabas: `tools/mk_cena_sil.py` → `src/cenas_sil.js` (entra no build depois de `sil.js`). **Cena nova com palavras novas: rode o dump das palavras sem `SIL` para `tools/cena_words.json` e depois `mk_cena_sil.py`, senão o `t15` falha.**
+- **Passos da cena** (`buildSteps`): cena → palavras → [ver, escrever] → frases (+ «Estrutura desta cena») → [lacuna, ordenar, ouvir] → diálogo com escolha → [situação] → cuidado → [cultura] → fim; ordem sorteada dentro de cada grupo (`orderIds`). Ids dos exercícios: `e<k>` (da cena), `w:<palavra>` (escrever), `o:<k>` (ouvir frase útil). Retomar guarda os ids e refaz a sessão.
+- **Diálogo com escolha**: nas falas «c», 3 opções (a certa + 2 outras falas suas da cena; sem ponto). `cn.dl`/`cn.dlo`; «Só ler o diálogo» (`cn.dskip`).
+- **Estrutura desta cena**: `ESTR["<idioma>:<id>"]=[página do Volume 4, explicação]` (escrita por Claude, sem fonte conferida); botão `data-cngram` no fim. **Cena nova precisa de entrada em `ESTR`** (`t49` confere).
+- `ctxFor` (`p11.js`) cai em `sceneCtx` (frase útil ou do diálogo de uma cena) quando não há frase do Wikcionário nem de Claude.
+- **Treino** (`openTrainMenu`, `p10.js`): `#train-now` (palavras vencidas → Ciclo; senão → Só 5 minutos) e o resto em `<details class="trmore">`. `sessao5.js` e `noite.js` não embrulham mais `openTrainMenu`. Testes abrem os `details` antes de procurar botões.
+- `.cn-b.me{display:block}` (a classe global `.me` da tela inicial deixava a fala «Você» em flex). `window.__cnGo(i)` vai a um passo (testes). Cache `mots-parole-v141`.

@@ -50,16 +50,6 @@
       '<div class="lopts"><button type="button" class="lopt long" data-nt="easy"><b>Fácil</b> · 6 palavras, com algumas letras já postas</button>'+
       '<button type="button" class="lopt long" data-nt="classic"><b>Clássica</b> · 9 palavras, sem letras postas</button></div>',true);
   }
-  const _otm=openTrainMenu;
-  openTrainMenu=function(){
-    _otm.apply(this,arguments);
-    const box=document.getElementById("sheet-in");
-    if(box&&!document.getElementById("train-night")){
-      const b=document.createElement("button");b.type="button";b.className="btn wide";b.id="train-night";b.style.marginBottom="8px";b.textContent="Cruzadas da noite (calma)";
-      const ref=document.getElementById("train-two")||document.getElementById("train-five");
-      if(ref)box.insertBefore(b,ref.nextSibling);else box.insertBefore(b,box.firstChild);
-    }
-  };
   document.addEventListener("click",ev=>{
     const t=ev.target;if(!t.closest)return;
     if(t.closest("#train-night")){closeSheet();menu();return;}

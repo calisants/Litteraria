@@ -36,7 +36,7 @@ try:
     pg.click('#dt-next');pg.click('#dt-show');assert pg.locator('.qz-s').count()==1
     # Só 5 minutos nos 3 idiomas
     for l in ['fr','it','en']:
-        pg.evaluate("(l)=>{S.lang=l;S.done={};S.rvv={};save();go('home');openTrainMenu()}",l)
+        pg.evaluate("(l)=>{S.lang=l;S.done={};S.rvv={};save();go('home');openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)}",l)
         assert pg.locator('#train-five').count()==1
         pg.click('#train-five');pg.wait_for_selector('#f5')
         steps=pg.evaluate("()=>__f5State().st.map(s=>s.k).join('')");assert steps.startswith('mmm') and steps.endswith('d') and len(steps)==6,(l,steps)

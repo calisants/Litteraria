@@ -14,11 +14,11 @@ try:
     # trilha: começa pela pronúncia; depois vocabulário do 1º tema; não depende do último jogo aberto
     pg.evaluate("()=>{S.lang='fr';S.done={};S.rv={};S.rvv={};S.sk={};S.rfd=ymd();save()}")
     # v1.82: as Cenas abrem a trilha; depois delas, pronúncia
-    s=pg.evaluate("()=>planText()");print(s);assert 'Cena #1' in s,s
+    s=pg.evaluate("()=>planText()");print(s);assert 'cena «' in s,s
     pg.evaluate("()=>{lessonPath().filter(r=>r.page.type==='cena').forEach(r=>S.done['fr:'+r.page.id]=1)}")
     s=pg.evaluate("()=>planText()");print(s);assert 'Pronúncia' in s
     pg.evaluate("()=>{lessonPath().filter(r=>r.vol===2).forEach(r=>S.done['fr:'+r.page.id]=1)}")
-    s=pg.evaluate("()=>planText()");print(s);assert 'Vocabulário · Conheça #1' in s and 'Cumprimentos' in s
+    s=pg.evaluate("()=>planText()");print(s);assert 'Vocabulário · Conheça #' in s and 'Cumprimentos' not in s,s  # v1.89: temas cobertos pelas Cenas saem de «Hoje»
     # revisão diária de sons/palavras: 1x por dia, só de páginas já concluídas (não das feitas hoje)
     pg.evaluate("()=>{S.rfd='';save()}");s=pg.evaluate("()=>planText()");print(s);assert s.startswith('rever: Pronúncia') or s.startswith('rever:'),s
     pg.evaluate("()=>{S.dtd={d:ymd(),ids:lessonPath().filter(r=>r.vol===2).map(r=>'fr:'+r.page.id)};S.rfd='';save()}");s=pg.evaluate("()=>planText()");assert 'rever' not in s,s
@@ -26,17 +26,17 @@ try:
     pg.evaluate("()=>{S.vol=1;startPage('cross-comida-adv');go('home')}")  # último jogo aberto: outro tema/jogo
     assert pg.evaluate("()=>planText()")==s,'não pode mudar pelo último jogo aberto'
     # domínio das palavras: pula a lição de vocabulário
-    pg.evaluate("()=>{const p=lessonPath().find(r=>r.page.id==='conheca-saudacoes-1').page;wordsOf(p).forEach(e=>{S.sk.fr=S.sk.fr||{};S.sk.fr[e.w.toLowerCase()]=[3,0,'x']})}")
-    s2=pg.evaluate("()=>planText()");print(s2);assert 'Conheça #1' not in s2
+    p0=pg.evaluate("()=>{const p=lessonPath().find(eligible).page;wordsOf(p).forEach(e=>{S.sk.fr=S.sk.fr||{};S.sk.fr[e.w.toLowerCase()]=[3,0,'x']});return p.id}")
+    s2=pg.evaluate("()=>planText()");print(s2);assert pg.evaluate("()=>lessonPath().find(eligible).page.id")!=p0
     # palavras erradas
-    pg.click('#go-train');assert pg.is_disabled('[data-train=r]') or True
+    pg.click('#go-train');pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert pg.is_disabled('[data-train=r]') or True
     pg.evaluate("()=>closeSheet()")
     pg.evaluate("()=>{S.sk={fr:{}};const ws=Object.values(VOCAB.fr).flat().slice(0,12);ws.forEach(e=>{S.sk.fr[e.w.toLowerCase()]=[0,2,e.pt]});save()}")
     assert pg.evaluate("()=>weakWords().length")==12
     assert pg.evaluate("()=>todayPlan().kind")=='weak' and 'reforçar 12' in pg.evaluate("()=>planText()")
     pg.evaluate("()=>{S.rvv['fr:v|bonjour']=[Date.now()-1,0,0]}");assert pg.evaluate("()=>todayPlan().kind")=='review','revisão vencida vem antes'
     pg.evaluate("()=>{S.rvv={}}")
-    pg.click('#go-train');assert not pg.is_disabled('[data-train=r]') and 'Revisar palavras que errei (12)' in pg.inner_text('#sheet-in')
+    pg.click('#go-train');pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert not pg.is_disabled('[data-train=r]') and 'Revisar palavras que errei (12)' in pg.inner_text('#sheet-in')
     pg.click('[data-train=r]');pg.wait_for_timeout(300)
     n=pg.evaluate("()=>[gm.items.length,gm.drill,gm.items.every(i=>i._force)]");print(n);assert n==[10,True,True]
     wk=pg.evaluate("()=>weakWords().map(e=>e.w.toLowerCase())")
@@ -44,7 +44,7 @@ try:
     pg.fill('#gm-typed',ans);pg.click('#gm-submit');assert 'Certo' in pg.inner_text('#gm-status')
     h=pg.evaluate("(k)=>S.sk.fr[k]",k);print('após acerto',h);assert h[0]==1
     # sem palavras erradas: botão desligado
-    pg.evaluate("()=>{S.sk={};closeSheet();go('home')}");pg.click('#go-train');assert pg.is_disabled('[data-train=r]') and '(0)' in pg.inner_text('#sheet-in')
+    pg.evaluate("()=>{S.sk={};closeSheet();go('home')}");pg.click('#go-train');pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert pg.is_disabled('[data-train=r]') and '(0)' in pg.inner_text('#sheet-in')
     print('erros:',errs);assert not errs
     b.close()
 finally: srv.terminate()

@@ -33,7 +33,8 @@ try:
     assert not pg.is_visible('#g-new')
     assert 'Passo 1 de' in pg.inner_text('#gstage')
     # retomar: avança 3 passos, recarrega (simula o Android descartar a página) e volta no mesmo passo
-    for i in range(3): pg.click('#cn-next');pg.wait_for_timeout(120)
+    pg.click('#cn-next');pg.wait_for_timeout(120)
+    pg.evaluate("()=>{const c=__cnState();__cnGo(c.st.findIndex(s=>s.k==='frases'))}");pg.wait_for_timeout(120)
     i0=pg.evaluate("()=>__cnState().i");pg.evaluate("()=>document.dispatchEvent(new Event('freeze'))");pg.wait_for_timeout(200)
     pg.reload();pg.wait_for_timeout(1500)
     assert pg.evaluate("()=>P&&P.type==='cena'&&__cnState().i")==i0,'retomar a cena no passo'

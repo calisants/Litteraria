@@ -10,7 +10,7 @@ try:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8790/index.html');pg.wait_for_timeout(1200)
     for l in ['fr','it','en']:
-        pg.evaluate("(l)=>{S.lang=l;S.done={};S.gam.on=true;S.gam.pts=0;save();go('home');openTrainMenu()}",l)
+        pg.evaluate("(l)=>{S.lang=l;S.done={};S.gam.on=true;S.gam.pts=0;save();go('home');openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)}",l)
         assert pg.locator('#train-night').count()==1 and pg.locator('#train-two').count()==1
         pg.click('#train-night');assert pg.locator('[data-nt]').count()==2
         pg.click('[data-nt=easy]');pg.wait_for_timeout(500)
@@ -26,7 +26,7 @@ try:
         assert pg.evaluate("()=>window.__night===false")
         assert pg.evaluate("()=>getComputedStyle(document.documentElement).getPropertyValue('--bg0').trim()")!='#0f1624'
     # Só 2 minutos: 3 passos
-    pg.evaluate("()=>{S.lang='fr';S.done={};save();go('home');openTrainMenu()}")
+    pg.evaluate("()=>{S.lang='fr';S.done={};save();go('home');openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)}")
     pg.click('#train-two');pg.wait_for_timeout(300)
     assert pg.evaluate("()=>__f5State().st.length")==3,pg.evaluate("()=>__f5State().st.length")
     print('erros:',errs);assert not errs

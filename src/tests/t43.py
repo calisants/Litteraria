@@ -27,7 +27,7 @@ try:
     assert pg.locator('.gd-tile').count()==4 and pg.locator('.gd-bed .gd-stack').count()>=1 and pg.locator('.gd-emptybeds').count()==1
     assert pg.locator('.gd-pl').count()==4
     # botão de tema em Treino
-    pg.evaluate("()=>{go('home');openTrainMenu()}");assert pg.locator('#train-garden-t').count()==1
+    pg.evaluate("()=>{go('home');openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)}");assert pg.locator('#train-garden-t').count()==1
     pg.click('#train-garden-t');pg.wait_for_timeout(300)
     assert pg.evaluate("()=>P&&P.type==='jardim'&&!!P.tema")
     assert errs==[],errs
