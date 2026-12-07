@@ -143,6 +143,7 @@
   const SRC_POF="Conferido: Wikipédia em inglês, «Parlement of Foules», página aberta em 07/12/2026.";
   const SRC_VAL="Conferido: Wikipédia em inglês, «Valentine's Day», página aberta em 07/12/2026.";
   const SRC_GDU="Conferido: Wikipédia em inglês, «Going Dutch», página aberta em 07/12/2026.";
+  const SRC_SRO="Conferido: Wikipédia em inglês, «Sunday roast», página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -2943,6 +2944,62 @@
       {t:"cultura",q:"Em que dia é o Valentine's Day na Inglaterra?",o:["14 de fevereiro","12 de junho","25 de dezembro","1º de maio"],why:"É o dia de São Valentim, 14 de fevereiro.",src:SRC_VAL},
       {t:"cultura",q:"O que quer dizer «going Dutch»?",o:["Cada pessoa paga a sua parte.","Viajar para a Holanda.","Pedir comida holandesa.","Uma pessoa paga tudo."],why:"«Going Dutch» = cada um paga o seu.",src:SRC_GDU}
     ]
+  },{
+    id:"roast",t:"Sunday lunch with the family",pt:"A reunião em família",who:"Grandma",place:"a Inglaterra",cultT:"A mesa em família na Inglaterra",
+    img:"en-roast",alt:"Aquarela: almoço de domingo na sala de jantar de uma casa de campo inglesa, no aniversário do avô. À mesa de madeira estão o avô, a avó, a filha, o genro e a neta. Sobre a mesa: carne assada numa tábua, batatas assadas, Yorkshire puddings, ervilhas, cenouras, uma molheira, um bolo com velas e louça azul e branca. Ao fundo, uma janela com jardim, um quadro de paisagem e a lareira acesa.",pins:[[40,59],[61,79],[58,93],[62,52],[22,88],[80,38]],
+    intro:"Sua amiga Emily convidou você para o almoço de domingo na casa dos avós dela, no interior da Inglaterra. A família inteira está à mesa para o tradicional Sunday roast, e é o aniversário do avô. A avó apresenta todo mundo.",
+    legend:[[1,"the roast beef","o rosbife (carne assada)"],[2,"the Yorkshire puddings","os Yorkshire puddings"],[3,"the gravy boat","a molheira"],[4,"the birthday cake","o bolo de aniversário"],[5,"the roast potatoes","as batatas assadas"],[6,"the fireplace","a lareira"]],
+    words:[
+      {a:"",w:"family",pt:"família",d:"img:house"},{a:"",w:"grandmother",pt:"avó",d:""},{a:"",w:"grandfather",pt:"avô",d:""},{a:"",w:"parents",pt:"pais",d:""},
+      {a:"",w:"uncle",pt:"tio",d:""},{a:"",w:"aunt",pt:"tia",d:""},{a:"",w:"cousin",pt:"primo, prima",d:""},{a:"",w:"granddaughter",pt:"neta",d:""},
+      {a:"",w:"birthday",pt:"aniversário",d:"img:gift"},{a:"",w:"cake",pt:"bolo",d:"img:cake"},{a:"",w:"candle",pt:"vela",d:"img:candle"},{a:"",w:"tablecloth",pt:"toalha de mesa",d:"img:table"},
+      {a:"",w:"roast",pt:"assado",d:"img:meat"},{a:"",w:"gravy",pt:"molho do assado",d:"img:pitcher"}
+    ],
+    srcW:"Family, grandmother, grandfather, parents, uncle, aunt, cousin, cake e candle já estão no vocabulário do app. Tradução de granddaughter, birthday, tablecloth, roast e gravy: de Claude, sem fonte conferida.",
+    phrases:[
+      ["This is my husband, Arthur.","Este é o meu marido, Arthur.","Para apresentar alguém: «this is…»."],
+      ["These are my daughter and my granddaughter.","Estas são a minha filha e a minha neta.","No plural: «these are»."],
+      ["Nice to meet you!","Muito prazer!","Resposta comum ao ser apresentado."],
+      ["Happy birthday!","Feliz aniversário!","Também se canta «Happy birthday to you»."],
+      ["What a lovely family!","Que família linda!","«Lovely» é muito usado na Inglaterra."],
+      ["This is delicious!","Isto está delicioso!","Elogio certo à mesa."],
+      ["Can I help with anything?","Posso ajudar em alguma coisa?","Gentileza de convidado."],
+      ["Cheers!","Saúde! (ao brindar)","Na Inglaterra, «cheers» também é «obrigado»."],
+      ["Thank you for having me.","Obrigada por me receberem.","Jeito educado de agradecer o convite."]
+    ],
+    dlg:[
+      ["s","Hello! You must be Emily's friend. Come in, come in!","Olá! Você deve ser a amiga da Emily. Entre, entre!"],
+      ["c","Hello. Thank you for having me.","Olá. Obrigada por me receberem."],
+      ["s","This is my husband, Arthur. It's his birthday today!","Este é o meu marido, Arthur. Hoje é o aniversário dele!"],
+      ["c","Nice to meet you. Happy birthday!","Muito prazer. Feliz aniversário!"],
+      ["s","And these are my daughter, my son-in-law and my granddaughter, Lily.","E estes são a minha filha, o meu genro e a minha neta, Lily."],
+      ["c","What a lovely family! Can I help with anything?","Que família linda! Posso ajudar em alguma coisa?"],
+      ["s","No, no, sit down. The roast is ready. Would you like some gravy?","Não, não, sente-se. O assado está pronto. Quer um pouco de molho?"],
+      ["c","Yes, please. This is delicious!","Sim, por favor. Está delicioso!"],
+      ["s","Save some room: there's cake after lunch!","Guarde espaço: tem bolo depois do almoço!"],
+      ["c","Lovely! Cheers, everyone!","Que ótimo! Saúde, pessoal!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«My», para todos.",x:"Em inglês o possessivo não muda: «my husband», «my daughter», «my granddaughter». Quem muda é o dono: my (meu), his (dele), her (dela).",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Parents» são os pais.",x:"«Parents» são o pai e a mãe. Para os parentes em geral, o inglês diz «relatives».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Thank you for having me».",x:"Ao chegar ou sair da casa de alguém, essa frase agradece o convite. «Having» aqui é «receber».",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"O assado de domingo",x:"O Sunday roast é um prato britânico tradicional de domingo: carne assada (frango, cordeiro, porco ou boi), batatas, Yorkshire pudding, molho «gravy» e legumes. Também pode vir com recheio («stuffing»).",s:SRC_SRO},
+      {t:"Depois da igreja",x:"O costume nasceu na Grã-Bretanha como a refeição depois da missa de domingo.",s:SRC_SRO},
+      {t:"Muitos nomes",x:"O mesmo almoço também é chamado de «Sunday lunch», «Sunday dinner» ou «roast dinner».",s:SRC_SRO}
+    ],
+    ex:[
+      {t:"ver",d:"img:cake",o:["cake","tablecloth","gravy","candle"],why:"É um bolo: «cake».",fr:"cake",pt:"bolo"},
+      {t:"ver",d:"img:candle",o:["candle","cake","roast","birthday"],why:"É uma vela: «candle».",fr:"candle",pt:"vela"},
+      {t:"situacao",q:"É o aniversário do avô. O que você diz a ele?",o:["Happy birthday!","Can I help with anything?","Thank you for having me.","Cheers!"],why:"«Happy birthday» = feliz aniversário.",fr:"Happy birthday!",pt:"Feliz aniversário!"},
+      {t:"lacuna",h:"A avó apresenta a filha e a neta.",s:"___ are my daughter and my granddaughter.",o:["These","This","That","Is"],why:"Para mais de uma pessoa: «these are».",fr:"These are my daughter and my granddaughter.",pt:"Estas são a minha filha e a minha neta."},
+      {t:"ordenar",s:"What a lovely family!",why:"«What a» (que) + «lovely» (linda) + «family» (família).",pt:"Que família linda!"},
+      {t:"situacao",q:"A avó pergunta «Would you like some gravy?». O que ela oferece?",o:["Molho para o assado.","Mais bolo.","Um copo de água.","Um lugar para sentar."],why:"«Gravy» é o molho feito com o caldo do assado.",fr:"Would you like some gravy?",pt:"Quer um pouco de molho?"},
+      {t:"cultura",q:"Qual destes costuma fazer parte do Sunday roast?",o:["Yorkshire pudding.","Lasanha.","Croissant.","Sushi."],why:"Carne assada, batatas, Yorkshire pudding, gravy e legumes.",src:SRC_SRO},
+      {t:"cultura",q:"Como nasceu o costume do Sunday roast?",o:["Como a refeição depois da missa de domingo.","Como um prato de Natal.","Como lanche da escola.","Como comida de viagem."],why:"Nasceu como a refeição depois do serviço religioso de domingo.",src:SRC_SRO}
+    ]
   }]};
 
 
@@ -2952,8 +3009,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17,roast:16};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -3036,7 +3093,8 @@
     "it:famiglia":["possessivos-1","«Mio marito», «mia figlia», mas «i miei nipoti»: com um parente no singular e sem adjetivo, o possessivo italiano vem sem artigo; no plural, ou com adjetivo («il mio caro marito»), o artigo volta."],
     "fr:rendezvous":["condicional-1","«J'aimerais bien te revoir», «ça te dirait d'aller au cinéma ?»: o condicional deixa o desejo e o convite mais suaves que o presente («j'aime», «ça te dit»). Forma: o radical do futuro + as terminações do imperfeito (j'aimer-ais, ça te dir-ait)."],
     "it:appuntamento":["condicional-1","«Mi piacerebbe rivederti», «ti andrebbe di uscire?»: o condizionale deixa o desejo e o convite mais delicados que o presente («mi piace», «ti va»)."],
-    "en:date":["condicional-1","«I'd love to see you again», «would you like some tea?»: «would» (abreviado «'d») + verbo deixa o desejo e a oferta mais educados que «I want» ou «do you want»."]
+    "en:date":["condicional-1","«I'd love to see you again», «would you like some tea?»: «would» (abreviado «'d») + verbo deixa o desejo e a oferta mais educados que «I want» ou «do you want»."],
+    "en:roast":["possessivos-1","«my husband», «his birthday», «her family»: em inglês o possessivo não muda com a coisa possuída, só com o dono (my, your, his, her, our, their)."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 

@@ -520,4 +520,7 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## v1.100.0 (07/12/2026): encontro de casal
 - Pedido dela («adicione cena de encontro de casal»). Cena nova nos 3 idiomas (ordem 17 em `ORD`, `ESTR` → condicional-1): `rendezvous` (fr, café no cais do Sena ao pôr do sol, com Hugo; temas pessoas+restaurante), `appuntamento` (it, passeio com sorvete em Trastevere, Roma, com Luca; pessoas+comida) e `date` (en, piquenique num parque de Londres com vista para a St Paul's, com Tom; pessoas+comida). Imagens do Gemini (modo «Criar imagem»), conferidas sem letras nem selo. Fontes abertas em 07/12/2026: SRC_PDA, SRC_BQN (bouquinistes), SRC_BISE, SRC_JUL (Club di Giulietta, Região do Vêneto), SRC_CGI, SRC_BACI (Perugina), SRC_POF, SRC_VAL (Valentine's Day), SRC_GDU.
-- Sunday roast (`roast`, en da reunião em família) ainda sem imagem: o Gemini recusou 3 vezes («sou só um modelo de linguagem»), inclusive no modo de imagem; texto em /mnt/project-files/litteraria-cenas-rascunho/en10.js. Tentar pelo Canva quando sair do quota_cooldown. Cache `mots-parole-v153`.
+- Cache `mots-parole-v153`. O Gemini recusou 3 vezes a imagem do Sunday roast («sou só um modelo de linguagem»), até no modo de imagem.
+
+## v1.100.1 (07/12/2026): Sunday roast
+- Reunião em família completa: en `roast` (casa de campo inglesa, aniversário do avô Arthur; avó, filha, genro e a neta Lily; ordem 16, temas familia+casa, `ESTR` possessivos-1), imagem do Canva (`MAHdDte-vpU`, referência `MAHdAktF6e0`), sem escrita nem selo. Fonte SRC_SRO (Wikipédia en «Sunday roast», aberta em 07/12/2026). Cache `mots-parole-v154`.
