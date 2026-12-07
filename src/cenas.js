@@ -132,6 +132,8 @@
   const SRC_AVO="Conferido: Wikipédia em inglês, «Amedeo Avogadro», página aberta em 07/12/2026.";
   const SRC_PLV="Conferido: Wikipédia em inglês, «The Periodic Table (short story collection)», página aberta em 07/12/2026.";
   const SRC_RIC="Conferido: Wikipédia em inglês, «Royal Institution Christmas Lectures», página aberta em 07/12/2026.";
+  const SRC_UNR="Conferido: UNESCO, «Le repas gastronomique des Français» (ich.unesco.org), página aberta em 07/12/2026.";
+  const SRC_IMS="Conferido: Wikipédia em inglês, «Italian meal structure», página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -975,6 +977,62 @@
       {t:"cultura",q:"Que elemento Lavoisier batizou em 1778?",o:["O oxigênio.","O rádio.","O ferro.","O ouro."],why:"Lavoisier deu o nome ao oxigênio em 1778.",src:SRC_LAV},
       {t:"cultura",q:"Em que ano Marie Curie ganhou o Nobel de Química?",o:["1911","1903","1850","1945"],why:"Física em 1903 e Química em 1911.",src:SRC_CUR}
     ]
+  },{
+    id:"famille",t:"Le repas de famille",pt:"A reunião em família",who:"Grand-mère",place:"a França",cultT:"A mesa em família na França",
+    img:"famille",alt:"Ilustração em aquarela: almoço de domingo em família no jardim de uma casa de pedra com venezianas azuis, no interior da França, sob uma parreira com cachos de uva; a avó, de cabelo branco e óculos, de pé, apresenta a família com a mão no ombro do avô, de bigode branco, sentado diante de um bolo de chocolate com velas acesas; à mesa, com toalha branca, um casal, uma tia, um rapaz e uma moça; na mesa, uma cesta de pães, uma saladeira, uma tábua de queijos, azeitonas, copos de vinho e uma garrafa sem rótulo",pins:[[37,38],[64,44],[60,56],[51,86],[38,67],[70,72]],
+    intro:"Sua amiga Léa convidou você para o almoço de domingo na casa dos avós dela, no interior da França. A família inteira está à mesa: é o aniversário do avô. A avó apresenta todo mundo e conversa com você.",
+    legend:[[1,"la grand-mère","a avó"],[2,"le grand-père","o avô"],[3,"le gâteau","o bolo"],[4,"le fromage","o queijo"],[5,"le pain","o pão"],[6,"la bouteille","a garrafa"]],
+    words:[
+      {a:"la",w:"famille",pt:"família",d:"img:house"},{a:"la",w:"grand-mère",pt:"avó",d:""},{a:"le",w:"grand-père",pt:"avô",d:""},{a:"les",w:"parents",pt:"pais",d:""},
+      {a:"l'",w:"oncle",pt:"tio",d:""},{a:"la",w:"tante",pt:"tia",d:""},{a:"le",w:"cousin",pt:"primo",d:""},{a:"la",w:"cousine",pt:"prima",d:""},
+      {a:"l'",w:"anniversaire",pt:"aniversário",d:"img:gift"},{a:"le",w:"gâteau",pt:"bolo",d:"img:cake"},{a:"la",w:"bougie",pt:"vela (de bolo)",d:"img:candle"},{a:"la",w:"nappe",pt:"toalha de mesa",d:"img:table"},
+      {a:"l'",w:"apéritif",pt:"aperitivo",d:"img:glass"},{a:"le",w:"fromage",pt:"queijo",d:"img:cheese"}
+    ],
+    srcW:"Famille, grand-mère, grand-père, parents, oncle, tante, cousin, anniversaire, gâteau e fromage já estão no vocabulário do app. Tradução e gênero de cousine, bougie, nappe e apéritif: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Je vous présente mon mari.","Apresento a você o meu marido.","«Présenter» = apresentar."],
+      ["Voici ma fille et mes petits-enfants.","Aqui estão a minha filha e os meus netos.","«Mon, ma, mes» mudam com a palavra que vem depois."],
+      ["Enchantée !","Muito prazer!","Com «e» no fim quando quem fala é mulher."],
+      ["Joyeux anniversaire !","Feliz aniversário!","Também se diz «bon anniversaire»."],
+      ["Vous avez une belle famille.","Vocês têm uma família bonita.","«Vous» para quem você acabou de conhecer."],
+      ["C'est délicieux !","Está delicioso!","Elogio certo em qualquer refeição."],
+      ["Je peux vous aider ?","Posso ajudar?","Gentileza de convidado."],
+      ["À la vôtre !","Saúde! (ao brindar)","Literalmente: à sua (saúde)."],
+      ["Merci pour l'invitation.","Obrigada pelo convite.","Para se despedir."]
+    ],
+    dlg:[
+      ["s","Bienvenue ! Vous êtes l'amie de Léa ? Entrez, entrez !","Bem-vinda! Você é a amiga da Léa? Entre, entre!"],
+      ["c","Bonjour, madame. Merci pour l'invitation.","Bom dia, senhora. Obrigada pelo convite."],
+      ["s","Je vous présente mon mari, Henri. C'est son anniversaire aujourd'hui !","Apresento o meu marido, Henri. Hoje é o aniversário dele!"],
+      ["c","Enchantée, monsieur. Joyeux anniversaire !","Muito prazer, senhor. Feliz aniversário!"],
+      ["s","Et voici ma fille, mon gendre et mes petits-enfants.","E aqui estão a minha filha, o meu genro e os meus netos."],
+      ["c","Vous avez une belle famille ! Je peux vous aider ?","Vocês têm uma família bonita! Posso ajudar?"],
+      ["s","Non, non, asseyez-vous. On commence par l'apéritif.","Não, não, sente-se. Vamos começar pelo aperitivo."],
+      ["c","Merci. Tout est délicieux !","Obrigada. Está tudo delicioso!"],
+      ["s","Gardez de la place : après le fromage, il y a le gâteau !","Guarde espaço: depois do queijo, tem o bolo!"],
+      ["c","Avec plaisir ! À la vôtre, monsieur !","Com prazer! Saúde, senhor!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. No diálogo, «enchantée» e «l'amie» levam «e» porque quem fala é uma mulher.",
+    care:[
+      {t:"Mon, ma, mes.",x:"O possessivo concorda com a coisa, não com o dono: «mon mari», «ma fille», «mes petits-enfants». Antes de vogal, até palavra feminina usa «mon»: «mon amie».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Parents» são os pais.",x:"Em francês, «les parents» são o pai e a mãe (e às vezes os parentes em geral). Cuidado: não é só «parentes».",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Petits-enfants».",x:"Os netos são «les petits-enfants» (literalmente, pequenos filhos). Um neto é «le petit-fils»; uma neta, «la petite-fille».",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Patrimônio da humanidade",x:"Em 2010 a UNESCO inscreveu «o repas gastronomique des Français» na lista do patrimônio cultural imaterial: a refeição festiva que marca nascimentos, casamentos, aniversários e reencontros.",s:SRC_UNR},
+      {t:"Do aperitivo ao digestivo",x:"Segundo a UNESCO, essa refeição começa com um aperitivo e termina com um digestivo; no meio, pelo menos quatro pratos: entrada, peixe ou carne com legumes, queijo e sobremesa.",s:SRC_UNR},
+      {t:"Para unir a família",x:"A UNESCO descreve essa refeição como uma prática que reforça os laços da família e dos amigos à mesa.",s:SRC_UNR}
+    ],
+    ex:[
+      {t:"ver",d:"img:cake",o:["le gâteau","le fromage","la nappe","la bougie"],why:"É um bolo: «le gâteau».",fr:"le gâteau",pt:"o bolo"},
+      {t:"ver",d:"img:candle",o:["la bougie","le gâteau","l'apéritif","la famille"],why:"É uma vela: «la bougie».",fr:"la bougie",pt:"a vela"},
+      {t:"situacao",q:"É o aniversário do avô. O que você diz a ele?",o:["Joyeux anniversaire !","Je peux vous aider ?","Merci pour l'invitation.","Enchantée !"],why:"«Joyeux anniversaire» = feliz aniversário.",fr:"Joyeux anniversaire !",pt:"Feliz aniversário!"},
+      {t:"lacuna",h:"A avó apresenta a filha dela.",s:"Voici ___ fille.",o:["ma","mon","mes","me"],why:"«Fille» é feminina e singular: «ma fille».",fr:"Voici ma fille.",pt:"Aqui está a minha filha."},
+      {t:"ordenar",s:"Vous avez une belle famille.",why:"«Vous avez» (vocês têm) + «une belle famille» (uma família bonita).",pt:"Vocês têm uma família bonita."},
+      {t:"situacao",q:"Todos levantam a taça e dizem «À la vôtre !». O que é isso?",o:["Um brinde: «saúde!».","Um pedido de desculpas.","Uma despedida.","Um pedido de sobremesa."],why:"«À la vôtre» se diz ao brindar.",fr:"À la vôtre !",pt:"Saúde! (ao brindar)"},
+      {t:"cultura",q:"Em que ano a UNESCO reconheceu a refeição festiva dos franceses?",o:["2010","1990","2022","1945"],why:"Foi inscrita em 2010.",src:SRC_UNR},
+      {t:"cultura",q:"Segundo a UNESCO, como começa essa refeição festiva?",o:["Com um aperitivo.","Com a sobremesa.","Com o queijo.","Com o café."],why:"Começa com um aperitivo e termina com um digestivo.",src:SRC_UNR}
+    ]
   }]
   ,it:[{
     id:"bar",t:"Al bar",
@@ -1814,6 +1872,62 @@
       {t:"situacao",q:"A professora diz «Non toccare!». O que ela quer?",o:["Que você não toque em nada.","Que você toque o sino.","Que você lave as mãos.","Que você comece agora."],why:"«Non toccare» = não toque.",fr:"Non toccare!",pt:"Não toque!"},
       {t:"cultura",q:"Em que cidade nasceu Amedeo Avogadro?",o:["Turim.","Roma.","Nápoles.","Veneza."],why:"Avogadro nasceu em Turim, em 1776.",src:SRC_AVO},
       {t:"cultura",q:"Quantos contos tem «Il sistema periodico», de Primo Levi?",o:["21, um para cada elemento do título.","118, um por elemento da tabela.","7, um por dia da semana.","3."],why:"São 21 contos, cada um com o nome de um elemento químico.",src:SRC_PLV}
+    ]
+  },{
+    id:"famiglia",t:"Il pranzo in famiglia",pt:"A reunião em família",who:"Nonna",place:"a Itália",cultT:"A mesa em família na Itália",
+    img:"it-famiglia",alt:"Aquarela: almoço de domingo ao ar livre, sob uma pérgola de glicínias, no campo da Toscana. A avó está sentada diante de um bolo com velinhas, o avô serve macarrão, um casal e duas crianças estão à mesa com pão, azeite e vinho; ao fundo, colinas com ciprestes e uma casa de pedra.",pins:[[41,52],[68,41],[57,64],[36,87],[24,74],[83,67]],
+    intro:"Seu amigo Marco convidou você para o almoço de domingo na casa dos avós dele, perto de Florença. A família inteira está à mesa: é o aniversário da avó. Ela apresenta todo mundo e faz questão de que você coma mais.",
+    legend:[[1,"la nonna","a avó"],[2,"il nonno","o avô"],[3,"la torta","o bolo"],[4,"il pane","o pão"],[5,"l'olio d'oliva","o azeite"],[6,"i nipoti","os netos"]],
+    words:[
+      {a:"la",w:"famiglia",pt:"família",d:"img:house"},{a:"la",w:"nonna",pt:"avó",d:""},{a:"il",w:"nonno",pt:"avô",d:""},{a:"i",w:"genitori",pt:"pais",d:""},
+      {a:"lo",w:"zio",pt:"tio",d:""},{a:"la",w:"zia",pt:"tia",d:""},{a:"il",w:"cugino",pt:"primo",d:""},{a:"la",w:"cugina",pt:"prima",d:""},
+      {a:"il",w:"compleanno",pt:"aniversário",d:"img:gift"},{a:"la",w:"torta",pt:"bolo",d:"img:cake"},{a:"la",w:"candelina",pt:"velinha (de bolo)",d:"img:candle"},{a:"la",w:"tovaglia",pt:"toalha de mesa",d:"img:table"},
+      {a:"l'",w:"antipasto",pt:"entrada",d:"img:ham"},{a:"il",w:"formaggio",pt:"queijo",d:"img:cheese"}
+    ],
+    srcW:"Famiglia, nonna, nonno, genitori, zio, zia, cugino, torta, antipasto e formaggio já estão no vocabulário do app. Tradução e gênero de cugina, compleanno, candelina e tovaglia: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Ti presento mio marito.","Apresento a você o meu marido.","Com parente no singular, sem artigo: «mio marito»."],
+      ["Questa è mia figlia, e questi sono i miei nipoti.","Esta é a minha filha, e estes são os meus netos.","No plural o artigo volta: «i miei nipoti»."],
+      ["Piacere!","Muito prazer!","A resposta mais comum ao ser apresentado."],
+      ["Buon compleanno!","Feliz aniversário!","Também se diz «tanti auguri»."],
+      ["Che bella famiglia!","Que família bonita!","«Che» + adjetivo = que…!"],
+      ["È buonissimo!","Está delicioso!","«-issimo» = muito."],
+      ["Posso aiutare?","Posso ajudar?","Gentileza de convidado."],
+      ["Cin cin!","Saúde! (ao brindar)","O brinde mais comum."],
+      ["Grazie dell'invito.","Obrigada pelo convite.","Para se despedir."]
+    ],
+    dlg:[
+      ["s","Benvenuta! Tu sei l'amica di Marco? Entra, entra!","Bem-vinda! Você é a amiga do Marco? Entre, entre!"],
+      ["c","Buongiorno, signora. Grazie dell'invito.","Bom dia, senhora. Obrigada pelo convite."],
+      ["s","Ti presento mio marito, Giorgio. E questa è mia figlia, la mamma di Marco.","Apresento o meu marido, Giorgio. E esta é a minha filha, a mãe do Marco."],
+      ["c","Piacere! E oggi è il suo compleanno, vero? Buon compleanno, signora!","Muito prazer! E hoje é o aniversário da senhora, não é? Feliz aniversário!"],
+      ["s","Grazie, cara! Siediti. Cominciamo con l'antipasto.","Obrigada, querida! Sente-se. Vamos começar com a entrada."],
+      ["c","Che bella famiglia! Posso aiutare?","Que família bonita! Posso ajudar?"],
+      ["s","No, no, sei ospite. Mangia, mangia! Vuoi ancora un po' di pasta?","Não, não, você é visita. Coma, coma! Quer mais um pouco de macarrão?"],
+      ["c","È buonissima, ma sono piena! Grazie.","Está delicioso, mas estou cheia! Obrigada."],
+      ["s","Lascia un po' di posto: dopo c'è la torta!","Deixe um espacinho: depois tem o bolo!"],
+      ["c","Volentieri! Cin cin, tanti auguri!","Com prazer! Saúde, parabéns!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Mio marito», sem artigo.",x:"Com um parente no singular e sem adjetivo, o possessivo vem sem artigo: «mio marito», «mia figlia». No plural, o artigo volta: «i miei nipoti». E «la mia mamma» também se ouve muito.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Nipote» vale dois.",x:"Em italiano, «nipote» é ao mesmo tempo neto/neta e sobrinho/sobrinha. O contexto diz qual é.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Sono piena».",x:"Para recusar mais comida com educação: «sono pieno» (homem) ou «sono piena» (mulher) = estou cheio/cheia. Elogiar antes ajuda: «buonissimo, ma…».",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Muitos pratos, nas festas",x:"A refeição italiana completa tem aperitivo, antipasto, primo, secondo, contorno, queijos e frutas, sobremesa, café e digestivo. Ela costuma aparecer nas festas; no dia a dia, come-se bem menos.",s:SRC_IMS},
+      {t:"Primo e secondo",x:"O «primo» é o primeiro prato (massa, risoto ou sopa) e o «secondo», o segundo (carne ou peixe), servido com um acompanhamento, o «contorno».",s:SRC_IMS},
+      {t:"Fim de semana em família",x:"As refeições de fim de semana costumam ser um momento para estar com a família e os amigos.",s:SRC_IMS}
+    ],
+    ex:[
+      {t:"ver",d:"img:cake",o:["la torta","il formaggio","la tovaglia","la candelina"],why:"É um bolo: «la torta».",fr:"la torta",pt:"o bolo"},
+      {t:"ver",d:"img:candle",o:["la candelina","la torta","l'antipasto","la famiglia"],why:"É uma velinha: «la candelina».",fr:"la candelina",pt:"a velinha"},
+      {t:"situacao",q:"É o aniversário da avó. O que você diz a ela?",o:["Buon compleanno!","Posso aiutare?","Grazie dell'invito.","Piacere!"],why:"«Buon compleanno» = feliz aniversário.",fr:"Buon compleanno!",pt:"Feliz aniversário!"},
+      {t:"lacuna",h:"A avó apresenta o marido dela.",s:"Ti presento ___ marito.",o:["mio","il mio","mia","miei"],why:"Parente no singular, sem adjetivo: «mio marito», sem artigo.",fr:"Ti presento mio marito.",pt:"Apresento a você o meu marido."},
+      {t:"ordenar",s:"Che bella famiglia!",why:"«Che» (que) + «bella» (bonita) + «famiglia» (família).",pt:"Que família bonita!"},
+      {t:"situacao",q:"Você já comeu demais e a avó oferece mais macarrão. O que diz?",o:["È buonissima, ma sono piena!","Cin cin!","Buon compleanno!","Ti presento mio marito."],why:"Elogie e diga que está cheia: «sono piena».",fr:"È buonissima, ma sono piena!",pt:"Está delicioso, mas estou cheia!"},
+      {t:"cultura",q:"Na refeição italiana, o que é o «secondo»?",o:["O prato de carne ou peixe.","A sobremesa.","A massa.","O café."],why:"O primo é massa, risoto ou sopa; o secondo, carne ou peixe.",src:SRC_IMS},
+      {t:"cultura",q:"Quando costuma aparecer a refeição italiana completa, com todos os pratos?",o:["Nas festas e ocasiões especiais.","Todo dia no almoço.","Só no café da manhã.","Nunca, é só uma lenda."],why:"A estrutura completa é usada sobretudo em festas.",src:SRC_IMS}
     ]
   }]
   ,en:[{
@@ -2661,8 +2775,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2740,7 +2854,9 @@
     "en:classroom":["passado-1","«I've forgotten my notebook»: o present perfect (have + particípio) fala de algo que acabou de acontecer e ainda importa agora: o caderno não está aqui."],
     "fr:labo":["futuro-1","«On va faire une expérience» é o futuro próximo: aller (ir) no presente + verbo no infinitivo, como «vamos fazer» em português. Com «on», o verbo fica «va»."],
     "it:chimica":["passado-1","«Ho finito»: o passato prossimo é «avere» no presente (ho) + o particípio (finito). Repare também em «Oggi facciamo un esperimento»: em italiano o presente já serve para o futuro próximo."],
-    "en:lab":["futuro-1","«We're going to do an experiment»: «be going to» + verbo fala de um plano para logo mais. Compare com «I've finished» (present perfect: have + particípio), que diz que algo acabou de terminar."]
+    "en:lab":["futuro-1","«We're going to do an experiment»: «be going to» + verbo fala de um plano para logo mais. Compare com «I've finished» (present perfect: have + particípio), que diz que algo acabou de terminar."],
+    "fr:famille":["possessivos-1","«Mon mari», «ma fille», «mes petits-enfants»: o possessivo combina com a coisa possuída (masculino, feminino ou plural), não com quem fala. Por isso a avó diz «mon mari» e um avô diria igual «ma femme»."],
+    "it:famiglia":["possessivos-1","«Mio marito», «mia figlia», mas «i miei nipoti»: com um parente no singular e sem adjetivo, o possessivo italiano vem sem artigo; no plural, ou com adjetivo («il mio caro marito»), o artigo volta."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
