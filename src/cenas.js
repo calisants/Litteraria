@@ -119,6 +119,7 @@
   const SRC_ETA="Conferido: GOV.UK, «Check if you need a UK visa» (resposta para Brasil, turismo) (gov.uk), página aberta em 07/12/2026.";
   const SRC_LHR="Conferido: Wikipédia em inglês, «Heathrow Airport» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_INA="Conferido: Insee, «Le temps de l'alimentation en France» (insee.fr), página aberta em 07/12/2026.";
+  const SRC_IST="Conferido: Istat, tabela «Persone di 3 anni e più per stile alimentare» (2024), publicada no anuário estatístico da Região do Vale de Aosta (regione.vda.it), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1522,6 +1523,62 @@
       {t:"cultura",q:"Como se chega rápido do aeroporto de Fiumicino ao centro de Roma?",o:["Com o trem «Leonardo Express», até a estação Termini.","Só de táxi.","De metrô, em 5 minutos.","Não há transporte."],why:"O «Leonardo Express» vai sem paradas até Termini em cerca de 30 minutos.",src:SRC_FCO},
       {t:"cultura",q:"Você comprou um perfume no free shop. Como ele vai no avião?",o:["Num saco lacrado, com o recibo.","Aberto, na mão.","Não pode ir no avião.","Só na mala despachada."],why:"Líquidos do free shop vão num saco lacrado com o recibo, sem abrir até o destino final.",src:SRC_YEL}
     ]
+  },{
+    id:"mattina",t:"La mattina",pt:"A rotina da manhã",who:"Signora Rita",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-mattina",alt:"Ilustração em aquarela: a cozinha de um apartamento em Bolonha de manhã; um rapaz de cabelo molhado, com uma toalha no pescoço, come um cornetto e toma café numa xícara pequena; uma senhora de cabelos grisalhos e cardigã vermelho serve café com uma moka; na mesa de toalha xadrez, um prato de biscoitos e um pote de geleia; na parede, um relógio redondo e prateleiras com xícaras; uma mochila pendurada na porta; pela janela, telhados vermelhos e duas torres altas de tijolo",pins:[[49,73],[33,47],[48,22],[74,86],[40,90],[88,30]],
+    intro:"Você está fazendo intercâmbio em Bolonha e aluga um quarto na casa da signora Rita. De manhã, já de banho tomado, você toma o café da manhã na cozinha e ela pergunta como foi a noite e o que você vai fazer hoje.",
+    legend:[[1,"la moka","a cafeteira italiana"],[2,"la tazzina","a xícara pequena"],[3,"il cornetto","o cornetto"],[4,"la marmellata","a geleia"],[5,"i biscotti","os biscoitos"],[6,"lo zaino","a mochila"]],
+    words:[
+      {a:"",w:"svegliarsi",pt:"acordar",d:"img:sun"},{a:"",w:"alzarsi",pt:"levantar-se",d:"img:bed"},{a:"",w:"lavarsi",pt:"lavar-se",d:""},{a:"",w:"vestirsi",pt:"vestir-se",d:""},
+      {a:"la",w:"sveglia",pt:"despertador",d:"img:clock"},{a:"il",w:"letto",pt:"cama",d:"img:bed"},{a:"la",w:"doccia",pt:"chuveiro",d:""},{a:"lo",w:"spazzolino",pt:"escova de dentes",d:"img:tooth"},
+      {a:"la",w:"colazione",pt:"café da manhã",d:"img:bread"},{a:"la",w:"moka",pt:"cafeteira italiana",d:"img:coffee"},{a:"la",w:"marmellata",pt:"geleia",d:""},{a:"i",w:"biscotti",pt:"biscoitos",d:""},
+      {a:"la",w:"mattina",pt:"manhã",d:"img:sunbeam"},{a:"",w:"presto",pt:"cedo",d:""}
+    ],
+    srcW:"Letto, doccia, colazione e mattina já estão no vocabulário do app. Tradução e gênero de svegliarsi, alzarsi, lavarsi, vestirsi, sveglia, spazzolino, moka, marmellata, biscotti e presto: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Mi sveglio alle sette.","Eu acordo às sete.","«Svegliarsi»: o «mi» mostra que a ação volta para quem faz."],
+      ["Mi alzo subito.","Eu me levanto logo.","«Subito» = imediatamente."],
+      ["Faccio la doccia.","Eu tomo banho.","Literalmente: eu faço a ducha."],
+      ["Mi lavo i denti.","Eu escovo os dentes.","Em italiano: «eu me lavo os dentes»."],
+      ["Mi vesto.","Eu me visto.","De «vestirsi»."],
+      ["Hai dormito bene?","Você dormiu bem?","Pergunta comum de manhã."],
+      ["Vuoi un caffè?","Você quer um café?","Na Itália, «un caffè» é um espresso."],
+      ["Sono in ritardo!","Estou atrasado!","«In ritardo» = atrasado."],
+      ["A stasera!","Até a noite!","Despedida para quem você vai ver à noite."]
+    ],
+    dlg:[
+      ["s","Buongiorno! Hai dormito bene?","Bom dia! Dormiu bem?"],
+      ["c","Sì, benissimo, grazie. Mi sono svegliato presto.","Sim, muito bem, obrigado. Acordei cedo."],
+      ["s","Bravo! Vuoi un caffè? La moka è pronta.","Muito bem! Quer um café? A moka está pronta."],
+      ["c","Sì, grazie. Ho già fatto la doccia.","Sim, obrigado. Já tomei banho."],
+      ["s","Ci sono anche biscotti e marmellata per la colazione.","Tem também biscoitos e geleia para o café da manhã."],
+      ["c","Perfetto. A che ora pranza lei, signora?","Perfeito. A que horas a senhora almoça?"],
+      ["s","All'una, come sempre. E tu, cosa fai oggi?","À uma, como sempre. E você, o que vai fazer hoje?"],
+      ["c","Ho lezione all'università alle nove. Mi lavo i denti e vado.","Tenho aula na universidade às nove. Vou escovar os dentes e já vou."],
+      ["s","Prendi l'ombrello, oggi piove!","Leve o guarda-chuva, hoje vai chover!"],
+      ["c","Grazie! A stasera!","Obrigado! Até a noite!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. No diálogo, «svegliato» termina em «o» porque quem fala é um rapaz (uma moça diria «svegliata»).",
+    care:[
+      {t:"Verbo com «mi», «ti», «si».",x:"Muitas ações da rotina em italiano são verbos reflexivos: «mi alzo», «ti alzi», «si alza». O pronome muda com a pessoa e vem antes do verbo.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"No passado, «essere».",x:"No passado composto, os verbos reflexivos usam «essere»: «mi sono svegliato». O particípio concorda com quem fala (svegliato, svegliata).",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Lei» com quem é mais velho.",x:"Com a dona da casa, o rapaz usa «lei» (forma educada: «A che ora pranza lei?»), e ela responde com «tu».",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Quase todos tomam café da manhã",x:"Segundo o Istat, em 2024 80,7% das pessoas na Itália (de 3 anos ou mais) faziam uma «colazione adeguata», com leite e/ou algo para comer.",s:SRC_IST},
+      {t:"O almoço é a refeição principal",x:"Para 63,3% das pessoas na Itália, o almoço é a refeição principal do dia (Istat, 2024).",s:SRC_IST},
+      {t:"«Un caffè» é um espresso",x:"Quando um italiano oferece «un caffè», é aquele café curto, na xícara pequena; café coado e grande não é o costume.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:clock",o:["la sveglia","il letto","la moka","la doccia"],why:"É um despertador: «la sveglia».",fr:"la sveglia",pt:"o despertador"},
+      {t:"ver",d:"img:coffee",o:["la moka","la marmellata","lo spazzolino","la mattina"],why:"É a cafeteira italiana: «la moka».",fr:"la moka",pt:"a cafeteira italiana"},
+      {t:"situacao",q:"Você quer dizer que acorda às sete. O que diz?",o:["Mi sveglio alle sette.","Mi lavo i denti.","Mi vesto.","Vuoi un caffè?"],why:"«Mi sveglio» = eu acordo.",fr:"Mi sveglio alle sette.",pt:"Eu acordo às sete."},
+      {t:"lacuna",h:"Depois do café, você vai escovar os dentes.",s:"Mi ___ i denti.",o:["lavo","alzo","vesto","sveglio"],why:"Em italiano se diz «lavarsi i denti».",fr:"Mi lavo i denti.",pt:"Eu escovo os dentes."},
+      {t:"ordenar",s:"Hai dormito bene?",why:"«Hai dormito» (você dormiu) + «bene» (bem).",pt:"Você dormiu bem?"},
+      {t:"situacao",q:"A signora diz «Prendi l'ombrello, oggi piove!». O que ela quer?",o:["Que você leve o guarda-chuva.","Que você tome café.","Que você volte cedo.","Que você feche a janela."],why:"«Prendi l'ombrello» = leve o guarda-chuva.",fr:"Prendi l'ombrello, oggi piove!",pt:"Leve o guarda-chuva, hoje vai chover!"},
+      {t:"cultura",q:"Para a maioria das pessoas na Itália, qual é a refeição principal?",o:["O almoço.","O café da manhã.","O jantar.","O lanche da tarde."],why:"Para 63,3% o almoço é a refeição principal (Istat, 2024).",src:SRC_IST},
+      {t:"cultura",q:"Na Itália, quantas pessoas tomam um café da manhã adequado?",o:["Cerca de 8 em cada 10.","Cerca de 2 em cada 10.","Metade.","Quase ninguém."],why:"Eram 80,7% em 2024, segundo o Istat.",src:SRC_IST}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -2200,8 +2257,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2271,7 +2328,8 @@
     "fr:aeroport":["condicional-1","«Je voudrais une place côté hublot»: «je voudrais» (eu queria) é o condicional de «vouloir» e é o jeito educado de pedir."],
     "it:aeroporto":["prep-1","«In ritardo», «al gate», «vicino al finestrino»: a preposição junta-se ao artigo (a + il = al)."],
     "en:airport":["condicional-1","«Could I have an aisle seat?»: «could» é o jeito educado de pedir (mais gentil que «can»)."],
-    "fr:routine":["reflexivos-1","«Je me réveille», «je m'habille»: verbos com «me, te, se», o pronome que acompanha a pessoa."]
+    "fr:routine":["reflexivos-1","«Je me réveille», «je m'habille»: verbos com «me, te, se», o pronome que acompanha a pessoa."],
+    "it:mattina":["reflexivos-1","«Mi sveglio», «mi lavo i denti»: verbos com «mi, ti, si», o pronome que acompanha a pessoa e vem antes do verbo."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
