@@ -19,7 +19,7 @@ W=json.load(open('cena_words.json',encoding='utf8'))
 old={}
 try:
     src=open('../cenas_sil.js',encoding='utf8').read()
-    old=json.loads(src[src.index('{'):src.rindex('}')+1])
+    a=src.index('const X=')+len('const X=');old=json.loads(src[a:src.index(';for(',a)])
 except Exception:pass
 R={l:dict(old.get(l,{})) for l in ('fr','it','en')}
 for l,ws in W.items():

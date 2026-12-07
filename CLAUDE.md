@@ -449,6 +449,10 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 - Fontes abertas em 06/12/2026: Wikipédia en «Date and time notation in France/Italy/the United Kingdom», UFC-Que Choisir (fim dos composteurs, 07/02/2023), Trenitalia «Viaggiare con il Regionale», Balarm (bilhete regional digital validado sozinho desde 21/09/2024). «Dias com maiúscula em inglês»: Claude, sem fonte conferida.
 - `cena_shot.js` (em /tmp, ad hoc) agora abre `file:///…/index.html`: o servidor http em segundo plano foi bloqueado pelo modo automático. Cache `mots-parole-v139`.
 
+## v1.89.0 (07/12/2026): cena da loja de roupas
+- Cena nova nos 3 idiomas (ordem 7 em `ORD`, temas roupas+compras): `vetements` (fr, Paris; imagem Canva), `negozio` (it, Milão; Gemini) e `shop` (en, Londres; Canva; a faixa amarela do ônibus tinha pseudo-letras e foi apagada à mão no PIL). Fontes abertas em 06/12/2026: Service-Public F24037 (soldes), INC (troca não obrigatória), Regione Lombardia (saldi), Altroconsumo (troca), Citizens Advice (mudar de ideia), Wiktionary «pants»/«jumper», Primark (UK = EU − 28 em vestidos). Cache `mots-parole-v140`.
+- Referência de estilo para o Gemini sem screenshot de página .webp (trava): abrir a imagem do Canva (`canva.com/M/<id>`), trocar o `<body>` por um `<img>` em tela cheia via JS, tirar screenshot e arrastar com `upload_image`.
+
 ## v1.89.0 (06/12/2026): auditoria, fase 1
 - Ela leu a auditoria (doc https://claude.ai/artifact/XYyS7pPUPfnrkUu5hdNr6Z) e pediu «pode aplicar tudo». Fases: 1 (v1.89), 2 (v1.90), 3 (v1.91).
 - Trilha (`p13.js`): `sceneCats()` = temas de `TEMAS` das cenas do idioma; `coveredByScene(r)` tira de `eligible` as páginas de vocabulário e jogos desses temas (ficam em «Praticar mais», Lições e revisão). `_themeOK` (em `nextAfter`) deixa seguir o mesmo tema no «Próximo» quando ela entra numa dessas lições. Temas sem cena continuam na trilha.
