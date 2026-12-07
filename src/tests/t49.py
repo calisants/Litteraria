@@ -22,7 +22,7 @@ def solve(pg,wrong=False):
     return e
 def run(pg,K,CID,LG='fr'):
     d0=pg.evaluate('([l,k])=>__cenaData[l][k]',[LG,K])
-    pg.evaluate("()=>{S.vol=3;S.lang='%s';S.done={};S.sk=S.sk||{};save();closeSheet();startPage('cena-%s-%s')}"%(LG,LG,CID));pg.wait_for_timeout(300)
+    pg.evaluate("()=>{S.vol=3;S.lang='%s';S.done={};S.rvv={};S.sk=S.sk||{};save();closeSheet();startPage('cena-%s-%s')}"%(LG,LG,CID));pg.wait_for_timeout(300)
     txt=pg.inner_text('#gstage');assert d0['t'] in txt
     st=pg.evaluate("()=>__cnState().st.map(s=>s.k)")
     assert st[0]=='cena' and st[1]=='palavras' and st[-1]=='fim' and st.count('ex')==10,(CID,st)

@@ -104,6 +104,12 @@
   const SRC_ZEB="Conferido: Wikipédia em inglês, «Zebra crossing» (en.wikipedia.org), página aberta em 07/12/2026.";
   const SRC_ANS="Conferido: ANSM (agência francesa do medicamento), «Médicaments en accès direct : informations pour les patients» (ansm.sante.fr), página aberta em 07/12/2026.";
   const SRC_GLY="Conferido: Prefeitura de Lyon, «Pharmacies de garde» (lyon.fr), página aberta em 07/12/2026.";
+  const SRC_AIF="Conferido: AIFA (agência italiana do medicamento), «Regime di fornitura dei farmaci» (aifa.gov.it), página aberta em 07/12/2026.";
+  const SRC_MIF="Conferido: MilanoFree, «Farmacie a Milano: orari, farmacie di turno e H24» (milanofree.it), página aberta em 07/12/2026.";
+  const SRC_MHR="Conferido: GOV.UK (MHRA), «Medicines: reclassify your product» (gov.uk), página aberta em 07/12/2026.";
+  const SRC_PHF="Conferido: NHS England, «Pharmacy First» (england.nhs.uk), página aberta em 07/12/2026.";
+  const SRC_111="Conferido: NHS, «When to use 111» (nhs.uk), página aberta em 07/12/2026.";
+  const SRC_OCH="Conferido: Oxford Learner's Dictionaries, «chemist» (oxfordlearnersdictionaries.com), página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -1283,6 +1289,62 @@
       {t:"cultura",q:"Como se bebe água num «nasone» de Roma?",o:["Tapando a saída de baixo com o dedo: a água sobe por um furinho.","Comprando uma ficha na banca de jornal.","Só com copo: é proibido beber direto.","A água não é potável, serve só para lavar as mãos."],why:"Tapando a saída com o dedo, a água sai para cima por um furinho na bica.",src:SRC_NAS},
       {t:"cultura",q:"Num cruzamento sem semáforo, você já está na faixa de pedestres. O que o carro deve fazer?",o:["Diminuir e parar para você passar.","Buzinar e seguir.","Passar se estiver com pressa.","Nada: a faixa só vale com semáforo."],why:"O motorista deve dar a preferência a quem está na faixa, diminuindo e parando.",src:SRC_C191}
     ]
+  },{
+    id:"farmacia",t:"In farmacia",pt:"Na farmácia",who:"Farmacista",place:"a Itália",cultT:"O que muda na Itália",
+    img:"it-farmacia",alt:"Ilustração em aquarela: o interior de uma farmácia antiga italiana; um homem de sobretudo marrom e cachecol cinza, com a mão na garganta, conversa com um farmacêutico jovem de jaleco branco atrás de um balcão de madeira; no balcão, uma caixinha, um frasco de xarope âmbar e um termômetro; atrás, prateleiras com potes de cerâmica branca e azul e uma balança dourada; pela janela, uma praça com arcos e uma torre de tijolos",pins:[[57,55],[84,68],[86,84],[66,76],[80,52],[87,8]],
+    intro:"Você está em Milão e acordou com dor de garganta. Entra numa farmácia antiga, explica o que sente e pede um remédio sem receita. O farmacêutico faz perguntas e dá conselhos.",
+    legend:[[1,"la bilancia","a balança"],[2,"lo sciroppo","o xarope"],[3,"il termometro","o termômetro"],[4,"la scatola","a caixinha"],[5,"il farmacista","o farmacêutico"],[6,"il vaso","o pote"]],
+    words:[
+      {a:"la",w:"farmacia",pt:"farmácia",d:"img:pharmacy"},{a:"il",w:"farmacista",pt:"farmacêutico (la farmacista: a farmacêutica)",d:""},{a:"la",w:"medicina",pt:"remédio",d:"img:medicine"},{a:"la",w:"ricetta",pt:"receita médica",d:""},
+      {a:"il",w:"raffreddore",pt:"resfriado",d:""},{a:"la",w:"febbre",pt:"febre",d:"img:thermometer"},{a:"la",w:"tosse",pt:"tosse",d:""},{a:"la",w:"gola",pt:"garganta",d:""},
+      {a:"la",w:"testa",pt:"cabeça",d:"img:head"},{a:"il",w:"dolore",pt:"dor",d:""},{a:"lo",w:"sciroppo",pt:"xarope",d:"img:bottle"},{a:"la",w:"compressa",pt:"comprimido",d:""},
+      {a:"il",w:"termometro",pt:"termômetro",d:"img:thermometer"},{a:"il",w:"medico",pt:"médico",d:"img:doctor"}
+    ],
+    srcW:"Farmacia, medicina, ricetta, raffreddore, febbre, tosse, testa, dolore e medico já estão no vocabulário do app. Gênero e tradução de farmacista, gola, sciroppo, compressa e termometro: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Buongiorno, ho il raffreddore.","Bom dia, estou resfriado.","Em italiano se diz «tenho o resfriado»."],
+      ["Ho mal di gola.","Estou com dor de garganta.","«Avere mal di» + parte do corpo = ter dor em."],
+      ["Ho mal di testa.","Estou com dor de cabeça.","Sem artigo: «mal di testa»."],
+      ["Ho la tosse.","Estou com tosse.","Com artigo: «la tosse»."],
+      ["Ha la febbre?","O senhor está com febre?","O farmacêutico pergunta (com «Lei», forma educada)."],
+      ["Da quanto tempo?","Há quanto tempo?","Para saber há quantos dias."],
+      ["Da due giorni.","Há dois dias.","«Da» + tempo = há (e ainda continua)."],
+      ["Ci vuole la ricetta?","Precisa de receita?","«Ci vuole» = é preciso."],
+      ["Prenda una compressa tre volte al giorno.","Tome um comprimido três vezes ao dia.","«Prenda» = tome (forma educada de «prendere»)."]
+    ],
+    dlg:[
+      ["c","Buongiorno. Ho il raffreddore e ho mal di gola.","Bom dia. Estou resfriado e com dor de garganta."],
+      ["s","Buongiorno. Da quanto tempo?","Bom dia. Há quanto tempo?"],
+      ["c","Da due giorni. E ho anche la tosse.","Há dois dias. E também estou com tosse."],
+      ["s","Ha la febbre?","O senhor está com febre?"],
+      ["c","No, non ho la febbre.","Não, não estou com febre."],
+      ["s","Prende altre medicine?","Está tomando outros remédios?"],
+      ["c","No, nessuna. Ci vuole la ricetta?","Não, nenhum. Precisa de receita?"],
+      ["s","No. Le do uno sciroppo per la tosse e delle pastiglie per la gola.","Não. Vou lhe dar um xarope para a tosse e pastilhas para a garganta."],
+      ["c","Grazie. Quante volte al giorno?","Obrigado. Quantas vezes por dia?"],
+      ["s","Tre volte al giorno. Se fra tre giorni non va meglio, vada dal medico.","Três vezes ao dia. Se em três dias não melhorar, vá ao médico."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. Não é conselho médico: o remédio e a dose do diálogo são só um exemplo de conversa.",
+    care:[
+      {t:"Remédio sem receita: «da banco» e «SOP».",x:"Na Itália há duas categorias de remédios que não pedem receita: os «da banco» (OTC), que podem ter propaganda, e os «SOP» (senza obbligo di prescrizione), que não podem. Os dois são vendidos sem receita.",s:SRC_AIF},
+      {t:"Farmácia de plantão à noite.",x:"Em Milão, as «farmacie di turno» atendem das 20h às 8h30 nos dias úteis. Muitas vezes a porta fica fechada: você toca a campainha e o farmacêutico atende por uma janelinha. O serviço noturno cobra uma taxa extra.",s:SRC_MIF},
+      {t:"Emergência é o 112.",x:"Para emergências na Itália, ligue 112. Para cuidados que não são urgentes à noite ou nos feriados, existe o 116117.",s:SRC_MIF}
+    ],
+    cult:[
+      {t:"Achar a farmácia de plantão",x:"Em Milão, o «Pronto Farmacia» (800 801 185, grátis, 24 horas) diz qual é a farmácia de plantão mais perto do seu endereço.",s:SRC_MIF},
+      {t:"«Ho mal di…»",x:"Para dizer onde dói, o italiano usa «avere mal di», sem artigo: ho mal di testa, di gola, di pancia (barriga), di denti.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"Receita eletrônica",x:"Para um remédio com receita, leve o número da receita eletrônica (NRE) e o seu «codice fiscale», o número de contribuinte italiano.",s:SRC_MIF}
+    ],
+    ex:[
+      {t:"ver",d:"img:thermometer",o:["il termometro","lo sciroppo","la compressa","la ricetta"],why:"É um termômetro: «il termometro».",fr:"il termometro",pt:"o termômetro"},
+      {t:"ver",d:"img:pharmacy",o:["la farmacia","la gola","la tosse","la testa"],why:"É uma farmácia: «la farmacia».",fr:"la farmacia",pt:"a farmácia"},
+      {t:"situacao",q:"Sua garganta dói. O que você diz?",o:["Ho mal di gola.","Ho mal di testa.","Ho la tosse.","Da due giorni."],why:"«La gola» = a garganta.",fr:"Ho mal di gola.",pt:"Estou com dor de garganta."},
+      {t:"lacuna",h:"O farmacêutico quer saber há quanto tempo você está doente.",s:"Da quanto ___?",o:["tempo","volte","giorno","febbre"],why:"«Da quanto tempo?» = há quanto tempo?",fr:"Da quanto tempo?",pt:"Há quanto tempo?"},
+      {t:"ordenar",s:"Ci vuole la ricetta?",why:"«Ci vuole» (é preciso) + «la ricetta» (a receita).",pt:"Precisa de receita?"},
+      {t:"situacao",q:"O farmacêutico pergunta se você tem febre. Você não tem. O que responde?",o:["No, non ho la febbre.","Sì, ho il raffreddore.","Tre volte al giorno.","Ci vuole la ricetta?"],why:"«Non ho la febbre» = não tenho febre.",fr:"No, non ho la febbre.",pt:"Não, não estou com febre."},
+      {t:"cultura",q:"À noite em Milão, a farmácia de plantão está de porta fechada. O que fazer?",o:["Tocar a campainha: o farmacêutico atende por uma janelinha.","Voltar só de manhã: à noite não há atendimento.","Ligar para a polícia.","Entrar pela porta dos fundos."],why:"No plantão noturno muitas vezes se atende de porta fechada, pela janelinha, depois de tocar a campainha.",src:SRC_MIF},
+      {t:"cultura",q:"Qual é o número de emergência na Itália?",o:["112","190","192","116117"],why:"O 112 é o número de emergência; o 116117 é para cuidados não urgentes.",src:SRC_MIF}
+    ]
   }]
   ,en:[{
     id:"cafe",t:"At the café",
@@ -1840,6 +1902,62 @@
       {t:"cultura",q:"Em Londres você vai atravessar a rua. Por que tomar cuidado extra?",o:["Porque os carros andam pela esquerda, ao contrário do Brasil.","Porque é proibido atravessar a pé.","Porque os carros nunca param na faixa.","Porque só se atravessa à noite."],why:"No Reino Unido se dirige pela esquerda: os carros vêm do lado que você não espera.",src:SRC_LRT},
       {t:"cultura",q:"O que são os postes com bolas laranja nas faixas listradas?",o:["Os «Belisha beacons», que marcam a faixa de pedestres.","Postes de luz comuns.","Pontos de ônibus.","Caixas de correio."],why:"São os «Belisha beacons», usados desde 1934.",src:SRC_ZEB}
     ]
+  },{
+    id:"pharmacy",t:"At the chemist's",pt:"Na farmácia",who:"Pharmacist",place:"a Inglaterra",cultT:"O que muda na Inglaterra",
+    img:"en-pharmacy",alt:"Ilustração em aquarela: o interior de uma farmácia antiga em Londres; uma jovem de capa de chuva azul-marinho e cachecol vinho, com um lenço no nariz vermelho e um guarda-chuva fechado na mão, conversa com uma farmacêutica de cabelos brancos, óculos e jaleco branco atrás de um balcão de madeira; no balcão, uma caixinha verde-clara, um frasco âmbar de xarope e um termômetro num estojo azul; atrás, prateleiras com potes de vidro cheios de ervas; na vitrine, dois frascos de vidro com líquido vermelho e azul e, lá fora, uma rua de Londres com casas de tijolos debaixo de chuva",pins:[[72,82],[56,80],[46,92],[49,76],[80,50],[92,30]],
+    intro:"Você está em Londres, num dia de chuva, e pegou um resfriado. Entra numa farmácia («chemist's»), explica o que sente e pede um remédio sem receita. A farmacêutica faz perguntas e dá conselhos.",
+    legend:[[1,"the thermometer","o termômetro"],[2,"the cough syrup","o xarope para tosse"],[3,"the umbrella","o guarda-chuva"],[4,"the box of tablets","a caixa de comprimidos"],[5,"the pharmacist","a farmacêutica"],[6,"the jars","os potes"]],
+    words:[
+      {a:"the",w:"pharmacy",pt:"farmácia",d:"img:pharmacy"},{a:"the",w:"chemist",pt:"farmacêutico (no inglês britânico; «the chemist's» = a farmácia)",d:""},{a:"the",w:"pharmacist",pt:"farmacêutico ou farmacêutica",d:""},{a:"the",w:"medicine",pt:"remédio",d:"img:medicine"},
+      {a:"the",w:"prescription",pt:"receita médica",d:""},{a:"a",w:"fever",pt:"febre",d:"img:thermometer"},{a:"a",w:"cough",pt:"tosse",d:""},{a:"the",w:"throat",pt:"garganta",d:""},
+      {a:"the",w:"head",pt:"cabeça",d:"img:head"},{a:"the",w:"pain",pt:"dor",d:""},{a:"the",w:"syrup",pt:"xarope",d:"img:bottle"},{a:"a",w:"tablet",pt:"comprimido",d:""},
+      {a:"the",w:"thermometer",pt:"termômetro",d:"img:thermometer"},{a:"the",w:"doctor",pt:"médico",d:"img:doctor"}
+    ],
+    srcW:"Pharmacy, medicine, prescription, fever, cough, throat, head, pain e doctor já estão no vocabulário do app. «Chemist» (britânico: quem prepara e vende remédios; «chemist's» é a loja) conferido no Oxford Learner's Dictionaries, página aberta em 07/12/2026. Tradução de pharmacist, syrup, tablet e thermometer: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Hello, I've got a cold.","Olá, estou resfriada.","«Have got a cold» = estar resfriado. Atenção: sozinho, «cold» quer dizer frio."],
+      ["I've got a sore throat.","Estou com dor de garganta.","«Sore» = dolorido."],
+      ["I've got a headache.","Estou com dor de cabeça.","«Headache» = head (cabeça) + ache (dor)."],
+      ["I've got a cough.","Estou com tosse.","Com «a»: a cough."],
+      ["Have you got a temperature?","Você está com febre?","No dia a dia, «a temperature» também quer dizer febre."],
+      ["How long have you had it?","Há quanto tempo você está assim?","«How long have you had…?» = há quanto tempo você tem…?"],
+      ["For two days.","Há dois dias.","«For» + tempo = há (e ainda continua)."],
+      ["Do I need a prescription?","Preciso de receita?","«Need» = precisar."],
+      ["Take one tablet three times a day.","Tome um comprimido três vezes ao dia.","«Take» = tomar (remédio)."]
+    ],
+    dlg:[
+      ["c","Hello. I've got a cold and a sore throat.","Olá. Estou resfriada e com dor de garganta."],
+      ["s","Oh dear. How long have you had it?","Ah, que pena. Há quanto tempo você está assim?"],
+      ["c","For two days. And I've got a cough too.","Há dois dias. E também estou com tosse."],
+      ["s","Have you got a temperature?","Você está com febre?"],
+      ["c","No, I haven't.","Não, não estou."],
+      ["s","Are you taking any other medicine?","Está tomando algum outro remédio?"],
+      ["c","No, nothing. Do I need a prescription?","Não, nada. Preciso de receita?"],
+      ["s","No, you don't. Try this cough syrup and these throat lozenges.","Não precisa. Experimente este xarope para tosse e estas pastilhas para a garganta."],
+      ["c","Thank you. How often should I take it?","Obrigada. De quanto em quanto tempo devo tomar?"],
+      ["s","Three times a day. If you're not better in a few days, see a doctor.","Três vezes ao dia. Se não melhorar em alguns dias, procure um médico."]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. Não é conselho médico: o remédio e a dose do diálogo são só um exemplo de conversa.",
+    care:[
+      {t:"Três tipos de remédio.",x:"No Reino Unido há remédios com receita (POM), remédios de farmácia (P), que só se vendem na farmácia com um farmacêutico presente e costumam ficar atrás do balcão, e os da lista geral (GSL), vendidos até em supermercados.",s:SRC_MHR},
+      {t:"Dor de garganta: o farmacêutico pode atender.",x:"Na Inglaterra, desde 31 de janeiro de 2024, o serviço «Pharmacy First» do NHS deixa o farmacêutico tratar sete problemas comuns, entre eles dor de garganta (a partir de 5 anos), sem consulta marcada nem encaminhamento do médico.",s:SRC_PHF},
+      {t:"999 ou 111?",x:"Ligue 999 numa emergência que ameaça a vida. Use o 111 do NHS quando precisa de ajuda médica logo, mas não é emergência: ele indica o serviço certo, como uma farmácia ou um atendimento de urgência.",s:SRC_111}
+    ],
+    cult:[
+      {t:"«Chemist's» = farmácia",x:"No inglês britânico, a farmácia muitas vezes é «the chemist's», e o farmacêutico, «the chemist». Nos Estados Unidos se diz «drugstore».",s:SRC_OCH},
+      {t:"«A temperature»",x:"Em inglês, «I've got a temperature» quer dizer «estou com febre», embora toda pessoa tenha uma temperatura.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«I've got» ou «I have»",x:"No Reino Unido se ouve muito «I've got a cold»; «I have a cold» também está certo e é mais comum nos Estados Unidos.",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    ex:[
+      {t:"ver",d:"img:thermometer",o:["the thermometer","the syrup","the tablet","the prescription"],why:"É um termômetro: «the thermometer».",fr:"the thermometer",pt:"o termômetro"},
+      {t:"ver",d:"img:pharmacy",o:["the pharmacy","the throat","the cough","the head"],why:"É uma farmácia: «the pharmacy».",fr:"the pharmacy",pt:"a farmácia"},
+      {t:"situacao",q:"Sua garganta dói. O que você diz?",o:["I've got a sore throat.","I've got a headache.","I've got a cough.","For two days."],why:"«Sore throat» = dor de garganta.",fr:"I've got a sore throat.",pt:"Estou com dor de garganta."},
+      {t:"lacuna",h:"A farmacêutica quer saber há quanto tempo você está doente.",s:"How ___ have you had it?",o:["long","often","many","much"],why:"«How long» = quanto tempo.",fr:"How long have you had it?",pt:"Há quanto tempo você está assim?"},
+      {t:"ordenar",s:"Do I need a prescription?",why:"«Do I need» (eu preciso) + «a prescription» (de uma receita).",pt:"Preciso de receita?"},
+      {t:"situacao",q:"A farmacêutica pergunta se você tem febre. Você não tem. O que responde?",o:["No, I haven't.","Yes, I've got a cold.","Three times a day.","Do I need a prescription?"],why:"A pergunta foi «Have you got…?», então a resposta curta é «No, I haven't».",fr:"No, I haven't.",pt:"Não, não estou."},
+      {t:"cultura",q:"Na Inglaterra, você está com dor de garganta. Onde pode ser atendida sem marcar consulta?",o:["Numa farmácia, pelo serviço «Pharmacy First».","Só no hospital.","Só com receita do médico.","Em nenhum lugar: é preciso marcar."],why:"Desde 2024 o farmacêutico pode tratar dor de garganta pelo «Pharmacy First», sem consulta marcada.",src:SRC_PHF},
+      {t:"cultura",q:"Para que serve o 111 no Reino Unido?",o:["Ajuda médica rápida quando não é emergência.","Emergências que ameaçam a vida.","Chamar a polícia.","Pedir um táxi."],why:"O 111 é para quando você precisa de ajuda logo, mas não é emergência; para emergências é o 999.",src:SRC_111}
+    ]
   }]};
 
 
@@ -1849,8 +1967,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -1914,7 +2032,9 @@
     "fr:chemin":["presente-1","«Allez tout droit», «tournez à gauche», «prenez la rue»: para dar uma instrução com «vous», o francês usa o imperativo, que é a forma do presente com «vous» sem o pronome (vous allez → allez; vous tournez → tournez)."],
     "it:strada":["subjuntivo-1","«Vada», «giri», «prenda»: para dar instruções a um desconhecido (com «Lei»), o italiano usa as formas do congiuntivo presente (che lei vada, giri, prenda). Com um amigo seria «va', gira, prendi»."],
     "en:directions":["presente-1","«Go straight on», «turn left», «take the second right»: o imperativo em inglês é só o verbo, sem «to» e sem sujeito, igual para uma ou várias pessoas. Para soar mais gentil na pergunta: «Could you…?»."],
-    "fr:pharmacie":["negacao-1","«Je n'ai pas de fièvre»: a negação «ne … pas» fica em volta do verbo (n' antes de vogal) e, depois dela, «de la fièvre» vira só «de fièvre»."]
+    "fr:pharmacie":["negacao-1","«Je n'ai pas de fièvre»: a negação «ne … pas» fica em volta do verbo (n' antes de vogal) e, depois dela, «de la fièvre» vira só «de fièvre»."],
+    "it:farmacia":["negacao-1","«Non ho la febbre»: em italiano a negação é só «non», logo antes do verbo. Não há segunda palavra como no francês."],
+    "en:pharmacy":["presente-1","«I've got a cold»: em inglês britânico, «have got» é um jeito comum de dizer «ter». Na pergunta, «got» fica depois do sujeito: «Have you got a temperature?»; na resposta curta, «No, I haven't»."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
