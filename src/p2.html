@@ -22,7 +22,7 @@
       <h2 class="msec">Estudar</h2>
       <button type="button" class="tile today" id="go-today"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span class="tt"><b>Hoje</b><small id="today-sub">Revisão e uma página nova</small></span></button>
       <div class="menu">
-        <button type="button" class="mrow" id="go-games"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span class="tt"><b>Lições</b><small>Pronúncia, palavras, jogos, gramática</small></span></button>
+        <button type="button" class="mrow" id="go-games"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span class="tt"><b>Lições</b><small>Cenas do dia a dia, pronúncia, palavras, jogos e gramática</small></span></button>
         <button type="button" class="mrow" id="go-train"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3"/></svg><span class="tt"><b>Treino</b><small id="train-sub">Digitar verbos e palavras</small></span></button>
       </div>
       <h2 class="msec">Explorar</h2>
@@ -87,9 +87,10 @@
     <div class="scroll">
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button></div>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-      <p class="help">Siga a ordem de 1 a 5: cada volume prepara o seguinte. Você também pode pular para o que quiser.</p>
+      <p class="help">Comece pelas Cenas do dia a dia. Os volumes servem para praticar por assunto, na ordem que você quiser.</p>
       <div class="tiles one">
-        <button type="button" class="tile plain" data-pick-vol="2"><b>Volume 1 · Pronúncia</b><small>Comece aqui: alfabeto, sons e sons difíceis</small></button>
+        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><b>Cenas do dia a dia</b><small>Comece aqui: situações reais com imagem, palavras, frases úteis, diálogo e exercícios</small></button>
+        <button type="button" class="tile plain" data-pick-vol="2"><b>Volume 1 · Pronúncia</b><small>Alfabeto, sons e sons difíceis</small></button>
         <button type="button" class="tile plain" data-pick-vol="5"><b>Volume 2 · Vocabulário</b><small>Palavras por tema e dos livros: conhecer, reconhecer, completar e escrever</small></button>
         <button type="button" class="tile plain" data-pick-vol="1"><b>Volume 3 · Jogos de palavras</b><small>Intruso, conecte, caça-palavras, cruzadas, memória e citações dos livros</small></button>
         <button type="button" class="tile plain" data-pick-vol="4"><b>Volume 4 · Gramática</b><small>Regras e exercícios: artigos, verbos e tempos, pronomes, conjunções e mais</small></button>

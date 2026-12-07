@@ -49,7 +49,7 @@ try:
         if 'Ciclo concluído' in pg.inner_text('#sheet-title'):break
     assert pg.is_visible('#cic-mem'),pg.inner_text('#sheet')
     pg.click('#cic-mem');assert 'Memória em revisão' in pg.inner_text('#g-title')
-    pg.evaluate("()=>go('home');openTrainMenu()");assert pg.is_visible('#train-mem')
+    pg.evaluate("()=>go('home');openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert pg.is_visible('#train-mem')
     assert not errs,errs
     print('ok t31 errs',errs)
 finally:

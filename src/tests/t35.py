@@ -101,7 +101,9 @@ try:
       # o jardim registrou acertos e erros
       g=pg.evaluate("()=>Object.keys(S.gd).length");assert g>=3,g
       # Treino abre a lição
-      pg.evaluate("()=>{go('home');openTrainMenu();}");assert pg.locator('#train-garden').count()==1
+      # v1.91: a Lição do Jardim saiu do Treino (fica em Lições → Volume 5); a próxima página continua disponível
+      pg.evaluate("()=>{go('home');openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true);}");assert pg.locator('#train-garden').count()==0
+      assert pg.evaluate("()=>!!window.nextJardimPage()")
       assert not [e for e in errs if 'favicon' not in e],errs
       print(lang,'jogo',game,'ok',len(ids),'trechos')
       ctx.close()

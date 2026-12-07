@@ -21,7 +21,7 @@ function vocBase(e,q){
 }
 /* Classe da palavra, só quando o próprio tema ou o artigo permite afirmar (sem inventar) */
 const CLS={verbos:"verbo (forma do infinitivo)",cores:"cor",numeros:"número",descricoes:"descrição (como alguém ou algo é)",saudacoes:"saudação ou expressão",perguntas:"palavra ou expressão de pergunta",dias:"dia da semana, mês ou período",direcoes:"direção ou lugar"};
-const catName=c=>(CATS.find(x=>x[0]===c)||[0,(BOOKCAT[c]||{name:c}).name])[1];
+const catName=c=>(CATS.find(x=>x[0]===c)||[0,((window.SCENECAT&&SCENECAT[c])||BOOKCAT[c]||{name:c}).name])[1];
 function classOf(e){return e.cls||CLS[e.cat]||(e.a?"substantivo (nome de coisa, pessoa ou lugar)":"");}
 function wordIntro(e){
   const f=full(e),cl=classOf(e);
@@ -58,7 +58,8 @@ function ctxFor(e){
   const k=e.w.toLowerCase(),x=EX[S.lang]&&EX[S.lang][k];
   if(x)return {s:x[0],pt:x[1],src:"Frase do Wikcionário (CC BY-SA 4.0), traduzida por Claude."};
   const c=CTXC[S.lang]&&(CTXC[S.lang][e.w]||CTXC[S.lang][k]);
-  return c?{s:c[0],pt:c[1],src:"Frase escrita por Claude, sem fonte conferida."}:null;
+  if(c)return {s:c[0],pt:c[1],src:"Frase escrita por Claude, sem fonte conferida."};
+  return typeof sceneCtx==="function"?sceneCtx(e):null; /* v1.90: frase de uma cena (cenas.js) */
 }
 function itemContexto(e){
   const c=ctxFor(e),it=vocBase(e,"");

@@ -31,7 +31,7 @@ with sync_playwright() as p:
         pg.evaluate(f"()=>{{S.lang='{lang}';save();}}")
         for kind in ('verb','word'):
             pg.evaluate("()=>go('home')");pg.click('#go-train');pg.wait_for_timeout(50)
-            pg.evaluate("()=>{const d=document.querySelector('.trverbs');if(d)d.open=true}");btns=pg.locator('#sheet-in [data-train^="v|"]' if kind=='verb' else '#sheet-in [data-train=w]')
+            pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");btns=pg.locator('#sheet-in [data-train^="v|"]' if kind=='verb' else '#sheet-in [data-train=w]')
             btns.nth(1 if kind=='verb' else 0).click();pg.wait_for_timeout(80)
             q0=pg.inner_text('#gstage .gq');
             for i in range(10):

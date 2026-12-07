@@ -106,29 +106,34 @@ function startDrill(kind,tid){
 }
 STAGES.treino="#gstage";DOCKS.treino="gram";GAMEFN.treino=()=>lastDrill?startDrill(lastDrill.kind,lastDrill.tid):openTrainMenu();
 function openTrainMenu(){
-  const L=DRILL.labels[S.lang],nw=weakWords().length;
+  const L=DRILL.labels[S.lang],nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0;
   openSheet("Treino de "+LNAME[S.lang],
     '<p class="help">Idioma do treino (é o mesmo idioma do app):</p>'+
     '<div class="seg" role="group" aria-label="Idioma do treino" style="margin-bottom:12px">'+Object.keys(LNAME).map(l=>'<button type="button" data-trainlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("")+"</div>"+
     '<p class="help">Sem regra na tela: é para testar o que você já sabe. Cada acerto tira a palavra da lista de revisão.</p>'+
-    '<h3 class="lab trh">Revisar o que você já viu</h3>'+
-    '<button type="button" class="btn wide" id="train-cycle" style="margin-bottom:8px">Ciclo da palavra ('+(typeof dueWords==="function"?dueWords().length:0)+")</button>"+
-    '<button type="button" class="btn wide" id="train-cards" style="margin-bottom:8px">Cartões: Fácil / Preciso rever ('+(typeof dueWords==="function"?dueWords().length:0)+")</button>"+
+    /* v1.90 (auditoria): um botão principal escolhe sozinho (palavras vencidas → Ciclo da palavra; sem nada vencido → Só 5 minutos);
+       as outras formas ficam recolhidas. Antes, sessao5.js e noite.js enfiavam botões aqui embrulhando openTrainMenu. */
+    '<button type="button" class="btn wide primary" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":"Treino rápido de 5 minutos")+"</button>"+
+    '<details class="trmore"><summary class="btn wide">Outras formas de treinar</summary><div style="margin-top:8px">'+
+    '<button type="button" class="btn wide" id="train-five" style="margin-bottom:8px">Só 5 minutos (6 passos rápidos)</button>'+
+    '<button type="button" class="btn wide" id="train-two" style="margin-bottom:8px">Só 2 minutos (3 passos)</button>'+
+    '<button type="button" class="btn wide" id="train-night" style="margin-bottom:8px">Cruzadas da noite (calma)</button>'+
+    '<button type="button" class="btn wide" id="train-cycle" style="margin-bottom:8px"'+(due?"":" disabled")+'>Ciclo da palavra ('+due+")</button>"+
+    '<button type="button" class="btn wide" id="train-cards" style="margin-bottom:8px"'+(due?"":" disabled")+'>Cartões: Fácil / Preciso rever ('+due+")</button>"+
     '<button type="button" class="btn wide" id="train-mem" style="margin-bottom:8px">Memória das palavras em revisão</button>'+
     '<button type="button" class="btn wide" data-train="r" style="margin-bottom:8px"'+(nw?"":" disabled")+'>Revisar palavras que errei ('+nw+")</button>"+
-    '<h3 class="lab trh">Lição do Jardim (7 telas)</h3>'+
-    '<button type="button" class="btn wide" id="train-garden" style="margin-bottom:8px">Trecho de um livro</button>'+
-    '<button type="button" class="btn wide" id="train-garden-t" style="margin-bottom:8px">Palavras de um tema</button>'+
+    (due?"":'<p class="help">Nada vencido para revisar hoje: o Ciclo e os Cartões voltam quando houver.</p>')+
     '<h3 class="lab trh">Digitar</h3>'+
     '<button type="button" class="btn wide" data-train="w" style="margin-bottom:8px">Palavras: português → '+esc(LNAME[S.lang])+"</button>"+
     '<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
-      Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details>",false);
+      Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details></div></details>",false);
 }
 function trainSub(){const e=$("#train-sub");if(e)e.textContent=LNAME[S.lang]+" · digitar verbos e palavras";}
 $("#go-train").addEventListener("click",openTrainMenu);
 $("#sheet-in").addEventListener("click",e=>{
   const tl=e.target.closest("[data-trainlang]");
   if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();trainSub();openTrainMenu();return;}
+  if(e.target.closest("#train-now")){const d=typeof dueWords==="function"?dueWords().length:0;closeSheet();if(d&&window.startCiclo)startCiclo();else if(window.__f5Open)__f5Open();return;}
   const t=e.target.closest("[data-train]");
   if(t){closeSheet();const v=t.dataset.train;if(v==="w")startDrill("w");else if(v==="r")startDrill("r");else startDrill("v",v.slice(2));return;}
   if(e.target.closest("#drill-more")){closeSheet();GAMEFN.treino();return;}
@@ -138,6 +143,7 @@ function startToday(){
   const pl=todayPlan();
   if(pl.kind==="review")return startReview();
   if(pl.kind==="weak")return startDrill("r");
+  if(pl.kind==="revisit"){window.__cnRevisit=true;return startLesson(pl.ref);}
   if(pl.kind==="refresh"){S.rfd=ymd();save();return startLesson(pl.ref);}
   if(pl.kind==="lesson")return startLesson(pl.ref);
   if(pl.gated)return openSheet("Mais palavras primeiro","<p class=\"help\">Por enquanto você fez todas as lições de palavras e jogos disponíveis em "+esc(LNAME[S.lang])+". Ainda restam "+pl.gated+" páginas de gramática e frases, que abrem aos poucos conforme você acerta mais palavras. Treine e revise as palavras (menu Treino) e elas vão aparecendo. Você pode abri-las quando quiser em Lições.</p>",false);

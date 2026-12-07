@@ -19,48 +19,11 @@
   };
   const CD=()=>({cafe:D.coffee,the:(typeof DRAW!=="undefined"&&DRAW.en&&DRAW.en.tea)||"",lait:D.milk,sucre:D.sugar,croissant:ND.croissant,gateau:D.cake,tasse:ND.tasse,verre:D.glass,carafe:ND.carafe,carte:D.menu,addition:ND.addition,monnaie:D.coin,comptoir:ND.comptoir,terrasse:ND.terrasse});
   /* palavras do café que já têm aquarela (img/d) */
-  const IMGK={cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
+  const IMGK={tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
   const dsvg=k=>{if(IMGK[k])k="img:"+IMGK[k];if(k&&k.indexOf("img:")===0)return '<img class="wdraw-img" src="img/d/'+k.slice(4)+'.webp" alt="" loading="lazy" decoding="async">';const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
 
-  /* ---------- ilustração da cena: fachada de um café (SVG original; traço fixo para valer em claro e escuro) ---------- */
-  function sceneSvg(){
-    const ST='stroke="#6b5a4a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
-    const at=a=>Object.keys(a).map(k=>k+'="'+a[k]+'"').join(" ");
-    const sh=(tag,col,a)=>"<"+tag+" "+at(a)+' fill="'+col+'" transform="translate(1.6 1.6)"/><'+tag+" "+at(a)+' fill="none" '+ST+"/>";
-    const ol=(tag,col,a)=>"<"+tag+" "+at(a)+' fill="'+col+'" '+ST+"/>";
-    const ln=d=>'<path d="'+d+'" fill="none" '+ST+"/>";
-    const cup=(x,y)=>'<path d="M'+(x-6)+" "+(y-7)+"H"+(x+6)+"V"+(y-3)+"Q"+(x+6)+" "+y+" "+x+" "+y+"Q"+(x-6)+" "+y+" "+(x-6)+" "+(y-3)+'Z" fill="#fbf8f1" '+ST+"/>"+ln("M"+(x+6)+" "+(y-6)+"Q"+(x+10)+" "+(y-6)+" "+(x+9)+" "+(y-3)+"Q"+(x+8)+" "+(y-1)+" "+(x+5.5)+" "+(y-2));
-    const bd=(n,x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="#fff" '+ST+'/><text x="'+x+'" y="'+(y+3.6)+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#5b4a3a">'+n+"</text>";
-    let s='<svg viewBox="0 0 320 240" role="img" aria-label="Ilustração: fachada de um café com toldo listrado, balcão na vitrine, mesas na calçada e lousa com o cardápio">';
-    s+='<rect width="320" height="240" rx="14" fill="#dcecf8"/>';
-    s+='<g fill="#fbf8f1"><ellipse cx="52" cy="16" rx="22" ry="7"/><ellipse cx="68" cy="12" rx="14" ry="6"/><ellipse cx="262" cy="14" rx="20" ry="6"/><ellipse cx="276" cy="10" rx="12" ry="5"/></g>';
-    s+='<path d="M0 162H320V226Q320 240 306 240H14Q0 240 0 226Z" fill="#eadfca"/><path d="M0 190H320M0 216H320" stroke="#dcccb0" stroke-width="1" fill="none"/>'+ln("M0 162H320");
-    s+=sh("rect",PE,{x:16,y:34,width:288,height:128,rx:3});
-    s+=sh("rect",LI,{x:118,y:26,width:84,height:22,rx:7})+'<text x="160" y="41.5" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#5b4a3a">café</text>';
-    for(let i=0;i<8;i++){const x=16+i*36;s+=ol("path",i%2?"#fbf8f1":"#fbc3d0",{d:"M"+x+" 56H"+(x+36)+"V76A18 9 0 0 1 "+x+" 76Z"});}
-    s+=ol("rect","#f4a3a3",{x:12,y:52,width:296,height:6,rx:3});
-    s+=sh("rect","#e6f2fb",{x:28,y:94,width:128,height:52,rx:4})+ln("M92 94V146")+'<path d="M38 100H48M36 106H42" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>';
-    s+=ol("rect",WD,{x:32,y:124,width:120,height:18})+ln("M32 124H152");
-    s+=cup(48,120)+cup(108,120);
-    s+=ol("rect",GR,{x:126,y:104,width:22,height:20,rx:3})+ln("M130 112H144")+'<circle cx="137" cy="118" r="2" fill="#6b5a4a"/>';
-    s+='<path d="M62 124Q62 108 76 108Q90 108 90 124Z" fill="#e6f2fb" '+ST+'/><path d="M68 123Q70 115 76 115Q82 115 84 123Q80 119 76 119Q72 119 68 123Z" fill="#f2c27e" '+ST+"/>";
-    s+=sh("rect",SK,{x:232,y:92,width:44,height:70})+ol("rect","#e6f2fb",{x:238,y:98,width:32,height:34,rx:2})+'<circle cx="270" cy="142" r="2.2" fill="#6b5a4a"/>';
-    s+=sh("path","#8fb0a4",{d:"M184 162L190 120H210L216 162Z"})+'<path d="M193 130H207M192 138H208M191 146H209" stroke="#fbf8f1" stroke-width="1.2" stroke-linecap="round" fill="none"/>';
-    /* mesa 1 com xícara e croissant */
-    s+=ol("ellipse","#e8b9c0",{cx:36,cy:208,rx:11,ry:4})+ln("M26 208Q22 196 28 188M29 211V226M43 211V226");
-    s+=ol("ellipse","#e8b9c0",{cx:148,cy:208,rx:11,ry:4})+ln("M158 208Q162 196 156 188M141 211V226M155 211V226");
-    s+=ln("M92 201V226")+ol("ellipse",GR,{cx:92,cy:228,rx:15,ry:4})+sh("ellipse","#fbf8f1",{cx:92,cy:192,rx:38,ry:9});
-    s+=ol("ellipse","#fbf8f1",{cx:76,cy:191,rx:10,ry:3})+'<path d="M70 183H82V187Q82 191 76 191Q70 191 70 187Z" fill="#fbf8f1" '+ST+'/><ellipse cx="76" cy="183" rx="6" ry="1.4" fill="#a9754a"/>'+ln("M82 184Q87 184 86 188Q85 190 82 189")+ln("M74 179Q72 176 74 173M78 179Q76 176 78 173");
-    s+=ol("ellipse","#fbf8f1",{cx:108,cy:192,rx:12,ry:3.2})+'<path d="M99 190Q102 179 108 179Q114 179 117 190Q112 186 108 186Q104 186 99 190Z" fill="#f2c27e" '+ST+"/>"+ln("M104 182L105 187M108 180V186M112 182L111 187");
-    /* mesa 2 com jarra e copo */
-    s+=ol("ellipse","#e8b9c0",{cx:290,cy:212,rx:11,ry:4})+ln("M300 212Q304 200 298 192M283 215V230M297 215V230");
-    s+=ln("M240 212V230")+ol("ellipse",GR,{cx:240,cy:231,rx:12,ry:3.5})+sh("ellipse","#fbf8f1",{cx:240,cy:204,rx:34,ry:8});
-    s+=sh("path",SK,{d:"M227 174H231V181Q237 185 237 192V201Q237 204 234 204H224Q221 204 221 201V192Q221 185 227 181Z"})+ln("M221 192Q226 190 229 192T237 192");
-    s+=sh("path","#e6f2fb",{d:"M246 192H259L257 204H248Z"});
-    s+=bd(1,38,106)+bd(2,22,176)+bd(3,62,178)+bd(4,124,176)+bd(5,200,110)+bd(6,214,176);
-    s+=spark(296,30,4)+spark(12,70,3,"#9ec5e8")+spark(176,70,3);
-    return s+"</svg>";
-  }
+  /* (v1.89) a ilustração vetorial antiga do café saiu: todas as cenas têm imagem em aquarela (img/cenas) */
+
 
   /* ---------- conteúdo ---------- */
   const SRC_CM="Conferido: Connexion France, «Grand crème, café crème, au lait: how to order coffee in France?» (connexionfrance.com), página aberta em 05/12/2026.";
@@ -1304,55 +1267,170 @@
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
-    VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:j+1,langs:[lang],themes:c.cats.slice(),sub:c.pt,meta:"Cena · "+c.pt,cn:k});
+    VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:j+1,langs:[lang],themes:c.cats.slice(),sub:c.pt,meta:"Cena do dia a dia",cn:k});
   }));
+
+  /* ---------- v1.90 (auditoria): palavras das cenas no vocabulário do app ----------
+     Antes só as palavras que já existiam no vocabulário voltavam na revisão, no Jardim e no Dicionário (de 3 a 11 das 14 de cada cena).
+     Agora cada cena ganha um «tema» escondido (cena_<idioma>_<id>, fora de CATS: não gera lições) com as palavras que faltavam.
+     Palavras já existentes ficam no tema antigo (sem repetir). Desenho: a aquarela da cena (img/d) ou o desenho vetorial dela. */
+  window.SCENECAT={};
+  ["fr","it","en"].forEach(l=>{
+    if(!VOCAB[l]||!CENAS[l])return;
+    const ix={};Object.values(VOCAB[l]).flat().forEach(e=>{ix[e.w.toLowerCase()]=1;});
+    const IMG=window.DRAWIMG&&(DRAWIMG[l]||(DRAWIMG[l]={})),DR=typeof DRAW!=="undefined"&&(DRAW[l]||(DRAW[l]={}));
+    CENAS[l].forEach(c=>{
+      if(c.off)return;
+      const cat="cena_"+l+"_"+c.id,arr=[];
+      c.words.forEach(w=>{
+        const k=w.w.toLowerCase();
+        if(w.d&&IMG&&DR&&!IMG[k]){const id=w.d.indexOf("img:")===0?w.d.slice(4):IMGK[w.d];
+          if(id){IMG[k]=id;if(!DR[k])DR[k]="<!--img:"+id+"-->";}else if(CD()[w.d]&&!DR[k])DR[k]=CD()[w.d];}
+        if(ix[k])return;ix[k]=1;
+        arr.push({w:w.w,a:w.a||"",pt:w.pt,s:norm(w.w),cat:cat});
+      });
+      if(arr.length){VOCAB[l][cat]=arr;SCENECAT[cat]={name:"Cena «"+c.pt+"»",lang:l,cena:c.id};}
+    });
+  });
+  if(typeof _vi!=="undefined")_vi=null;
+
+  /* Estrutura de cada cena (v1.90): um ponto de gramática que a cena usa, com a página do Volume 4 que o treina.
+     Explicações escritas por Claude, sem fonte conferida. */
+  const ESTR={
+    "fr:bonjour":["reflexivos-1","«Je m'appelle Ana» usa um verbo pronominal: s'appeler (chamar-se). O pronome muda com a pessoa: je m'appelle, tu t'appelles, il s'appelle."],
+    "fr:cafe":["condicional-1","«Je voudrais un café» usa o condicional de vouloir (querer). É o jeito educado de pedir, como «eu gostaria» em português."],
+    "fr:boulangerie":["artigos-1","Todo substantivo tem gênero, e o artigo mostra qual: un croissant (masculino), une baguette (feminino). Vale aprender a palavra junto com o artigo."],
+    "fr:restaurant":["futuro-1","«Je vais prendre le menu» é o futuro próximo: aller (ir) no presente + verbo no infinitivo, como «vou pegar» em português."],
+    "fr:marche":["plural-1","No plural, a maioria das palavras ganha -s, que não se pronuncia: une tomate, des tomates. O adjetivo concorda: elles sont mûres."],
+    "fr:gare":["negacao-1","«Quelle heure est-il ?» é uma pergunta com inversão: o verbo vem antes do sujeito, ligados por hífen (est-il)."],
+    "it:buongiorno":["reflexivos-1","«Mi chiamo Ana» usa o verbo reflexivo chiamarsi: mi chiamo, ti chiami, si chiama. «Lei», com maiúscula, é o tratamento formal."],
+    "it:bar":["negacao-1","A pergunta costuma ter a mesma ordem da afirmação; muda só a entonação: «Posso pagare con la carta?»."],
+    "it:forno":["condicional-1","«Vorrei del pane» usa o condicional de volere (querer): é o pedido educado, como «eu gostaria». «Del pane» quer dizer «um pouco de pão»."],
+    "it:ristorante":["passado-1","«Ho prenotato» é o passato prossimo: avere (ou essere) no presente + particípio (prenotato). Equivale ao nosso «reservei»."],
+    "it:mercato":["plural-1","Plural mais comum: -o vira -i (pomodoro → pomodori) e -a vira -e (arancia → arance). O artigo também muda: il → i, la → le."],
+    "it:stazione":["artigos-1","Para dizer as horas o italiano usa o artigo feminino: «sono le nove» (as nove), mas «è l'una» (uma hora, no singular)."],
+    "en:hello":["presente-1","«I'm fine» e «I'm your new neighbour» usam o verbo to be no presente: I am, you are, he/she is. «I'm» é a forma curta de «I am»."],
+    "en:cafe":["negacao-1","Para pedir com educação, o inglês faz uma pergunta com can ou could: «Can I have a coffee?», «Could we have the bill?». Could soa um pouco mais formal."],
+    "en:bakery":["plural-1","Plural regular: acrescenta -s (roll → rolls, scone → scones). «Loaf» é irregular: loaves."],
+    "en:restaurant":["futuro-1","«I'll have the soup» usa will (I'll = I will) para decidir na hora o que vai pedir."],
+    "en:market":["plural-1","Coisas que se contam vão para o plural (four bananas, the pears); por isso a pergunta é «How much are…?», com are."],
+    "en:station":["prep-1","Nas horas, past = depois de e to = antes de: «quarter past nine» (9h15), «five to ten» (9h55)."],
+    "fr:vetements":["classes-3","«Je peux l'essayer ?»: «l'» é um pronome que substitui a roupa (le pull → je peux l'essayer). Em francês esse pronome vem antes do verbo."],
+    "it:negozio":["classes-3","«Posso provarla?»: «la» substitui «la giacca» e se junta ao fim do infinitivo (provare → provarla). Para uma palavra masculina seria «provarlo»."],
+    "en:shop":["classes-3","«Can I try it on?»: «it» substitui a roupa. Com verbos de duas partes, como try on, o pronome fica no meio: try it on (e não try on it)."]
+  };
+  const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
   /* ---------- tela ---------- */
   let cn=null;
-  const NAMES=["A cena","Palavras","Frases úteis","Diálogo","Cuidado"];
+  /* v1.90 (auditoria): exercícios intercalados com a apresentação (praticar logo depois de ver), em ordem sorteada,
+     mais 1 de escrever (palavra com desenho) e 1 de ouvir (frase útil). Cada exercício tem um id para o «retomar» poder refazer a mesma sessão:
+     "e<k>" = exercício k da cena; "w:<palavra>" = escrever; "o:<k>" = ouvir a frase útil k. */
+  const GRP={ver:1,escrever:1,lacuna:2,ordenar:2,ouvir:2,situacao:3,cultura:4};
+  const oneWord=w=>/^[\p{L}'-]+$/u.test(w.w);
+  function mkEx(c,id){
+    const r={id:id,sel:null,ok:null};
+    if(id[0]==="e"){
+      const e=c.ex[+id.slice(1)];if(!e)return null;r.e=e;
+      if(e.t==="ordenar"){const tk=e.s.split(" ");let sh=shuffle(tk),n=0;while(sh.join(" ")===tk.join(" ")&&n++<6)sh=shuffle(tk);r.tk=sh;r.pick=[];}
+      else{r.opts=shuffle(e.o.slice());r.ans=r.opts.indexOf(e.o[0]);}
+      return r;
+    }
+    if(id.indexOf("w:")===0){const w=c.words.find(x=>x.w===id.slice(2));if(!w)return null;r.e={t:"escrever",w:w};r.inp="";return r;}
+    if(id.indexOf("o:")===0){
+      const k=+id.slice(2),ph=c.phrases[k];if(!ph)return null;
+      const others=shuffle(c.phrases.filter((_,j)=>j!==k&&c.phrases[j][1]!==ph[1]).map(p=>p[1])).slice(0,3);
+      r.e={t:"ouvir",s:ph[0],pt:ph[1],o:[ph[1]].concat(others)};r.opts=shuffle(r.e.o.slice());r.ans=r.opts.indexOf(ph[1]);r.show=!canHear();return r;
+    }
+    return null;
+  }
+  function pickIds(c){
+    const ids=c.ex.map((_,k)=>"e"+k);
+    const verW=c.ex.filter(e=>e.t==="ver").map(e=>e.o[0]);
+    const cw=shuffle(c.words.filter(w=>w.d&&oneWord(w)&&verW.indexOf(w.w)<0&&verW.indexOf(fw(w))<0));
+    const cw2=cw.length?cw:shuffle(c.words.filter(oneWord));
+    if(cw2.length)ids.push("w:"+cw2[0].w);
+    if(c.phrases.length>=4)ids.push("o:"+rnd(c.phrases.length));
+    return ids;
+  }
+  /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
+  function buildSteps(ex,rv){
+    const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
+    const push=(k,n)=>st.push({k:k,n:n});
+    const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
+    if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
+    else{push("cena","A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
+    ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
+    let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
+    push("fim","Pronto");return st;
+  }
+  function orderIds(c,ids){ /* sorteia a ordem dentro de cada grupo */
+    const by={};ids.forEach(id=>{const r=mkEx(c,id);if(!r)return;const k=GRP[r.e.t]||9;(by[k]=by[k]||[]).push(id);});
+    return [1,2,3,4,9].flatMap(k=>shuffle(by[k]||[]));
+  }
   function startCena(){
     seedNow();fitFn=null;
     const c=CENAS[S.lang][P.cn];
-    const ex=c.ex.map(e=>{
-      const o=e.o?e.o.slice():[],r={e:e};
-      if(e.t==="ordenar"){
-        const tk=e.s.split(" ");let sh=shuffle(tk),n=0;while(sh.join(" ")===tk.join(" ")&&n++<6)sh=shuffle(tk);
-        r.tk=sh;r.pick=[];
-      }else{r.opts=shuffle(o);r.ans=r.opts.indexOf(o[0]);}
-      r.sel=null;r.ok=null;return r;
-    });
-    const st=NAMES.map((n,i)=>({k:["cena","palavras","frases","dlg","care"][i],n:n}));
-    ex.forEach((r,i)=>st.push({k:"ex",i:i,n:"Exercício "+(i+1)+" de "+ex.length}));
-    st.push({k:"fim",n:"Pronto"});
-    cn={c:c,st:st,i:0,ex:ex,pts:0,rev:{},recd:{}};renderCena();
+    const rv=!!window.__cnRevisit;window.__cnRevisit=false;
+    const ids=orderIds(c,pickIds(c)),ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
+    cn={c:c,st:buildSteps(ex,rv),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
   /* cena em aquarela: imagem img/cenas/<arquivo>.webp com os números por cima (pins em % da largura/altura) */
-  const sceneHtml=c=>c.img?'<div class="cn-pic"><img src="img/cenas/'+c.img+'.webp" alt="'+esc(c.alt||c.pt)+'" decoding="async">'+(c.pins||[]).map((p,i)=>'<span class="cn-bd cn-pin" style="left:'+p[0]+'%;top:'+p[1]+'%">'+(i+1)+"</span>").join("")+"</div>":(c.svg||sceneSvg)();
+  const sceneHtml=c=>c.img?'<div class="cn-pic"><img src="img/cenas/'+c.img+'.webp" alt="'+esc(c.alt||c.pt)+'" decoding="async">'+(c.pins||[]).map((p,i)=>'<span class="cn-bd cn-pin" style="left:'+p[0]+'%;top:'+p[1]+'%">'+(i+1)+"</span>").join("")+"</div>":"";
+  /* diálogo com escolha (v1.90): nas falas de «Você», a pessoa escolhe o que dizer entre a fala certa e outras falas suas da mesma cena.
+     Não vale ponto: é para pensar antes de ler. «Só ler o diálogo» mostra tudo de uma vez. */
+  function dlgOpts(c,i){
+    if(cn.dlo[i])return cn.dlo[i];
+    const right=c.dlg[i][1],mine=c.dlg.filter((l,j)=>l[0]==="c"&&j!==i&&l[1]!==right).map(l=>l[1]);
+    let pool=shuffle(mine);if(pool.length<2)pool=pool.concat(shuffle(c.phrases.map(p=>p[0]).filter(x=>x!==right&&pool.indexOf(x)<0)));
+    return (cn.dlo[i]=shuffle([right].concat(pool.slice(0,2))));
+  }
+  const dlgDone=c=>cn.dskip||c.dlg.every((l,i)=>l[0]!=="c"||cn.dl[i]!==undefined);
+  function dlgHtml(c){
+    let h='<p class="help">'+(cn.dskip?"Ouça ou leia. A tradução de cada fala fica escondida até você pedir.":"Na sua vez, escolha o que você diria. Depois confira e siga a conversa.")+'</p><div class="cn-dlg">';
+    for(let i=0;i<c.dlg.length;i++){
+      const l=c.dlg[i],me=l[0]==="c";
+      if(me&&!cn.dskip&&cn.dl[i]===undefined){
+        h+='<div class="cn-b me cn-ask"><small>Sua vez: o que você diz?</small><div class="lopts">'+dlgOpts(c,i).map((o,j)=>'<button type="button" class="lopt long" data-cnd="'+i+"|"+j+'">'+esc(o)+"</button>").join("")+"</div></div>";
+        h+="</div>";return h;
+      }
+      const pick=me&&cn.dl[i]!==undefined?cn.dlo[i][cn.dl[i]]:null,wrong=pick!==null&&pick!==l[1];
+      h+='<div class="cn-b '+(me?"me":"sv")+'"><small>'+(me?"Você":(c.who||"Garçom"))+(pick!==null?(wrong?" · você escolheu outra fala":" · boa escolha"):"")+"</small>"+
+        (wrong?'<p class="help">Você escolheu: «'+esc(pick)+"». Aqui cabe melhor:</p>":"")+
+        "<p><b>"+esc(l[1])+"</b> "+speakBtn(l[1])+"</p>"+(cn.rev[i]?'<p class="help">'+esc(l[2])+"</p>":'<button type="button" class="btn small" data-cnr="'+i+'">Ver tradução</button>')+"</div>";
+    }
+    h+="</div>";
+    return h+'<div class="row"><button type="button" class="btn" id="cn-allpt">Ver toda a tradução</button></div>';
+  }
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
-    h+='<p class="help"><b>'+esc(c.t)+"</b> · "+esc(s.n)+"</p>";
+    h+='<p class="help cn-step">Passo '+(cn.i+1)+" de "+N+" · "+esc(s.n)+"</p>";$("#g-new").hidden=s.k!=="fim";
     let nav="",next="Continuar";
-    if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"<small>"+esc(c.pt)+"</small></h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+    if(s.k==="rv"){
+      h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      next="Começar";
+    }else if(s.k==="cena"){
+      h+='<h3 class="cn-t">'+esc(c.t)+"</h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
-      h+='<div class="cn-grid">'+c.words.map(w=>'<div class="cn-card">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+"<b>"+esc(fw(w))+"</b>"+speakBtn(fw(w))+"<small>"+esc(w.pt)+"</small></div>").join("")+"</div>";
+      h+='<div class="cn-list">'+c.words.map(w=>'<div class="cn-wr">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>").join("")+"</div>";
       h+='<p class="help">'+esc(c.srcW)+"</p>";
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
+      const es=estrOf(c);
+      if(es)h+='<div class="note cn-n cn-estr"><b>Estrutura desta cena</b><br>'+esc(es.t)+"<br><small>Explicação escrita por Claude, sem fonte conferida. Para praticar: Gramática · "+esc(es.name)+" (no fim da cena).</small></div>";
       h+='<p class="help">'+esc(c.srcP)+"</p>";
     }else if(s.k==="dlg"){
-      h+='<p class="help">Ouça ou leia. A tradução de cada fala fica escondida até você pedir.</p><div class="cn-dlg">';
-      h+=c.dlg.map((l,i)=>'<div class="cn-b '+(l[0]==="c"?"me":"sv")+'"><small>'+(l[0]==="c"?"Você":(c.who||"Garçom"))+"</small><p><b>"+esc(l[1])+"</b> "+speakBtn(l[1])+'</p>'+(cn.rev[i]?'<p class="help">'+esc(l[2])+"</p>":'<button type="button" class="btn small" data-cnr="'+i+'">Ver tradução</button>')+"</div>").join("")+"</div>";
-      h+='<div class="row"><button type="button" class="btn" id="cn-allpt">Ver toda a tradução</button></div><p class="help">'+esc(c.srcP)+"</p>";
+      h+=dlgHtml(c);
+      if(!dlgDone(c)){next=null;nav+='<button type="button" class="btn" id="cn-dskip">Só ler o diálogo</button>';}
+      h+='<p class="help">'+esc(c.srcP)+"</p>";
     }else if(s.k==="care"){
       h+='<h3 class="cn-t">Cuidado com estas</h3>'+c.care.map(x=>'<div class="note cn-n"><b>'+esc(x.t)+"</b><br>"+esc(x.x)+'<br><small>'+esc(x.s)+"</small></div>").join("");
       h+='<h3 class="cn-t">'+esc(c.cultT||"O que muda na França")+'</h3>'+c.cult.map(x=>'<div class="note cn-n"><b>'+esc(x.t)+"</b><br>"+esc(x.x)+'<br><small>'+esc(x.s)+"</small></div>").join("");
-      next="Ir para os exercícios";
     }else if(s.k==="ex"){
       h+=exHtml(cn.ex[s.i]);
       const r=cn.ex[s.i];
@@ -1364,16 +1442,25 @@
       h+='<p class="help">Fatos sobre '+esc(c.place||"a França")+': conferidos nas fontes que aparecem em «Cuidado». Frases, diálogo, exercícios e traduções: escritos por Claude, sem fonte conferida.</p>';
       next="Concluir";
     }
-    if(cn.i>0&&s.k!=="ex"&&s.k!=="fim")nav+='<button type="button" class="btn" id="cn-back">Voltar</button>';
+    if(cn.i>0&&s.k!=="ex"&&s.k!=="fim")nav='<button type="button" class="btn" id="cn-back">Voltar</button>'+nav;
     if(next)nav+='<button type="button" class="btn primary" id="cn-next">'+esc(next)+"</button>";
-    else if(s.k==="ex"&&cn.ex[s.i].e.t==="ordenar"){const r=cn.ex[s.i];nav+='<button type="button" class="btn primary" id="cn-check"'+(r.pick.length===r.tk.length?"":" disabled")+">Verificar</button>";}
+    else if(s.k==="ex"){const r=cn.ex[s.i];
+      if(r.e.t==="ordenar")nav+='<button type="button" class="btn primary" id="cn-check"'+(r.pick.length===r.tk.length?"":" disabled")+">Verificar</button>";
+      else if(r.e.t==="escrever")nav+='<button type="button" class="btn primary" id="cn-wok">Verificar</button>';}
     $("#gstage").innerHTML=h+'<div class="row cn-nav">'+nav+"</div>";
+    if(s.k==="ex"&&cn.ex[s.i].e.t==="escrever"&&cn.ex[s.i].ok===null){const inp=document.getElementById("cn-win");if(inp)inp.value=cn.ex[s.i].inp||"";}
   }
+  const plain=t=>String(t||"").toLowerCase().replace(/[’]/g,"'").replace(/\s+/g," ").trim();
   function exHtml(r){
     const e=r.e,done=r.ok!==null;
     let h="";
     if(e.t==="ver"){
       h+='<p class="help">Qual é a palavra para este desenho?</p><div class="cn-big"><span class="cn-dr">'+dsvg(e.d)+"</span></div>";
+    }else if(e.t==="escrever"){
+      h+='<p class="help">Escreva a palavra em '+esc(LNAME[S.lang])+(e.w.a?" (com ou sem o artigo)":"")+'.</p>'+(e.w.d?'<div class="cn-big"><span class="cn-dr">'+dsvg(e.w.d)+"</span></div>":"")+'<p class="qz-s">'+esc(e.w.pt)+"</p>";
+      h+=done?'<p class="cn-typed">Você escreveu: <b>'+esc(r.inp||"(nada)")+"</b></p>":'<input type="text" class="field" id="cn-win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sua resposta" style="width:100%;margin:6px 0">';
+    }else if(e.t==="ouvir"){
+      h+='<p class="help">Ouça a frase e escolha o que ela quer dizer.</p><p class="cn-fr">'+speakBtn(e.s)+" "+(r.show||done?"<b>"+esc(e.s)+"</b>":'<button type="button" class="btn small" id="cn-oshow">Mostrar a frase (sem áudio)</button>')+"</p>";
     }else if(e.t==="lacuna"){
       h+='<p class="help">'+esc(e.h||"Complete a frase.")+'</p><p class="qz-s">'+esc(e.s).replace("___",'<span class="cn-blank">'+(done?esc(r.opts[r.ans]):"___")+"</span>")+"</p>";
     }else if(e.t==="ordenar"){
@@ -1383,26 +1470,29 @@
     }else{
       h+='<p class="qz-s">'+esc(e.q)+"</p>";
     }
-    if(e.t!=="ordenar"){
-      h+='<div class="lopts">'+r.opts.map((o,i)=>'<button type="button" class="lopt'+(e.t==="situacao"||e.t==="cultura"?" long":"")+(done?(i===r.ans?" right":(i===r.sel?" wrong":"")):"")+'" data-cn="'+i+'"'+(done?" disabled":"")+">"+esc(o)+"</button>").join("")+"</div>";
+    if(r.opts){
+      h+='<div class="lopts">'+r.opts.map((o,i)=>'<button type="button" class="lopt'+(e.t==="situacao"||e.t==="cultura"||e.t==="ouvir"?" long":"")+(done?(i===r.ans?" right":(i===r.sel?" wrong":"")):"")+'" data-cn="'+i+'"'+(done?" disabled":"")+">"+esc(o)+"</button>").join("")+"</div>";
     }
     if(done){
-      const right=e.t==="ordenar"?e.s:r.opts[r.ans];
-      h+='<p class="note"><b>'+(r.ok?"Certo!":"Quase.")+"</b> "+(r.ok?"":(e.t==="ordenar"?"A ordem certa é: ":"A resposta era: ")+"<b>"+esc(right)+"</b>. ")+esc(e.why||"");
+      const right=e.t==="ordenar"?e.s:e.t==="escrever"?fw(e.w):r.opts[r.ans];
+      h+='<p class="note"><b>'+(r.ok?"Certo!":"Quase.")+"</b> "+(r.ok?(r.acc?"Atenção ao acento: <b>"+esc(right)+"</b>. ":""):(e.t==="ordenar"?"A ordem certa é: ":"A resposta era: ")+"<b>"+esc(right)+"</b>. ")+esc(e.why||"");
       if(e.t==="ordenar")h+="<br><small>"+esc(e.pt)+"</small> "+speakBtn(e.s);
+      else if(e.t==="escrever")h+=" "+speakBtn(fw(e.w));
+      else if(e.t==="ouvir")h+="<br><small>"+esc(e.s)+"</small> "+speakBtn(e.s);
       else if(e.fr)h+="<br><small>"+esc(e.fr)+" · "+esc(e.pt)+"</small> "+speakBtn(e.fr);
       if(e.src)h+="<br><small>"+esc(e.src)+"</small>";
       h+="</p>";
     }
     return h;
   }
-  /* palavras da cena que existem no vocabulário do app (vIdx): só elas entram em S.sk, na revisão e no Jardim */
+  /* palavras da cena que existem no vocabulário do app (vIdx; desde a v1.90 são todas): entram em S.sk, na revisão e no Jardim */
   const vocW=c=>{const ix=vIdx()[S.lang]||{};return c.words.filter(w=>ix[w.w.toLowerCase()]);};
   const hasW=(txt,w)=>{const t=" "+String(txt||"").toLowerCase().replace(/[.,!?;:«»"()]/g," ").replace(/[’']/g,"' ")+" ";return t.indexOf(" "+w.toLowerCase()+" ")>=0||t.indexOf("'"+w.toLowerCase()+" ")>=0;};
+  const FORM={ver:0,ouvir:1,escrever:2};
   function recWords(r,ok){
-    const e=r.e,txt=e.t==="ordenar"?e.s:(e.t==="ver"?r.opts[r.ans]:(e.fr||r.opts[r.ans]));
-    vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||cn.recd[w.w])return;cn.recd[w.w]=1;
-      window.GDFORM=e.t==="ver"?0:3;try{skRec(w.w,"cena",ok);}finally{window.GDFORM=undefined;}});
+    const e=r.e,txt=e.t==="ordenar"?e.s:e.t==="escrever"?fw(e.w):e.t==="ouvir"?e.s:(e.t==="ver"?r.opts[r.ans]:(e.fr||r.opts[r.ans]));
+    vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||(cn.recd[w.w]||0)>=2)return;cn.recd[w.w]=(cn.recd[w.w]||0)+1;
+      window.GDFORM=FORM[e.t]!==undefined?FORM[e.t]:3;try{skRec(w.w,"cena",ok);}finally{window.GDFORM=undefined;}});
   }
   /* no fim, as palavras do vocabulário que a cena mostrou e ainda não estão na fila voltam no Ciclo da palavra (amanhã as não praticadas, em 2 dias as acertadas) */
   function scheduleScene(){
@@ -1412,10 +1502,24 @@
       const a=sk[k];S.rvv[key]=a&&a[0]>=1?[rvDue(2),1,0]:[rvDue(1),0,0];});
     save();
   }
+  /* v1.91: agenda a próxima revisita (4, 10 e 30 dias; depois da 3ª, sai da fila) */
+  function sceneRevisit(){
+    if(!S.crv)S.crv={};
+    const k=S.lang+":"+P.id,v=S.crv[k];
+    if(cn.revisit){const n=(v?v[1]:0)+1;if(n>=CRV_DAYS.length)delete S.crv[k];else S.crv[k]=[rvDue(CRV_DAYS[n]),n];}
+    else if(!v&&Object.keys(S.crv).length<60)S.crv[k]=[rvDue(CRV_DAYS[0]),0];
+  }
   function answer(ok){
     const r=cn.ex[cn.st[cn.i].i];r.ok=ok;if(ok)cn.pts++;
     recWords(r,ok);
     bump();if(typeof gamAns==="function")gamAns(ok);sfx(ok?"ok":"bad");renderCena();
+  }
+  function checkWrite(r){
+    const w=r.e.w,inp=plain(r.inp),ok1=[w.w,fw(w)].map(plain);
+    if(ok1.indexOf(inp)>=0){r.acc=false;answer(true);return;}
+    const n=norm(inp),ok2=[w.w,fw(w)].map(norm);
+    if(n&&ok2.indexOf(n)>=0){r.acc=true;answer(true);return;}
+    answer(false);
   }
   /* «Praticar mais este tema»: a 1ª lição ainda não feita do tema na trilha (ou a 1ª do tema, se todas já foram feitas) */
   function moreRef(t){
@@ -1425,27 +1529,50 @@
   }
   window.__cnMore=moreRef;
   document.addEventListener("click",ev=>{
-    const b=ev.target.closest("[data-cnmore]");if(!b)return;
-    const r=moreRef(b.dataset.cnmore);closeSheet();if(r)startLesson(r);
+    let b=ev.target.closest("[data-cnmore]");
+    if(b){const r=moreRef(b.dataset.cnmore);closeSheet();if(r)startLesson(r);return;}
+    b=ev.target.closest("[data-cngram]");
+    if(b){const pg=VOLUME4.pages.find(p=>p.id===b.dataset.cngram);closeSheet();if(pg)startLesson({vol:4,page:pg});}
   });
+  /* frase de contexto para a revisão (Ciclo da palavra, lição «Use a palavra na frase»): quando a palavra não tem frase do Wikcionário
+     nem de Claude (p11.js ctxFor), usa uma frase útil ou do diálogo de uma cena em que ela aparece. */
+  window.sceneCtx=function(e){
+    const w=String(e&&e.w||"");if(!w||!CENAS[S.lang])return null;
+    const re=new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu");
+    for(const c of CENAS[S.lang]){if(c.off)continue;
+      for(const p of c.phrases.concat(c.dlg.map(l=>[l[1],l[2]])))if(re.test(p[0]))return {s:p[0],pt:p[1],src:"Frase da cena «"+c.pt+"», escrita por Claude, sem fonte conferida."};}
+    return null;
+  };
+  $("#gstage").addEventListener("input",ev=>{if(ev.target.id==="cn-win"&&cn){const s=cn.st[cn.i];if(s.k==="ex")cn.ex[s.i].inp=ev.target.value;}});
+  $("#gstage").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="cn-win"){ev.preventDefault();const b=document.getElementById("cn-wok");if(b)b.click();}});
   $("#gstage").addEventListener("click",ev=>{
     if(!P||P.type!=="cena"||!cn)return;
     const s=cn.st[cn.i];
     const rv=ev.target.closest("[data-cnr]");
     if(rv){cn.rev[+rv.dataset.cnr]=1;renderCena();return;}
+    const dc=ev.target.closest("[data-cnd]");
+    if(dc&&s.k==="dlg"){const p=dc.dataset.cnd.split("|"),i=+p[0],j=+p[1];if(cn.dl[i]===undefined&&cn.dlo[i]){cn.dl[i]=j;sfx(cn.dlo[i][j]===cn.c.dlg[i][1]?"ok":"bad");}renderCena();return;}
+    if(ev.target.closest("#cn-dskip")){cn.dskip=true;renderCena();return;}
     if(ev.target.closest("#cn-allpt")){cn.c.dlg.forEach((_,i)=>{cn.rev[i]=1;});renderCena();return;}
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
       if(s.k==="fim"){
-        scheduleScene();markDone();sfx("done");
+        scheduleScene();sceneRevisit();markDone();sfx("done");
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
-        openSheet("Cena concluída: "+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+cn.c.phrases.map(p=>'<div class="srow"><span class="pt"><b>'+esc(p[0])+"</b><br><small>"+esc(p[1])+"</small></span>"+speakBtn(p[0])+"</div>").join("")+'<p class="help">'+esc(cn.c.srcP)+"</p>",true);
+        const es=estrOf(cn.c);
+        openSheet((cn.revisit?"Cena revisitada: ":"Cena concluída: ")+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
+          (es?'<div class="note"><b>Estrutura desta cena</b><br><small>'+esc(es.t)+'</small><div class="row cn-more"><button type="button" class="btn" data-cngram="'+es.pg.id+'">Gramática: '+esc(es.name)+"</button></div></div>":"")+
+          '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta cena voltam no Ciclo da palavra nos próximos dias.</p>",true);
         return;
       }
-      cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);return;
+      cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);
+      const n=cn.st[cn.i];if(n.k==="ex"&&cn.ex[n.i].e.t==="escrever"){const inp=document.getElementById("cn-win");if(inp)inp.focus();}
+      return;
     }
     if(s.k!=="ex")return;
     const r=cn.ex[s.i];if(r.ok!==null)return;
+    if(ev.target.closest("#cn-oshow")){r.show=true;renderCena();return;}
+    if(ev.target.closest("#cn-wok")){const inp=document.getElementById("cn-win");r.inp=inp?inp.value:r.inp;if(!plain(r.inp)){if(inp)inp.focus();return;}checkWrite(r);return;}
     const ob=ev.target.closest("[data-cn]");
     if(ob&&r.opts){r.sel=+ob.dataset.cn;answer(r.sel===r.ans);return;}
     const tk=ev.target.closest("[data-ct]");
@@ -1454,5 +1581,32 @@
     if(un){r.pick.splice(+un.dataset.cu,1);renderCena();return;}
     if(ev.target.closest("#cn-check")){answer(r.pick.map(i=>r.tk[i]).join(" ")===r.e.s);}
   });
-  window.__cnState=()=>cn;window.__cenaData=CENAS;
+  /* (v1.89; v1.90 com a ordem sorteada) retomar no passo em que parou, se o Android descartar a página no meio da cena.
+     Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
+  RESUME.reg("cena",{
+    get(){if(!cn||P.type!=="cena"||cn.st[cn.i].k==="fim")return null;
+      return {c:cn.c.id,rv:!!cn.revisit,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
+        ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show}))};},
+    set(st){
+      if(!cn||!st||st.c!==cn.c.id||!Array.isArray(st.ids)||!Array.isArray(st.ex)||st.ids.length!==st.ex.length)return;
+      const c=cn.c,ex=st.ids.map(id=>typeof id==="string"?mkEx(c,id):null);
+      if(ex.some(r=>!r))return;
+      const okA=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.slice().sort().join("|")===b.slice().sort().join("|");
+      /* «ouvir»: as 3 opções erradas foram sorteadas; aceita as guardadas se forem traduções de frases desta cena */
+      const pts=c.phrases.map(p=>p[1]);
+      ex.forEach((r,k)=>{const x=st.ex[k];if(r.e.t==="ouvir"&&x&&Array.isArray(x.o)&&x.o.length===r.opts.length&&x.o.indexOf(r.e.pt)>=0&&x.o.every(o=>pts.indexOf(o)>=0)){r.e.o=[r.e.pt].concat(x.o.filter(o=>o!==r.e.pt));r.opts=r.e.o.slice();}});
+      if(!st.ex.every((x,k)=>{const r=ex[k];return r.opts?okA(x.o,r.opts):r.tk?okA(x.tk,r.tk):true;}))return;
+      st.ex.forEach((x,k)=>{const r=ex[k];
+        if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else if(r.tk){r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
+        r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;r.inp=String(x.inp||"").slice(0,80);r.acc=!!x.acc;if(x.sh)r.show=true;});
+      const stp=buildSteps(ex,!!st.rv);cn.revisit=!!st.rv;
+      const dlo={};if(st.dlo&&typeof st.dlo==="object")Object.keys(st.dlo).forEach(i=>{const a=st.dlo[i],l=c.dlg[+i];if(l&&Array.isArray(a)&&a.length&&a.length<=3&&a.indexOf(l[1])>=0&&a.every(x=>typeof x==="string"))dlo[+i]=a;});
+      const dl={};if(st.dl&&typeof st.dl==="object")Object.keys(st.dl).forEach(i=>{const j=st.dl[i];if(dlo[+i]&&Number.isInteger(j)&&j>=0&&j<dlo[+i].length)dl[+i]=j;});
+      cn.ex=ex;cn.st=stp;cn.dlo=dlo;cn.dl=dl;cn.dskip=!!st.dskip;
+      cn.i=Math.max(0,Math.min(stp.length-2,+st.i||0));cn.pts=Math.max(0,Math.min(ex.length,+st.pts||0));
+      cn.rev=st.rev&&typeof st.rev==="object"?st.rev:{};cn.recd=st.recd&&typeof st.recd==="object"?st.recd:{};
+      renderCena();
+    }
+  });
+  window.__cnState=()=>cn;window.__cenaData=CENAS;window.__cnEstr=ESTR;window.__cnGo=i=>{if(cn){cn.i=i;renderCena();}};
 })();

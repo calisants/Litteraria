@@ -70,7 +70,7 @@ racconti:{name:"Contos à Luz de Vela",desc:"Inspirado em I racconti delle fate:
 /* v1.39: ícones do app (um por estilo), cartão da tela inicial, lembretes e gamificação opcional */
 const WD_SRC=["hoje","msg","frase","livro","palavra","off"];
 const DAYRE=/^\d{4}-\d\d-\d\d$/;
-const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},cad:[],rd:{fs:0,bg:"pad",lh:0},
+const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},crv:{},cad:[],rd:{fs:0,bg:"pad",lh:0},
   sq:0,lgt:"",wkd:{},bkp:{},gd:{},gdt:0,gam:{on:false,pts:0,last:"",streak:0,best:0,les:0,bc:0,days:[],seen:[],rest:true,hide:false},rm:{on:false,h:19,q:22,st:"anim"},wd:{src:"off",bk:"all",u:0}};
 try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_){}
 (function load(){
@@ -116,6 +116,8 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.trad==="nat"||sv.trad==="lit")S.trad=sv.trad;
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
   if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<40&&typeof c.pt==="string"&&c.pt.length<120&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
+  /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
+  if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en):cena-(fr|it|en)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
   if(sv.qrv&&typeof sv.qrv==="object")Object.keys(sv.qrv).slice(0,200).forEach(k=>{const a=sv.qrv[k];if(/^[a-z]+:\d{1,2}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.qrv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0))];});
   if(sv.cap&&typeof sv.cap==="object")Object.keys(sv.cap).forEach(k=>{if(/^[a-z]+-\d{1,3}$/.test(k))S.cap[k]=1;});
   const ci=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||0));
@@ -320,7 +322,7 @@ window.addEventListener("resize",()=>{if(fitFn)fitFn();});
 /* ----- páginas do caderno ----- */
 let P=null;
 const curVol=()=>VOLUMES.find(v=>v.id===S.vol)||VOLUMES[0];
-const pageTitle=p=>curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
+const pageTitle=p=>p.type==="cena"&&p.sub?p.sub:curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
 const pageMeta=p=>p.meta||"";
 const doneKey=p=>S.lang+":"+p.id;
 const isDone=p=>!!S.done[doneKey(p)];
@@ -368,7 +370,7 @@ function go(name){
 $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)));
 $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
-$("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame="all";save();go("index");});
+$("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
 $("#go-profile").addEventListener("click",()=>go("profile"));
 $("#go-stats").addEventListener("click",()=>go("stats"));
 $("#go-settings").addEventListener("click",()=>go("settings"));
@@ -588,6 +590,7 @@ function startPage(id){
   $("#kb-toggle").hidden=P.type!=="cross";
   $("#zoom-toggle").hidden=!(P.type==="cross"||P.type==="search");
   applyKb();
+  $("#g-new").hidden=false;
   newGame();
   applyGridZoom();
 }

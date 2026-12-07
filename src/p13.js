@@ -136,7 +136,18 @@ const BOOKGAMES=new Set(["citacao","trecho","regra","ouvir"]);
 const isBookPage=p=>!!(p.book||p.rd||(p.cat&&BOOKCAT[p.cat])||(p.main&&BOOKCAT[p.main])||BOOKGAMES.has(p.type));
 const isBookRef=r=>!!r.early||isBookPage(r.page);
 let _bookOK=false;
-const eligible=r=>(_bookOK||!isBookRef(r))&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
+/* v1.89 (auditoria aprovada por ela em 06/12/2026): depois de uma Cena, as lições antigas dos temas que ela cobre (TEMAS em cenas.js)
+   não entram mais em «Hoje»/«Próximo» automáticos: ficam em «Praticar mais este tema» (fim da Cena), em Lições e na revisão.
+   Quem entra numa delas por conta própria segue o mesmo tema no «Próximo» (_themeOK). Os temas sem Cena continuam na trilha. */
+let _themeOK=null,_scL=null,_scS=null;
+function sceneCats(){
+  if(_scL===S.lang&&_scS)return _scS;
+  _scS=new Set();_scL=S.lang;
+  VOLUME3.pages.forEach(p=>{if(p.type==="cena"&&pageInLang(p))(p.themes||[]).forEach(t=>_scS.add(t));});
+  return _scS;
+}
+const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!==_themeOK&&sceneCats().has(refCat(r));
+const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const up=lessonPath().find(eligible)||null;
@@ -147,12 +158,12 @@ function nextNewPage(){
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
-  _bookOK=isBookPage(p);
+  _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{
     const up=(i>=0&&L.slice(i+1).find(eligible))||L.find(eligible)||null;
     if(S.sq>=2&&!_bookOK&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
     return up;
-  }finally{_bookOK=false;}
+  }finally{_bookOK=false;_themeOK=null;}
 }
 const canGoNext=()=>!!P&&P.type!=="revisao"&&P.type!=="treino"&&isDone(P)&&!!nextAfter(P);
 $("#sheet-next").addEventListener("click",()=>{
@@ -176,18 +187,28 @@ function refresher(){
   let h=0;const k=ymd()+S.lang;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
   return pool[h%pool.length];
 }
+/* v1.91 (auditoria): «Revisitar a Cena» — depois de 4, 10 e 30 dias (julgamento de Claude, sem fonte) a cena volta só com os exercícios, sorteados de novo. */
+const CRV_DAYS=[4,10,30];
+function dueScene(){
+  const now=Date.now();let best=null;
+  for(const k in (S.crv||{})){if(k.indexOf(S.lang+":")!==0)continue;const v=S.crv[k];if(!(v[0]<=now))continue;
+    const p=VOLUME3.pages.find(x=>x.type==="cena"&&S.lang+":"+x.id===k);if(p&&(!best||v[0]<best[1]))best=[p,v[0]];}
+  return best&&best[0];
+}
 function todayPlan(){
   const d=dueCount();if(d)return{kind:"review",n:d};
   const w=weakWords().length;if(w>=WEAK_MIN)return{kind:"weak",n:w};
+  const sc=dueScene();if(sc)return{kind:"revisit",ref:{vol:3,page:sc,cena:true}};
   const rf=refresher();if(rf)return{kind:"refresh",ref:rf};
   const r=nextNewPage();return r?{kind:"lesson",ref:r}:{kind:"done",gated:gatedLeft()};
 }
 function lessonName(r){
+  if(r.page.type==="cena")return "cena «"+(r.page.sub||"")+"»";
   const V=VOLUMES.find(v=>v.id===r.vol),t=V.types.find(x=>x[0]===r.page.type);
   return V.title.replace(/^Volume \d · /,"")+" · "+(t?t[2]:"")+" #"+r.page.n+(r.page.sub?" · "+r.page.sub:"");
 }
 function planText(){
   const p=todayPlan();
-  return p.kind==="review"?p.n+" para revisar"+(typeof gdWiltCount==="function"&&gdWiltCount()?" ("+gdWiltCount()+" precisa"+(gdWiltCount()>1?"m":"")+" de água)":""):p.kind==="weak"?"reforçar "+p.n+" palavras que errou":p.kind==="refresh"?"rever: "+lessonName(p.ref):p.kind==="lesson"?"próxima: "+lessonName(p.ref):p.gated?"aprenda mais palavras para liberar a gramática":"tudo em dia";
+  return p.kind==="review"?p.n+" para revisar"+(typeof gdWiltCount==="function"&&gdWiltCount()?" ("+gdWiltCount()+" precisa"+(gdWiltCount()>1?"m":"")+" de água)":""):p.kind==="weak"?"reforçar "+p.n+" palavras que errou":p.kind==="revisit"?"revisitar a cena «"+(p.ref.page.sub||"")+"»":p.kind==="refresh"?"rever: "+lessonName(p.ref):p.kind==="lesson"?"próxima: "+lessonName(p.ref):p.gated?"aprenda mais palavras para liberar a gramática":"tudo em dia";
 }
 function startLesson(r){S.vol=r.vol;S.fGame="all";S.fTheme="all";save();startPage(r.page.id);}
