@@ -506,4 +506,4 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## v1.97.0 (07/12/2026): cena do laboratório de química (fr e it)
 - Ideia dela (06/12). Cena nova em fr e it (ordem 15 em `ORD`, tema `laboratorio`): `labo` (fr, liceu em Paris; `ESTR` futuro-1) e `chimica` (it, liceo em Turim; `ESTR` passado-1), imagens do Canva com a referência `MAHdAktF6e0`. Fontes abertas em 07/12/2026: Wikipédia en «Antoine Lavoisier», «Marie Curie», «Amedeo Avogadro», «The Periodic Table (short story collection)».
-- **Falta o inglês** (`lab`, escola em Londres; texto pronto em `/tmp/rp/en9.js`, pode sumir; fonte prevista: Wikipédia «Royal Institution Christmas Lectures»): o Canva ficou em «quota_cooldown» a madrugada toda. Saiu primeiro fr/it para não segurar a versão. Cache `mots-parole-v149`.
+- v1.97.1 (07/12/2026): inglês `lab` (escola em Londres; imagem do Canva `MAHdB4ifBQ8`, riscos parecidos com letras na balança apagados com inpaint; `ESTR` futuro-1; fonte SRC_RIC, Wikipédia «Royal Institution Christmas Lectures»). Cache `mots-parole-v150`.

@@ -131,6 +131,7 @@
   const SRC_CUR="Conferido: Wikipédia em inglês, «Marie Curie», página aberta em 07/12/2026.";
   const SRC_AVO="Conferido: Wikipédia em inglês, «Amedeo Avogadro», página aberta em 07/12/2026.";
   const SRC_PLV="Conferido: Wikipédia em inglês, «The Periodic Table (short story collection)», página aberta em 07/12/2026.";
+  const SRC_RIC="Conferido: Wikipédia em inglês, «Royal Institution Christmas Lectures», página aberta em 07/12/2026.";
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
@@ -2595,6 +2596,62 @@
       {t:"cultura",q:"Nas notas do GCSE na Inglaterra, qual é a mais alta?",o:["9","1","10","A"],why:"A escala vai de 9 (a mais alta) a 1, desde 2017.",src:SRC_GCS},
       {t:"cultura",q:"Até que idade um jovem na Inglaterra precisa continuar estudando ou se formando?",o:["Até os 18.","Até os 14.","Até os 16, e depois pode parar de vez.","Até os 21."],why:"Pode sair da escola aos 16, mas até os 18 precisa seguir estudando, fazer um apprenticeship ou trabalhar com algum curso.",src:SRC_LVS}
     ]
+  },{
+    id:"lab",t:"In the chemistry lab",pt:"O laboratório de química",who:"Teacher",place:"a Inglaterra",cultT:"Química na Inglaterra",
+    img:"en-lab",alt:"Ilustração em aquarela: o laboratório de química de uma escola em Londres, com bancada de madeira escura; um professor de barba, de jaleco e óculos de proteção, aponta para a chama azul de um bico de Bunsen; uma aluna de luvas azuis despeja um líquido roxo de um béquer num tubo de ensaio; um aluno de óculos de proteção escreve num caderno; na bancada, um suporte com tubos de ensaio coloridos, um frasco Erlenmeyer com líquido roxo, uma pipeta e uma balança; ao fundo, prateleiras de frascos de vidro sem rótulo e uma janela com casas de tijolo vermelho num dia de chuva",pins:[[30,77],[42,70],[47,51],[54,61],[61,78],[81,45]],
+    intro:"Você faz um intercâmbio numa escola de Londres e hoje tem aula prática de química. Antes de começar, o professor explica as regras de segurança; depois, você mistura dois líquidos e observa o que acontece.",
+    legend:[[1,"the Bunsen burner","o bico de Bunsen"],[2,"the test tubes","os tubos de ensaio"],[3,"the beaker","o béquer"],[4,"the gloves","as luvas"],[5,"the flask","o frasco Erlenmeyer"],[6,"the goggles","os óculos de proteção"]],
+    words:[
+      {a:"",w:"laboratory",pt:"laboratório",d:"img:laboratory"},{a:"",w:"chemistry",pt:"química",d:"img:flask"},{a:"",w:"experiment",pt:"experimento",d:"img:microscope"},{a:"",w:"lab coat",pt:"jaleco",d:""},
+      {a:"",w:"goggles",pt:"óculos de proteção",d:"img:glasses"},{a:"",w:"gloves",pt:"luvas",d:"img:glove"},{a:"",w:"test tube",pt:"tubo de ensaio",d:""},{a:"",w:"beaker",pt:"béquer",d:""},
+      {a:"",w:"bottle",pt:"frasco, garrafa",d:"img:bottle"},{a:"",w:"liquid",pt:"líquido",d:"img:drop"},{a:"",w:"flame",pt:"chama",d:"img:flame"},{a:"",w:"burner",pt:"bico de gás (Bunsen)",d:""},
+      {a:"",w:"mixture",pt:"mistura",d:""},{a:"",w:"acid",pt:"ácido",d:""}
+    ],
+    srcW:"Laboratory, chemistry, experiment, bottle, flame, mixture e acid já estão no vocabulário do app. Tradução de lab coat, goggles, gloves, test tube, beaker, liquid e burner: de Claude, sem fonte conferida.",
+    phrases:[
+      ["Put on your lab coats and goggles.","Vistam os jalecos e os óculos.","«Put on» = vestir, pôr (roupa)."],
+      ["We're going to do an experiment.","Vamos fazer um experimento.","«Going to» + verbo: futuro próximo."],
+      ["What do I have to do?","O que eu tenho de fazer?","«Have to» = ter de."],
+      ["Pour it slowly.","Despeje devagar.","«Slowly» = devagar."],
+      ["Careful, it's hot!","Cuidado, está quente!","«Careful» sozinho já é um aviso."],
+      ["Don't touch it!","Não toque nisso!","Ordem negativa: don't + verbo."],
+      ["The colour's changing!","A cor está mudando!","Na Inglaterra se escreve «colour»."],
+      ["What's happening?","O que está acontecendo?","Pergunta muito comum."],
+      ["I've finished.","Terminei.","Present perfect de «finish»."]
+    ],
+    dlg:[
+      ["s","Morning, everyone! Today we're going to do an experiment. Put on your lab coats and goggles.","Bom dia, pessoal! Hoje vamos fazer um experimento. Vistam os jalecos e os óculos."],
+      ["c","Gloves too?","Luvas também?"],
+      ["s","Yes, gloves too. Never touch the chemicals with your hands.","Sim, luvas também. Nunca toquem nos produtos com as mãos."],
+      ["c","OK. What do I have to do?","Certo. O que eu tenho de fazer?"],
+      ["s","Take the beaker and pour the liquid slowly into the test tube.","Pegue o béquer e despeje o líquido devagar no tubo de ensaio."],
+      ["c","Like this?","Assim?"],
+      ["s","Perfect. Now add three drops with the pipette.","Perfeito. Agora acrescente três gotas com a pipeta."],
+      ["c","Oh! The colour's changing! What's happening?","Oh! A cor está mudando! O que está acontecendo?"],
+      ["s","It's a chemical reaction. Write down the result in your notebook.","É uma reação química. Anote o resultado no seu caderno."],
+      ["c","I've finished. Shall I put the things away?","Terminei. Guardo as coisas?"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida. O experimento é só uma situação de conversa: não é uma receita para repetir em casa.",
+    care:[
+      {t:"«Colour», não «color».",x:"Na Inglaterra se escreve «colour»; nos Estados Unidos, «color». A pronúncia é a mesma.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Chemicals».",x:"Os produtos do laboratório são «chemicals» (substâncias químicas). «Chemist» na Inglaterra também é a farmácia, como na cena da farmácia.",s:"Escrito por Claude, sem fonte conferida."},
+      {t:"«Shall I…?»",x:"Para oferecer ajuda com educação, o inglês britânico usa «Shall I…?»: «Shall I put the things away?» (quer que eu guarde as coisas?).",s:"Escrito por Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Palestras de Natal desde 1825",x:"A Royal Institution, em Londres, criou em 1825 as Christmas Lectures, palestras de ciência para o público geral e para os jovens. Só pararam de 1939 a 1942, por causa da Segunda Guerra.",s:SRC_RIC},
+      {t:"Faraday e a vela",x:"Michael Faraday deu as palestras de Natal 19 vezes. Uma das séries mais famosas é «The Chemical History of a Candle» (a história química de uma vela), de 1848 e 1860.",s:SRC_RIC},
+      {t:"Ciência na televisão",x:"Em dezembro de 1936 uma palestra de Natal apareceu pela primeira vez na televisão da BBC; de 1966 a 1999 a BBC Two transmitiu cada série inteira.",s:SRC_RIC}
+    ],
+    ex:[
+      {t:"ver",d:"img:flame",o:["flame","bottle","beaker","liquid"],why:"É uma chama: «flame».",fr:"flame",pt:"chama"},
+      {t:"ver",d:"img:glove",o:["gloves","lab coat","goggles","test tube"],why:"São luvas: «gloves».",fr:"gloves",pt:"luvas"},
+      {t:"situacao",q:"O professor vê um aluno perto do bico aceso. O que ele diz?",o:["Careful, it's hot!","I've finished.","The colour's changing!","Like this?"],why:"«Careful, it's hot!» = cuidado, está quente!",fr:"Careful, it's hot!",pt:"Cuidado, está quente!"},
+      {t:"lacuna",h:"O professor anuncia o que a turma vai fazer.",s:"We're ___ to do an experiment.",o:["going","go","goes","went"],why:"Futuro próximo: «be going to» + verbo.",fr:"We're going to do an experiment.",pt:"Vamos fazer um experimento."},
+      {t:"ordenar",s:"What do I have to do?",why:"«What» (o que) + «do I have to» (eu tenho de) + «do» (fazer).",pt:"O que eu tenho de fazer?"},
+      {t:"situacao",q:"O professor diz «Don't touch it!». O que ele quer?",o:["Que você não toque nisso.","Que você pegue aquilo.","Que você lave as mãos.","Que você comece agora."],why:"«Don't touch» = não toque.",fr:"Don't touch it!",pt:"Não toque nisso!"},
+      {t:"cultura",q:"Desde quando existem as Christmas Lectures da Royal Institution?",o:["Desde 1825.","Desde 1966.","Desde 1999.","Desde 1700."],why:"A série começou em 1825.",src:SRC_RIC},
+      {t:"cultura",q:"Sobre o que era a série famosa de Faraday?",o:["A história química de uma vela.","A história do relógio.","A química do chá.","Os planetas."],why:"«The Chemical History of a Candle», de 1848 e 1860.",src:SRC_RIC}
+    ]
   }]};
 
 
@@ -2604,8 +2661,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15};
+  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -2682,7 +2739,8 @@
     "it:lezione":["passado-1","«Ho dimenticato il quaderno», «non ho capito»: o passato prossimo é feito com «avere» no presente (ho) + o particípio (dimenticato, capito). É o tempo mais comum para contar o que já aconteceu."],
     "en:classroom":["passado-1","«I've forgotten my notebook»: o present perfect (have + particípio) fala de algo que acabou de acontecer e ainda importa agora: o caderno não está aqui."],
     "fr:labo":["futuro-1","«On va faire une expérience» é o futuro próximo: aller (ir) no presente + verbo no infinitivo, como «vamos fazer» em português. Com «on», o verbo fica «va»."],
-    "it:chimica":["passado-1","«Ho finito»: o passato prossimo é «avere» no presente (ho) + o particípio (finito). Repare também em «Oggi facciamo un esperimento»: em italiano o presente já serve para o futuro próximo."]
+    "it:chimica":["passado-1","«Ho finito»: o passato prossimo é «avere» no presente (ho) + o particípio (finito). Repare também em «Oggi facciamo un esperimento»: em italiano o presente já serve para o futuro próximo."],
+    "en:lab":["futuro-1","«We're going to do an experiment»: «be going to» + verbo fala de um plano para logo mais. Compare com «I've finished» (present perfect: have + particípio), que diz que algo acabou de terminar."]
   };
   const estrOf=c=>{const x=ESTR[S.lang+":"+c.id];if(!x)return null;const pg=VOLUME4.pages.find(p=>p.id===x[0]);return pg&&pageInLang(pg)?{pg:pg,t:x[1],name:(pg.meta||"").split(" · ").pop()||pg.id}:null;};
 
