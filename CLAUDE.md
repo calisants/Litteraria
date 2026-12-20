@@ -524,3 +524,6 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## v1.100.1 (07/12/2026): Sunday roast
 - Reunião em família completa: en `roast` (casa de campo inglesa, aniversário do avô Arthur; avó, filha, genro e a neta Lily; ordem 16, temas familia+casa, `ESTR` possessivos-1), imagem do Canva (`MAHdDte-vpU`, referência `MAHdAktF6e0`), sem escrita nem selo. Fonte SRC_SRO (Wikipédia en «Sunday roast», aberta em 07/12/2026). Cache `mots-parole-v154`.
+
+## v1.100.2 (20/12/2026): aviso de direitos autorais
+- Pedido dela: «© 2026 Camila Lima da Silva. Todos os direitos reservados.» no rodapé da tela inicial (`#copy-home`, `p2.html`), em Ajustes → Sobre e ajuda (`#copy-set`, com nota de domínio público e CC BY-SA do Wikcionário), no `README.md` (novo) e no `LEIA-ME.md`. Nome completo conferido no formulário do INPI dela; o `LICENSE` (já «todos os direitos reservados», não é licença aberta) dizia «Camila Silva» e passou ao nome completo. Cache `mots-parole-v155`.

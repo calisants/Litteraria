@@ -63,3 +63,6 @@ Cada página tem um cartão de regra e 6 perguntas. O cartão mostra a fonte de 
 
 ## Ordem das páginas de gramática
 Classes → artigos → plural → presente → negação e perguntas → possessivos → falsos amigos → preposições → reflexivos → ordem da frase → advérbios → passado → futuro → condicional → subjuntivo → conjunções → sinônimos. É um critério didático meu (do mais básico ao mais complexo), não vem de uma fonte. O progresso não depende da ordem.
+
+## Direitos autorais
+© 2026 Camila Lima da Silva. Todos os direitos reservados. Os termos completos (e o que não é da autora: livros em domínio público, exemplos do Wikcionário, fontes tipográficas) estão em [`LICENSE`](LICENSE).
