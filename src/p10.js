@@ -31,12 +31,12 @@ function vocabItem(e){
   return {q:"Como se diz «"+e.pt+"»?",o:o,a:k,w:"«"+e.pt+"» = «"+full(e)+"».",s:full(e),k:e.w,lbl:e.pt,ok:[...new Set(Object.values(VOCAB[S.lang]).flat().filter(x=>x.pt===e.pt).flatMap(x=>[x.w,full(x)]))],_v:true};
 }
 function rvItem(key){
-  const m=/^(fr|it|en):([a-z]+)\|(\d+)\|(\d+)$/.exec(key);if(!m)return null;
+  const m=/^(fr|it|en|de):([a-z]+)\|(\d+)\|(\d+)$/.exec(key);if(!m)return null;
   const pg=GRAM.items[m[1]]&&GRAM.items[m[1]][m[2]]&&GRAM.items[m[1]][m[2]][+m[3]-1];
   return pg&&pg[+m[4]]?{lang:m[1],type:m[2],id:m[2]+"|"+m[3]+"|"+m[4],it:pg[+m[4]]}:null;
 }
 function rvVocab(key){
-  const m=/^(fr|it|en):v\|(.+)$/.exec(key);if(!m)return null;
+  const m=/^(fr|it|en|de):v\|(.+)$/.exec(key);if(!m)return null;
   const e=vIdx()[m[1]][m[2]];
   return e?{type:"vocab",id:"v|"+m[2],e:e}:null;
 }
@@ -106,7 +106,7 @@ function startDrill(kind,tid){
 }
 STAGES.treino="#gstage";DOCKS.treino="gram";GAMEFN.treino=()=>lastDrill?startDrill(lastDrill.kind,lastDrill.tid):openTrainMenu();
 function openTrainMenu(){
-  const L=DRILL.labels[S.lang],nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0;
+  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0;
   openSheet("Treino de "+LNAME[S.lang],
     '<p class="help">Idioma do treino (é o mesmo idioma do app):</p>'+
     '<div class="seg" role="group" aria-label="Idioma do treino" style="margin-bottom:12px">'+Object.keys(LNAME).map(l=>'<button type="button" data-trainlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("")+"</div>"+
@@ -125,8 +125,8 @@ function openTrainMenu(){
     (due?"":'<p class="help">Nada vencido para revisar hoje: o Ciclo e os Cartões voltam quando houver.</p>')+
     '<h3 class="lab trh">Digitar</h3>'+
     '<button type="button" class="btn wide" data-train="w" style="margin-bottom:8px">Palavras: português → '+esc(LNAME[S.lang])+"</button>"+
-    '<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
-      Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details></div></details>",false);
+    (!Object.keys(L).length?"":'<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
+      Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details>")+"</div></details>",false);
 }
 function trainSub(){const e=$("#train-sub");if(e)e.textContent=LNAME[S.lang]+" · digitar verbos e palavras";}
 $("#go-train").addEventListener("click",openTrainMenu);

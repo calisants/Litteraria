@@ -5,9 +5,9 @@
 (function(){
   const K="mots-parole-tour";
   const STEPS=[
-    {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano e inglês aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
+    {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano, inglês e o começo do alemão aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
     {t:"«Hoje»: seu ponto de partida",p:["O botão grande da tela inicial. Ele escolhe a próxima coisa para você: uma revisão, palavras para reforçar ou a próxima lição.","Exemplo: 5 minutos por dia já contam. Abra «Hoje», faça uma lição e feche."]},
-    {t:"Lições: 5 volumes",p:["<b>1 Pronúncia</b> (sons e letras) · <b>2 Vocabulário</b> (palavras por tema) · <b>3 Jogos</b>.","Comece por esses três. <b>4 Gramática</b> e <b>5 Conversação</b> ficam para depois, quando você já conhecer palavras suficientes.","Em Lições você escolhe o idioma (Francês, Italiano ou Inglês)."]},
+    {t:"Lições: 5 volumes",p:["<b>1 Pronúncia</b> (sons e letras) · <b>2 Vocabulário</b> (palavras por tema) · <b>3 Jogos</b>.","Comece por esses três. <b>4 Gramática</b> e <b>5 Conversação</b> ficam para depois, quando você já conhecer palavras suficientes.","Em Lições você escolhe o idioma (Francês, Italiano, Inglês ou Alemão, este ainda em construção)."]},
     {t:"Livros",p:["Textos clássicos de domínio público, em capítulos, com «Ver tradução» em cada parágrafo.","Toque numa palavra para ver o significado e guardar no caderno. As citações que você gostar vão para o Álbum."]},
     {t:"Treino e Dicionário",p:["<b>Treino</b>: revisão das palavras que estão vencendo (Ciclo da palavra, Cartões e Memória). Errar e esquecer faz parte: elas voltam sozinhas.","<b>Dicionário</b>: busque uma palavra, veja sílabas, exemplos e palavras parecidas."]},
     {t:"Seu espaço",p:["<b>Perfil</b>: nome, logo e livro favorito. <b>Ajustes</b>: estilo visual (um por livro), som, lembretes e tamanho da letra.","<b>Conta</b> é opcional: ela guarda seu progresso na nuvem e libera <b>Amigos</b>. Sem conta, tudo fica só neste aparelho; baixe um backup em Ajustes → Dados de vez em quando."]}

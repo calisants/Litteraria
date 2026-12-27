@@ -55,6 +55,7 @@
         <button type="button" data-k="lang" data-v="fr">Français</button>
         <button type="button" data-k="lang" data-v="it">Italiano</button>
         <button type="button" data-k="lang" data-v="en">English</button>
+        <button type="button" data-k="lang" data-v="de">Deutsch</button>
       </div>
       <p class="help" id="st-line" style="margin-top:10px"></p>
       <div class="stats open"><div class="in" id="st-body"></div></div>
@@ -75,6 +76,7 @@
         <button type="button" class="tile plain" data-pick-lang="fr"><b>Français</b><small>Francês: palavras, sons e conversas</small></button>
         <button type="button" class="tile plain" data-pick-lang="it"><b>Italiano</b><small>Italiano: palavras, sons e conversas</small></button>
         <button type="button" class="tile plain" data-pick-lang="en"><b>English</b><small>Inglês: palavras, sons e conversas</small></button>
+        <button type="button" class="tile plain" data-pick-lang="de"><b>Deutsch</b><small>Alemão (em construção): 3 Cenas, os artigos der, die, das e um conto dos Grimm</small></button>
       </div>
     </div>
   </section>
@@ -85,7 +87,8 @@
       <div class="ttl"><h2>Volume do caderno</h2><p class="vol" id="vol-lang"></p></div>
     </header>
     <div class="scroll">
-      <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button></div>
+      <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
+      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já existem 3 Cenas (cumprimentos, café e padaria), a página dos artigos, jogos com essas palavras e o conto «O mingau doce», dos Grimm. O resto ainda não foi feito.</p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
       <p class="help">Comece pelas Cenas do dia a dia. Os volumes servem para praticar por assunto, na ordem que você quiser.</p>
       <div class="tiles one">
@@ -193,7 +196,7 @@
           </section><section>
             <h2 class="lab">Voz que fala as palavras</h2>
             <div id="voice-box" class="help">Carregando…</div>
-            <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button></div>
+            <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button></div>
             <p class="help">A voz é a do seu aparelho (o app não traz áudio gravado). Se faltar a voz de um idioma, instale-a nas configurações do celular (texto para fala) e o som melhora.</p>
           </section><section>
             <h2 class="lab">Vibração ao errar</h2>

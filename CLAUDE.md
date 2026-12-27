@@ -1,6 +1,6 @@
 # Litteraria (antes Mots & Parole): notas para quem for mexer neste repositório
 
-App de palavras (francês, italiano, inglês) em um único `index.html`, publicado no GitHub Pages. O `index.html` é **gerado**: edite `src/` e rode `cd src && python3 build.py`. Veja `src/README.md`.
+App de palavras (francês, italiano, inglês e, em construção, alemão) em um único `index.html`, publicado no GitHub Pages. O `index.html` é **gerado**: edite `src/` e rode `cd src && python3 build.py`. Veja `src/README.md`.
 
 ## Como a Camila quer ser atendida
 - Português do Brasil, resposta direta, explicada, com exemplos e sem abstrações.
@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t52` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t53` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -524,3 +524,11 @@ App de palavras (francês, italiano, inglês) em um único `index.html`, publica
 
 ## v1.100.1 (07/12/2026): Sunday roast
 - Reunião em família completa: en `roast` (casa de campo inglesa, aniversário do avô Arthur; avó, filha, genro e a neta Lily; ordem 16, temas familia+casa, `ESTR` possessivos-1), imagem do Canva (`MAHdDte-vpU`, referência `MAHdAktF6e0`), sem escrita nem selo. Fonte SRC_SRO (Wikipédia en «Sunday roast», aberta em 07/12/2026). Cache `mots-parole-v154`.
+
+## v1.101.0 (27/12/2026): piloto de alemão (4º idioma, «em construção»)
+- Aprovado por ela em 27/12/2026 como teste; **o resto do alemão só se ela gostar do piloto**. Tem: 3 Cenas (`hallo`, `imcafe`, `baeckerei`, Berlim; `CENAS.de`), a página `artigos-1`, os jogos «Gênero» (der/die/das) e Memória com essas palavras, e o conto dos Grimm «Der süße Brei» (KHM 103, 7ª ed. 1857, texto do Wikisource alemão; livro `grimmde`, natural + literal, glossário completo em `tools/glos_de.txt`). Não tem: pronúncia, temas de `CATS`, conjugação, frases, ditado, falsos amigos.
+- `src/alemao.js` (depois de `content6.js`): cria `VOCAB.de`, `POOL.de`, `GRAM.items.de` e `GRAM.rules.de` (escritos à mão, fora do `mk_content5.py`). `pageInLang` (`livros.js`): página sem `langs` só aparece em alemão se existir em `GRAM.items.de`; **toda página nova do alemão precisa de `langs:["de"]` ou de entrada em `GRAM.items.de`**. `syncPrefs` esconde em Lições os volumes sem página no idioma e mostra `#vol-pilot`.
+- As palavras vêm das Cenas (`cena_de_<id>`) e do conto. Os jogos de gênero e memória do alemão são montados no fim do registro das Cenas (`__mkGen("de")`, `__mkMem("de")`), porque `jogos2.js` e `memoria.js` carregam antes de `cenas.js`.
+- Alemão: substantivo com maiúscula (também em `SIL`), `ß` = `ss` e trema opcional ao digitar/buscar (`norm`, `dnorm`, `__dictPlain`); no leitor a regra «maiúscula no meio da frase = nome próprio» não vale. Gênero conferido com o pacote `german-nouns` 1.2.5 (PyPI, dados do Wikcionário alemão; baixar o wheel e ler `nouns.csv`); sílabas: Pyphen `de_DE`.
+- O jardim em alemão não aparece para amigos: `nuvem/jardim.sql` ignora idiomas fora de fr/it/en (não dá erro). Para mudar, trocar a lista no SQL e ela colar de novo no Supabase.
+- Imagens do Canva com referência de estilo (`MAHe5OF5Mg0`, `MAHe5AnA1g8`, `MAHe5L0E1kM`), sem escrita falsa nem selo. Teste: `t53.py` (e `t15`, `t49` incluem `de`). Cache `mots-parole-v156`.

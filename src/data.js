@@ -91,7 +91,7 @@ function seedWith(str){RNG=mulberry32(hashStr(str));}
 function seedOff(){RNG=Math.random;}
 const key=(r,c)=>r+","+c;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
-function norm(s){return s.toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"").toUpperCase();}
+function norm(s){return s.toLowerCase().replace(/ß/g,"ss").replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"").toUpperCase();}
 /* Vocabulário adicional (cerca de 10 palavras por tema) */
 const MORE={
  fr:{

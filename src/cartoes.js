@@ -12,7 +12,7 @@
     }
     const key=card.k;if(!S.rvv[key])return;
     srsApply(S.rvv,key,ok);
-    {const m=/^(fr|it|en):v\|(.+)$/.exec(key);if(m&&typeof gdRec==="function")gdRec(m[1],m[2],ok,0);}
+    {const m=/^(fr|it|en|de):v\|(.+)$/.exec(key);if(m&&typeof gdRec==="function")gdRec(m[1],m[2],ok,0);}
     save();
   }
   function render(){

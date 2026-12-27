@@ -1,0 +1,30 @@
+Mädchen|menina|s|n
+Mutter|mãe|s|f
+Kind|criança|s|n
+Frau|mulher, senhora|s|f
+Mensch|pessoa, ser humano|s|m
+Wald|floresta|s|m
+Topf|panela|s|m
+Töpfchen|panelinha|s|n
+Brei|mingau|s|m
+Hunger|fome|s|m
+Armut|pobreza|s|f
+Not|necessidade, aperto|s|f
+Wort|palavra|s|n
+Rand|borda, beira|s|m
+Küche|cozinha|s|f
+Straße|rua|s|f
+Stadt|cidade|s|f
+Welt|mundo|s|f
+Zeit|tempo|s|f
+kochen|cozinhar|v
+essen|comer|v
+wissen|saber|v
+sagen|dizer|v
+kommen|vir|v
+helfen|ajudar|v
+arm|pobre|adj
+alt|velho|adj
+süß|doce|adj
+satt|satisfeito, sem fome|adj
+ganz|inteiro|adj

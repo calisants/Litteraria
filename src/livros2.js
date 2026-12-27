@@ -269,7 +269,7 @@
       const start=!/[\p{L}]/u.test(before)||/[.!?:;]["'«»\s]*$/.test(before);
       before+=t;
       if(!/^\p{L}/u.test(t))return esc(t);
-      if(!start&&t[0]!==t[0].toLowerCase())return esc(t);   /* nomes próprios no meio da frase não contam */
+      if(!start&&lang!=="de"&&t[0]!==t[0].toLowerCase())return esc(t);   /* nomes próprios no meio da frase não contam (em alemão todo substantivo tem maiúscula) */
       const k=keyOf(t,m,lang);
       if(!k)return all?'<span class="tw" data-t="'+esc(t)+'">'+esc(t)+"</span>":esc(t);
       found[k]=m[k];
@@ -314,7 +314,7 @@
     return lessonPath().filter(r=>(r.page.cat&&cs.indexOf(r.page.cat)>=0)||r.page.book===b.id||r.page.rd===b.id);
   };
   const isDoneId=p=>!!S.done[S.lang+":"+p.id];
-  const CONTOS={perrault:1,grimm:1,racconti:1};
+  const CONTOS={perrault:1,grimm:1,racconti:1,grimmde:1};
   const BOOK_GROUPS=[["Romances e clássicos",b=>!CONTOS[b.id]],["Contos de fadas",b=>!!CONTOS[b.id]]];
   const readCaps=id=>(TI[id]?TI[id].chs:[]).filter(c=>S.cap[capKey(id,c.n)]).length;
   function renderBooks(){
@@ -436,6 +436,7 @@
     if(hasLit())h+='<div class="row trmode"><span class="help">Tradução:</span><button type="button" class="btn" id="rdr-mode" aria-pressed="'+(S.trad==="lit")+'">'+(S.trad==="lit"?"Literal (segue a ordem do original)":"Natural (soa melhor em português)")+'</button></div>';
     h+=ctxHtml((CX(RK.id).ch||{})[c.n],"Contexto histórico e cultural",false);
     if(RK.id==="racconti"&&c.n>=10)h+='<p class="note"><small>Este conto não é um dos contos de Perrault: faz parte da mesma coletânea do livro.</small></p>';
+    if(RK.id==="grimmde")h+='<p class="note" style="margin:10px 0"><small>Texto original da 7ª edição dos Grimm (1857), conferido no Wikisource em alemão em 27/12/2026. A escrita é a da época. Hoje se escreve: ging (gieng), Armut (Armuth), Not (Noth), dass (daß), isst (ißt), wusste (wußte), musste (mußte) e Hirsebrei (Hirsenbrei). A lista de formas de hoje foi escrita por Claude, sem fonte conferida.</small></p>';
     h+='<div class="rd" id="rdr-pars">'+c.p.map((_,i)=>parHtml(i)).join("")+"</div>";
     h+='<div class="rd-def" id="rdr-def" aria-live="polite">'+(Object.keys(RK.found).length?"Toque numa palavra sublinhada para ver o significado. As que você já acertou nos exercícios aparecem em negrito e com cor.":"Neste capítulo não aparece nenhuma palavra do vocabulário deste livro no app.")+"</div>";
     h+='<details class="srcbox"><summary>Fonte da tradução</summary><p class="note"><small>Texto do livro «'+esc(b.name)+'». Tradução ('+(hasLit()?"literal e natural":"natural")+'): escrita por Claude, sem fonte conferida. As palavras sublinhadas são as do vocabulário do livro neste app.</small></p></details>';

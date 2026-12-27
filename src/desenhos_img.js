@@ -11,7 +11,7 @@
   const IDS2="plate rabbit star pencil paper poison ship fire boat signpost sledge smoke pocket crumb candle frog tail branch hole music fan pie box puddle crab rose stick list cabbage radish pea blackberry pipe chimney button gate rake wheelbarrow loaf bun pot cucumber jar bench goose teacup teardrop sunbeam".split(" ");
   Object.assign(EXTRA,{plate:["prato"],rabbit:["coelho"],star:["estrela"],pencil:["lápis"],paper:["papel"],poison:["veneno"],ship:["navio"],fire:["fogo"],boat:["barco"],signpost:["sinal"],sledge:["trenó"],smoke:["fumaça"],pocket:["bolso"],crumb:["migalha"],candle:["vela"],frog:["sapo"],tail:["cauda"],branch:["galho"],hole:["buraco"],music:["música","canção"],fan:["leque"],pie:["torta"],puddle:["poça"],crab:["caranguejo"],stick:["pau"],list:["lista"],cabbage:["repolho"],radish:["rabanete"],pea:["ervilha"],blackberry:["amora-preta"],pipe:["cachimbo"],chimney:["chaminé"],button:["botão"],gate:["portão"],rake:["ancinho"],wheelbarrow:["carrinho de mão"],loaf:["pão de forma"],bun:["pãozinho"],pot:["pote"],cucumber:["pepino"],goose:["ganso"],teacup:["chá"],teardrop:["lágrima"],globe:["mundo"],stairs:["degrau"]});
   /* palavra -> imagem escolhida à mão (quando a 1ª tradução é ambígua ou cai na lista NO) */
-  const OVR={fr:{mets:"meal",rayon:"sunbeam",banc:"bench",lettre:"envelope"},it:{vela:"sail"},en:{jar:"jar",bench:"bench",goose:"goose",picture:"painting",box:"box",rose:"rose",letter:"envelope"}};
+  const OVR={fr:{mets:"meal",rayon:"sunbeam",banc:"bench",lettre:"envelope"},it:{vela:"sail"},en:{jar:"jar",bench:"bench",goose:"goose",picture:"painting",box:"box",rose:"rose",letter:"envelope"},de:{"töpfchen":"pot"}};
   IDS2.forEach(i=>IDS.push(i));
   const has={};IDS.forEach(i=>has[i]=1);
   const first=pt=>String(pt||"").split(/[,;\/(]/)[0].trim().toLowerCase();
@@ -21,8 +21,8 @@
   const SKIP={cores:1,verbos:1,descricoes:1,saudacoes:1,perguntas:1,numeros:1,dias:1,direcoes:1,pessoas:1,familia:1};
   const BAD={"compras|caixa":1};
   const NO={fr:{bourse:1,banc:1,langue:1,arrestation:1,quart:1,vapeur:1,chair:1,mouton:1,rayon:1},it:{raggio:1,figura:1,rimedio:1,vapore:1,saetta:1,stanza:1},en:{bench:1,goose:1,present:1,figure:1,dressing:1,examination:1,account:1,country:1,note:1,way:1,room:1,quarter:1,lounge:1,steam:1,flesh:1,breast:1,bosom:1}};
-  const IMG=window.DRAWIMG={fr:{},it:{},en:{}};
-  ["fr","it","en"].forEach(l=>{
+  const IMG=window.DRAWIMG={fr:{},it:{},en:{},de:{}};
+  ["fr","it","en","de"].forEach(l=>{
     const d=DRAW[l]||(DRAW[l]={});
     Object.keys(VOCAB[l]||{}).forEach(cat=>{
       if(SKIP[cat])return;

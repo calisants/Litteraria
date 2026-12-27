@@ -147,6 +147,17 @@
   const SRC_TNA="Conferido: Provincia autonoma di Trento, «Comunicare online le presenze degli ospiti a ISTAT e Pubblica Sicurezza» (provincia.tn.it), página aberta em 07/12/2026.";
   const SRC_FIT="Conferido: Comune di Firenze, perguntas frequentes sobre a imposta di soggiorno de 2023 (servizi.comune.fi.it, faq_2023.pdf), página aberta em 07/12/2026.";
   const SRC_SUK="Conferido: Startups.co.uk, «Service Charges in Hospitality: Everything You Need to Know» (startups.co.uk, atualizado em 26/08/2026), página aberta em 06/12/2026.";
+  const SRC_DEG="Gênero dos substantivos conferido no Wikcionário em alemão, pelo pacote german-nouns 1.2.5, em 27/12/2026. As traduções são de Claude, sem fonte conferida.";
+  const SRC_DEE="Conferido: deutschland.de, «A guide to German etiquette», página aberta em 27/12/2026.";
+  const SRC_DEC="Conferido: The Cultural Atlas, «German Culture: Greetings» (culturalatlas), página aberta em 27/12/2026.";
+  const SRC_DEP="Conferido: Preply, «Greetings in German» (preply.com), página aberta em 27/12/2026.";
+  const SRC_DEL="Conferido: The Local Germany, «Everything you need to know about eating out in Germany» (thelocal.de, 23/01/2020), página aberta em 27/12/2026.";
+  const SRC_DET="Conferido: berlin.de, «Tipping» (página oficial da cidade para visitantes), página aberta em 27/12/2026.";
+  const SRC_DEK="Conferido: IamExpat, «Kaffee und Kuchen» (iamexpat.de), página aberta em 27/12/2026.";
+  const SRC_DEU="Conferido: deutschland.de, «Deutsches Brot und Brotkultur», página aberta em 27/12/2026.";
+  const SRC_DEB="Conferido: Wikipédia em inglês, «Berliner (doughnut)», página aberta em 27/12/2026.";
+  const SRC_DES="Conferido: The German Way, texto sobre os nomes do pãozinho (german-way.com), página aberta em 27/12/2026.";
+  const SRC_DEO="Conferido: Library of Congress (biblioteca do Congresso dos EUA), «Shop closing laws in Germany» (blogs.loc.gov, novembro de 2025), página aberta em 27/12/2026.";
   const CENAS={fr:[{
     id:"cafe",t:"Au café",pt:"No café",
     img:"cafe",alt:"Ilustração em aquarela: um café em Paris, com o balcão e a máquina de café, uma mesa redonda no terraço com xícara, croissant e jarra de água, e uma lousa na parede",pins:[[12,60],[42,33],[36,57],[56,62],[86,28],[51,43]],
@@ -3000,6 +3011,173 @@
       {t:"cultura",q:"Qual destes costuma fazer parte do Sunday roast?",o:["Yorkshire pudding.","Lasanha.","Croissant.","Sushi."],why:"Carne assada, batatas, Yorkshire pudding, gravy e legumes.",src:SRC_SRO},
       {t:"cultura",q:"Como nasceu o costume do Sunday roast?",o:["Como a refeição depois da missa de domingo.","Como um prato de Natal.","Como lanche da escola.","Como comida de viagem."],why:"Nasceu como a refeição depois do serviço religioso de domingo.",src:SRC_SRO}
     ]
+  }],de:[{
+    id:"hallo",t:"Guten Tag!",pt:"Cumprimentar e se despedir",who:"Vizinha",cultT:"O que muda na Alemanha",place:"a Alemanha",
+    img:"de-hallo",alt:"Ilustração em aquarela: entrada de um prédio antigo em Berlim com porta verde aberta; uma senhora de cabelo grisalho aperta a mão de uma moça que carrega uma caixa de mudança; dois amigos se acenam; uma bicicleta e uma árvore",pins:[[20,20],[27,41],[53,33],[7,62],[95,35],[42,55]],
+    intro:"Você acaba de se mudar para um prédio em Berlim. Cumprimenta a vizinha na porta e, depois, encontra um amigo.",
+    legend:[[1,"die Nachbarin","a vizinha"],[2,"der Händedruck","o aperto de mão"],[3,"die Haustür","a porta da rua"],[4,"das Fahrrad","a bicicleta"],[5,"der Baum","a árvore"],[6,"der Karton","a caixa de papelão"]],
+    words:[
+      {a:"",w:"guten Morgen",pt:"bom dia (de manhã)",d:""},{a:"",w:"guten Tag",pt:"boa tarde, olá (de dia)",d:""},
+      {a:"",w:"guten Abend",pt:"boa noite, ao chegar",d:""},{a:"",w:"hallo",pt:"oi, olá",d:""},
+      {a:"",w:"tschüss",pt:"tchau",d:""},{a:"",w:"auf Wiedersehen",pt:"até logo (formal)",d:""},
+      {a:"",w:"danke",pt:"obrigado, obrigada",d:""},{a:"",w:"bitte",pt:"por favor; de nada",d:""},
+      {a:"die",w:"Nachbarin",pt:"vizinha",d:""},{a:"der",w:"Nachbar",pt:"vizinho",d:""},
+      {a:"das",w:"Haus",pt:"casa, prédio",d:"img:house"},{a:"die",w:"Haustür",pt:"porta da rua",d:"img:door"},
+      {a:"der",w:"Name",pt:"nome",d:""},{a:"das",w:"Fahrrad",pt:"bicicleta",d:"img:bicycle"}
+    ],
+    srcW:SRC_DEG,
+    phrases:[
+      ["Guten Morgen, Frau Becker!","Bom dia, senhora Becker!","De manhã, com quem você trata pelo sobrenome."],
+      ["Guten Tag!","Boa tarde! / Olá!","Durante o dia, ao encontrar alguém ou entrar numa loja."],
+      ["Hallo! Wie geht's?","Oi! Tudo bem?","Com amigos e pessoas próximas."],
+      ["Wie geht es Ihnen?","Como vai o(a) senhor(a)?","A mesma pergunta, no trato formal."],
+      ["Gut, danke. Und Ihnen?","Bem, obrigado(a). E o(a) senhor(a)?","Para responder e devolver a pergunta com educação."],
+      ["Ich heiße Ana.","Eu me chamo Ana.","Para dizer seu nome."],
+      ["Ich bin die neue Nachbarin.","Eu sou a nova vizinha.","Para se apresentar no prédio. Um homem diz: «Ich bin der neue Nachbar»."],
+      ["Auf Wiedersehen!","Até logo!","Ao se despedir, no trato formal."],
+      ["Tschüss, bis morgen!","Tchau, até amanhã!","Ao se despedir de um jeito mais solto."]
+    ],
+    dlg:[
+      ["s","Guten Tag!","Boa tarde!"],
+      ["c","Guten Tag! Ich bin die neue Nachbarin. Ich heiße Ana.","Boa tarde! Eu sou a nova vizinha. Eu me chamo Ana."],
+      ["s","Willkommen im Haus, Ana! Ich bin Frau Becker.","Bem-vinda ao prédio, Ana! Eu sou a senhora Becker."],
+      ["c","Freut mich, Frau Becker. Wie geht es Ihnen?","Prazer, senhora Becker. Como vai a senhora?"],
+      ["s","Gut, danke. Und Ihnen?","Bem, obrigada. E você?"],
+      ["c","Auch gut, danke.","Também bem, obrigada."],
+      ["s","Schönen Tag noch! Auf Wiedersehen!","Tenha um bom resto de dia! Até logo!"],
+      ["c","Danke, gleichfalls! Auf Wiedersehen!","Obrigada, igualmente! Até logo!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"«Sie» (formal) e «du» (próximo)",x:"Com quem você não conhece, use «Sie» e Herr (senhor) ou Frau (senhora) com o sobrenome: Frau Becker. Quem propõe passar para o «du» é a pessoa mais velha ou, no trabalho, quem tem o cargo mais alto.",s:SRC_DEE+" Herr/Frau com sobrenome: "+SRC_DEC},
+      {t:"«Wie geht's?» ou «Wie geht es Ihnen?»",x:"São a mesma pergunta. «Wie geht's?» é informal, para amigos. «Wie geht es Ihnen?» é formal.",s:SRC_DEP},
+      {t:"«Guten Morgen» só vai até perto do meio-dia.",x:"Depois disso, até umas 18h, o comum é «Guten Tag». À noite, «Guten Abend».",s:SRC_DEP+" O uso de «Guten Abend» à noite é de Claude, sem fonte conferida."}
+    ],
+    cult:[
+      {t:"Aperto de mão olhando nos olhos",x:"O aperto de mão é comum na chegada e na despedida, com contato visual direto.",s:SRC_DEE+" Contato visual: "+SRC_DEC},
+      {t:"Cumprimentar ao entrar",x:"Ao entrar numa loja pequena ou numa sala de espera, cumprimenta-se todo mundo com «Guten Tag»; ao sair, «Auf Wiedersehen».",s:SRC_DEE},
+      {t:"O «olá» muda com a região",x:"No norte se ouve «Moin», a qualquer hora do dia. Na Baviera e na Áustria, «Servus». No sul, também «Grüß Gott».",s:SRC_DEP+" «Grüß Gott»: "+SRC_DEC}
+    ],
+    ex:[
+      {t:"ver",d:"img:house",o:["das Haus","die Haustür","das Fahrrad","der Name"],why:"É uma casa: «das Haus».",fr:"das Haus",pt:"a casa, o prédio"},
+      {t:"ver",d:"img:bicycle",o:["das Fahrrad","das Haus","der Baum","der Karton"],why:"É uma bicicleta: «das Fahrrad».",fr:"das Fahrrad",pt:"a bicicleta"},
+      {t:"situacao",q:"São 9 horas da manhã e você encontra a senhora Becker na escada. O que diz?",o:["Guten Morgen, Frau Becker!","Guten Abend, Frau Becker!","Tschüss, Frau Becker!","Ich heiße Frau Becker."],why:"De manhã: «Guten Morgen». «Tschüss» é despedida.",fr:"Guten Morgen, Frau Becker!",pt:"Bom dia, senhora Becker!"},
+      {t:"lacuna",h:"Diga o seu nome.",s:"Ich ___ Ana.",o:["heiße","heißt","heißen","geht"],why:"«Ich heiße» = eu me chamo.",fr:"Ich heiße Ana.",pt:"Eu me chamo Ana."},
+      {t:"ordenar",s:"Ich bin die neue Nachbarin.",why:"Primeiro «ich bin» (eu sou), depois o artigo, o adjetivo e o substantivo.",pt:"Eu sou a nova vizinha."},
+      {t:"situacao",q:"A senhora Becker, que você trata por «Sie», pergunta: «Wie geht es Ihnen?». Como você responde e devolve a pergunta?",o:["Gut, danke. Und Ihnen?","Gut, danke. Und dir?","Ich heiße Ana.","Auf Wiedersehen!"],why:"No trato formal: «Und Ihnen?». «Und dir?» é para amigos.",fr:"Gut, danke. Und Ihnen?",pt:"Bem, obrigado(a). E a senhora?"},
+      {t:"situacao",q:"Você se despede da vizinha, no trato formal. O que diz?",o:["Auf Wiedersehen!","Hallo!","Guten Morgen!","Wie geht's?"],why:"«Auf Wiedersehen» é a despedida formal. As outras frases são para começar a conversa.",fr:"Auf Wiedersehen!",pt:"Até logo!"},
+      {t:"cultura",q:"Na Alemanha, quem costuma propor a passagem de «Sie» para «du»?",o:["A pessoa mais velha ou, no trabalho, quem tem o cargo mais alto.","Sempre a pessoa mais nova.","Ninguém: só se usa «du».","O vizinho que mora há menos tempo no prédio."],why:"Até alguém propor o «du», continue com «Sie».",src:SRC_DEE}
+    ]
+  },{
+    id:"imcafe",t:"Im Café",pt:"No café",who:"Garçonete",cultT:"O que muda na Alemanha",place:"a Alemanha",
+    img:"de-cafe",alt:"Ilustração em aquarela: interior de um café em Berlim, com uma garçonete levando uma bandeja, balcão com máquina de café e uma mesa redonda com cheesecake, xícara, copo de água e cardápio; pela janela se vê uma igreja de cúpula verde",pins:[[8,60],[49,64],[37,71],[62,72],[63,89],[81,56]],
+    intro:"Você entra num café em Berlim no meio da tarde, escolhe uma mesa, pede café com bolo e paga a conta.",
+    legend:[[1,"die Theke","o balcão"],[2,"die Tasse","a xícara"],[3,"der Käsekuchen","o cheesecake"],[4,"das Glas","o copo"],[5,"die Speisekarte","o cardápio"],[6,"der Stuhl","a cadeira"]],
+    words:[
+      {a:"der",w:"Kaffee",pt:"café (a bebida)",d:"img:coffee"},{a:"der",w:"Tee",pt:"chá",d:"img:teacup"},{a:"die",w:"Milch",pt:"leite",d:"img:milk"},{a:"der",w:"Zucker",pt:"açúcar",d:"img:sugar"},
+      {a:"der",w:"Kuchen",pt:"bolo",d:"img:cake"},{a:"der",w:"Käsekuchen",pt:"cheesecake, torta de queijo",d:""},{a:"die",w:"Tasse",pt:"xícara",d:""},{a:"das",w:"Glas",pt:"copo",d:"img:glass"},
+      {a:"das",w:"Wasser",pt:"água",d:""},{a:"die",w:"Speisekarte",pt:"cardápio",d:"img:menu"},{a:"die",w:"Rechnung",pt:"conta (do que você consumiu)",d:"img:receipt"},{a:"das",w:"Trinkgeld",pt:"gorjeta",d:""},
+      {a:"die",w:"Kellnerin",pt:"garçonete",d:""},{a:"der",w:"Tisch",pt:"mesa",d:"img:table"}
+    ],
+    srcW:SRC_DEG,
+    phrases:[
+      ["Ist dieser Platz noch frei?","Este lugar está livre?","Antes de sentar onde já há gente."],
+      ["Ich hätte gern einen Kaffee, bitte.","Eu gostaria de um café, por favor.","Para pedir com educação."],
+      ["Einen Kaffee mit Milch, bitte.","Um café com leite, por favor.","Um pedido curto."],
+      ["Ich nehme den Käsekuchen.","Vou querer o cheesecake.","Quando você já escolheu."],
+      ["Ein stilles Wasser, bitte.","Uma água sem gás, por favor.","Sem «stilles», a água costuma vir com gás."],
+      ["Die Speisekarte, bitte.","O cardápio, por favor.","Para ver o que pedir."],
+      ["Die Rechnung, bitte.","A conta, por favor.","Quando quer pagar."],
+      ["Kann ich mit Karte zahlen?","Posso pagar com cartão?","Pergunte antes: nem todo lugar aceita."],
+      ["Das stimmt so.","Pode ficar com o troco.","Ao entregar o dinheiro com a gorjeta incluída."]
+    ],
+    dlg:[
+      ["s","Guten Tag! Was möchten Sie?","Boa tarde! O que deseja?"],
+      ["c","Guten Tag! Ich hätte gern einen Kaffee mit Milch, bitte.","Boa tarde! Eu gostaria de um café com leite, por favor."],
+      ["s","Gern. Möchten Sie auch Kuchen?","Claro. Quer bolo também?"],
+      ["c","Ja, ich nehme den Käsekuchen.","Sim, vou querer o cheesecake."],
+      ["s","Hier, bitte. Guten Appetit!","Aqui está. Bom apetite!"],
+      ["c","Danke! Die Rechnung, bitte.","Obrigado(a)! A conta, por favor."],
+      ["s","Zusammen oder getrennt?","Tudo junto ou separado?"],
+      ["c","Zusammen, bitte.","Tudo junto, por favor."],
+      ["s","Das macht neun Euro.","São nove euros."],
+      ["c","Zehn Euro, das stimmt so.","Dez euros, pode ficar com o troco."],
+      ["s","Vielen Dank! Schönen Tag noch!","Muito obrigada! Tenha um bom resto de dia!"]
+    ],
+    srcP:"Frases e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"Pediu «Wasser» e veio com gás?",x:"Nos restaurantes alemães, o padrão é a água com gás. Para água sem gás, peça «stilles Wasser». Água da torneira («Leitungswasser») muitas vezes não é oferecida, e pedir pode soar mal, embora isso esteja mudando aos poucos.",s:SRC_DEL},
+      {t:"«Zusammen oder getrennt?»",x:"Na hora da conta, a pergunta é se o grupo paga tudo junto (zusammen) ou cada um a sua parte (getrennt).",s:SRC_DEL},
+      {t:"Leve dinheiro em espécie.",x:"A página aconselha ter dinheiro vivo, porque nem todo lugar aceita cartão. É um texto de 2020: pergunte antes de pedir.",s:SRC_DEL}
+    ],
+    cult:[
+      {t:"Kaffee und Kuchen",x:"Café com bolo à tarde, mais ou menos entre 15h e 17h, é um costume tradicional, em casa ou numa confeitaria. Entre os bolos comuns estão o de maçã, o de ameixa e o Käsekuchen, feito com queijo quark.",s:SRC_DEK},
+      {t:"A gorjeta se diz em voz alta",x:"A gorjeta é costume, não obrigação. Em cafés com mesa, arredonda-se a conta ou se dá de 5% a 10%. Não se deixa na mesa: você diz o total. Exemplo da página: a conta é € 15,90, você entrega € 20 e diz «18 Euro».",s:SRC_DET}
+    ],
+    ex:[
+      {t:"ver",d:"img:coffee",o:["der Kaffee","der Tee","die Milch","der Zucker"],why:"É o café: «der Kaffee».",fr:"der Kaffee",pt:"o café"},
+      {t:"ver",d:"img:cake",o:["der Kuchen","die Tasse","der Tisch","das Glas"],why:"É um bolo: «der Kuchen».",fr:"der Kuchen",pt:"o bolo"},
+      {t:"lacuna",s:"Ich nehme ___ Käsekuchen.",o:["den","der","das","dem"],why:"«Kuchen» é masculino (der). Como é a coisa pedida, «der» vira «den».",fr:"Ich nehme den Käsekuchen.",pt:"Vou querer o cheesecake."},
+      {t:"situacao",q:"Você quer água sem gás. O que pede?",o:["Ein stilles Wasser, bitte.","Ein Wasser mit Milch, bitte.","Einen Kaffee, bitte.","Die Rechnung, bitte."],why:"«Stilles Wasser» é a água sem gás.",fr:"Ein stilles Wasser, bitte.",pt:"Uma água sem gás, por favor.",src:SRC_DEL},
+      {t:"ordenar",s:"Ich hätte gern einen Kaffee, bitte.",why:"«Ich hätte gern» (eu gostaria), depois o pedido e, no fim, «bitte».",pt:"Eu gostaria de um café, por favor."},
+      {t:"situacao",q:"A garçonete pergunta: «Zusammen oder getrennt?». Você vai pagar tudo. O que responde?",o:["Zusammen, bitte.","Getrennt, bitte.","Guten Appetit!","Ein stilles Wasser, bitte."],why:"«Zusammen» = tudo junto. «Getrennt» = cada um paga a sua parte.",fr:"Zusammen, bitte.",pt:"Tudo junto, por favor."},
+      {t:"situacao",q:"Você terminou e quer pagar. O que diz?",o:["Die Rechnung, bitte.","Die Speisekarte, bitte.","Ist dieser Platz noch frei?","Ich nehme den Kuchen."],why:"«Die Rechnung» é a conta. «Die Speisekarte» é o cardápio.",fr:"Die Rechnung, bitte.",pt:"A conta, por favor."},
+      {t:"cultura",q:"A conta deu € 15,90, e você quer deixar gorjeta. Como se faz na Alemanha?",o:["Digo o total que quero pagar, por exemplo «18 Euro», ao entregar o dinheiro.","Deixo moedas na mesa e saio sem falar nada.","Pago € 15,90: gorjeta é proibida.","Espero a garçonete pedir 20%."],why:"A gorjeta entra no valor que você diz na hora de pagar.",src:SRC_DET}
+    ]
+  },{
+    id:"baeckerei",t:"In der Bäckerei",pt:"Na padaria",who:"Vendedora",cultT:"O que muda na Alemanha",place:"a Alemanha",
+    img:"de-baeckerei",alt:"Ilustração em aquarela: padaria em Berlim num dia de chuva; a vendedora de lenço branco entrega um saquinho de papel a uma cliente; prateleiras com pães escuros e vitrine com pãezinhos, pretzels e bolo com farofa doce",pins:[[88,20],[54,67],[75,89],[93,71],[55,38],[72,13]],
+    intro:"É de manhã, chove em Berlim, e você entra na padaria para comprar pãezinhos e um pão escuro.",
+    legend:[[1,"das Brot","o pão"],[2,"das Brötchen","o pãozinho"],[3,"die Brezel","o pretzel"],[4,"der Streuselkuchen","o bolo com farofa doce"],[5,"die Tüte","o saquinho"],[6,"die Verkäuferin","a vendedora"]],
+    words:[
+      {a:"die",w:"Bäckerei",pt:"padaria",d:""},{a:"das",w:"Brot",pt:"pão",d:"img:bread"},{a:"das",w:"Brötchen",pt:"pãozinho",d:"img:bun"},{a:"die",w:"Schrippe",pt:"pãozinho (nome usado em Berlim)",d:""},
+      {a:"das",w:"Vollkornbrot",pt:"pão integral",d:"img:loaf"},{a:"die",w:"Brezel",pt:"pretzel",d:""},{a:"das",w:"Croissant",pt:"croissant",d:"croissant"},{a:"der",w:"Pfannkuchen",pt:"sonho recheado (em Berlim); panqueca (no resto do país)",d:""},
+      {a:"der",w:"Streuselkuchen",pt:"bolo com farofa doce por cima",d:""},{a:"die",w:"Butter",pt:"manteiga",d:"img:butter"},{a:"die",w:"Tüte",pt:"saquinho, sacola",d:"img:paperbag"},{a:"die",w:"Verkäuferin",pt:"vendedora",d:""},
+      {a:"das",w:"Bargeld",pt:"dinheiro vivo",d:"img:money"},{a:"das",w:"Kleingeld",pt:"dinheiro trocado",d:"img:coin"}
+    ],
+    srcW:SRC_DEG+" «Schrippe»: "+SRC_DES+" «Pfannkuchen»: "+SRC_DEB,
+    phrases:[
+      ["Guten Morgen! Was darf es sein?","Bom dia! O que vai ser?","É a vendedora quem diz, quando chega a sua vez."],
+      ["Ich hätte gern vier Brötchen, bitte.","Eu gostaria de quatro pãezinhos, por favor.","Para pedir por unidade."],
+      ["Ein Vollkornbrot, bitte.","Um pão integral, por favor.","Um pedido curto."],
+      ["Können Sie das Brot schneiden?","A senhora pode fatiar o pão?","Para levar o pão já em fatias."],
+      ["Sonst noch etwas?","Mais alguma coisa?","É a vendedora quem pergunta."],
+      ["Nein, danke, das ist alles.","Não, obrigado(a), é só isso.","Quando você terminou o pedido."],
+      ["Was kostet das?","Quanto custa?","Para saber o preço."],
+      ["Ich brauche keine Tüte, danke.","Não preciso de saquinho, obrigado(a).","Quando você trouxe a sua sacola."],
+      ["Haben Sie am Sonntag geöffnet?","Vocês abrem no domingo?","Para confirmar o horário."]
+    ],
+    dlg:[
+      ["s","Guten Morgen! Was darf es sein?","Bom dia! O que vai ser?"],
+      ["c","Guten Morgen! Ich hätte gern vier Brötchen, bitte.","Bom dia! Eu gostaria de quatro pãezinhos, por favor."],
+      ["s","Gern. Sonst noch etwas?","Claro. Mais alguma coisa?"],
+      ["c","Ja, ein Vollkornbrot. Können Sie das Brot schneiden?","Sim, um pão integral. A senhora pode fatiar o pão?"],
+      ["s","Natürlich. Brauchen Sie eine Tüte?","Claro. Precisa de um saquinho?"],
+      ["c","Nein, danke. Was kostet das?","Não, obrigado(a). Quanto custa?"],
+      ["s","Das macht sechs Euro zwanzig.","São seis euros e vinte."],
+      ["c","Hier, bitte. Tschüss!","Aqui está. Tchau!"],
+      ["s","Danke schön. Tschüss, schönen Tag!","Muito obrigada. Tchau, tenha um bom dia!"]
+    ],
+    srcP:"Frases, preços e diálogo: escritos por Claude, sem fonte conferida.",
+    care:[
+      {t:"O pãozinho muda de nome.",x:"«Brötchen» é a palavra mais geral. Em Berlim se ouve «Schrippe»; na Baviera, na Saxônia e na Áustria, «Semmel»; em Baden-Württemberg, «Weck».",s:SRC_DES},
+      {t:"«Pfannkuchen» em Berlim é um sonho.",x:"Em Berlim, «Pfannkuchen» é o doce frito e recheado, parecido com o nosso sonho. No resto da Alemanha a palavra costuma ser panqueca. A panqueca, em Berlim, é «Eierkuchen».",s:SRC_DEB},
+      {t:"«Brötchen» não muda no plural.",x:"Ein Brötchen, vier Brötchen: só o artigo muda (das Brötchen, die Brötchen).",s:"Conferido: Wikcionário em alemão, pelo pacote german-nouns 1.2.5, consultado em 27/12/2026."}
+    ],
+    cult:[
+      {t:"Mais de 3 mil pães",x:"A Alemanha tem mais de 3.000 tipos de pão registrados. Em 2014, a cultura alemã do pão entrou na lista nacional de patrimônio cultural imaterial, feita pela comissão alemã da UNESCO.",s:SRC_DEU},
+      {t:"Domingo é dia de loja fechada",x:"Na Alemanha, o comércio em geral fecha aos domingos e feriados: o descanso é protegido pela Constituição. Há exceções, como postos, estações e aeroportos. A página não diz qual é a regra das padarias, então vale perguntar o horário.",s:SRC_DEO}
+    ],
+    ex:[
+      {t:"ver",d:"img:bread",o:["das Brot","die Butter","die Tüte","die Brezel"],why:"É o pão: «das Brot».",fr:"das Brot",pt:"o pão"},
+      {t:"ver",d:"img:paperbag",o:["die Tüte","das Brötchen","das Bargeld","die Bäckerei"],why:"É o saquinho de papel: «die Tüte».",fr:"die Tüte",pt:"o saquinho"},
+      {t:"situacao",q:"A vendedora diz: «Was darf es sein?». Você quer quatro pãezinhos. O que responde?",o:["Ich hätte gern vier Brötchen, bitte.","Nein, danke, das ist alles.","Was kostet das?","Auf Wiedersehen!"],why:"«Ich hätte gern» = eu gostaria de.",fr:"Ich hätte gern vier Brötchen, bitte.",pt:"Eu gostaria de quatro pãezinhos, por favor."},
+      {t:"lacuna",h:"Você já pediu tudo.",s:"Nein, danke, das ist ___.",o:["alles","alle","allein","als"],why:"«Das ist alles» = é só isso.",fr:"Nein, danke, das ist alles.",pt:"Não, obrigado(a), é só isso."},
+      {t:"ordenar",s:"Können Sie das Brot schneiden?",why:"Na pergunta, o verbo «können» vem primeiro e o outro verbo («schneiden», cortar) vai para o fim.",pt:"A senhora pode fatiar o pão?"},
+      {t:"situacao",q:"Você trouxe a sua sacola. A vendedora pergunta: «Brauchen Sie eine Tüte?». O que responde?",o:["Nein, danke.","Vier Brötchen, bitte.","Guten Morgen!","Was kostet das?"],why:"Ela ofereceu um saquinho, e você não precisa: «Nein, danke».",fr:"Nein, danke.",pt:"Não, obrigado(a)."},
+      {t:"cultura",q:"Você está em Berlim e pede «einen Pfannkuchen» na padaria. O que recebe?",o:["Um doce frito e recheado, parecido com o sonho.","Uma panqueca com mel.","Um pão escuro fatiado.","Um pretzel com sal."],why:"Em Berlim, «Pfannkuchen» é o sonho. A panqueca é «Eierkuchen».",src:SRC_DEB},
+      {t:"situacao",q:"Você quer saber o preço. O que pergunta?",o:["Was kostet das?","Sonst noch etwas?","Was darf es sein?","Wie geht's?"],why:"«Kosten» é custar: «Was kostet das?».",fr:"Was kostet das?",pt:"Quanto custa?"}
+    ]
   }]};
 
 
@@ -3009,8 +3187,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17,roast:16};
-  const TEMAS={bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"]};
+  const ORD={bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17,roast:16};
+  const TEMAS={hallo:[],imcafe:[],baeckerei:[],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -3022,7 +3200,7 @@
      Agora cada cena ganha um «tema» escondido (cena_<idioma>_<id>, fora de CATS: não gera lições) com as palavras que faltavam.
      Palavras já existentes ficam no tema antigo (sem repetir). Desenho: a aquarela da cena (img/d) ou o desenho vetorial dela. */
   window.SCENECAT={};
-  ["fr","it","en"].forEach(l=>{
+  ["fr","it","en","de"].forEach(l=>{
     if(!VOCAB[l]||!CENAS[l])return;
     const ix={};Object.values(VOCAB[l]).flat().forEach(e=>{ix[e.w.toLowerCase()]=1;});
     const IMG=window.DRAWIMG&&(DRAWIMG[l]||(DRAWIMG[l]={})),DR=typeof DRAW!=="undefined"&&(DRAW[l]||(DRAW[l]={}));
@@ -3040,10 +3218,15 @@
     });
   });
   if(typeof _vi!=="undefined")_vi=null;
+  /* alemão (piloto): quase todo o vocabulário vem das Cenas, então os jogos «der, die, das» e memória só são montados agora */
+  __mkGen("de");__mkMem("de");
 
   /* Estrutura de cada cena (v1.90): um ponto de gramática que a cena usa, com a página do Volume 4 que o treina.
      Explicações escritas por Claude, sem fonte conferida. */
   const ESTR={
+    "de:hallo":["artigos-1","Em alemão todo substantivo começa com letra maiúscula, até no meio da frase: Guten Tag, die Nachbarin, das Haus. E cada um tem um artigo: der, die ou das."],
+    "de:imcafe":["artigos-1","«Ich nehme den Käsekuchen»: Kuchen é masculino (der) e, quando é a coisa pedida, «der» vira «den». Feminino e neutro não mudam: ich nehme die Milch, ich nehme das Wasser."],
+    "de:baeckerei":["artigos-1","Em alemão há três gêneros: der (masculino), die (feminino) e das (neutro). Aprenda a palavra junto com o artigo: das Brot, die Brezel, der Streuselkuchen."],
     "fr:bonjour":["reflexivos-1","«Je m'appelle Ana» usa um verbo pronominal: s'appeler (chamar-se). O pronome muda com a pessoa: je m'appelle, tu t'appelles, il s'appelle."],
     "fr:cafe":["condicional-1","«Je voudrais un café» usa o condicional de vouloir (querer). É o jeito educado de pedir, como «eu gostaria» em português."],
     "fr:boulangerie":["artigos-1","Todo substantivo tem gênero, e o artigo mostra qual: un croissant (masculino), une baguette (feminino). Vale aprender a palavra junto com o artigo."],

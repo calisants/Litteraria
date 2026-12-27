@@ -25,7 +25,7 @@
   }
   function build(){
     const steps=pickWords(TOTAL<=3?2:3).map(meaningQ);
-    const gen=(S.lang==="fr"||S.lang==="it")?shuffle(window.__genPool(S.lang)).slice(0,2).map(e=>({k:"g",e:e})):null;
+    const gen=window.__genArts[S.lang]?shuffle(window.__genPool(S.lang)).slice(0,2).map(e=>({k:"g",e:e})):null;
     if(gen&&gen.length)gen.forEach(x=>steps.push(x));
     else{
       shuffle(Object.values(vIdx()[S.lang]||{}).filter(e=>e.w.length>=4&&e.w.length<=9&&!/[\s'-]/.test(e.w))).slice(0,2).forEach(e=>steps.push({k:"w",e:e}));
@@ -61,7 +61,7 @@
       h+='<p class="qz-s" style="font-size:1.5rem;text-align:center"><b>'+esc(full(s.e))+"</b> "+speakBtn(full(s.e))+'</p><p class="help" style="text-align:center">O que significa?</p>';
       h+='<div class="lopts">'+s.opts.map((o,i)=>'<button type="button" class="lopt long'+(a?(o===s.e.pt?" right":(f5.sel===i?" wrong":"")):"")+'" data-f5o="'+i+'"'+(a?" disabled":"")+">"+esc(o)+"</button>").join("")+"</div>";
     }else if(s.k==="g"){
-      const arts=S.lang==="fr"?["le","la"]:["il","lo","la"];
+      const arts=window.__genArts[S.lang];
       h+='<p class="qz-s" style="font-size:1.5rem;text-align:center"><b>'+esc(s.e.w)+'</b></p><p class="help" style="text-align:center">Qual artigo vai antes?</p>';
       h+='<div class="lopts">'+arts.map((x,i)=>'<button type="button" class="lopt'+(a?(x===s.e.a?" right":(f5.sel===i?" wrong":"")):"")+'" data-f5g="'+i+'"'+(a?" disabled":"")+">"+esc(x)+"</button>").join("")+"</div>";
     }else if(s.k==="w"){
@@ -88,7 +88,7 @@
     const s=f5.st[f5.i];
     let b;
     if((b=t.closest("[data-f5o]"))&&f5.res===null){f5.sel=+b.dataset.f5o;const ok=s.opts[f5.sel]===s.e.pt;rec(s.e.w,s.e.pt,ok);done(ok);return;}
-    if((b=t.closest("[data-f5g]"))&&f5.res===null){f5.sel=+b.dataset.f5g;const arts=S.lang==="fr"?["le","la"]:["il","lo","la"];const ok=arts[f5.sel]===s.e.a;rec(ok?null:s.e.w,s.e.pt,ok);done(ok);return;}
+    if((b=t.closest("[data-f5g]"))&&f5.res===null){f5.sel=+b.dataset.f5g;const arts=window.__genArts[S.lang];const ok=arts[f5.sel]===s.e.a;rec(ok?null:s.e.w,s.e.pt,ok);done(ok);return;}
     if(t.closest("#f5-ok")&&f5.res===null){
       const v=(document.getElementById("f5-in")||{}).value||"";if(!v.trim())return;
       if(s.k==="w"){const ok=window.__dictPlain(v)===window.__dictPlain(s.e.w);rec(s.e.w,s.e.pt,ok);done(ok);}
