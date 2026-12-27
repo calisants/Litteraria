@@ -1,4 +1,4 @@
-"""Testa (v1.103): Séries em alemão (series.js): botão em Lições, ficha com fonte, leitura, conversa, exercícios, revisão, retomar, e fora da trilha «Hoje».
+"""Testa (v1.103): Séries nos 4 idiomas (series.js, series2.js): botão em Lições, ficha com fonte, leitura, conversa, exercícios, revisão, retomar, e fora da trilha «Hoje».
 Uso (na pasta src/):  python3 -I tests/t55.py [pasta para capturas de tela]"""
 import subprocess,time,os,sys
 from playwright.sync_api import sync_playwright
@@ -12,16 +12,21 @@ try:
     b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2 if OUT else 1).new_page();errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8794/index.html');pg.wait_for_timeout(1000)
-    # só aparece no idioma que tem séries
-    pg.evaluate("()=>{S.lang='fr';save();go('vol')}");assert not pg.locator('[data-game="serie"]').is_visible()
-    pg.evaluate("()=>{S.lang='de';save();go('vol')}");assert pg.locator('[data-game="serie"]').is_visible();shot(pg,'1-licoes')
-    pg.click('[data-game="serie"]');pg.wait_for_timeout(200)
-    ids=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id]')].map(b=>b.dataset.id)");print(ids)
-    assert len(ids)>=1 and all(i.startswith('serie-de-') for i in ids);shot(pg,'2-lista')
-    # fora da trilha «Hoje»
-    assert not pg.evaluate("()=>lessonPath().some(r=>r.page.type==='serie')")
-    for n,pid in enumerate(ids):
-        pg.evaluate("(i)=>{closeSheet();S.vol=3;S.rvv={};S.crv={};save();startPage(i)}",pid);pg.wait_for_timeout(300)
+    IDS={'fr':['lupin','dixpourcent','revenants'],'it':['amica','montalbano','lidia'],'en':['stranger','sherlock','downton'],'de':['dark','kaiserin','d83']}
+    LN={'fr':'francês','it':'italiano','en':'inglês','de':'alemão'};todos=[]
+    # o botão e a lista de séries em cada idioma
+    for L in IDS:
+        pg.evaluate("(l)=>{S.lang=l;save();go('vol')}",L);assert pg.locator('[data-game="serie"]').is_visible()
+        assert pg.inner_text('#serie-t')=='Séries em '+LN[L]
+        if L=='fr': shot(pg,'1-licoes')
+        pg.click('[data-game="serie"]');pg.wait_for_timeout(200)
+        ids=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id]')].map(b=>b.dataset.id)")
+        assert ids==['serie-%s-%s'%(L,x) for x in IDS[L]],ids
+        assert pg.inner_text('#idx-h')=='Séries em '+LN[L];shot(pg,'2-lista-'+L)
+        assert not pg.evaluate("()=>lessonPath().some(r=>r.page.type==='serie')")
+        todos+=[(L,i) for i in ids]
+    for n,(L,pid) in enumerate(todos):
+        pg.evaluate("([l,i])=>{closeSheet();S.lang=l;S.vol=3;S.rvv={};S.crv={};save();startPage(i)}",[L,pid]);pg.wait_for_timeout(300)
         d=pg.evaluate("()=>__cnState().c")
         assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6 and len(d['pins'])==6 and 6<=len(d['fic']),pid
         assert os.path.exists(os.path.join(root,'img','cenas',d['img']+'.webp')),d['img']
@@ -57,15 +62,15 @@ try:
         assert pg.evaluate("()=>__cnState().pts")==10
         assert 'Série concluída' in seen and 'cena concluída' not in seen.lower()
         pg.click('#cn-next');pg.wait_for_timeout(200);assert 'Série concluída' in pg.inner_text('#sheet-title')
-        assert pg.evaluate("(i)=>S.done['de:'+i]===1&&!Object.keys(S.crv).length",pid)
-        assert pg.evaluate("()=>__cnState().c.words.every(w=>vIdx().de[w.w.toLowerCase()]&&S.rvv['de:v|'+w.w.toLowerCase()])"),'palavras na revisão'
+        assert pg.evaluate("(i)=>S.done[S.lang+':'+i]===1&&!Object.keys(S.crv).length",pid)
+        assert pg.evaluate("()=>__cnState().c.words.every(w=>vIdx()[S.lang][w.w.toLowerCase()]&&S.rvv[S.lang+':v|'+w.w.toLowerCase()])"),'palavras na revisão'
     # dicionário mostra de onde veio a palavra
-    pg.evaluate("()=>{closeSheet();dictOpen()}");pg.fill('#dict-q','zeitreise');assert 'die Zeitreise' in pg.inner_text('#dict-list')
+    pg.evaluate("()=>{closeSheet();S.lang='de';save();dictOpen()}");pg.fill('#dict-q','zeitreise');assert 'die Zeitreise' in pg.inner_text('#dict-list')
     # reabrir o app em alemão e ir direto a Lições: sem volumes vazios
     pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('vol')")
     assert pg.locator('[data-game="serie"]').is_visible() and not pg.locator('[data-pick-vol="2"]').is_visible()
     # o piloto continua com as Cenas na trilha
     assert pg.evaluate("()=>lessonPath().filter(r=>pageInLang(r.page))[0].page.id")=='cena-de-hallo'
-    assert not errs,errs;print('t54 ok');b.close()
+    assert not errs,errs;print('t55 ok');b.close()
 finally:
     srv.terminate()

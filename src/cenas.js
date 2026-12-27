@@ -3182,7 +3182,7 @@
 
 
 
-  /* v1.102: séries feitas em alemão (series.js): mesmo motor das Cenas, tipo próprio "serie", fora da trilha «Hoje»/«Próximo» e sem revisita agendada */
+  /* v1.102: séries feitas em cada idioma (series.js: alemão; series2.js: francês, italiano e inglês): mesmo motor das Cenas, tipo próprio "serie", fora da trilha «Hoje»/«Próximo» e sem revisita agendada */
   Object.keys(window.SERIES||{}).forEach(l=>{CENAS[l]=(CENAS[l]||[]).concat(SERIES[l]);});
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
   window.cenaPic=p=>{const c=(CENAS[(p.langs||[])[0]]||[])[p.cn];return c?{img:c.img,t:c.t}:null;};
@@ -3232,6 +3232,15 @@
   /* Estrutura de cada cena (v1.90): um ponto de gramática que a cena usa, com a página do Volume 4 que o treina.
      Explicações escritas por Claude, sem fonte conferida. */
   const ESTR={
+    "fr:lupin":["negacao-1","«Personne ne le reconnaît», «ne me raconte pas la fin»: a negação francesa tem duas partes. O «ne» fica antes do verbo e a segunda parte muda: pas (não), rien (nada), personne (ninguém)."],
+    "fr:dixpourcent":["possessivos-1","«Il joue son propre rôle»: «son» combina com a coisa (le rôle, masculino), não com a pessoa. Com «agence», feminino que começa com vogal, também é «son»: son agence."],
+    "fr:revenants":["reflexivos-1","«Elle ne se souvient de rien», «qu'est-ce qui s'est passé ?»: se souvenir (lembrar-se) e se passer (acontecer) levam o pronome «se», que fica antes do verbo."],
+    "it:amica":["passado-1","«Ho letto il libro» usa avere (ho); «mi è piaciuta la serie» usa essere (è), e aí o particípio combina com a coisa: piaciuta la serie, piaciuto il libro."],
+    "it:montalbano":["prep-1","A preposição se junta ao artigo: su + la = sulla (sulla spiaggia), di + la = della (della Sicilia), a + il = al (al mare)."],
+    "it:lidia":["prep-1","«Nello studio del fratello»: in + lo = nello, di + il = del. «Lo» aparece antes de s + consoante: lo studio, nello studio."],
+    "en:stranger":["presente-1","«His friends look for him», «she has strange powers»: com he, she e it, o verbo ganha -s no presente (goes, finds). «Have» vira «has»."],
+    "en:sherlock":["passado-1","«Did you watch…?», «I didn't see that coming»: na pergunta e na negação do passado, «did» leva o passado e o outro verbo fica na forma simples: watch, see."],
+    "en:downton":["condicional-1","«Would you like some tea?», «that would be lovely»: «would» deixa a oferta e a resposta mais educadas. É o jeito inglês de oferecer e aceitar."],
     "de:dark":["artigos-1","Palavra composta: o último pedaço decide o artigo. Das Kraftwerk, então das Atomkraftwerk. Die Reise, então die Zeitreise. Die Stadt, então die Kleinstadt."],
     "de:kaiserin":["artigos-1","«Der Kaiser liebt die Kaiserin»: quem ama fica com «der». Se trocar, o masculino muda: «Die Kaiserin liebt den Kaiser». O feminino «die» não muda."],
     "de:d83":["artigos-1","«Er bekommt einen Auftrag»: Auftrag é masculino (der) e, como é a coisa recebida, «ein» vira «einen». Feminino e neutro não mudam: eine Zeitung, ein Telefon."],

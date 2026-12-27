@@ -565,6 +565,8 @@ function syncPrefs(){
   /* alemão (piloto): só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
   $("#vol-pilot").hidden=S.lang!=="de";
+  /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
+  if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;
 }
 function onPrefClick(e){

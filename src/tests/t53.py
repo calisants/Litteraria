@@ -14,7 +14,7 @@ try:
     pg.goto('http://localhost:8793/index.html');pg.wait_for_timeout(700)
     # Lições: seletor com Deutsch, aviso e só os volumes que existem
     pg.evaluate("()=>go('vol')");pg.wait_for_timeout(200)
-    assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==6
+    assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==7
     pg.click('#s-vol [data-k=lang][data-v=de]');pg.wait_for_timeout(200)
     assert pg.evaluate("()=>S.lang")=='de' and pg.is_visible('#vol-pilot') and 'em construção' in pg.inner_text('#vol-pilot')
     vis=pg.locator('#s-vol [data-pick-vol]:visible').all_inner_texts();print('volumes:',[v.split('\n')[0] for v in vis])
@@ -81,7 +81,7 @@ try:
     for s in ('vol','lang','stats'):
         pg.evaluate("(s)=>go(s)",s);assert pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"),s
     # volta ao francês: tudo como antes
-    pg.evaluate("()=>go('vol')");pg.click('#s-vol [data-k=lang][data-v=fr]');assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==6
+    pg.evaluate("()=>go('vol')");pg.click('#s-vol [data-k=lang][data-v=fr]');assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==7
     print('erros:',errs);assert not errs
     b.close();print('t53 ok')
 finally: srv.terminate()
