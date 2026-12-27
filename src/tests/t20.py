@@ -57,7 +57,7 @@ try:
         pg.evaluate("(l)=>{S.lang=l;save();go('books')}",l)
         n=pg.locator('.bkc').count();assert n==pg.evaluate("(l)=>BOOKS.filter(b=>b.lang===l).length",l),(l,n)
     pg.evaluate("()=>{S.lang='en';S.done={};save();go('books')}")
-    pg.locator('[data-bk-go]').first.click();pg.wait_for_timeout(200);assert pg.evaluate("()=>!$('#s-game').hidden")
+    pg.locator('.bkc-m summary').first.click();pg.locator('[data-bk-go]').first.click();pg.wait_for_timeout(200);assert pg.evaluate("()=>!$('#s-game').hidden")
     pg.evaluate("()=>{S.done={};save()}")
     # telas novas respeitam o contraste em todos os estilos (cores vêm das variáveis do tema)
     print('erros:',errs);assert not [e for e in errs if 'ERR_FILE_NOT_FOUND' not in e]

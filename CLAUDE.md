@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t53` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t54` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -535,3 +535,11 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Alemão: substantivo com maiúscula (também em `SIL`), `ß` = `ss` e trema opcional ao digitar/buscar (`norm`, `dnorm`, `__dictPlain`); no leitor a regra «maiúscula no meio da frase = nome próprio» não vale. Gênero conferido com o pacote `german-nouns` 1.2.5 (PyPI, dados do Wikcionário alemão; baixar o wheel e ler `nouns.csv`); sílabas: Pyphen `de_DE`.
 - O jardim em alemão não aparece para amigos: `nuvem/jardim.sql` ignora idiomas fora de fr/it/en (não dá erro). Para mudar, trocar a lista no SQL e ela colar de novo no Supabase.
 - Imagens do Canva com referência de estilo (`MAHe5OF5Mg0`, `MAHe5AnA1g8`, `MAHe5L0E1kM`), sem escrita falsa nem selo. Teste: `t53.py` (e `t15`, `t49` incluem `de`). Cache `mots-parole-v156`.
+
+## v1.102.0 (27/12/2026): layout novo
+- Pedido dela, com ideias do Organize (outro app dela), aprovado em 27/12/2026 pela prévia. **Mantidos**: cores, estilos visuais, temas dos livros e ícones em aquarela. **Não trazer**: vinho/rosa e as áreas do Organize, ilustração vetorial. A **Frase do dia continua fora do app** (reconfirmado por ela). Lições, jogos, conta, progresso e notificações não mudaram.
+- **Navegação** (`#tabs` em `p2.html`): barra de baixo com 5 itens (`#go-home`, `#go-games`, `#go-train`, `#go-garden`, `#go-books`); some em lição, leitor e tela de sugestões. A partir de 900px de largura e 480px de altura vira menu lateral em grupos (`.side-h`, `.tab.side[data-side]`: Dicionário, Amigos, Estatísticas, Perfil, Ajustes); aí o Início esconde a grade `.fold` e a chave dos Ajustes. As telas da barra não têm mais seta de voltar: nos testes, volte com `#go-home`.
+- **Início**: `.htop` (nome → Perfil, `#gam-chip`, `#go-settings`), cartão `#go-today` com a ilustração da Cena (`cenaPic(p)` em `cenas.js`), «Próximas cenas» (`#nexts`) e `.fold` com Dicionário, Amigos e Estatísticas. Tudo preenchido em `renderToday` (`p10.js`).
+- **Lições**: capa das Cenas (`#vol-cov`) e os 5 volumes em `.fold` (três por linha). `renderIndex` com só Cenas = galeria (`.cn-gal`/`.cn-gc`, precisa do campo `img`); nas outras listas, `TOCX` guarda o que está aberto: 5 linhas por tipo (12 quando há um só tipo), a partir da próxima lição não feita, e «Ver todas (N)» (`.toc-more`). As linhas escondidas existem no DOM com `hidden`: testes que clicam em `.toc-row` abrem «Ver todas» antes.
+- **Livros**: capas (`COVERS` em `livros2.js`) e «Mais deste livro» em `<details class="bkc-m">`.
+- `clock.webp` foi recentralizado, por isso `IMGCACHE` é `litt-img-v3`. Textos de resultado sem tom de cobrança. Teste: `tests/t54.py`. Cache `mots-parole-v157`.

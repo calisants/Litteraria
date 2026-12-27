@@ -149,9 +149,9 @@ function checkLetters(){
   paintCross();
   if(wrong){
     sfx("bad");$$(".cc.wrong").forEach(shake);
-    setStatus("#cw-status",plural(wrong,"letra errada marcada","letras erradas marcadas")+" em vermelho.","bad");
+    setStatus("#cw-status",plural(wrong,"letra para rever, marcada","letras para rever, marcadas")+" em vermelho.","bad");
   }
-  else setStatus("#cw-status",empty?"Nenhuma letra errada. Faltam "+plural(empty,"casa","casas")+".":"Tudo certo!","ok");
+  else setStatus("#cw-status",empty?"Tudo certo até aqui. Faltam "+plural(empty,"casa","casas")+".":"Tudo certo!","ok");
 }
 function revealAll(){
   if(cw.finished)return;

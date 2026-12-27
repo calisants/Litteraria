@@ -728,20 +728,104 @@ svg{display:block}
 .cn-tk{min-height:44px;padding:6px 12px;border:var(--bw) solid var(--grid);border-radius:var(--radius);background:var(--surface);font-size:1rem;cursor:pointer}
 .cn-ans .cn-tk{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .cn-nav{margin-top:12px}
+/* ===== v1.102: «bati o olho e entendi»: ilustração grande, um botão principal, sem repetição, barra de baixo ===== */
+:root{--sh:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent),0 3px 12px color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab,.toc-sec .sub{letter-spacing:0!important;text-transform:none;font-family:var(--font-title);font-size:1.12rem;font-weight:600;color:var(--ink)}
+.toc-sec .lab{border-bottom:0}
+.bar{border-bottom:0;padding:12px 16px 4px}.bar h2{font-size:1.5rem}.bar .btn.icon{border-color:transparent;background:transparent;margin-left:-12px}
+#s-game .bar h2,#s-reader .bar h2{font-size:1.2rem}
+/* barra de baixo */
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);box-shadow:0 -1px 0 var(--line)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;padding:4px 0;border:0;border-radius:14px;background:transparent;color:var(--muted);font-size:.8rem;cursor:pointer}
+.tab img{width:34px;height:34px;border-radius:10px;object-fit:cover;opacity:.8}
+.tab[aria-current]{color:var(--accent);font-weight:700}.tab[aria-current] img{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+/* início */
+.htop{display:flex;align-items:center;gap:8px}.htop .me{flex:1;min-width:0;padding:0}
+.hgear{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:0;background:transparent;cursor:pointer}.hgear .mic{width:38px;height:38px}
+#s-home .brand{margin:14px 0 10px;font-family:var(--font-title);font-weight:600;font-size:2.1rem;line-height:1.1}
+#go-today{display:block;width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:20px;overflow:hidden;background:var(--surface);color:var(--ink);box-shadow:var(--sh);text-align:left;cursor:pointer}
+.td-pic{display:block}.td-pic img{display:block;width:100%;aspect-ratio:5/2;object-fit:cover}.pic .td-pic img{aspect-ratio:16/9;object-position:50% 60%}
+.td-tx{display:block;padding:14px 16px 16px}#go-today small{display:block;font-size:.92rem;color:var(--muted);opacity:1}
+#go-today b{display:block;margin:2px 0 12px;font-family:var(--font-title);font-weight:600;font-size:1.6rem;line-height:1.15}
+.td-go{display:grid;place-items:center;min-height:50px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.05rem}
+.nx-h{display:flex;align-items:center;justify-content:space-between;margin:20px 0 4px}.nx-h h2{margin:0;font-family:var(--font-title);font-weight:600;font-size:1.2rem}
+.nx-all{min-height:44px;border:0;background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+.nx-row{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.nx-row::-webkit-scrollbar{display:none}
+.nx{flex:0 0 138px;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.nx img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.nx b{display:block;margin-top:6px;font-size:.95rem;line-height:1.25}
+/* atalhos ilustrados: desenho e nome embaixo, três por linha */
+.fold{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fold .mrow,#s-vol .fold .tile.plain{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0;padding:12px 4px 12px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--sh);text-align:center}
+.fold .mrow[hidden],#s-vol .fold .tile.plain[hidden]{display:none}
+.fold .mic,.fold .tile.plain>.mic{width:72px;height:72px;margin:0;border-radius:16px;box-shadow:none}
+.fold .tt,.fold .tile.plain>.tt{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;max-width:100%}
+.fold b,#s-vol .fold .tile b{font-size:1rem;line-height:1.2}.fold small,#s-vol .fold .tile small{font-size:.82rem;white-space:normal}
+@media(min-width:640px){#s-vol .fold{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#s-home .foot{border:0;padding:18px 0 4px}#s-home .credit{margin:0}
+/* lições */
+#s-vol .tile.plain{border-color:transparent;box-shadow:var(--sh);border-radius:16px}
+#s-vol .tile.cn-tile{display:block;padding:0;border:0;overflow:hidden}.cn-cov{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+#s-vol .tile.cn-tile .tt{display:block;padding:12px 16px 14px}#s-vol .tile.cn-tile b{display:block;font-size:1.35rem}
+#s-vol .vh{margin:18px 0 0}#s-vol .fold{margin-top:8px}
+.goalbox{border:0;background:transparent;padding:4px 2px}
+/* galeria das cenas */
+.cn-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:10px}@media(min-width:640px){.cn-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.toc-row.cn-gc{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;padding:0;border:0}.toc-row.cn-gc:hover{background:transparent}.cn-gc img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.cn-gc.next img{outline:3px solid var(--accent);outline-offset:2px}.cn-gc.next small{color:var(--accent);font-weight:700}
+.cn-gc b{display:block;margin-top:8px;font-size:1.05rem;line-height:1.2}.cn-gc small{display:block;margin-top:2px}.cn-gc .st{letter-spacing:0;text-transform:none;font-size:.88rem}
+/* livros */
+.bkc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px;padding:12px;border:0;border-radius:18px;box-shadow:var(--sh)}
+.bkc-cv{width:96px;height:136px;object-fit:cover;object-position:50% 100%;border-radius:10px}.bkc-cv.sm{object-position:50% 50%;object-fit:contain;background:#fdf8ea}
+.bkc-b{display:flex;flex-direction:column;align-items:stretch}.bkc h3{margin:2px 0 4px;font-family:var(--font-title);font-weight:600;font-size:1.22rem;line-height:1.15}.bkc-b .bkc-l{margin:0 0 6px;color:var(--muted)}.bkc-b .bar2{margin:0 0 10px}.bkc-b .btn{margin-top:auto}
+.bkc-m{grid-column:1/-1}.bkc-m>summary{min-height:44px;display:flex;align-items:center;color:var(--muted);font-size:.92rem;cursor:pointer;list-style:none}.bkc-m>summary::-webkit-details-marker{display:none}.bkc-m>summary::after{content:"▾";margin-left:6px}.bkc-m[open]>summary::after{content:"▴"}.bkc-m .bkc-s{margin:0 0 8px;font-size:.92rem}
+/* cena */
+.cn-scene{margin:0 0 4px}.cn-in{margin:0}#s-game:has(.cn-prog) .strip-row{display:none}#gstage:has(.cn-prog){gap:10px}
+.cn-wr,.cn-leg .srow{border-color:transparent;box-shadow:var(--sh)}.cn-t{margin:0}
+.sgrp,.stats{border-color:transparent;box-shadow:var(--sh)}
+.cn-prog{flex:none;margin:8px 0 0}
+/* o trilho das barras era escuro: 0% parecia 100% */
+.bar2,.gbar,.gd-bar{background:var(--surface-2);border-color:transparent}
+.gd-empty,.gd-vis{background:var(--surface);border-color:transparent;box-shadow:var(--sh)}
+.nx{display:flex;flex-direction:column;justify-content:flex-start}
+/* «Hoje» sem cena: ícone ao lado do texto, em vez de uma paisagem que não diz nada sobre a lição */
+#go-today:not(.pic){display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
+#go-today:not(.pic) .td-pic{padding:14px 0 14px 14px}#go-today:not(.pic) .td-pic img{aspect-ratio:1;border-radius:16px;background:#fdf8ea}#go-today:not(.pic) b{font-size:1.35rem}
+#go-today.pic .td-pic img,.cn-cov{max-height:340px}
+.gd-pl{background:var(--surface)}
+/* temas de livros têm papel de parede: o texto fica sobre um cartão para continuar legível */
+:root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) :is(.nexts,.cn-gal){background:var(--surface);border-radius:18px;padding:4px 14px 12px;margin-top:14px;box-shadow:var(--sh)}
+:root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .cn-gal{padding-top:14px}
+:root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-h{margin-top:0}
+:root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-row{margin:0 -14px;padding:2px 14px 0}
+.toc-more{padding:0 2px;text-align:left}.toc-more[hidden]{display:none}
+/* computador: a barra vira menu lateral com as áreas em grupos */
+.side,.side-h,.side-b{display:none}
+@media(min-width:900px) and (min-height:480px){
+#app{max-width:1120px;flex-direction:row}
+.tabs{order:-1;width:220px;display:flex;flex-direction:column;gap:2px;padding:20px 12px;overflow-y:auto;box-shadow:1px 0 0 var(--line)}
+.tab,.tab.side{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:48px;padding:4px 10px;font-size:1rem;text-align:left}
+.tab img{width:32px;height:32px}.tab:hover{background:var(--soft)}
+.side-b{display:block;margin:0 10px 8px;font-family:var(--font-title);font-weight:600;font-size:1.6rem;color:var(--accent)}
+.side-h{display:block;margin:12px 10px 2px;font-family:var(--font-title);font-weight:600;font-size:.98rem;color:var(--muted)}
+.tabs:not([hidden])~.sheet{z-index:30}
+#s-home .fold,#s-home .hgear,#s-home .brand{display:none}#s-home .htop{margin-bottom:14px}
+}
+@media(max-width:350px){.seg button{min-width:0;padding-left:3px;padding-right:3px;font-size:.84rem}.seg{min-width:0;flex-wrap:wrap}}
 </style>
 
 <div id="app" data-lang="fr">
 
   <section class="screen" id="s-home">
     <div class="scroll">
-      <div class="hero">
-        <h1 class="brand"><span class="fr">Litteraria</span></h1>
+      <div class="htop">
+        <div class="me">
+          <span class="avatar" id="me-av" aria-hidden="true"></span>
+          <div class="who"><b id="me-name"></b><small id="me-motto"></small></div>
+          <button type="button" class="gchip" id="gam-chip" hidden></button>
+        </div>
+        <button type="button" class="hgear" id="go-settings" aria-label="Ajustes"><img class="mic" src="img/d/key.webp" alt="" aria-hidden="true" width="44" height="44"></button>
       </div>
-      <div class="me">
-        <span class="avatar" id="me-av" aria-hidden="true"></span>
-        <div class="who"><b id="me-name"></b><small id="me-motto"></small></div>
-        <button type="button" class="gchip" id="gam-chip" hidden></button>
-      </div>
+      <h1 class="brand"><span class="fr">Litteraria</span></h1>
       <div class="bkwarn" id="bk-warn" hidden>
         <p id="bk-warn-txt"></p>
         <div class="row"><button type="button" class="btn primary" id="bk-warn-go">Fazer backup agora</button><button type="button" class="btn" id="bk-warn-later">Lembrar em 7 dias</button></div>
@@ -751,29 +835,21 @@ svg{display:block}
         <p><b>Baixe o app</b> no seu aparelho: abre direto da tela inicial, sem a barra do navegador.</p>
         <div class="row"><button type="button" class="btn primary" id="inst-go">Como instalar</button><button type="button" class="btn" id="inst-later">Agora não</button></div>
       </div>
-      <h2 class="msec">Estudar</h2>
-      <button type="button" class="tile today" id="go-today"><img class="mic" src="img/d/clock.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Hoje</b><small id="today-sub">Revisão e uma página nova</small></span></button>
-      <div class="menu">
-        <button type="button" class="mrow" id="go-games"><img class="mic" src="img/d/map.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Lições</b><small>Cenas do dia a dia, pronúncia, palavras, jogos e gramática</small></span></button>
-        <button type="button" class="mrow" id="go-train"><img class="mic" src="img/d/pencil.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Treino</b><small id="train-sub">Digitar verbos e palavras</small></span></button>
+      <button type="button" class="today" id="go-today">
+        <span class="td-pic"><img id="today-img" src="img/jardim/bg.webp" alt="" aria-hidden="true"></span>
+        <span class="td-tx"><small id="today-sub"></small><b id="today-t">Hoje</b><span class="td-go" id="today-go">Começar</span></span>
+      </button>
+      <section class="nexts" id="nexts" hidden>
+        <div class="nx-h"><h2>Próximas cenas</h2><button type="button" class="nx-all" id="nx-all">Ver todas</button></div>
+        <div class="nx-row" id="nx-row"></div>
+      </section>
+      <div class="menu fold">
+        <button type="button" class="mrow" id="go-dict"><img class="mic" src="img/d/magnifier.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Dicionário</b></span></button>
+        <button type="button" class="mrow" id="go-friends" hidden><img class="mic" src="img/d/envelope.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Amigos</b></span></button>
+        <button type="button" class="mrow" id="go-stats"><img class="mic" src="img/d/list.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Estatísticas</b></span></button>
       </div>
-      <h2 class="msec">Explorar</h2>
-      <div class="menu">
-        <button type="button" class="mrow" id="go-garden"><img class="mic" src="img/d/garden.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Meu jardim</b><small>Cada palavra vira uma planta</small></span></button>
-        <button type="button" class="mrow" id="go-books"><img class="mic" src="img/d/book.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Livros</b><small>Leitura, frases e álbum</small></span></button>
-        <button type="button" class="mrow" id="go-dict"><img class="mic" src="img/d/magnifier.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Dicionário</b><small>Palavras e áudio</small></span></button>
-      </div>
-      <h2 class="msec">Você</h2>
-      <div class="menu">
-        <button type="button" class="mrow" id="go-friends" hidden><img class="mic" src="img/d/envelope.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Amigos</b><small>Cutucar e ver a sequência</small></span></button>
-      </div>
-      <div class="mini">
-        <button type="button" class="mb" id="go-stats"><img class="mic" src="img/d/list.webp" alt="" aria-hidden="true" width="44" height="44"><span>Estatísticas</span></button>
-        <button type="button" class="mb" id="go-profile"><img class="mic" src="img/d/mirror.webp" alt="" aria-hidden="true" width="44" height="44"><span>Perfil</span></button>
-        <button type="button" class="mb" id="go-settings"><img class="mic" src="img/d/key.webp" alt="" aria-hidden="true" width="44" height="44"><span>Ajustes</span></button>
-      </div>
+      <footer class="foot"><p class="credit" id="credit">Desenvolvido por <a href="https://github.com/calisants" target="_blank" rel="noopener">@calisants</a></p><p class="copy" id="copy-home">© 2026 Camila Lima da Silva. Todos os direitos reservados.</p></footer>
     </div>
-    <footer class="foot"><p class="credit" id="credit">Desenvolvido por <a href="https://github.com/calisants" target="_blank" rel="noopener">@calisants</a></p><p class="copy" id="copy-home">© 2026 Camila Lima da Silva. Todos os direitos reservados.</p></footer>
   </section>
 
   <section class="screen" id="s-stats" hidden>
@@ -815,21 +891,22 @@ svg{display:block}
 
   <section class="screen" id="s-vol" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="home" aria-label="Voltar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ttl"><h2>Volume do caderno</h2><p class="vol" id="vol-lang"></p></div>
+      <div class="ttl"><h2>Lições</h2><p class="vol" id="vol-lang"></p></div>
     </header>
     <div class="scroll">
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
       <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já existem 3 Cenas (cumprimentos, café e padaria), a página dos artigos, jogos com essas palavras e o conto «O mingau doce», dos Grimm. O resto ainda não foi feito.</p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-      <p class="help">Comece pelas Cenas do dia a dia. Os volumes servem para praticar por assunto, na ordem que você quiser.</p>
-      <div class="tiles one">
-        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas do dia a dia</b><small>Comece aqui: situações reais com imagem, palavras, frases úteis, diálogo e exercícios</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 1 · Pronúncia</b><small>Alfabeto, sons e sons difíceis</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 2 · Vocabulário</b><small>Palavras por tema e dos livros: conhecer, reconhecer, completar e escrever</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 3 · Jogos de palavras</b><small>Intruso, conecte, caça-palavras, cruzadas, memória e citações dos livros</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 4 · Gramática</b><small>Regras e exercícios: artigos, verbos e tempos, pronomes, conjunções e mais</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 5 · Conversação</b><small>Frases, diálogos, respostas e leitura de trechos dos livros</small></span></button>
+            <div class="tiles one">
+        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="cn-cov" id="vol-cov" src="img/cenas/cafe.webp" alt="" aria-hidden="true"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
+        </div>
+      <h2 class="lab vh">Praticar por assunto</h2>
+      <div class="fold">
+        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>Volume 1</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Volume 2</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos</b><small>Volume 3</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Volume 4</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Volume 5</small></span></button>
       </div>
     </div>
   </section>
@@ -838,7 +915,7 @@ svg{display:block}
     <header class="bar">
       <button type="button" class="btn icon" data-back="vol" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl">
-        <h2>Escolha o jogo</h2>
+        <h2 id="idx-h">Escolha o jogo</h2>
         <p class="vol" id="vol-title">Volume 1</p>
       </div>
     </header>
@@ -1015,19 +1092,16 @@ svg{display:block}
   </section>
   <section class="screen" id="s-garden" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl"><h2>Meu jardim</h2><p class="vol" id="gd-lang"></p></div>
     </header>
     <div class="scroll"><div id="gd-body"></div></div>
   </section>
   <section class="screen" id="s-books" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl"><h2>Meus livros</h2><p class="vol" id="books-lang"></p></div>
     </header>
     <div class="scroll">
-      <p class="help">O que você já fez em cada livro do idioma escolhido. Para trocar de idioma, use o seletor em Lições.</p>
-      <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
+            <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
       <div id="books-list"></div>
     </div>
   </section>
@@ -1160,6 +1234,23 @@ svg{display:block}
     </div>
   </section>
 
+  <nav class="tabs" id="tabs" aria-label="Navegação principal">
+    <p class="side-b">Litteraria</p>
+    <p class="side-h">Estudar</p>
+    <button type="button" class="tab" id="go-home" data-tab="home"><img src="img/d/house.webp" alt="" aria-hidden="true" width="34" height="34"><span>Início</span></button>
+    <button type="button" class="tab" id="go-games" data-tab="vol"><img src="img/d/map.webp" alt="" aria-hidden="true" width="34" height="34"><span>Lições</span></button>
+    <button type="button" class="tab" id="go-train" data-tab=""><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Treino</span></button>
+    <p class="side-h">Explorar</p>
+    <button type="button" class="tab" id="go-garden" data-tab="garden"><img src="img/d/garden.webp" alt="" aria-hidden="true" width="34" height="34"><span>Jardim</span></button>
+    <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
+    <button type="button" class="tab side" data-tab="dict" data-side="dict"><img src="img/d/magnifier.webp" alt="" aria-hidden="true" width="34" height="34"><span>Dicionário</span></button>
+    <p class="side-h">Você</p>
+    <button type="button" class="tab side" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
+    <button type="button" class="tab side" data-tab="stats" data-side="stats"><img src="img/d/list.webp" alt="" aria-hidden="true" width="34" height="34"><span>Estatísticas</span></button>
+    <button type="button" class="tab side" data-tab="profile" data-side="profile"><img src="img/d/mirror.webp" alt="" aria-hidden="true" width="34" height="34"><span>Perfil</span></button>
+    <button type="button" class="tab side" data-tab="settings" data-side="settings"><img src="img/d/key.webp" alt="" aria-hidden="true" width="34" height="34"><span>Ajustes</span></button>
+  </nav>
+
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <header><h2 id="sheet-title"></h2><button type="button" class="btn" id="sheet-close">Fechar</button></header>
@@ -1175,7 +1266,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.101.0",d:"2026-12-27"};
+const APP_REL={v:"1.102.0",d:"2026-12-27"};
 
 
 const RAW={
@@ -3127,6 +3218,9 @@ const SCREENS=["home","lang","vol","index","stats","settings","profile","game","
 let clearArmed=false;
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
+  /* barra de baixo (v1.102): some onde a pessoa está concentrada (lição e leitura) */
+  $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
+  {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
   if(name==="index")renderIndex();
@@ -3143,7 +3237,9 @@ $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)))
 $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
 $("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
-$("#go-profile").addEventListener("click",()=>go("profile"));
+$("#go-home").addEventListener("click",()=>go("home"));
+/* menu lateral do computador: os itens extras usam os mesmos botões do Início */
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const t=b.dataset.side;if(t==="profile")go("profile");else $({dict:"#go-dict",friends:"#go-friends",stats:"#go-stats",settings:"#go-settings"}[t]).click();});
 $("#go-stats").addEventListener("click",()=>go("stats"));
 $("#go-settings").addEventListener("click",()=>go("settings"));
 $("#go-style").addEventListener("click",()=>{go("settings");const g=$("#sec-estilo");if(g){const d=g.closest("details");if(d)d.open=true;if(g.scrollIntoView)g.scrollIntoView();}});
@@ -3159,6 +3255,7 @@ function buildThemeSelect(){
   const sel=$("#f-theme");
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
+const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
@@ -3172,26 +3269,40 @@ function renderIndex(){
   $("#f-theme-w").hidden=S.vol===4;
   $("#filters").classList.toggle("one",S.vol!==1);
   $("#f-theme-w").classList.toggle("one",S.vol!==1);
+  /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
+  const cn=S.fGame==="cena"&&typeof cenaPic==="function";
+  $("#idx-h").textContent=cn?"Cenas do dia a dia":"Escolha a lição";
+  $("#fltw").hidden=cn&&S.fTheme==="all";
+  if(cn&&S.fTheme==="all"){
+    const cs=V.pages.filter(p=>p.type==="cena"&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
+    $("#vol-title").textContent=LNAME[S.lang];
+    $("#toc-help").textContent=nd+" de "+cs.length+" cenas feitas";
+    $("#toc").innerHTML='<div class="cn-gal">'+cs.map(p=>{const x=cenaPic(p);return '<button type="button" class="toc-row cn-gc'+(p===nx?" next":"")+'" data-id="'+p.id+'"><img src="img/cenas/'+x.img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(pageTitle(p))+"</b><small>"+(isDone(p)?'<span class="st">✓ Feita</span>':p===nx?"Próxima":esc(x.t))+"</small></button>";}).join("")+"</div>";
+    syncPrefs();renderStats();return;
+  }
   let shown=0;
   const html=V.types.map(t=>{
     const pages=V.pages.filter(p=>p.type===t[0]&&pageShown(p));
     if(!pages.length)return "";
     let last=null;
-    const rows=pages.map(p=>{
-      shown++;
+    /* listas longas: poucos itens a partir da próxima lição e «Ver todas» (v1.102) */
+    const key=S.lang+S.vol+t[0]+S.fTheme+S.fLevel,max=S.fGame==="all"?5:12,cut=pages.length>max+2&&!TOCX[key];
+    const fu=pages.findIndex(p=>!isDone(p)),from=cut?Math.min(Math.max(0,fu-1),pages.length-max):0;
+    const rows=pages.map((p,i)=>{
+      shown++;const hid=cut&&(i<from||i>=from+max)?" hidden":"";if(cut&&i===from)last=null;
       let sub="";
-      if(p.sub&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub">'+esc(p.sub)+"</h3>";}
+      if(p.sub&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub"'+hid+'>'+esc(p.sub)+"</h3>";}
       last=p.sub;
-      return sub+'<button type="button" class="toc-row" data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
+      return sub+'<button type="button" class="toc-row"'+hid+' data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
-    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div></section>";
+    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
   $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema, o nível ou o jogo.</p>';
-  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" páginas. Cada página é fixa, como num livro impresso. Toque em uma para jogar.";
+  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" lições. Comece por onde quiser.";
   syncPrefs();
   renderStats();
 }
-$("#toc").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
+$("#toc").addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(m){TOCX[m.dataset.more]=1;const s=$("#s-index .scroll"),y=s.scrollTop;renderIndex();s.scrollTop=y;return;}const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
 
 function onFilter(e){
   if(e.target.id==="f-theme")S.fTheme=e.target.value;else if(e.target.id==="f-level")S.fLevel=e.target.value;else if(e.target.id==="f-game")S.fGame=e.target.value;else return;
@@ -3530,9 +3641,9 @@ function checkLetters(){
   paintCross();
   if(wrong){
     sfx("bad");$$(".cc.wrong").forEach(shake);
-    setStatus("#cw-status",plural(wrong,"letra errada marcada","letras erradas marcadas")+" em vermelho.","bad");
+    setStatus("#cw-status",plural(wrong,"letra para rever, marcada","letras para rever, marcadas")+" em vermelho.","bad");
   }
-  else setStatus("#cw-status",empty?"Nenhuma letra errada. Faltam "+plural(empty,"casa","casas")+".":"Tudo certo!","ok");
+  else setStatus("#cw-status",empty?"Tudo certo até aqui. Faltam "+plural(empty,"casa","casas")+".":"Tudo certo!","ok");
 }
 function revealAll(){
   if(cw.finished)return;
@@ -4237,7 +4348,22 @@ function dueItems(max){
 }
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
-  el.textContent=LNAME[S.lang]+" · "+planText();
+  {
+    /* cartão grande do «Hoje» (v1.102): a ilustração da cena, o que fazer e um botão */
+    const p=todayPlan(),cp=p.ref&&p.ref.page.type==="cena"&&typeof cenaPic==="function"?cenaPic(p.ref.page):null,n1=p.n>1?"palavras":"palavra";
+    const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+    const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
+    $("#today-img").src="img/"+(cp?"cenas/"+cp.img:p.ref?VI[p.ref.vol]||"d/book":p.kind==="done"?"d/book":"jardim/p1")+".webp";
+    $("#go-today").classList.toggle("pic",!!cp);
+    $("#today-t").textContent=cp?p.ref.page.sub:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
+    el.textContent="Hoje em "+LNAME[S.lang]+(cp?p.kind==="revisit"?", rever uma cena":", cena nova":p.kind==="refresh"?", para relembrar":p.kind==="review"&&typeof gdWiltCount==="function"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
+    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="done"?"Ver mais":"Começar";
+    const V3=VOLUMES.find(v=>v.id===3),cs=V3&&typeof cenaPic==="function"?V3.pages.filter(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x)&&!(p.ref&&p.ref.page===x)).slice(0,6):[];
+    $("#nexts").hidden=!cs.length;
+    $("#nx-row").innerHTML=cs.map(x=>'<button type="button" class="nx" data-nx="'+x.id+'"><img src="img/cenas/'+cenaPic(x).img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(x.sub)+"</b></button>").join("");
+    const first=V3&&typeof cenaPic==="function"&&V3.pages.find(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x));
+    if(first)$("#vol-cov").src="img/cenas/"+cenaPic(first).img+".webp";
+  }
   const n=dayN();
   $("#goal-fill").style.width=Math.min(100,Math.round(100*n/S.goal))+"%";
   $("#goal-txt").textContent=n>=S.goal?"cumprida ("+n+")":n+" de "+S.goal;
@@ -4281,7 +4407,7 @@ function startDrill(kind,tid){
   const items=[];
   if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
   else for(let i=0;i<10;i++)items.push(kind==="v"?drillConj(tid):drillWord());
-  if(!items.length){openSheet("Nenhuma palavra errada","<p class=\"help\">Você não tem palavras erradas em "+esc(LNAME[S.lang])+" no momento. Continue as lições e as palavras que você errar aparecem aqui.</p>",false);return;}
+  if(!items.length){openSheet("Nada para rever agora","<p class=\"help\">Não há palavras para reforçar em "+esc(LNAME[S.lang])+". Conforme você estuda, as que precisarem de mais prática aparecem aqui.</p>",false);return;}
   gm.items=items;gm.ids=items.map((_,i)=>"d|"+i);gm.types=items.map(()=>"drill");gm.review=false;gm.drill=true;gm.i=0;gm.miss=0;gm.open=false;
   loadGram();
 }
@@ -4309,11 +4435,10 @@ function openTrainMenu(){
     (!Object.keys(L).length?"":'<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
       Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details>")+"</div></details>",false);
 }
-function trainSub(){const e=$("#train-sub");if(e)e.textContent=LNAME[S.lang]+" · digitar verbos e palavras";}
 $("#go-train").addEventListener("click",openTrainMenu);
 $("#sheet-in").addEventListener("click",e=>{
   const tl=e.target.closest("[data-trainlang]");
-  if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();trainSub();openTrainMenu();return;}
+  if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();openTrainMenu();return;}
   if(e.target.closest("#train-now")){const d=typeof dueWords==="function"?dueWords().length:0;closeSheet();if(d&&window.startCiclo)startCiclo();else if(window.__f5Open)__f5Open();return;}
   const t=e.target.closest("[data-train]");
   if(t){closeSheet();const v=t.dataset.train;if(v==="w")startDrill("w");else if(v==="r")startDrill("r");else startDrill("v",v.slice(2));return;}
@@ -4331,6 +4456,8 @@ function startToday(){
   openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente o Treino, que gera itens novos a cada rodada.</p>",false);
 }
 $("#go-today").addEventListener("click",startToday);
+$("#nx-row").addEventListener("click",e=>{const b=e.target.closest("[data-nx]");if(b){S.vol=3;S.fGame="cena";S.fTheme="all";save();startPage(b.dataset.nx);}});
+$("#nx-all").addEventListener("click",()=>{S.vol=3;S.fGame="cena";S.fTheme="all";save();go("index");});
 /* meta diária nos ajustes */
 function syncGoal(){$$("#goal-seg [data-goal]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.goal===S.goal)));}
 $("#goal-seg").addEventListener("click",e=>{const b=e.target.closest("[data-goal]");if(!b)return;S.goal=+b.dataset.goal;save();syncGoal();renderToday();});
@@ -4393,9 +4520,8 @@ const _rt=renderToday;renderToday=function(){_rt();renderBkWarn();};
 
 /* ----- versão e envio de sugestões ----- */
 function verText(){return "Versão "+APP_REL.v+" · atualizado em "+APP_REL.d.split("-").reverse().join("/");}
-function showVer(){["#ver-line","#ver-set"].forEach(s=>{const e=$(s);if(e)e.textContent=verText();});trainSub();}
+function showVer(){["#ver-line","#ver-set"].forEach(s=>{const e=$(s);if(e)e.textContent=verText();});}
 showVer();
-const _ri=renderIndex;renderIndex=function(){_ri.apply(this,arguments);trainSub();};
 /* Formulário do Google: preencha action (URL terminada em /formResponse) e os três campos entry.NNN.
    Enquanto action estiver vazio, o envio fica desligado e o app só oferece "Copiar o texto". */
 const FB_FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSccWT9AFf5q5ALhaijoAje_E96RPcUB4FiNrWkkfnLsV9cC9A/formResponse",kind:"entry.958003478",text:"entry.474885746",info:"entry.1734770126"};
@@ -5317,6 +5443,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   const CONTOS={perrault:1,grimm:1,racconti:1,grimmde:1};
   const BOOK_GROUPS=[["Romances e clássicos",b=>!CONTOS[b.id]],["Contos de fadas",b=>!!CONTOS[b.id]]];
   const readCaps=id=>(TI[id]?TI[id].chs:[]).filter(c=>S.cap[capKey(id,c.n)]).length;
+  /* capas: as aquarelas dos estilos dos livros (img/fundos) */
+  const COVERS=["alice","dante","frank","musq","perrault","peter","pinocchio","pp","principe","racconti","sherlock","verne","wind"];
   function renderBooks(){
     const bs=BOOKS.filter(b=>b.lang===S.lang),sk=S.sk[S.lang]||{};
     $("#books-lang").textContent=LNAME[S.lang];
@@ -5330,12 +5458,16 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       const kinds={words:pages.filter(r=>r.page.cat),fr:pages.filter(r=>r.page.book),rd:pages.filter(r=>r.page.rd)};
       const cnt=a=>a.filter(r=>isDoneId(r.page)).length+" de "+a.length;
       const pct=pages.length?Math.round(100*doneN/pages.length):0,pw=tot?Math.round(100*known/tot):0;
-      return '<article class="bkc"><h3>'+esc(b.name)+"</h3>"+
-        '<p class="bkc-l">Palavras que você já acertou: <b>'+known+" de "+tot+"</b></p>"+'<div class="bar2" role="img" aria-label="'+pw+'% das palavras"><i style="width:'+pw+'%"></i></div>'+
-        '<p class="bkc-l">Lições concluídas: <b>'+doneN+" de "+pages.length+"</b> ("+pct+"%)</p>"+'<div class="bar2" role="img" aria-label="'+pct+'% das lições"><i style="width:'+pct+'%"></i></div>'+
-        '<p class="bkc-s">'+(TI[b.id]?"Texto do livro: <b>"+readCaps(b.id)+" de "+TI[b.id].chs.length+"</b> "+(TI[b.id].chs.length===1?"capítulo lido":"capítulos lidos")+" · ":"")+'Vocabulário '+cnt(kinds.words)+(kinds.fr.length?" · Frases "+cnt(kinds.fr):"")+(kinds.rd.length?" · Leitura "+cnt(kinds.rd):"")+"</p>"+
-        (nx?'<button type="button" class="btn primary" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar este livro":"Começar este livro")+"</button>":'<p class="bkc-ok">Livro concluído ✓</p>')+
-        '<div class="row bkc-r">'+(TI[b.id]?'<button type="button" class="btn" data-bk-read="'+b.id+'">'+(S.bkp[b.id]?"Continuar a ler":"Ler o livro")+"</button>":"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></article>";
+      /* v1.102: o essencial à vista (capa, uma barra, um botão); números e atalhos em «Mais deste livro» */
+      const cov=COVERS.indexOf(b.id)>=0?"img/fundos/"+b.id+".webp":"img/d/book.webp",tx=TI[b.id];
+      const cur=S.bkp[b.id]&&tx?tx.chs.find(c=>c.n===S.bkp[b.id][0]):null;
+      const go1=nx?'<button type="button" class="btn'+(tx?"":" primary")+'" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar as lições":"Começar as lições")+"</button>":'<p class="bkc-ok">Lições concluídas ✓</p>';
+      const rd=tx?readCaps(b.id):0,big=tx?Math.round(100*rd/tx.chs.length):pct;
+      return '<article class="bkc"><img class="bkc-cv'+(COVERS.indexOf(b.id)>=0?"":" sm")+'" src="'+cov+'" alt="" loading="lazy" decoding="async"><div class="bkc-b"><h3>'+esc(b.name)+"</h3>"+
+        '<p class="bkc-l">'+(tx?(cur?"Parou em: "+esc(cur.t):rd+" de "+tx.chs.length+(tx.chs.length===1?" capítulo lido":" capítulos lidos")):doneN+" de "+pages.length+" lições")+'</p><div class="bar2" role="img" aria-label="'+big+'% do livro"><i style="width:'+big+'%"></i></div>'+
+        (tx?'<button type="button" class="btn primary" data-bk-read="'+b.id+'">'+(S.bkp[b.id]?"Continuar a ler":"Ler o livro")+"</button>":go1)+"</div>"+
+        '<details class="bkc-m"><summary>Mais deste livro</summary><p class="bkc-s">Palavras que você já acertou: <b>'+known+" de "+tot+"</b><br>Lições concluídas: <b>"+doneN+" de "+pages.length+"</b> (vocabulário "+cnt(kinds.words)+(kinds.fr.length?", frases "+cnt(kinds.fr):"")+(kinds.rd.length?", leitura "+cnt(kinds.rd):"")+")</p>"+
+        '<div class="row bkc-r">'+(tx?go1:"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></details></article>";
     };
     const out=[];
     BOOK_GROUPS.forEach(g=>{
@@ -9137,6 +9269,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
 
 
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
+  window.cenaPic=p=>{const c=(CENAS[(p.langs||[])[0]]||[])[p.cn];return c?{img:c.img,t:c.t}:null;};
   VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"]]);
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
@@ -9327,7 +9460,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"</h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      h+='<div class="cn-scene">'+sceneHtml(c)+'</div><h3 class="cn-t">'+esc(c.t)+'</h3><p class="cn-in">'+esc(c.intro)+"</p>";
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
@@ -10419,7 +10552,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     };
     h+=part("Vocabulário",rows)+part("Gramática",gl);
     const weak=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,5);
-    if(weak.length)h+='<h4 class="skh">Mais errados</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
+    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
     return h+'<div class="row"><button type="button" class="btn primary" id="gam-train">Treinar o que preciso reforçar</button></div>';
   }
 
@@ -10642,13 +10775,15 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     LAST={cnt:cnt.slice(),met:met,total:total};
     let h='<div class="gd-sky">'+sceneSvg(cnt,vis,FR)+'</div>';
     if(FR.length)h+='<p class="help gd-fr" role="status">💧 '+esc(FR.slice(0,3).join(", "))+(FR.length>3?" e mais "+(FR.length-3):"")+(FR.length===1?" regou":" regaram")+" o seu jardim hoje.</p>";
+    if(!met)h+='<div class="gd-empty"><p><b>Seu jardim ainda é só terra.</b></p><p>Acerte a primeira palavra de uma lição de Vocabulário e a primeira semente nasce aqui.</p><button type="button" class="btn primary" id="gd-start">Ir para «Hoje»</button></div>';
     h+='<button type="button" class="btn wide" id="gd-share" style="margin-bottom:8px">Compartilhar meu jardim</button>';
+    if(met){
     const tile=(lv,n,lab)=>'<div class="gd-tile gd'+lv+'">'+plant(lv,330,false)+'<b>'+n+'</b><span>'+lab+'</span></div>';
     h+='<div class="gd-sum">'+tile(3,cnt[3],cnt[3]===1?"fruto":"frutos")+tile(2,cnt[2],cnt[2]===1?"flor":"flores")+tile(1,cnt[1],cnt[1]===1?"semente":"sementes")+tile(0,cnt[0],cnt[0]===1?"sombra":"sombras")+"</div>";
     h+='<p class="help gd-prog">'+met+" de "+total+" palavras de "+LNAME[S.lang]+' já chegaram ao jardim.</p><div class="gd-bar" aria-hidden="true"><span style="width:'+Math.round(100*met/Math.max(1,total))+'%"></span></div>';
     h+='<div class="gd-vis"><b>'+(vis.length?"Visitas: ":"Ainda sem visitas. ")+"</b>"+(vis.length?esc(vis.map(v=>v.nome).join(", "))+". ":"")+(nv?"Próxima: "+nv.nome+" com "+nv.n+" flores ou frutos (hoje: "+gf+").":"O jardim já recebeu todas as visitas!")+(nv?'<div class="gd-bar gd-bar2" aria-hidden="true"><span style="width:'+Math.min(100,Math.round(100*gf/nv.n))+'%"></span></div>':"")+"</div>";
+    }
     if(wilted||due)h+='<div class="gd-water"><p><b>'+(wilted?wilted+(wilted===1?" planta precisa":" plantas precisam")+" de água.":"Há "+due+" palavra"+(due===1?"":"s")+" para rever hoje.")+'</b> Regar é rever a palavra: ela volta a crescer.</p><button type="button" class="btn primary" id="gd-water">Regar agora</button></div>';
-    if(!met)h+='<div class="gd-empty"><p><b>Seu jardim ainda é só terra.</b></p><p>Acerte a primeira palavra de uma lição de Vocabulário e a primeira semente nasce aqui.</p><button type="button" class="btn primary" id="gd-start">Ir para «Hoje»</button></div>';
     const live=G.filter(g=>g.items.length).sort((x,y)=>(y.items.filter(i=>i.i.lv>=2).length-x.items.filter(i=>i.i.lv>=2).length)||(y.items.length-x.items.length));
     live.forEach(g=>{
       const n=g.items.length,c=[0,0,0,0];g.items.forEach(x=>c[x.i.lv]++);
@@ -11715,20 +11850,19 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 (function(){
   const b=$("#go-friends");if(!b)return;
   if(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key)b.hidden=false;
+  {const s=$("[data-side=friends]");if(s)s.hidden=b.hidden;} // menu lateral do computador
   b.addEventListener("click",()=>openFriends());
   if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if(!$("#fr-box"))openFriends();},1500);
 })();
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.102.0", "d": "2026-12-27", "t": ["Início mais calmo: um cartão grande com a lição de hoje e, logo abaixo, as próximas cenas", "Barra fixa embaixo com Início, Lições, Treino, Jardim e Livros. No computador, ela vira um menu do lado esquerdo", "Seu nome, no alto do Início, abre o Perfil. A chave, ao lado, abre os Ajustes", "Lições: as Cenas aparecem com as ilustrações, e os 5 volumes ficam em cartões", "Listas longas mostram poucas lições de cada vez. O botão «Ver todas» abre o resto", "Livros com capa, e botões menos usados guardados em «Mais deste livro»", "Nada mudou nas lições, nos jogos, na conta, no progresso nem nas notificações"]},
 {"v": "1.101.0", "d": "2026-12-27", "t": ["Alemão chegou como teste, marcado «em construção». Para abrir: Lições → Deutsch", "3 Cenas em Berlim: cumprimentar a vizinha, pedir café com bolo e comprar pão. As palavras vêm com der, die ou das, têm áudio e voltam na revisão e no jardim", "Uma página de gramática sobre os artigos: por que se diz «der Kuchen», mas «Ich nehme den Kuchen»", "O conto «Der süße Brei» (O mingau doce), dos Irmãos Grimm, no original de 1857, com tradução literal e natural (em Livros)", "O resto do alemão ainda não existe: pronúncia, temas de vocabulário e os outros assuntos de gramática"]},
 {"v": "1.100.2", "d": "2026-12-20", "t": ["Aviso de direitos autorais no rodapé da tela inicial e em Ajustes → Sobre e ajuda"]},
 {"v": "1.100.1", "d": "2026-12-07", "t": ["A reunião em família agora também em inglês: «Sunday lunch with the family», o tradicional Sunday roast numa casa de campo inglesa, no aniversário do avô. Apresentar a família, dar parabéns, elogiar a comida e agradecer o convite", "Curiosidade com fonte conferida: o que vai no Sunday roast e como nasceu o costume, como a refeição depois da missa de domingo"]},
 {"v": "1.100.0", "d": "2026-12-07", "t": ["Cena nova nos três idiomas: o encontro de casal. «Un rendez-vous à Paris» (café no cais do Sena ao pôr do sol), «Un appuntamento a Roma» (passeio com sorvete numa ruela) e «A date in London» (piquenique no parque): convidar, aceitar, elogiar e combinar o próximo encontro", "Curiosidades com fonte conferida: os bouquinistes do Sena, a bise na França, as cartas para Julieta em Verona, os Baci Perugina e os cartões de Valentine's Day na Inglaterra"]},
-{"v": "1.99.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: a reunião em família. «Le repas de famille» (almoço de domingo no interior da França) e «Il pranzo in famiglia» (aniversário da avó perto de Florença): apresentar a família, dar parabéns, elogiar a comida e recusar mais um prato com educação", "Curiosidades com fonte conferida: a refeição festiva dos franceses, patrimônio da UNESCO desde 2010, e a ordem dos pratos na mesa italiana (primo, secondo, contorno). A versão em inglês chega numa próxima atualização"]},
-{"v": "1.98.0", "d": "2026-12-07", "t": ["Tela inicial repaginada: cada atalho (Hoje, Lições, Treino, Meu jardim, Livros, Dicionário, Amigos, Estatísticas, Perfil e Ajustes) ganhou uma ilustração em aquarela, no mesmo estilo das Cenas", "Em Lições, as Cenas e os 5 volumes também ganharam ilustrações", "Corrigido: as linhas «Lições» e «Treino» passavam da borda da tela em celulares estreitos"]},
-{"v": "1.97.1", "d": "2026-12-07", "t": ["O laboratório de química chegou ao inglês: «In the chemistry lab», numa escola de Londres (bico de Bunsen, béquer, óculos de proteção e «be going to» para o que vai acontecer)", "Curiosidade com fonte conferida: as palestras de Natal da Royal Institution, que existem desde 1825"]},
-{"v": "1.97.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: o laboratório de química. «Au labo de chimie» (um liceu em Paris) e «In laboratorio di chimica» (um liceo em Turim): as regras de segurança, pôr luvas e óculos de proteção, misturar dois líquidos e dizer o que acontece", "Curiosidades com fonte conferida: Lavoisier e Marie Curie (França), Avogadro e o livro «A tabela periódica» de Primo Levi (Itália). A versão em inglês chega numa próxima atualização"]},
+{"v": "1.99.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: a reunião em família. «Le repas de famille» (almoço de domingo no interior da França) e «Il pranzo in famiglia» (aniversário da avó perto de Florença): apresentar a família, dar parabéns, elogiar a comida e recusar mais um prato com educação", "Curiosidades com fonte conferida: a refeição festiva dos franceses, patrimônio da UNESCO desde 2010, e a ordem dos pratos na mesa italiana (primo, secondo, contorno). A versão em inglês chega numa próxima atualização"]}
 ]
 function renderNews(){
   const el=$("#news-list");if(!el)return;
@@ -11818,11 +11952,11 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   const K="mots-parole-tour";
   const STEPS=[
     {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano, inglês e o começo do alemão aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
-    {t:"«Hoje»: seu ponto de partida",p:["O botão grande da tela inicial. Ele escolhe a próxima coisa para você: uma revisão, palavras para reforçar ou a próxima lição.","Exemplo: 5 minutos por dia já contam. Abra «Hoje», faça uma lição e feche."]},
-    {t:"Lições: 5 volumes",p:["<b>1 Pronúncia</b> (sons e letras) · <b>2 Vocabulário</b> (palavras por tema) · <b>3 Jogos</b>.","Comece por esses três. <b>4 Gramática</b> e <b>5 Conversação</b> ficam para depois, quando você já conhecer palavras suficientes.","Em Lições você escolhe o idioma (Francês, Italiano, Inglês ou Alemão, este ainda em construção)."]},
+    {t:"«Hoje»: seu ponto de partida",p:["O cartão grande do Início, com o botão «Começar». Ele escolhe a próxima coisa para você: uma Cena nova, uma revisão ou palavras para reforçar.","Exemplo: 5 minutos já contam. Toque em «Começar», faça uma lição e feche."]},
+    {t:"Lições: Cenas e 5 volumes",p:["Comece pelas <b>Cenas do dia a dia</b>: situações reais, como pedir um café.","Para praticar por assunto: <b>Pronúncia</b>, <b>Vocabulário</b>, <b>Jogos</b>, <b>Gramática</b> e <b>Conversação</b>. Gramática e Conversação ficam melhores depois que você já conhece algumas palavras.","Em Lições você escolhe o idioma (Francês, Italiano, Inglês ou Alemão, este ainda em construção)."]},
     {t:"Livros",p:["Textos clássicos de domínio público, em capítulos, com «Ver tradução» em cada parágrafo.","Toque numa palavra para ver o significado e guardar no caderno. As citações que você gostar vão para o Álbum."]},
     {t:"Treino e Dicionário",p:["<b>Treino</b>: revisão das palavras que estão vencendo (Ciclo da palavra, Cartões e Memória). Errar e esquecer faz parte: elas voltam sozinhas.","<b>Dicionário</b>: busque uma palavra, veja sílabas, exemplos e palavras parecidas."]},
-    {t:"Seu espaço",p:["<b>Perfil</b>: nome, logo e livro favorito. <b>Ajustes</b>: estilo visual (um por livro), som, lembretes e tamanho da letra.","<b>Conta</b> é opcional: ela guarda seu progresso na nuvem e libera <b>Amigos</b>. Sem conta, tudo fica só neste aparelho; baixe um backup em Ajustes → Dados de vez em quando."]}
+    {t:"Seu espaço",p:["<b>Perfil</b> (toque no seu nome, no Início): nome, logo e livro favorito. <b>Ajustes</b> (a chave, no alto do Início): estilo visual (um por livro), som, lembretes e tamanho da letra.","<b>Conta</b> é opcional: ela guarda seu progresso na nuvem e libera <b>Amigos</b>. Sem conta, tudo fica só neste aparelho; baixe um backup em Ajustes → Dados de vez em quando."]}
   ];
   let box=null,i=0,lastFocus=null;
   function draw(){
