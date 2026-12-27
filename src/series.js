@@ -86,8 +86,8 @@
       {t:"cultura",q:"O que é verdade sobre «Dark»?",o:["Foi a primeira série original da Netflix feita em alemão.","Foi filmada em inglês e dublada em alemão.","Conta a vida de uma imperatriz.","Tem só um episódio."],why:"A língua original é o alemão.",src:W_DARK}
     ]
   },{
-    id:"kaiserin",off:1,serie:1,t:"Die Kaiserin",pt:"A Imperatriz",who:"Paul",cultT:"A história por trás da série",place:"a série e a imperatriz Elisabeth",
-    img:"serie-kaiserin",alt:"Ilustração em aquarela: pátio de um palácio amarelo em Viena, com carruagem e cavalo branco, escadaria de pedra, fonte, roseira e um banco com um leque e uma luva",pins:[[14,40],[30,55],[50,55],[70,40],[86,62],[80,80]],
+    id:"kaiserin",serie:1,t:"Die Kaiserin",pt:"A Imperatriz",who:"Paul",cultT:"A história por trás da série",place:"a série e a imperatriz Elisabeth",
+    img:"serie-kaiserin",alt:"Ilustração em aquarela: pátio de um palácio amarelo em Viena, com carruagem e cavalo branco, escadaria de pedra, fonte, roseira e um banco com um leque e uma luva",pins:[[8,27],[29,67],[56,53],[50,9],[87,62],[79,83]],
     intro:"Você viu «Die Kaiserin», sobre a imperatriz Elisabeth da Áustria, a Sisi. Seu amigo Paul quer saber se vale a pena.",
     fic:[["Título original","Die Kaiserin"],["Língua original","alemão"],["Criação","Katharina Eyssen"],["Quando saiu","29/09/2022; 3ª e última temporada em 12/11/2026"],["Tamanho","3 temporadas, 18 episódios"],["Do que trata","Elisabeth, uma duquesa da Baviera de 16 anos, casa com o imperador Franz Joseph e precisa aprender a viver na corte de Viena."]],
     ficS:W_EMP+" Estreia da 3ª temporada: "+SJ,avis:"Na Netflix de Portugal aparece 13+. Não consegui conferir a do Brasil: veja a idade indicada no serviço em que você for assistir.",avisS:NFP,
@@ -151,7 +151,7 @@
       {t:"cultura",q:"Como se escreve o apelido da imperatriz Elisabeth?",o:["Sisi","Lisa","Elsa","Betty"],why:"«Sisi», com um s no meio. «Sissi» é a forma do título dos filmes.",src:W_SIS}
     ]
   },{
-    id:"d83",off:1,serie:1,t:"Deutschland 83",pt:"Deutschland 83",who:"Lena",cultT:"A história por trás da série",place:"a série e as duas Alemanhas",
+    id:"d83",serie:1,t:"Deutschland 83",pt:"Deutschland 83",who:"Lena",cultT:"A história por trás da série",place:"a série e as duas Alemanhas",
     img:"serie-d83",alt:"Ilustração em aquarela: sala simples de 1983 com televisão antiga, bule de café, mala de couro, telefone de disco e abajur; pela janela, prédios cinzentos e um muro",pins:[[14,40],[45,55],[56,78],[84,56],[92,28],[52,28]],
     intro:"Em 1983 a Alemanha estava dividida em duas. Lena quer conhecer essa história, e você conta sobre «Deutschland 83», uma série de espiões.",
     fic:[["Título original","Deutschland 83"],["Língua original","alemão"],["Criação","Anna Winger e Joerg Winger"],["Quando saiu","2015"],["Tamanho","8 episódios; continua em «Deutschland 86» e «Deutschland 89»"],["Do que trata","Martin, guarda de fronteira da Alemanha Oriental, vira espião na Alemanha Ocidental, com outro nome."]],

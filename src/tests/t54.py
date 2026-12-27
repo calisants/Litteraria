@@ -13,8 +13,8 @@ try:
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8794/index.html');pg.wait_for_timeout(1000)
     # só aparece no idioma que tem séries
-    pg.evaluate("()=>{S.lang='fr';save();go('vol');syncPrefs()}");assert not pg.locator('[data-game="serie"]').is_visible()
-    pg.evaluate("()=>{S.lang='de';save();go('vol');syncPrefs()}");assert pg.locator('[data-game="serie"]').is_visible();shot(pg,'1-licoes')
+    pg.evaluate("()=>{S.lang='fr';save();go('vol')}");assert not pg.locator('[data-game="serie"]').is_visible()
+    pg.evaluate("()=>{S.lang='de';save();go('vol')}");assert pg.locator('[data-game="serie"]').is_visible();shot(pg,'1-licoes')
     pg.click('[data-game="serie"]');pg.wait_for_timeout(200)
     ids=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id]')].map(b=>b.dataset.id)");print(ids)
     assert len(ids)>=1 and all(i.startswith('serie-de-') for i in ids);shot(pg,'2-lista')
@@ -61,6 +61,9 @@ try:
         assert pg.evaluate("()=>__cnState().c.words.every(w=>vIdx().de[w.w.toLowerCase()]&&S.rvv['de:v|'+w.w.toLowerCase()])"),'palavras na revisão'
     # dicionário mostra de onde veio a palavra
     pg.evaluate("()=>{closeSheet();dictOpen()}");pg.fill('#dict-q','zeitreise');assert 'die Zeitreise' in pg.inner_text('#dict-list')
+    # reabrir o app em alemão e ir direto a Lições: sem volumes vazios
+    pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('vol')")
+    assert pg.locator('[data-game="serie"]').is_visible() and not pg.locator('[data-pick-vol="2"]').is_visible()
     # o piloto continua com as Cenas na trilha
     assert pg.evaluate("()=>lessonPath().filter(r=>pageInLang(r.page))[0].page.id")=='cena-de-hallo'
     assert not errs,errs;print('t54 ok');b.close()
