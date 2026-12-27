@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t55` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t56` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -551,3 +551,8 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Erro corrigido: ao reabrir o app em alemão e ir a Lições, apareciam volumes sem página no idioma (`go("vol")` agora chama `syncPrefs`).
 - Lista em galeria (`renderIndex`, `S.fGame==="serie"`), igual à das Cenas. Teste: `t55.py`. Cache `mots-parole-v158`.
 - **Outros idiomas (pedido dela, 27/12/2026: «Faz isso para os outros idiomas também»)**: `src/series2.js` (depois de `series.js` no build): fr `lupin`, `dixpourcent`, `revenants`; it `amica`, `montalbano`, `lidia`; en `stranger`, `sherlock`, `downton`. Mesmas regras de direitos autorais. Fontes abertas em 27/12/2026 (Wikipédia em inglês; idade: Netflix Brasil e JustWatch Brasil; onde não deu para conferir, a tela diz). Gênero do francês conferido no Lefff 3.4 (GitHub `ClaudeCoulombe/FrenchLefffLemmatizer`); o do italiano, sem fonte conferida (rótulo na tela). O botão em Lições mostra «Séries em <idioma>» (`#serie-t`, `syncPrefs`). Séries de outra língua precisam de `ESTR["<idioma>:<id>"]`. `mk_cena_sil.py` tem `FIX` para sílabas que o método separa errado. O Canva solta uma imagem a cada 7 a 10 minutos.
+
+## v1.104.0 (27/12/2026): Volume 1 · Pronúncia em alemão
+- Pedido dela. `src/alemao_pron.js` (depois de `sons.js` no build): `ALFA.de` (30 letras; 5º campo = nome mostrado quando o texto enviado à voz é outro, ex. «Zeh» para o C), `SONS.de` (6 páginas de 4 pares), `FALA.de` (2 de 12), `LEGENDA.de` em lista e `LEGFONTE.de` (fontes recolhidas). As mesmas 10 páginas dos outros idiomas, na trilha entre as Cenas. O alfabeto divide pela metade (`p7.js`: 13 por página em fr/it/en, 15 em alemão).
+- IPA: ipa-dict (Wikcionário em alemão); `tools/chk_pron_de.py` confere palavra por palavra (só «Jott» e «Vau», nomes de letras, vêm da Wikipédia «German orthography»). «Como fala» e traduções: Claude, sem fonte conferida. Áudio não ouvido.
+- Teste: `t56.py`. Cache `mots-parole-v159`.

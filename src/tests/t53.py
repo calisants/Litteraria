@@ -18,7 +18,7 @@ try:
     pg.click('#s-vol [data-k=lang][data-v=de]');pg.wait_for_timeout(200)
     assert pg.evaluate("()=>S.lang")=='de' and pg.is_visible('#vol-pilot') and 'em construção' in pg.inner_text('#vol-pilot')
     vis=pg.locator('#s-vol [data-pick-vol]:visible').all_inner_texts();print('volumes:',[v.split('\n')[0] for v in vis])
-    assert not any('Pronúncia' in v for v in vis) and any('Cenas' in v for v in vis) and any('Gramática' in v for v in vis)
+    assert any('Pronúncia' in v for v in vis) and any('Cenas' in v for v in vis) and any('Gramática' in v for v in vis)
     shot(pg,'1-licoes')
     # todos os volumes: nenhuma página de outro idioma aparece; todas as páginas do alemão abrem sem erro
     ids=pg.evaluate("()=>VOLUMES.flatMap(v=>v.pages.filter(pageInLang).map(p=>[v.id,p.id]))");print('páginas do alemão:',len(ids),[i for _,i in ids])
@@ -27,10 +27,10 @@ try:
     for v,i in ids:
         pg.evaluate("([v,i])=>{closeSheet();S.vol=v;save();startPage(i)}",[v,i]);pg.wait_for_timeout(120)
         assert not errs,(i,errs)
-    # a trilha começa pelas 3 Cenas
+    # a trilha começa pelas 3 Cenas, com uma página de pronúncia entre elas
     pg.evaluate("()=>{closeSheet();S.done={};S.rvv={};save();go('home')}")
     path=pg.evaluate("()=>lessonPath().filter(r=>pageInLang(r.page)).map(r=>r.page.id)");print('trilha:',path[:5])
-    assert path[:3]==['cena-de-hallo','cena-de-imcafe','cena-de-baeckerei']
+    assert [i for i in path if i.startswith('cena-')]==['cena-de-hallo','cena-de-imcafe','cena-de-baeckerei'] and path[:2]==['cena-de-hallo','alfabeto-1'],path[:6]
     pg.click('#go-today');pg.wait_for_timeout(300);assert 'Guten Tag!' in pg.inner_text('#gstage');shot(pg,'2-cena-cumprimentos')
     for n,c in ((3,'imcafe'),(4,'baeckerei')):
         pg.evaluate("(c)=>startPage('cena-de-'+c)",c);pg.wait_for_timeout(300);shot(pg,'%d-cena-%s'%(n,c))
