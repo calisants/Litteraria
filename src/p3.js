@@ -355,6 +355,9 @@ const SCREENS=["home","lang","vol","index","stats","settings","profile","game","
 let clearArmed=false;
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
+  /* barra de baixo (v1.103): some onde a pessoa está concentrada (lição e leitura) */
+  $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
+  {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
   if(name==="index")renderIndex();
@@ -371,7 +374,7 @@ $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)))
 $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
 $("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
-$("#go-profile").addEventListener("click",()=>go("profile"));
+$("#go-home").addEventListener("click",()=>go("home"));
 $("#go-stats").addEventListener("click",()=>go("stats"));
 $("#go-settings").addEventListener("click",()=>go("settings"));
 $("#go-style").addEventListener("click",()=>{go("settings");const g=$("#sec-estilo");if(g){const d=g.closest("details");if(d)d.open=true;if(g.scrollIntoView)g.scrollIntoView();}});
@@ -400,6 +403,17 @@ function renderIndex(){
   $("#f-theme-w").hidden=S.vol===4;
   $("#filters").classList.toggle("one",S.vol!==1);
   $("#f-theme-w").classList.toggle("one",S.vol!==1);
+  /* Cenas: cartões com a ilustração em vez da lista (v1.103) */
+  const cn=S.fGame==="cena"&&typeof cenaPic==="function";
+  $("#idx-h").textContent=cn?"Cenas do dia a dia":"Escolha a lição";
+  $("#fltw").hidden=cn&&S.fTheme==="all";
+  if(cn&&S.fTheme==="all"){
+    const cs=V.pages.filter(p=>p.type==="cena"&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
+    $("#vol-title").textContent=LNAME[S.lang];
+    $("#toc-help").textContent=nd+" de "+cs.length+" cenas feitas";
+    $("#toc").innerHTML='<div class="cn-gal">'+cs.map(p=>{const x=cenaPic(p);return '<button type="button" class="toc-row cn-gc'+(p===nx?" next":"")+'" data-id="'+p.id+'"><img src="img/cenas/'+x.img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(pageTitle(p))+"</b><small>"+(isDone(p)?'<span class="st">✓ Feita</span>':p===nx?"Próxima":esc(x.t))+"</small></button>";}).join("")+"</div>";
+    syncPrefs();renderStats();return;
+  }
   let shown=0;
   const html=V.types.map(t=>{
     const pages=V.pages.filter(p=>p.type===t[0]&&pageShown(p));

@@ -57,7 +57,7 @@ try:
     # organização: Lições abre direto os volumes (com idioma); apagar estatísticas fica em Estatísticas; Ajustes em grupos
     pg.evaluate("()=>{S.lang='fr';S.style='padrao';save();go('home')}");pg.click('#go-games');assert pg.is_visible('#s-vol') and pg.is_visible('#s-vol [data-k=lang]')
     pg.click('#s-vol [data-k=lang][data-v=it]');assert pg.evaluate("()=>S.lang")=='it' and 'Italiano' in pg.inner_text('#vol-lang')
-    pg.click('#s-vol [data-back]');assert pg.is_visible('#s-home')
+    pg.click('#go-home');assert pg.is_visible('#s-home')
     pg.evaluate("()=>go('stats')");assert pg.is_visible('#clear-stats')
     pg.evaluate("()=>go('profile')");assert not pg.is_visible('#clear-stats')
     pg.evaluate("()=>{go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");g=pg.evaluate("()=>[...document.querySelectorAll('#s-settings summary')].map(x=>x.textContent.trim())");print(g);assert g==['Aparência','Som e vibração','Estudo','Lembretes','Dados','Sobre e ajuda']

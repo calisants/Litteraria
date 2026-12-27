@@ -92,13 +92,15 @@
     LAST={cnt:cnt.slice(),met:met,total:total};
     let h='<div class="gd-sky">'+sceneSvg(cnt,vis,FR)+'</div>';
     if(FR.length)h+='<p class="help gd-fr" role="status">💧 '+esc(FR.slice(0,3).join(", "))+(FR.length>3?" e mais "+(FR.length-3):"")+(FR.length===1?" regou":" regaram")+" o seu jardim hoje.</p>";
+    if(!met)h+='<div class="gd-empty"><p><b>Seu jardim ainda é só terra.</b></p><p>Acerte a primeira palavra de uma lição de Vocabulário e a primeira semente nasce aqui.</p><button type="button" class="btn primary" id="gd-start">Ir para «Hoje»</button></div>';
     h+='<button type="button" class="btn wide" id="gd-share" style="margin-bottom:8px">Compartilhar meu jardim</button>';
+    if(met){
     const tile=(lv,n,lab)=>'<div class="gd-tile gd'+lv+'">'+plant(lv,330,false)+'<b>'+n+'</b><span>'+lab+'</span></div>';
     h+='<div class="gd-sum">'+tile(3,cnt[3],cnt[3]===1?"fruto":"frutos")+tile(2,cnt[2],cnt[2]===1?"flor":"flores")+tile(1,cnt[1],cnt[1]===1?"semente":"sementes")+tile(0,cnt[0],cnt[0]===1?"sombra":"sombras")+"</div>";
     h+='<p class="help gd-prog">'+met+" de "+total+" palavras de "+LNAME[S.lang]+' já chegaram ao jardim.</p><div class="gd-bar" aria-hidden="true"><span style="width:'+Math.round(100*met/Math.max(1,total))+'%"></span></div>';
     h+='<div class="gd-vis"><b>'+(vis.length?"Visitas: ":"Ainda sem visitas. ")+"</b>"+(vis.length?esc(vis.map(v=>v.nome).join(", "))+". ":"")+(nv?"Próxima: "+nv.nome+" com "+nv.n+" flores ou frutos (hoje: "+gf+").":"O jardim já recebeu todas as visitas!")+(nv?'<div class="gd-bar gd-bar2" aria-hidden="true"><span style="width:'+Math.min(100,Math.round(100*gf/nv.n))+'%"></span></div>':"")+"</div>";
+    }
     if(wilted||due)h+='<div class="gd-water"><p><b>'+(wilted?wilted+(wilted===1?" planta precisa":" plantas precisam")+" de água.":"Há "+due+" palavra"+(due===1?"":"s")+" para rever hoje.")+'</b> Regar é rever a palavra: ela volta a crescer.</p><button type="button" class="btn primary" id="gd-water">Regar agora</button></div>';
-    if(!met)h+='<div class="gd-empty"><p><b>Seu jardim ainda é só terra.</b></p><p>Acerte a primeira palavra de uma lição de Vocabulário e a primeira semente nasce aqui.</p><button type="button" class="btn primary" id="gd-start">Ir para «Hoje»</button></div>';
     const live=G.filter(g=>g.items.length).sort((x,y)=>(y.items.filter(i=>i.i.lv>=2).length-x.items.filter(i=>i.i.lv>=2).length)||(y.items.length-x.items.length));
     live.forEach(g=>{
       const n=g.items.length,c=[0,0,0,0];g.items.forEach(x=>c[x.i.lv]++);

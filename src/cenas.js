@@ -3183,6 +3183,7 @@
 
 
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
+  window.cenaPic=p=>{const c=(CENAS[(p.langs||[])[0]]||[])[p.cn];return c?{img:c.img,t:c.t}:null;};
   VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"]]);
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
@@ -3373,7 +3374,7 @@
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"</h3><p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      h+='<div class="cn-scene">'+sceneHtml(c)+'</div><h3 class="cn-t">'+esc(c.t)+'</h3><p class="cn-in">'+esc(c.intro)+"</p>";
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){

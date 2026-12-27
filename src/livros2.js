@@ -317,6 +317,8 @@
   const CONTOS={perrault:1,grimm:1,racconti:1,grimmde:1};
   const BOOK_GROUPS=[["Romances e clássicos",b=>!CONTOS[b.id]],["Contos de fadas",b=>!!CONTOS[b.id]]];
   const readCaps=id=>(TI[id]?TI[id].chs:[]).filter(c=>S.cap[capKey(id,c.n)]).length;
+  /* capas: as aquarelas dos estilos dos livros (img/fundos) */
+  const COVERS=["alice","dante","frank","musq","perrault","peter","pinocchio","pp","principe","racconti","sherlock","verne","wind"];
   function renderBooks(){
     const bs=BOOKS.filter(b=>b.lang===S.lang),sk=S.sk[S.lang]||{};
     $("#books-lang").textContent=LNAME[S.lang];
@@ -330,12 +332,16 @@
       const kinds={words:pages.filter(r=>r.page.cat),fr:pages.filter(r=>r.page.book),rd:pages.filter(r=>r.page.rd)};
       const cnt=a=>a.filter(r=>isDoneId(r.page)).length+" de "+a.length;
       const pct=pages.length?Math.round(100*doneN/pages.length):0,pw=tot?Math.round(100*known/tot):0;
-      return '<article class="bkc"><h3>'+esc(b.name)+"</h3>"+
-        '<p class="bkc-l">Palavras que você já acertou: <b>'+known+" de "+tot+"</b></p>"+'<div class="bar2" role="img" aria-label="'+pw+'% das palavras"><i style="width:'+pw+'%"></i></div>'+
-        '<p class="bkc-l">Lições concluídas: <b>'+doneN+" de "+pages.length+"</b> ("+pct+"%)</p>"+'<div class="bar2" role="img" aria-label="'+pct+'% das lições"><i style="width:'+pct+'%"></i></div>'+
-        '<p class="bkc-s">'+(TI[b.id]?"Texto do livro: <b>"+readCaps(b.id)+" de "+TI[b.id].chs.length+"</b> "+(TI[b.id].chs.length===1?"capítulo lido":"capítulos lidos")+" · ":"")+'Vocabulário '+cnt(kinds.words)+(kinds.fr.length?" · Frases "+cnt(kinds.fr):"")+(kinds.rd.length?" · Leitura "+cnt(kinds.rd):"")+"</p>"+
-        (nx?'<button type="button" class="btn primary" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar este livro":"Começar este livro")+"</button>":'<p class="bkc-ok">Livro concluído ✓</p>')+
-        '<div class="row bkc-r">'+(TI[b.id]?'<button type="button" class="btn" data-bk-read="'+b.id+'">'+(S.bkp[b.id]?"Continuar a ler":"Ler o livro")+"</button>":"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></article>";
+      /* v1.103: o essencial à vista (capa, uma barra, um botão); números e atalhos em «Mais deste livro» */
+      const cov=COVERS.indexOf(b.id)>=0?"img/fundos/"+b.id+".webp":"img/d/book.webp",tx=TI[b.id];
+      const cur=S.bkp[b.id]&&tx?tx.chs.find(c=>c.n===S.bkp[b.id][0]):null;
+      const go1=nx?'<button type="button" class="btn'+(tx?"":" primary")+'" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar as lições":"Começar as lições")+"</button>":'<p class="bkc-ok">Lições concluídas ✓</p>';
+      const rd=tx?readCaps(b.id):0,big=tx?Math.round(100*rd/tx.chs.length):pct;
+      return '<article class="bkc"><img class="bkc-cv'+(COVERS.indexOf(b.id)>=0?"":" sm")+'" src="'+cov+'" alt="" loading="lazy" decoding="async"><div class="bkc-b"><h3>'+esc(b.name)+"</h3>"+
+        '<p class="bkc-l">'+(tx?(cur?"Parou em: "+esc(cur.t):rd+" de "+tx.chs.length+(tx.chs.length===1?" capítulo lido":" capítulos lidos")):doneN+" de "+pages.length+" lições")+'</p><div class="bar2" role="img" aria-label="'+big+'% do livro"><i style="width:'+big+'%"></i></div>'+
+        (tx?'<button type="button" class="btn primary" data-bk-read="'+b.id+'">'+(S.bkp[b.id]?"Continuar a ler":"Ler o livro")+"</button>":go1)+"</div>"+
+        '<details class="bkc-m"><summary>Mais deste livro</summary><p class="bkc-s">Palavras que você já acertou: <b>'+known+" de "+tot+"</b><br>Lições concluídas: <b>"+doneN+" de "+pages.length+"</b> (vocabulário "+cnt(kinds.words)+(kinds.fr.length?", frases "+cnt(kinds.fr):"")+(kinds.rd.length?", leitura "+cnt(kinds.rd):"")+")</p>"+
+        '<div class="row bkc-r">'+(tx?go1:"")+(kinds.fr.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.fr[0].page.id)+'" data-bk-vol="3">Frases</button>':"")+(kinds.rd.length?'<button type="button" class="btn" data-bk-go="'+esc(kinds.rd[0].page.id)+'" data-bk-vol="3">Leitura</button>':"")+"</div></details></article>";
     };
     const out=[];
     BOOK_GROUPS.forEach(g=>{
