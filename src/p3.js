@@ -322,7 +322,7 @@ window.addEventListener("resize",()=>{if(fitFn)fitFn();});
 /* ----- páginas do caderno ----- */
 let P=null;
 const curVol=()=>VOLUMES.find(v=>v.id===S.vol)||VOLUMES[0];
-const pageTitle=p=>p.type==="cena"&&p.sub?p.sub:curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
+const pageTitle=p=>(p.type==="cena"||p.type==="serie")&&p.sub?p.sub:curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
 const pageMeta=p=>p.meta||"";
 const doneKey=p=>S.lang+":"+p.id;
 const isDone=p=>!!S.done[doneKey(p)];
@@ -408,7 +408,7 @@ function renderIndex(){
     const rows=pages.map(p=>{
       shown++;
       let sub="";
-      if(p.sub&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub">'+esc(p.sub)+"</h3>";}
+      if(p.sub&&p.type!=="serie"&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub">'+esc(p.sub)+"</h3>";}
       last=p.sub;
       return sub+'<button type="button" class="toc-row" data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
