@@ -3384,7 +3384,7 @@
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie?'<p class="help">'+esc(c.pt!==c.t?"No Brasil: «"+c.pt+"»":"")+"</p>":"")+"<p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      h+='<h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie&&c.pt!==c.t?'<p class="help">'+esc("No Brasil: «"+c.pt+"»")+"</p>":"")+"<p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       if(c.fic)h+='<div class="note cn-n cn-fic"><b>Ficha da série</b><dl>'+c.fic.map(f=>"<dt>"+esc(f[0])+"</dt><dd>"+esc(f[1])+"</dd>").join("")+"</dl><small>"+esc(c.ficS)+"</small></div>"+
         '<div class="note cn-n"><b>Idade</b><br>'+esc(c.avis)+(c.avisS?"<br><small>"+esc(c.avisS)+"</small>":"")+"</div>"+
         '<p class="help">Página de estudo independente, sem ligação com quem fez a série. A ilustração é um lugar genérico, não é uma cena da série.</p>';

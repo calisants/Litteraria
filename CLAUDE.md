@@ -536,9 +536,9 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - O jardim em alemão não aparece para amigos: `nuvem/jardim.sql` ignora idiomas fora de fr/it/en (não dá erro). Para mudar, trocar a lista no SQL e ela colar de novo no Supabase.
 - Imagens do Canva com referência de estilo (`MAHe5OF5Mg0`, `MAHe5AnA1g8`, `MAHe5L0E1kM`), sem escrita falsa nem selo. Teste: `t53.py` (e `t15`, `t49` incluem `de`). Cache `mots-parole-v156`.
 
-## v1.102.0 (27/12/2026): séries em alemão
+## v1.103.0 (27/12/2026): séries em alemão
 - Ela gostou do piloto de alemão e pediu algo sobre séries feitas no idioma («tipo Dark»). `src/series.js` (`window.SERIES.de`, antes de `cenas.js` no build): `dark`, `kaiserin` («Die Kaiserin») e `d83` («Deutschland 83»). Usa o motor das Cenas com tipo próprio `serie` (id `serie-de-<id>`), botão em Lições (`data-game="serie"`), **fora da trilha «Hoje»** e sem revisita (`S.crv`); as palavras entram no vocabulário, na revisão e no jardim.
 - **Direitos autorais:** as séries são protegidas. Só fatos com fonte e textos escritos por nós. Nunca copiar falas, legendas, roteiro, cartaz, música ou imagem oficial; as ilustrações são lugares genéricos, sem personagens. A tela diz que a página é independente.
 - Campos a mais que os de uma Cena: `serie:1`, `fic` (ficha) + `ficS` (fonte), `avis` + `avisS` (idade indicada; só com página aberta), `txt` (passo «Leia em alemão», [alemão, tradução]). Série nova também precisa de `ESTR["de:<id>"]` em `cenas.js`, sílabas (`tools/cena_words.json` + `mk_cena_sil.py`) e imagem em `img/cenas/serie-<id>.webp` com 6 `pins`; `off:1` esconde enquanto falta a imagem.
 - Erro corrigido: ao reabrir o app em alemão e ir a Lições, apareciam volumes sem página no idioma (`go("vol")` agora chama `syncPrefs`).
-- Teste: `t54.py`. Cache `mots-parole-v157`.
+- Teste: `t54.py`. Cache `mots-parole-v158`.

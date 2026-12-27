@@ -1176,7 +1176,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.102.0",d:"2026-12-27"};
+const APP_REL={v:"1.103.0",d:"2026-12-27"};
 
 
 const RAW={
@@ -9559,7 +9559,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie?'<p class="help">'+esc(c.pt!==c.t?"No Brasil: «"+c.pt+"»":"")+"</p>":"")+"<p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      h+='<h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie&&c.pt!==c.t?'<p class="help">'+esc("No Brasil: «"+c.pt+"»")+"</p>":"")+"<p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       if(c.fic)h+='<div class="note cn-n cn-fic"><b>Ficha da série</b><dl>'+c.fic.map(f=>"<dt>"+esc(f[0])+"</dt><dd>"+esc(f[1])+"</dd>").join("")+"</dl><small>"+esc(c.ficS)+"</small></div>"+
         '<div class="note cn-n"><b>Idade</b><br>'+esc(c.avis)+(c.avisS?"<br><small>"+esc(c.avisS)+"</small>":"")+"</div>"+
         '<p class="help">Página de estudo independente, sem ligação com quem fez a série. A ilustração é um lugar genérico, não é uma cena da série.</p>';
@@ -11960,7 +11960,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
-{"v": "1.102.0", "d": "2026-12-27", "t": ["Séries em alemão: uma parte nova em Lições → Deutsch, com «Dark», «Die Kaiserin» (A Imperatriz) e «Deutschland 83»", "Cada série tem ficha com fonte, 14 palavras com artigo e áudio, frases para falar da série, uma leitura curta em alemão, uma conversa e exercícios. Sem spoiler do final", "Os textos, as frases e as ilustrações são nossos: nada foi copiado das séries"]},
+{"v": "1.103.0", "d": "2026-12-27", "t": ["Séries em alemão: uma parte nova em Lições → Deutsch, com «Dark», «Die Kaiserin» (A Imperatriz) e «Deutschland 83»", "Cada série tem ficha com fonte, 14 palavras com artigo e áudio, frases para falar da série, uma leitura curta em alemão, uma conversa e exercícios. Sem spoiler do final", "Os textos, as frases e as ilustrações são nossos: nada foi copiado das séries"]},
 {"v": "1.101.0", "d": "2026-12-27", "t": ["Alemão chegou como teste, marcado «em construção». Para abrir: Lições → Deutsch", "3 Cenas em Berlim: cumprimentar a vizinha, pedir café com bolo e comprar pão. As palavras vêm com der, die ou das, têm áudio e voltam na revisão e no jardim", "Uma página de gramática sobre os artigos: por que se diz «der Kuchen», mas «Ich nehme den Kuchen»", "O conto «Der süße Brei» (O mingau doce), dos Irmãos Grimm, no original de 1857, com tradução literal e natural (em Livros)", "O resto do alemão ainda não existe: pronúncia, temas de vocabulário e os outros assuntos de gramática"]},
 {"v": "1.100.2", "d": "2026-12-20", "t": ["Aviso de direitos autorais no rodapé da tela inicial e em Ajustes → Sobre e ajuda"]},
 {"v": "1.100.1", "d": "2026-12-07", "t": ["A reunião em família agora também em inglês: «Sunday lunch with the family», o tradicional Sunday roast numa casa de campo inglesa, no aniversário do avô. Apresentar a família, dar parabéns, elogiar a comida e agradecer o convite", "Curiosidade com fonte conferida: o que vai no Sunday roast e como nasceu o costume, como a refeição depois da missa de domingo"]},

@@ -1,4 +1,4 @@
-"""Testa (v1.102): Séries em alemão (series.js): botão em Lições, ficha com fonte, leitura, conversa, exercícios, revisão, retomar, e fora da trilha «Hoje».
+"""Testa (v1.103): Séries em alemão (series.js): botão em Lições, ficha com fonte, leitura, conversa, exercícios, revisão, retomar, e fora da trilha «Hoje».
 Uso (na pasta src/):  python3 -I tests/t54.py [pasta para capturas de tela]"""
 import subprocess,time,os,sys
 from playwright.sync_api import sync_playwright
