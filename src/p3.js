@@ -355,6 +355,9 @@ const SCREENS=["home","lang","vol","index","stats","settings","profile","game","
 let clearArmed=false;
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
+  /* barra de baixo (v1.102): some onde a pessoa está concentrada (lição e leitura) */
+  $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
+  {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
   if(name==="index")renderIndex();
@@ -371,7 +374,9 @@ $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)))
 $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
 $("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
-$("#go-profile").addEventListener("click",()=>go("profile"));
+$("#go-home").addEventListener("click",()=>go("home"));
+/* menu lateral do computador: os itens extras usam os mesmos botões do Início */
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const t=b.dataset.side;if(t==="profile")go("profile");else $({dict:"#go-dict",friends:"#go-friends",stats:"#go-stats",settings:"#go-settings"}[t]).click();});
 $("#go-stats").addEventListener("click",()=>go("stats"));
 $("#go-settings").addEventListener("click",()=>go("settings"));
 $("#go-style").addEventListener("click",()=>{go("settings");const g=$("#sec-estilo");if(g){const d=g.closest("details");if(d)d.open=true;if(g.scrollIntoView)g.scrollIntoView();}});
@@ -387,6 +392,7 @@ function buildThemeSelect(){
   const sel=$("#f-theme");
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
+const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
@@ -400,26 +406,40 @@ function renderIndex(){
   $("#f-theme-w").hidden=S.vol===4;
   $("#filters").classList.toggle("one",S.vol!==1);
   $("#f-theme-w").classList.toggle("one",S.vol!==1);
+  /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
+  const sr=S.fGame==="serie",cn=(sr||S.fGame==="cena")&&typeof cenaPic==="function";
+  $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):"Escolha a lição";
+  $("#fltw").hidden=cn&&S.fTheme==="all";
+  if(cn&&S.fTheme==="all"){
+    const cs=V.pages.filter(p=>p.type===S.fGame&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
+    $("#vol-title").textContent=LNAME[S.lang];
+    $("#toc-help").textContent=nd+" de "+cs.length+(sr?" séries feitas":" cenas feitas");
+    $("#toc").innerHTML='<div class="cn-gal">'+cs.map(p=>{const x=cenaPic(p);return '<button type="button" class="toc-row cn-gc'+(p===nx?" next":"")+'" data-id="'+p.id+'"><img src="img/cenas/'+x.img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(pageTitle(p))+"</b><small>"+(isDone(p)?'<span class="st">✓ Feita</span>':p===nx?"Próxima":sr&&x.t===pageTitle(p)?"":esc(x.t))+"</small></button>";}).join("")+"</div>";
+    syncPrefs();renderStats();return;
+  }
   let shown=0;
   const html=V.types.map(t=>{
     const pages=V.pages.filter(p=>p.type===t[0]&&pageShown(p));
     if(!pages.length)return "";
     let last=null;
-    const rows=pages.map(p=>{
-      shown++;
+    /* listas longas: poucos itens a partir da próxima lição e «Ver todas» (v1.102) */
+    const key=S.lang+S.vol+t[0]+S.fTheme+S.fLevel,max=S.fGame==="all"?5:12,cut=pages.length>max+2&&!TOCX[key];
+    const fu=pages.findIndex(p=>!isDone(p)),from=cut?Math.min(Math.max(0,fu-1),pages.length-max):0;
+    const rows=pages.map((p,i)=>{
+      shown++;const hid=cut&&(i<from||i>=from+max)?" hidden":"";if(cut&&i===from)last=null;
       let sub="";
-      if(p.sub&&p.type!=="serie"&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub">'+esc(p.sub)+"</h3>";}
+      if(p.sub&&p.type!=="serie"&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub"'+hid+'>'+esc(p.sub)+"</h3>";}
       last=p.sub;
-      return sub+'<button type="button" class="toc-row" data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
+      return sub+'<button type="button" class="toc-row"'+hid+' data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
-    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div></section>";
+    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
   $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema, o nível ou o jogo.</p>';
-  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" páginas. Cada página é fixa, como num livro impresso. Toque em uma para jogar.";
+  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" lições. Comece por onde quiser.";
   syncPrefs();
   renderStats();
 }
-$("#toc").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
+$("#toc").addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(m){TOCX[m.dataset.more]=1;const s=$("#s-index .scroll"),y=s.scrollTop;renderIndex();s.scrollTop=y;return;}const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
 
 function onFilter(e){
   if(e.target.id==="f-theme")S.fTheme=e.target.value;else if(e.target.id==="f-level")S.fLevel=e.target.value;else if(e.target.id==="f-game")S.fGame=e.target.value;else return;

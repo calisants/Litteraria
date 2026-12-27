@@ -56,7 +56,22 @@ function dueItems(max){
 }
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
-  el.textContent=LNAME[S.lang]+" · "+planText();
+  {
+    /* cartão grande do «Hoje» (v1.102): a ilustração da cena, o que fazer e um botão */
+    const p=todayPlan(),cp=p.ref&&p.ref.page.type==="cena"&&typeof cenaPic==="function"?cenaPic(p.ref.page):null,n1=p.n>1?"palavras":"palavra";
+    const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+    const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
+    $("#today-img").src="img/"+(cp?"cenas/"+cp.img:p.ref?VI[p.ref.vol]||"d/book":p.kind==="done"?"d/book":"jardim/p1")+".webp";
+    $("#go-today").classList.toggle("pic",!!cp);
+    $("#today-t").textContent=cp?p.ref.page.sub:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
+    el.textContent="Hoje em "+LNAME[S.lang]+(cp?p.kind==="revisit"?", rever uma cena":", cena nova":p.kind==="refresh"?", para relembrar":p.kind==="review"&&typeof gdWiltCount==="function"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
+    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="done"?"Ver mais":"Começar";
+    const V3=VOLUMES.find(v=>v.id===3),cs=V3&&typeof cenaPic==="function"?V3.pages.filter(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x)&&!(p.ref&&p.ref.page===x)).slice(0,6):[];
+    $("#nexts").hidden=!cs.length;
+    $("#nx-row").innerHTML=cs.map(x=>'<button type="button" class="nx" data-nx="'+x.id+'"><img src="img/cenas/'+cenaPic(x).img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(x.sub)+"</b></button>").join("");
+    const first=V3&&typeof cenaPic==="function"&&V3.pages.find(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x));
+    if(first)$("#vol-cov").src="img/cenas/"+cenaPic(first).img+".webp";
+  }
   const n=dayN();
   $("#goal-fill").style.width=Math.min(100,Math.round(100*n/S.goal))+"%";
   $("#goal-txt").textContent=n>=S.goal?"cumprida ("+n+")":n+" de "+S.goal;
@@ -100,7 +115,7 @@ function startDrill(kind,tid){
   const items=[];
   if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
   else for(let i=0;i<10;i++)items.push(kind==="v"?drillConj(tid):drillWord());
-  if(!items.length){openSheet("Nenhuma palavra errada","<p class=\"help\">Você não tem palavras erradas em "+esc(LNAME[S.lang])+" no momento. Continue as lições e as palavras que você errar aparecem aqui.</p>",false);return;}
+  if(!items.length){openSheet("Nada para rever agora","<p class=\"help\">Não há palavras para reforçar em "+esc(LNAME[S.lang])+". Conforme você estuda, as que precisarem de mais prática aparecem aqui.</p>",false);return;}
   gm.items=items;gm.ids=items.map((_,i)=>"d|"+i);gm.types=items.map(()=>"drill");gm.review=false;gm.drill=true;gm.i=0;gm.miss=0;gm.open=false;
   loadGram();
 }
@@ -128,11 +143,10 @@ function openTrainMenu(){
     (!Object.keys(L).length?"":'<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
       Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details>")+"</div></details>",false);
 }
-function trainSub(){const e=$("#train-sub");if(e)e.textContent=LNAME[S.lang]+" · digitar verbos e palavras";}
 $("#go-train").addEventListener("click",openTrainMenu);
 $("#sheet-in").addEventListener("click",e=>{
   const tl=e.target.closest("[data-trainlang]");
-  if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();trainSub();openTrainMenu();return;}
+  if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();openTrainMenu();return;}
   if(e.target.closest("#train-now")){const d=typeof dueWords==="function"?dueWords().length:0;closeSheet();if(d&&window.startCiclo)startCiclo();else if(window.__f5Open)__f5Open();return;}
   const t=e.target.closest("[data-train]");
   if(t){closeSheet();const v=t.dataset.train;if(v==="w")startDrill("w");else if(v==="r")startDrill("r");else startDrill("v",v.slice(2));return;}
@@ -150,6 +164,8 @@ function startToday(){
   openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente o Treino, que gera itens novos a cada rodada.</p>",false);
 }
 $("#go-today").addEventListener("click",startToday);
+$("#nx-row").addEventListener("click",e=>{const b=e.target.closest("[data-nx]");if(b){S.vol=3;S.fGame="cena";S.fTheme="all";save();startPage(b.dataset.nx);}});
+$("#nx-all").addEventListener("click",()=>{S.vol=3;S.fGame="cena";S.fTheme="all";save();go("index");});
 /* meta diária nos ajustes */
 function syncGoal(){$$("#goal-seg [data-goal]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.goal===S.goal)));}
 $("#goal-seg").addEventListener("click",e=>{const b=e.target.closest("[data-goal]");if(!b)return;S.goal=+b.dataset.goal;save();syncGoal();renderToday();});
@@ -212,9 +228,8 @@ const _rt=renderToday;renderToday=function(){_rt();renderBkWarn();};
 
 /* ----- versão e envio de sugestões ----- */
 function verText(){return "Versão "+APP_REL.v+" · atualizado em "+APP_REL.d.split("-").reverse().join("/");}
-function showVer(){["#ver-line","#ver-set"].forEach(s=>{const e=$(s);if(e)e.textContent=verText();});trainSub();}
+function showVer(){["#ver-line","#ver-set"].forEach(s=>{const e=$(s);if(e)e.textContent=verText();});}
 showVer();
-const _ri=renderIndex;renderIndex=function(){_ri.apply(this,arguments);trainSub();};
 /* Formulário do Google: preencha action (URL terminada em /formResponse) e os três campos entry.NNN.
    Enquanto action estiver vazio, o envio fica desligado e o app só oferece "Copiar o texto". */
 const FB_FORM={action:"https://docs.google.com/forms/d/e/1FAIpQLSccWT9AFf5q5ALhaijoAje_E96RPcUB4FiNrWkkfnLsV9cC9A/formResponse",kind:"entry.958003478",text:"entry.474885746",info:"entry.1734770126"};

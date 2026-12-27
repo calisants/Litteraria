@@ -3185,6 +3185,7 @@
   /* v1.102: séries feitas em alemão (series.js): mesmo motor das Cenas, tipo próprio "serie", fora da trilha «Hoje»/«Próximo» e sem revisita agendada */
   Object.keys(window.SERIES||{}).forEach(l=>{CENAS[l]=(CENAS[l]||[]).concat(SERIES[l]);});
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
+  window.cenaPic=p=>{const c=(CENAS[(p.langs||[])[0]]||[])[p.cn];return c?{img:c.img,t:c.t}:null;};
   VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"],["serie","Séries feitas neste idioma","Série"]]);
   GAMENAME.serie="Séries";STAGES.serie="#gstage";DOCKS.serie="none";GAMEFN.serie=startCena;
   const isC=()=>!!P&&(P.type==="cena"||P.type==="serie");
@@ -3384,7 +3385,7 @@
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
-      h+='<h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie&&c.pt!==c.t?'<p class="help">'+esc("No Brasil: «"+c.pt+"»")+"</p>":"")+"<p>"+esc(c.intro)+'</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      h+='<div class="cn-scene">'+sceneHtml(c)+'</div><h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie&&c.pt!==c.t?'<p class="help">'+esc("No Brasil: «"+c.pt+"»")+"</p>":"")+'<p class="cn-in">'+esc(c.intro)+"</p>";
       if(c.fic)h+='<div class="note cn-n cn-fic"><b>Ficha da série</b><dl>'+c.fic.map(f=>"<dt>"+esc(f[0])+"</dt><dd>"+esc(f[1])+"</dd>").join("")+"</dl><small>"+esc(c.ficS)+"</small></div>"+
         '<div class="note cn-n"><b>Idade</b><br>'+esc(c.avis)+(c.avisS?"<br><small>"+esc(c.avisS)+"</small>":"")+"</div>"+
         '<p class="help">Página de estudo independente, sem ligação com quem fez a série. A ilustração é um lugar genérico, não é uma cena da série.</p>';

@@ -327,6 +327,7 @@
 (function(){
   const b=$("#go-friends");if(!b)return;
   if(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key)b.hidden=false;
+  {const s=$("[data-side=friends]");if(s)s.hidden=b.hidden;} // menu lateral do computador
   b.addEventListener("click",()=>openFriends());
   if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if(!$("#fr-box"))openFriends();},1500);
 })();

@@ -2,14 +2,15 @@
 
   <section class="screen" id="s-home">
     <div class="scroll">
-      <div class="hero">
-        <h1 class="brand"><span class="fr">Litteraria</span></h1>
+      <div class="htop">
+        <div class="me">
+          <span class="avatar" id="me-av" aria-hidden="true"></span>
+          <div class="who"><b id="me-name"></b><small id="me-motto"></small></div>
+          <button type="button" class="gchip" id="gam-chip" hidden></button>
+        </div>
+        <button type="button" class="hgear" id="go-settings" aria-label="Ajustes"><img class="mic" src="img/d/key.webp" alt="" aria-hidden="true" width="44" height="44"></button>
       </div>
-      <div class="me">
-        <span class="avatar" id="me-av" aria-hidden="true"></span>
-        <div class="who"><b id="me-name"></b><small id="me-motto"></small></div>
-        <button type="button" class="gchip" id="gam-chip" hidden></button>
-      </div>
+      <h1 class="brand"><span class="fr">Litteraria</span></h1>
       <div class="bkwarn" id="bk-warn" hidden>
         <p id="bk-warn-txt"></p>
         <div class="row"><button type="button" class="btn primary" id="bk-warn-go">Fazer backup agora</button><button type="button" class="btn" id="bk-warn-later">Lembrar em 7 dias</button></div>
@@ -19,29 +20,21 @@
         <p><b>Baixe o app</b> no seu aparelho: abre direto da tela inicial, sem a barra do navegador.</p>
         <div class="row"><button type="button" class="btn primary" id="inst-go">Como instalar</button><button type="button" class="btn" id="inst-later">Agora não</button></div>
       </div>
-      <h2 class="msec">Estudar</h2>
-      <button type="button" class="tile today" id="go-today"><img class="mic" src="img/d/clock.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Hoje</b><small id="today-sub">Revisão e uma página nova</small></span></button>
-      <div class="menu">
-        <button type="button" class="mrow" id="go-games"><img class="mic" src="img/d/map.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Lições</b><small>Cenas do dia a dia, pronúncia, palavras, jogos e gramática</small></span></button>
-        <button type="button" class="mrow" id="go-train"><img class="mic" src="img/d/pencil.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Treino</b><small id="train-sub">Digitar verbos e palavras</small></span></button>
+      <button type="button" class="today" id="go-today">
+        <span class="td-pic"><img id="today-img" src="img/jardim/bg.webp" alt="" aria-hidden="true"></span>
+        <span class="td-tx"><small id="today-sub"></small><b id="today-t">Hoje</b><span class="td-go" id="today-go">Começar</span></span>
+      </button>
+      <section class="nexts" id="nexts" hidden>
+        <div class="nx-h"><h2>Próximas cenas</h2><button type="button" class="nx-all" id="nx-all">Ver todas</button></div>
+        <div class="nx-row" id="nx-row"></div>
+      </section>
+      <div class="menu fold">
+        <button type="button" class="mrow" id="go-dict"><img class="mic" src="img/d/magnifier.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Dicionário</b></span></button>
+        <button type="button" class="mrow" id="go-friends" hidden><img class="mic" src="img/d/envelope.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Amigos</b></span></button>
+        <button type="button" class="mrow" id="go-stats"><img class="mic" src="img/d/list.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Estatísticas</b></span></button>
       </div>
-      <h2 class="msec">Explorar</h2>
-      <div class="menu">
-        <button type="button" class="mrow" id="go-garden"><img class="mic" src="img/d/garden.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Meu jardim</b><small>Cada palavra vira uma planta</small></span></button>
-        <button type="button" class="mrow" id="go-books"><img class="mic" src="img/d/book.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Livros</b><small>Leitura, frases e álbum</small></span></button>
-        <button type="button" class="mrow" id="go-dict"><img class="mic" src="img/d/magnifier.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Dicionário</b><small>Palavras e áudio</small></span></button>
-      </div>
-      <h2 class="msec">Você</h2>
-      <div class="menu">
-        <button type="button" class="mrow" id="go-friends" hidden><img class="mic" src="img/d/envelope.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Amigos</b><small>Cutucar e ver a sequência</small></span></button>
-      </div>
-      <div class="mini">
-        <button type="button" class="mb" id="go-stats"><img class="mic" src="img/d/list.webp" alt="" aria-hidden="true" width="44" height="44"><span>Estatísticas</span></button>
-        <button type="button" class="mb" id="go-profile"><img class="mic" src="img/d/mirror.webp" alt="" aria-hidden="true" width="44" height="44"><span>Perfil</span></button>
-        <button type="button" class="mb" id="go-settings"><img class="mic" src="img/d/key.webp" alt="" aria-hidden="true" width="44" height="44"><span>Ajustes</span></button>
-      </div>
+      <footer class="foot"><p class="credit" id="credit">Desenvolvido por <a href="https://github.com/calisants" target="_blank" rel="noopener">@calisants</a></p><p class="copy" id="copy-home">© 2026 Camila Lima da Silva. Todos os direitos reservados.</p></footer>
     </div>
-    <footer class="foot"><p class="credit" id="credit">Desenvolvido por <a href="https://github.com/calisants" target="_blank" rel="noopener">@calisants</a></p><p class="copy" id="copy-home">© 2026 Camila Lima da Silva. Todos os direitos reservados.</p></footer>
   </section>
 
   <section class="screen" id="s-stats" hidden>
@@ -83,22 +76,23 @@
 
   <section class="screen" id="s-vol" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="home" aria-label="Voltar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ttl"><h2>Volume do caderno</h2><p class="vol" id="vol-lang"></p></div>
+      <div class="ttl"><h2>Lições</h2><p class="vol" id="vol-lang"></p></div>
     </header>
     <div class="scroll">
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
       <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já existem 3 Cenas (cumprimentos, café e padaria), a página dos artigos, jogos com essas palavras, uma parte sobre séries e o conto «O mingau doce», dos Grimm. O resto ainda não foi feito.</p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-      <p class="help">Comece pelas Cenas do dia a dia. Os volumes servem para praticar por assunto, na ordem que você quiser.</p>
-      <div class="tiles one">
-        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas do dia a dia</b><small>Comece aqui: situações reais com imagem, palavras, frases úteis, diálogo e exercícios</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Séries em alemão</b><small>Dark e outras: palavras, leitura e conversa para falar da série, sem spoiler</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 1 · Pronúncia</b><small>Alfabeto, sons e sons difíceis</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 2 · Vocabulário</b><small>Palavras por tema e dos livros: conhecer, reconhecer, completar e escrever</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 3 · Jogos de palavras</b><small>Intruso, conecte, caça-palavras, cruzadas, memória e citações dos livros</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 4 · Gramática</b><small>Regras e exercícios: artigos, verbos e tempos, pronomes, conjunções e mais</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 5 · Conversação</b><small>Frases, diálogos, respostas e leitura de trechos dos livros</small></span></button>
+            <div class="tiles one">
+        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="cn-cov" id="vol-cov" src="img/cenas/cafe.webp" alt="" aria-hidden="true"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Séries em alemão</b><small>Dark e outras: palavras, leitura e conversa, sem spoiler</small></span></button>
+        </div>
+      <h2 class="lab vh">Praticar por assunto</h2>
+      <div class="fold">
+        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>Volume 1</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Volume 2</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos</b><small>Volume 3</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Volume 4</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Volume 5</small></span></button>
       </div>
     </div>
   </section>
@@ -107,7 +101,7 @@
     <header class="bar">
       <button type="button" class="btn icon" data-back="vol" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl">
-        <h2>Escolha o jogo</h2>
+        <h2 id="idx-h">Escolha o jogo</h2>
         <p class="vol" id="vol-title">Volume 1</p>
       </div>
     </header>
@@ -284,19 +278,16 @@
   </section>
   <section class="screen" id="s-garden" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl"><h2>Meu jardim</h2><p class="vol" id="gd-lang"></p></div>
     </header>
     <div class="scroll"><div id="gd-body"></div></div>
   </section>
   <section class="screen" id="s-books" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl"><h2>Meus livros</h2><p class="vol" id="books-lang"></p></div>
     </header>
     <div class="scroll">
-      <p class="help">O que você já fez em cada livro do idioma escolhido. Para trocar de idioma, use o seletor em Lições.</p>
-      <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
+            <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
       <div id="books-list"></div>
     </div>
   </section>
@@ -428,6 +419,23 @@
       </div>
     </div>
   </section>
+
+  <nav class="tabs" id="tabs" aria-label="Navegação principal">
+    <p class="side-b">Litteraria</p>
+    <p class="side-h">Estudar</p>
+    <button type="button" class="tab" id="go-home" data-tab="home"><img src="img/d/house.webp" alt="" aria-hidden="true" width="34" height="34"><span>Início</span></button>
+    <button type="button" class="tab" id="go-games" data-tab="vol"><img src="img/d/map.webp" alt="" aria-hidden="true" width="34" height="34"><span>Lições</span></button>
+    <button type="button" class="tab" id="go-train" data-tab=""><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Treino</span></button>
+    <p class="side-h">Explorar</p>
+    <button type="button" class="tab" id="go-garden" data-tab="garden"><img src="img/d/garden.webp" alt="" aria-hidden="true" width="34" height="34"><span>Jardim</span></button>
+    <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
+    <button type="button" class="tab side" data-tab="dict" data-side="dict"><img src="img/d/magnifier.webp" alt="" aria-hidden="true" width="34" height="34"><span>Dicionário</span></button>
+    <p class="side-h">Você</p>
+    <button type="button" class="tab side" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
+    <button type="button" class="tab side" data-tab="stats" data-side="stats"><img src="img/d/list.webp" alt="" aria-hidden="true" width="34" height="34"><span>Estatísticas</span></button>
+    <button type="button" class="tab side" data-tab="profile" data-side="profile"><img src="img/d/mirror.webp" alt="" aria-hidden="true" width="34" height="34"><span>Perfil</span></button>
+    <button type="button" class="tab side" data-tab="settings" data-side="settings"><img src="img/d/key.webp" alt="" aria-hidden="true" width="34" height="34"><span>Ajustes</span></button>
+  </nav>
 
   <div class="sheet" id="sheet" hidden>
     <div class="sheet-body" role="dialog" aria-modal="true" aria-labelledby="sheet-title">

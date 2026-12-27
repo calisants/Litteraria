@@ -2,7 +2,7 @@
 // Ao publicar uma versão nova do index.html, troque o número em CACHE (v6 -> v7, e APP_VERSION no index.html).
 const CACHE = "mots-parole-v158"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
 // Ilustrações (v1.79): guardadas à parte, na 1ª vez que aparecem; não se apagam a cada versão.
-const IMGCACHE = "litt-img-v2";
+const IMGCACHE = "litt-img-v3";
 const ASSETS = [
   "./",
   "./index.html",
