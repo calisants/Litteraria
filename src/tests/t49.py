@@ -84,7 +84,7 @@ try:
      ids=pg.evaluate("(l)=>__cenaData[l].map(c=>c.id)",LG)
      for k,cid in enumerate(ids):
       d=pg.evaluate("([l,k])=>__cenaData[l][k]",[LG,k])
-      if d.get('off'): continue
+      if d.get('off') or d.get('serie'): continue  # séries: t55
       assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6,cid
       assert pg.evaluate("([l,id])=>!!__cnEstr[l+':'+id]",[LG,cid]),('falta a estrutura da cena',LG,cid)
       assert d.get('img') and len(d.get('pins',[]))==6,('falta imagem',LG,cid)

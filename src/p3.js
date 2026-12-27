@@ -322,7 +322,7 @@ window.addEventListener("resize",()=>{if(fitFn)fitFn();});
 /* ----- páginas do caderno ----- */
 let P=null;
 const curVol=()=>VOLUMES.find(v=>v.id===S.vol)||VOLUMES[0];
-const pageTitle=p=>p.type==="cena"&&p.sub?p.sub:curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
+const pageTitle=p=>(p.type==="cena"||p.type==="serie")&&p.sub?p.sub:curVol().types.find(t=>t[0]===p.type)[2]+" #"+p.n;
 const pageMeta=p=>p.meta||"";
 const doneKey=p=>S.lang+":"+p.id;
 const isDone=p=>!!S.done[doneKey(p)];
@@ -365,7 +365,7 @@ function go(name){
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
-  if(name==="vol"){$("#vol-lang").textContent=LNAME[S.lang];if(typeof renderToday==="function")renderToday();}
+  if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
   if(name==="stats"){syncPrefs();renderStats();}
   if(name==="settings"){bkReset();clearArmed=false;$("#clear-note").textContent="";syncPrefs();}
   if(name==="profile"){clearStatsArmed=false;$("#clear-stats-note").textContent="";syncPrefs();}
@@ -407,14 +407,14 @@ function renderIndex(){
   $("#filters").classList.toggle("one",S.vol!==1);
   $("#f-theme-w").classList.toggle("one",S.vol!==1);
   /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
-  const cn=S.fGame==="cena"&&typeof cenaPic==="function";
-  $("#idx-h").textContent=cn?"Cenas do dia a dia":"Escolha a lição";
+  const sr=S.fGame==="serie",cn=(sr||S.fGame==="cena")&&typeof cenaPic==="function";
+  $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):"Escolha a lição";
   $("#fltw").hidden=cn&&S.fTheme==="all";
   if(cn&&S.fTheme==="all"){
-    const cs=V.pages.filter(p=>p.type==="cena"&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
+    const cs=V.pages.filter(p=>p.type===S.fGame&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
     $("#vol-title").textContent=LNAME[S.lang];
-    $("#toc-help").textContent=nd+" de "+cs.length+" cenas feitas";
-    $("#toc").innerHTML='<div class="cn-gal">'+cs.map(p=>{const x=cenaPic(p);return '<button type="button" class="toc-row cn-gc'+(p===nx?" next":"")+'" data-id="'+p.id+'"><img src="img/cenas/'+x.img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(pageTitle(p))+"</b><small>"+(isDone(p)?'<span class="st">✓ Feita</span>':p===nx?"Próxima":esc(x.t))+"</small></button>";}).join("")+"</div>";
+    $("#toc-help").textContent=nd+" de "+cs.length+(sr?" séries feitas":" cenas feitas");
+    $("#toc").innerHTML='<div class="cn-gal">'+cs.map(p=>{const x=cenaPic(p);return '<button type="button" class="toc-row cn-gc'+(p===nx?" next":"")+'" data-id="'+p.id+'"><img src="img/cenas/'+x.img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(pageTitle(p))+"</b><small>"+(isDone(p)?'<span class="st">✓ Feita</span>':p===nx?"Próxima":sr&&x.t===pageTitle(p)?"":esc(x.t))+"</small></button>";}).join("")+"</div>";
     syncPrefs();renderStats();return;
   }
   let shown=0;
@@ -428,7 +428,7 @@ function renderIndex(){
     const rows=pages.map((p,i)=>{
       shown++;const hid=cut&&(i<from||i>=from+max)?" hidden":"";if(cut&&i===from)last=null;
       let sub="";
-      if(p.sub&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub"'+hid+'>'+esc(p.sub)+"</h3>";}
+      if(p.sub&&p.type!=="serie"&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub"'+hid+'>'+esc(p.sub)+"</h3>";}
       last=p.sub;
       return sub+'<button type="button" class="toc-row"'+hid+' data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
@@ -565,6 +565,8 @@ function syncPrefs(){
   /* alemão (piloto): só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
   $("#vol-pilot").hidden=S.lang!=="de";
+  /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
+  if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;
 }
 function onPrefClick(e){

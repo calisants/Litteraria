@@ -3182,18 +3182,25 @@
 
 
 
+  /* v1.102: séries feitas em cada idioma (series.js: alemão; series2.js: francês, italiano e inglês): mesmo motor das Cenas, tipo próprio "serie", fora da trilha «Hoje»/«Próximo» e sem revisita agendada */
+  Object.keys(window.SERIES||{}).forEach(l=>{CENAS[l]=(CENAS[l]||[]).concat(SERIES[l]);});
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
   window.cenaPic=p=>{const c=(CENAS[(p.langs||[])[0]]||[])[p.cn];return c?{img:c.img,t:c.t}:null;};
-  VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"]]);
+  VOLUME3.types=VOLUME3.types.concat([["cena","Cenas do dia a dia","Cena"],["serie","Séries feitas neste idioma","Série"]]);
+  GAMENAME.serie="Séries";STAGES.serie="#gstage";DOCKS.serie="none";GAMEFN.serie=startCena;
+  const isC=()=>!!P&&(P.type==="cena"||P.type==="serie");
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
   const ORD={bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:6,stazione:6,station:6,vetements:7,negozio:7,shop:7,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17,roast:16};
   const TEMAS={hallo:[],imcafe:[],baeckerei:[],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
-  Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
+  Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off&&!x[0].serie).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
     VOLUME3.pages.push({id:"cena-"+lang+"-"+c.id,type:"cena",n:j+1,langs:[lang],themes:c.cats.slice(),sub:c.pt,meta:"Cena do dia a dia",cn:k});
+  }));
+  Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>x[0].serie&&!x[0].off).forEach(([c,k],j)=>{
+    c.cats=[];VOLUME3.pages.push({id:"serie-"+lang+"-"+c.id,type:"serie",n:j+1,langs:[lang],themes:[],sub:c.pt,meta:"Série em "+LNAME[lang].toLowerCase(),cn:k});
   }));
 
   /* ---------- v1.90 (auditoria): palavras das cenas no vocabulário do app ----------
@@ -3215,7 +3222,7 @@
         if(ix[k])return;ix[k]=1;
         arr.push({w:w.w,a:w.a||"",pt:w.pt,s:norm(w.w),cat:cat});
       });
-      if(arr.length){VOCAB[l][cat]=arr;SCENECAT[cat]={name:"Cena «"+c.pt+"»",lang:l,cena:c.id};}
+      if(arr.length){VOCAB[l][cat]=arr;SCENECAT[cat]={name:(c.serie?"Série «":"Cena «")+c.pt+"»",lang:l,cena:c.id};}
     });
   });
   if(typeof _vi!=="undefined")_vi=null;
@@ -3225,6 +3232,18 @@
   /* Estrutura de cada cena (v1.90): um ponto de gramática que a cena usa, com a página do Volume 4 que o treina.
      Explicações escritas por Claude, sem fonte conferida. */
   const ESTR={
+    "fr:lupin":["negacao-1","«Personne ne le reconnaît», «ne me raconte pas la fin»: a negação francesa tem duas partes. O «ne» fica antes do verbo e a segunda parte muda: pas (não), rien (nada), personne (ninguém)."],
+    "fr:dixpourcent":["possessivos-1","«Il joue son propre rôle»: «son» combina com a coisa (le rôle, masculino), não com a pessoa. Com «agence», feminino que começa com vogal, também é «son»: son agence."],
+    "fr:revenants":["reflexivos-1","«Elle ne se souvient de rien», «qu'est-ce qui s'est passé ?»: se souvenir (lembrar-se) e se passer (acontecer) levam o pronome «se», que fica antes do verbo."],
+    "it:amica":["passado-1","«Ho letto il libro» usa avere (ho); «mi è piaciuta la serie» usa essere (è), e aí o particípio combina com a coisa: piaciuta la serie, piaciuto il libro."],
+    "it:montalbano":["prep-1","A preposição se junta ao artigo: su + la = sulla (sulla spiaggia), di + la = della (della Sicilia), a + il = al (al mare)."],
+    "it:lidia":["prep-1","«Nello studio del fratello»: in + lo = nello, di + il = del. «Lo» aparece antes de s + consoante: lo studio, nello studio."],
+    "en:stranger":["presente-1","«His friends look for him», «she has strange powers»: com he, she e it, o verbo ganha -s no presente (goes, finds). «Have» vira «has»."],
+    "en:sherlock":["passado-1","«Did you watch…?», «I didn't see that coming»: na pergunta e na negação do passado, «did» leva o passado e o outro verbo fica na forma simples: watch, see."],
+    "en:downton":["condicional-1","«Would you like some tea?», «that would be lovely»: «would» deixa a oferta e a resposta mais educadas. É o jeito inglês de oferecer e aceitar."],
+    "de:dark":["artigos-1","Palavra composta: o último pedaço decide o artigo. Das Kraftwerk, então das Atomkraftwerk. Die Reise, então die Zeitreise. Die Stadt, então die Kleinstadt."],
+    "de:kaiserin":["artigos-1","«Der Kaiser liebt die Kaiserin»: quem ama fica com «der». Se trocar, o masculino muda: «Die Kaiserin liebt den Kaiser». O feminino «die» não muda."],
+    "de:d83":["artigos-1","«Er bekommt einen Auftrag»: Auftrag é masculino (der) e, como é a coisa recebida, «ein» vira «einen». Feminino e neutro não mudam: eine Zeitung, ein Telefon."],
     "de:hallo":["artigos-1","Em alemão todo substantivo começa com letra maiúscula, até no meio da frase: Guten Tag, die Nachbarin, das Haus. E cada um tem um artigo: der, die ou das."],
     "de:imcafe":["artigos-1","«Ich nehme den Käsekuchen»: Kuchen é masculino (der) e, quando é a coisa pedida, «der» vira «den». Feminino e neutro não mudam: ich nehme die Milch, ich nehme das Wasser."],
     "de:baeckerei":["artigos-1","Em alemão há três gêneros: der (masculino), die (feminino) e das (neutro). Aprenda a palavra junto com o artigo: das Brot, die Brezel, der Streuselkuchen."],
@@ -3315,12 +3334,12 @@
     return ids;
   }
   /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
-  function buildSteps(ex,rv){
+  function buildSteps(ex,rv,c){
     const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
     const push=(k,n)=>st.push({k:k,n:n});
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
     if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
-    else{push("cena","A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
+    else{push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
     ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
     push("fim","Pronto");return st;
@@ -3334,7 +3353,7 @@
     const c=CENAS[S.lang][P.cn];
     const rv=!!window.__cnRevisit;window.__cnRevisit=false;
     const ids=orderIds(c,pickIds(c)),ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
-    cn={c:c,st:buildSteps(ex,rv),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
+    cn={c:c,st:buildSteps(ex,rv,c),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
@@ -3365,6 +3384,7 @@
     h+="</div>";
     return h+'<div class="row"><button type="button" class="btn" id="cn-allpt">Ver toda a tradução</button></div>';
   }
+  const NM=c=>c.serie?"série":"cena";
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
@@ -3374,7 +3394,10 @@
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
-      h+='<div class="cn-scene">'+sceneHtml(c)+'</div><h3 class="cn-t">'+esc(c.t)+'</h3><p class="cn-in">'+esc(c.intro)+"</p>";
+      h+='<div class="cn-scene">'+sceneHtml(c)+'</div><h3 class="cn-t">'+esc(c.t)+"</h3>"+(c.serie&&c.pt!==c.t?'<p class="help">'+esc("No Brasil: «"+c.pt+"»")+"</p>":"")+'<p class="cn-in">'+esc(c.intro)+"</p>";
+      if(c.fic)h+='<div class="note cn-n cn-fic"><b>Ficha da série</b><dl>'+c.fic.map(f=>"<dt>"+esc(f[0])+"</dt><dd>"+esc(f[1])+"</dd>").join("")+"</dl><small>"+esc(c.ficS)+"</small></div>"+
+        '<div class="note cn-n"><b>Idade</b><br>'+esc(c.avis)+(c.avisS?"<br><small>"+esc(c.avisS)+"</small>":"")+"</div>"+
+        '<p class="help">Página de estudo independente, sem ligação com quem fez a série. A ilustração é um lugar genérico, não é uma cena da série.</p>';
       h+='<div class="cn-leg">'+c.legend.map(l=>'<div class="srow"><span class="cn-bd">'+l[0]+'</span><span class="pt"><b>'+esc(l[1])+"</b><br><small>"+esc(l[2])+"</small></span>"+speakBtn(l[1])+"</div>").join("")+"</div>";
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
@@ -3383,7 +3406,10 @@
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       const es=estrOf(c);
-      if(es)h+='<div class="note cn-n cn-estr"><b>Estrutura desta cena</b><br>'+esc(es.t)+"<br><small>Explicação escrita por Claude, sem fonte conferida. Para praticar: Gramática · "+esc(es.name)+" (no fim da cena).</small></div>";
+      if(es)h+='<div class="note cn-n cn-estr"><b>'+(c.serie?"Gramática que aparece aqui":"Estrutura desta cena")+'</b><br>'+esc(es.t)+"<br><small>Explicação escrita por Claude, sem fonte conferida. Para praticar: Gramática · "+esc(es.name)+" (no fim da página).</small></div>";
+      h+='<p class="help">'+esc(c.srcP)+"</p>";
+    }else if(s.k==="txt"){
+      h+='<p class="help">Texto nosso sobre a série, com frases curtas. Leia, ouça e abra a tradução só se precisar.</p>'+c.txt.map((l,i)=>'<div class="cn-ph"><p class="cn-fr"><b>'+esc(l[0])+"</b> "+speakBtn(l[0])+"</p>"+(cn.rev["t"+i]?'<p class="help">'+esc(l[1])+"</p>":'<button type="button" class="btn small" data-cnr="t'+i+'">Ver tradução</button>')+"</div>").join("");
       h+='<p class="help">'+esc(c.srcP)+"</p>";
     }else if(s.k==="dlg"){
       h+=dlgHtml(c);
@@ -3399,8 +3425,8 @@
       else next=cn.i===N-2?"Ver o resultado":"Continuar";
     }else{
       const t=cn.ex.length,r=cn.pts/t;
-      h+='<h3 class="cn-t">Cena concluída</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
-      h+='<p class="help">Fatos sobre '+esc(c.place||"a França")+': conferidos nas fontes que aparecem em «Cuidado». Frases, diálogo, exercícios e traduções: escritos por Claude, sem fonte conferida.</p>';
+      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
+      h+='<p class="help">Fatos sobre '+esc(c.place||"a França")+': conferidos nas fontes que aparecem '+(c.serie?"na ficha e em":"em")+' «Cuidado». Frases, diálogo, exercícios e traduções: escritos por Claude, sem fonte conferida.</p>';
       next="Concluir";
     }
     if(cn.i>0&&s.k!=="ex"&&s.k!=="fim")nav='<button type="button" class="btn" id="cn-back">Voltar</button>'+nav;
@@ -3501,16 +3527,16 @@
     const w=String(e&&e.w||"");if(!w||!CENAS[S.lang])return null;
     const re=new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu");
     for(const c of CENAS[S.lang]){if(c.off)continue;
-      for(const p of c.phrases.concat(c.dlg.map(l=>[l[1],l[2]])))if(re.test(p[0]))return {s:p[0],pt:p[1],src:"Frase da cena «"+c.pt+"», escrita por Claude, sem fonte conferida."};}
+      for(const p of c.phrases.concat(c.dlg.map(l=>[l[1],l[2]])))if(re.test(p[0]))return {s:p[0],pt:p[1],src:(c.serie?"Frase da página sobre a série «":"Frase da cena «")+c.pt+"», escrita por Claude, sem fonte conferida."};}
     return null;
   };
   $("#gstage").addEventListener("input",ev=>{if(ev.target.id==="cn-win"&&cn){const s=cn.st[cn.i];if(s.k==="ex")cn.ex[s.i].inp=ev.target.value;}});
   $("#gstage").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.id==="cn-win"){ev.preventDefault();const b=document.getElementById("cn-wok");if(b)b.click();}});
   $("#gstage").addEventListener("click",ev=>{
-    if(!P||P.type!=="cena"||!cn)return;
+    if(!isC()||!cn)return;
     const s=cn.st[cn.i];
     const rv=ev.target.closest("[data-cnr]");
-    if(rv){cn.rev[+rv.dataset.cnr]=1;renderCena();return;}
+    if(rv){cn.rev[rv.dataset.cnr]=1;renderCena();return;}
     const dc=ev.target.closest("[data-cnd]");
     if(dc&&s.k==="dlg"){const p=dc.dataset.cnd.split("|"),i=+p[0],j=+p[1];if(cn.dl[i]===undefined&&cn.dlo[i]){cn.dl[i]=j;sfx(cn.dlo[i][j]===cn.c.dlg[i][1]?"ok":"bad");}renderCena();return;}
     if(ev.target.closest("#cn-dskip")){cn.dskip=true;renderCena();return;}
@@ -3518,12 +3544,12 @@
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
       if(s.k==="fim"){
-        scheduleScene();sceneRevisit();markDone();sfx("done");
+        scheduleScene();if(!cn.c.serie)sceneRevisit();markDone();sfx("done");
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
         const es=estrOf(cn.c);
-        openSheet((cn.revisit?"Cena revisitada: ":"Cena concluída: ")+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
-          (es?'<div class="note"><b>Estrutura desta cena</b><br><small>'+esc(es.t)+'</small><div class="row cn-more"><button type="button" class="btn" data-cngram="'+es.pg.id+'">Gramática: '+esc(es.name)+"</button></div></div>":"")+
-          '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta cena voltam no Ciclo da palavra nos próximos dias.</p>",true);
+        openSheet((cn.revisit?"Cena revisitada: ":(cn.c.serie?"Série concluída: ":"Cena concluída: "))+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
+          (es?'<div class="note"><b>'+(cn.c.serie?"Gramática que aparece aqui":"Estrutura desta cena")+'</b><br><small>'+esc(es.t)+'</small><div class="row cn-more"><button type="button" class="btn" data-cngram="'+es.pg.id+'">Gramática: '+esc(es.name)+"</button></div></div>":"")+
+          '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta "+NM(cn.c)+" voltam no Ciclo da palavra nos próximos dias.</p>",true);
         return;
       }
       cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);
@@ -3544,8 +3570,8 @@
   });
   /* (v1.89; v1.90 com a ordem sorteada) retomar no passo em que parou, se o Android descartar a página no meio da cena.
      Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
-  RESUME.reg("cena",{
-    get(){if(!cn||P.type!=="cena"||cn.st[cn.i].k==="fim")return null;
+  const RSM={
+    get(){if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
       return {c:cn.c.id,rv:!!cn.revisit,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
         ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show}))};},
     set(st){
@@ -3560,7 +3586,7 @@
       st.ex.forEach((x,k)=>{const r=ex[k];
         if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else if(r.tk){r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
         r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;r.inp=String(x.inp||"").slice(0,80);r.acc=!!x.acc;if(x.sh)r.show=true;});
-      const stp=buildSteps(ex,!!st.rv);cn.revisit=!!st.rv;
+      const stp=buildSteps(ex,!!st.rv,c);cn.revisit=!!st.rv;
       const dlo={};if(st.dlo&&typeof st.dlo==="object")Object.keys(st.dlo).forEach(i=>{const a=st.dlo[i],l=c.dlg[+i];if(l&&Array.isArray(a)&&a.length&&a.length<=3&&a.indexOf(l[1])>=0&&a.every(x=>typeof x==="string"))dlo[+i]=a;});
       const dl={};if(st.dl&&typeof st.dl==="object")Object.keys(st.dl).forEach(i=>{const j=st.dl[i];if(dlo[+i]&&Number.isInteger(j)&&j>=0&&j<dlo[+i].length)dl[+i]=j;});
       cn.ex=ex;cn.st=stp;cn.dlo=dlo;cn.dl=dl;cn.dskip=!!st.dskip;
@@ -3568,6 +3594,7 @@
       cn.rev=st.rev&&typeof st.rev==="object"?st.rev:{};cn.recd=st.recd&&typeof st.recd==="object"?st.recd:{};
       renderCena();
     }
-  });
+  };
+  RESUME.reg("cena",RSM);RESUME.reg("serie",RSM);
   window.__cnState=()=>cn;window.__cenaData=CENAS;window.__cnEstr=ESTR;window.__cnGo=i=>{if(cn){cn.i=i;renderCena();}};
 })();
