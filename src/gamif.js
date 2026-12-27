@@ -169,7 +169,7 @@
     };
     h+=part("Vocabulário",rows)+part("Gramática",gl);
     const weak=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,5);
-    if(weak.length)h+='<h4 class="skh">Mais errados</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
+    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
     return h+'<div class="row"><button type="button" class="btn primary" id="gam-train">Treinar o que preciso reforçar</button></div>';
   }
 

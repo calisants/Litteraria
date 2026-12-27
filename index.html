@@ -728,7 +728,7 @@ svg{display:block}
 .cn-tk{min-height:44px;padding:6px 12px;border:var(--bw) solid var(--grid);border-radius:var(--radius);background:var(--surface);font-size:1rem;cursor:pointer}
 .cn-ans .cn-tk{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .cn-nav{margin-top:12px}
-/* ===== v1.103: «bati o olho e entendi»: ilustração grande, um botão principal, sem repetição, barra de baixo ===== */
+/* ===== v1.102: «bati o olho e entendi»: ilustração grande, um botão principal, sem repetição, barra de baixo ===== */
 :root{--sh:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent),0 3px 12px color-mix(in srgb,var(--ink) 5%,transparent)}
 .lab,.toc-sec .sub{letter-spacing:0!important;text-transform:none;font-family:var(--font-title);font-size:1.12rem;font-weight:600;color:var(--ink)}
 .toc-sec .lab{border-bottom:0}
@@ -797,6 +797,20 @@ svg{display:block}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .cn-gal{padding-top:14px}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-h{margin-top:0}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-row{margin:0 -14px;padding:2px 14px 0}
+.toc-more{padding:0 2px;text-align:left}.toc-more[hidden]{display:none}
+/* computador: a barra vira menu lateral com as áreas em grupos */
+.side,.side-h,.side-b{display:none}
+@media(min-width:900px) and (min-height:480px){
+#app{max-width:1120px;flex-direction:row}
+.tabs{order:-1;width:220px;display:flex;flex-direction:column;gap:2px;padding:20px 12px;overflow-y:auto;box-shadow:1px 0 0 var(--line)}
+.tab,.tab.side{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:48px;padding:4px 10px;font-size:1rem;text-align:left}
+.tab img{width:32px;height:32px}.tab:hover{background:var(--soft)}
+.side-b{display:block;margin:0 10px 8px;font-family:var(--font-title);font-weight:600;font-size:1.6rem;color:var(--accent)}
+.side-h{display:block;margin:12px 10px 2px;font-family:var(--font-title);font-weight:600;font-size:.98rem;color:var(--muted)}
+.tabs:not([hidden])~.sheet{z-index:30}
+#s-home .fold,#s-home .hgear,#s-home .brand{display:none}#s-home .htop{margin-bottom:14px}
+}
+@media(max-width:350px){.seg button{min-width:0;padding-left:3px;padding-right:3px;font-size:.84rem}.seg{min-width:0;flex-wrap:wrap}}
 </style>
 
 <div id="app" data-lang="fr">
@@ -1221,11 +1235,20 @@ svg{display:block}
   </section>
 
   <nav class="tabs" id="tabs" aria-label="Navegação principal">
+    <p class="side-b">Litteraria</p>
+    <p class="side-h">Estudar</p>
     <button type="button" class="tab" id="go-home" data-tab="home"><img src="img/d/house.webp" alt="" aria-hidden="true" width="34" height="34"><span>Início</span></button>
     <button type="button" class="tab" id="go-games" data-tab="vol"><img src="img/d/map.webp" alt="" aria-hidden="true" width="34" height="34"><span>Lições</span></button>
     <button type="button" class="tab" id="go-train" data-tab=""><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Treino</span></button>
+    <p class="side-h">Explorar</p>
     <button type="button" class="tab" id="go-garden" data-tab="garden"><img src="img/d/garden.webp" alt="" aria-hidden="true" width="34" height="34"><span>Jardim</span></button>
     <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
+    <button type="button" class="tab side" data-tab="dict" data-side="dict"><img src="img/d/magnifier.webp" alt="" aria-hidden="true" width="34" height="34"><span>Dicionário</span></button>
+    <p class="side-h">Você</p>
+    <button type="button" class="tab side" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
+    <button type="button" class="tab side" data-tab="stats" data-side="stats"><img src="img/d/list.webp" alt="" aria-hidden="true" width="34" height="34"><span>Estatísticas</span></button>
+    <button type="button" class="tab side" data-tab="profile" data-side="profile"><img src="img/d/mirror.webp" alt="" aria-hidden="true" width="34" height="34"><span>Perfil</span></button>
+    <button type="button" class="tab side" data-tab="settings" data-side="settings"><img src="img/d/key.webp" alt="" aria-hidden="true" width="34" height="34"><span>Ajustes</span></button>
   </nav>
 
   <div class="sheet" id="sheet" hidden>
@@ -1243,7 +1266,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.101.0",d:"2026-12-27"};
+const APP_REL={v:"1.102.0",d:"2026-12-27"};
 
 
 const RAW={
@@ -3195,7 +3218,7 @@ const SCREENS=["home","lang","vol","index","stats","settings","profile","game","
 let clearArmed=false;
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
-  /* barra de baixo (v1.103): some onde a pessoa está concentrada (lição e leitura) */
+  /* barra de baixo (v1.102): some onde a pessoa está concentrada (lição e leitura) */
   $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
   {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
@@ -3215,6 +3238,8 @@ $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
 $("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
 $("#go-home").addEventListener("click",()=>go("home"));
+/* menu lateral do computador: os itens extras usam os mesmos botões do Início */
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const t=b.dataset.side;if(t==="profile")go("profile");else $({dict:"#go-dict",friends:"#go-friends",stats:"#go-stats",settings:"#go-settings"}[t]).click();});
 $("#go-stats").addEventListener("click",()=>go("stats"));
 $("#go-settings").addEventListener("click",()=>go("settings"));
 $("#go-style").addEventListener("click",()=>{go("settings");const g=$("#sec-estilo");if(g){const d=g.closest("details");if(d)d.open=true;if(g.scrollIntoView)g.scrollIntoView();}});
@@ -3230,6 +3255,7 @@ function buildThemeSelect(){
   const sel=$("#f-theme");
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
+const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
@@ -3243,7 +3269,7 @@ function renderIndex(){
   $("#f-theme-w").hidden=S.vol===4;
   $("#filters").classList.toggle("one",S.vol!==1);
   $("#f-theme-w").classList.toggle("one",S.vol!==1);
-  /* Cenas: cartões com a ilustração em vez da lista (v1.103) */
+  /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
   const cn=S.fGame==="cena"&&typeof cenaPic==="function";
   $("#idx-h").textContent=cn?"Cenas do dia a dia":"Escolha a lição";
   $("#fltw").hidden=cn&&S.fTheme==="all";
@@ -3259,21 +3285,24 @@ function renderIndex(){
     const pages=V.pages.filter(p=>p.type===t[0]&&pageShown(p));
     if(!pages.length)return "";
     let last=null;
-    const rows=pages.map(p=>{
-      shown++;
+    /* listas longas: poucos itens a partir da próxima lição e «Ver todas» (v1.102) */
+    const key=S.lang+S.vol+t[0]+S.fTheme+S.fLevel,max=S.fGame==="all"?5:12,cut=pages.length>max+2&&!TOCX[key];
+    const fu=pages.findIndex(p=>!isDone(p)),from=cut?Math.min(Math.max(0,fu-1),pages.length-max):0;
+    const rows=pages.map((p,i)=>{
+      shown++;const hid=cut&&(i<from||i>=from+max)?" hidden":"";if(cut&&i===from)last=null;
       let sub="";
-      if(p.sub&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub">'+esc(p.sub)+"</h3>";}
+      if(p.sub&&p.sub!==last&&S.fTheme==="all"){sub='<h3 class="sub"'+hid+'>'+esc(p.sub)+"</h3>";}
       last=p.sub;
-      return sub+'<button type="button" class="toc-row" data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
+      return sub+'<button type="button" class="toc-row"'+hid+' data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
-    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div></section>";
+    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
   $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema, o nível ou o jogo.</p>';
-  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" páginas. Cada página é fixa, como num livro impresso. Toque em uma para jogar.";
+  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" lições. Comece por onde quiser.";
   syncPrefs();
   renderStats();
 }
-$("#toc").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
+$("#toc").addEventListener("click",e=>{const m=e.target.closest("[data-more]");if(m){TOCX[m.dataset.more]=1;const s=$("#s-index .scroll"),y=s.scrollTop;renderIndex();s.scrollTop=y;return;}const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
 
 function onFilter(e){
   if(e.target.id==="f-theme")S.fTheme=e.target.value;else if(e.target.id==="f-level")S.fLevel=e.target.value;else if(e.target.id==="f-game")S.fGame=e.target.value;else return;
@@ -3612,9 +3641,9 @@ function checkLetters(){
   paintCross();
   if(wrong){
     sfx("bad");$$(".cc.wrong").forEach(shake);
-    setStatus("#cw-status",plural(wrong,"letra errada marcada","letras erradas marcadas")+" em vermelho.","bad");
+    setStatus("#cw-status",plural(wrong,"letra para rever, marcada","letras para rever, marcadas")+" em vermelho.","bad");
   }
-  else setStatus("#cw-status",empty?"Nenhuma letra errada. Faltam "+plural(empty,"casa","casas")+".":"Tudo certo!","ok");
+  else setStatus("#cw-status",empty?"Tudo certo até aqui. Faltam "+plural(empty,"casa","casas")+".":"Tudo certo!","ok");
 }
 function revealAll(){
   if(cw.finished)return;
@@ -4320,7 +4349,7 @@ function dueItems(max){
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
   {
-    /* cartão grande do «Hoje» (v1.103): a ilustração da cena, o que fazer e um botão */
+    /* cartão grande do «Hoje» (v1.102): a ilustração da cena, o que fazer e um botão */
     const p=todayPlan(),cp=p.ref&&p.ref.page.type==="cena"&&typeof cenaPic==="function"?cenaPic(p.ref.page):null,n1=p.n>1?"palavras":"palavra";
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
     const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
@@ -4378,7 +4407,7 @@ function startDrill(kind,tid){
   const items=[];
   if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
   else for(let i=0;i<10;i++)items.push(kind==="v"?drillConj(tid):drillWord());
-  if(!items.length){openSheet("Nenhuma palavra errada","<p class=\"help\">Você não tem palavras erradas em "+esc(LNAME[S.lang])+" no momento. Continue as lições e as palavras que você errar aparecem aqui.</p>",false);return;}
+  if(!items.length){openSheet("Nada para rever agora","<p class=\"help\">Não há palavras para reforçar em "+esc(LNAME[S.lang])+". Conforme você estuda, as que precisarem de mais prática aparecem aqui.</p>",false);return;}
   gm.items=items;gm.ids=items.map((_,i)=>"d|"+i);gm.types=items.map(()=>"drill");gm.review=false;gm.drill=true;gm.i=0;gm.miss=0;gm.open=false;
   loadGram();
 }
@@ -5429,7 +5458,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
       const kinds={words:pages.filter(r=>r.page.cat),fr:pages.filter(r=>r.page.book),rd:pages.filter(r=>r.page.rd)};
       const cnt=a=>a.filter(r=>isDoneId(r.page)).length+" de "+a.length;
       const pct=pages.length?Math.round(100*doneN/pages.length):0,pw=tot?Math.round(100*known/tot):0;
-      /* v1.103: o essencial à vista (capa, uma barra, um botão); números e atalhos em «Mais deste livro» */
+      /* v1.102: o essencial à vista (capa, uma barra, um botão); números e atalhos em «Mais deste livro» */
       const cov=COVERS.indexOf(b.id)>=0?"img/fundos/"+b.id+".webp":"img/d/book.webp",tx=TI[b.id];
       const cur=S.bkp[b.id]&&tx?tx.chs.find(c=>c.n===S.bkp[b.id][0]):null;
       const go1=nx?'<button type="button" class="btn'+(tx?"":" primary")+'" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar as lições":"Começar as lições")+"</button>":'<p class="bkc-ok">Lições concluídas ✓</p>';
@@ -10523,7 +10552,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     };
     h+=part("Vocabulário",rows)+part("Gramática",gl);
     const weak=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,5);
-    if(weak.length)h+='<h4 class="skh">Mais errados</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
+    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
     return h+'<div class="row"><button type="button" class="btn primary" id="gam-train">Treinar o que preciso reforçar</button></div>';
   }
 
@@ -11821,20 +11850,19 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 (function(){
   const b=$("#go-friends");if(!b)return;
   if(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key)b.hidden=false;
+  {const s=$("[data-side=friends]");if(s)s.hidden=b.hidden;} // menu lateral do computador
   b.addEventListener("click",()=>openFriends());
   if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if(!$("#fr-box"))openFriends();},1500);
 })();
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.102.0", "d": "2026-12-27", "t": ["Início mais calmo: um cartão grande com a lição de hoje e, logo abaixo, as próximas cenas", "Barra fixa embaixo com Início, Lições, Treino, Jardim e Livros. No computador, ela vira um menu do lado esquerdo", "Seu nome, no alto do Início, abre o Perfil. A chave, ao lado, abre os Ajustes", "Lições: as Cenas aparecem com as ilustrações, e os 5 volumes ficam em cartões", "Listas longas mostram poucas lições de cada vez. O botão «Ver todas» abre o resto", "Livros com capa, e botões menos usados guardados em «Mais deste livro»", "Nada mudou nas lições, nos jogos, na conta, no progresso nem nas notificações"]},
 {"v": "1.101.0", "d": "2026-12-27", "t": ["Alemão chegou como teste, marcado «em construção». Para abrir: Lições → Deutsch", "3 Cenas em Berlim: cumprimentar a vizinha, pedir café com bolo e comprar pão. As palavras vêm com der, die ou das, têm áudio e voltam na revisão e no jardim", "Uma página de gramática sobre os artigos: por que se diz «der Kuchen», mas «Ich nehme den Kuchen»", "O conto «Der süße Brei» (O mingau doce), dos Irmãos Grimm, no original de 1857, com tradução literal e natural (em Livros)", "O resto do alemão ainda não existe: pronúncia, temas de vocabulário e os outros assuntos de gramática"]},
 {"v": "1.100.2", "d": "2026-12-20", "t": ["Aviso de direitos autorais no rodapé da tela inicial e em Ajustes → Sobre e ajuda"]},
 {"v": "1.100.1", "d": "2026-12-07", "t": ["A reunião em família agora também em inglês: «Sunday lunch with the family», o tradicional Sunday roast numa casa de campo inglesa, no aniversário do avô. Apresentar a família, dar parabéns, elogiar a comida e agradecer o convite", "Curiosidade com fonte conferida: o que vai no Sunday roast e como nasceu o costume, como a refeição depois da missa de domingo"]},
 {"v": "1.100.0", "d": "2026-12-07", "t": ["Cena nova nos três idiomas: o encontro de casal. «Un rendez-vous à Paris» (café no cais do Sena ao pôr do sol), «Un appuntamento a Roma» (passeio com sorvete numa ruela) e «A date in London» (piquenique no parque): convidar, aceitar, elogiar e combinar o próximo encontro", "Curiosidades com fonte conferida: os bouquinistes do Sena, a bise na França, as cartas para Julieta em Verona, os Baci Perugina e os cartões de Valentine's Day na Inglaterra"]},
-{"v": "1.99.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: a reunião em família. «Le repas de famille» (almoço de domingo no interior da França) e «Il pranzo in famiglia» (aniversário da avó perto de Florença): apresentar a família, dar parabéns, elogiar a comida e recusar mais um prato com educação", "Curiosidades com fonte conferida: a refeição festiva dos franceses, patrimônio da UNESCO desde 2010, e a ordem dos pratos na mesa italiana (primo, secondo, contorno). A versão em inglês chega numa próxima atualização"]},
-{"v": "1.98.0", "d": "2026-12-07", "t": ["Tela inicial repaginada: cada atalho (Hoje, Lições, Treino, Meu jardim, Livros, Dicionário, Amigos, Estatísticas, Perfil e Ajustes) ganhou uma ilustração em aquarela, no mesmo estilo das Cenas", "Em Lições, as Cenas e os 5 volumes também ganharam ilustrações", "Corrigido: as linhas «Lições» e «Treino» passavam da borda da tela em celulares estreitos"]},
-{"v": "1.97.1", "d": "2026-12-07", "t": ["O laboratório de química chegou ao inglês: «In the chemistry lab», numa escola de Londres (bico de Bunsen, béquer, óculos de proteção e «be going to» para o que vai acontecer)", "Curiosidade com fonte conferida: as palestras de Natal da Royal Institution, que existem desde 1825"]},
-{"v": "1.97.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: o laboratório de química. «Au labo de chimie» (um liceu em Paris) e «In laboratorio di chimica» (um liceo em Turim): as regras de segurança, pôr luvas e óculos de proteção, misturar dois líquidos e dizer o que acontece", "Curiosidades com fonte conferida: Lavoisier e Marie Curie (França), Avogadro e o livro «A tabela periódica» de Primo Levi (Itália). A versão em inglês chega numa próxima atualização"]},
+{"v": "1.99.0", "d": "2026-12-07", "t": ["Cena nova em francês e italiano: a reunião em família. «Le repas de famille» (almoço de domingo no interior da França) e «Il pranzo in famiglia» (aniversário da avó perto de Florença): apresentar a família, dar parabéns, elogiar a comida e recusar mais um prato com educação", "Curiosidades com fonte conferida: a refeição festiva dos franceses, patrimônio da UNESCO desde 2010, e a ordem dos pratos na mesa italiana (primo, secondo, contorno). A versão em inglês chega numa próxima atualização"]}
 ]
 function renderNews(){
   const el=$("#news-list");if(!el)return;
@@ -11924,11 +11952,11 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   const K="mots-parole-tour";
   const STEPS=[
     {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano, inglês e o começo do alemão aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
-    {t:"«Hoje»: seu ponto de partida",p:["O botão grande da tela inicial. Ele escolhe a próxima coisa para você: uma revisão, palavras para reforçar ou a próxima lição.","Exemplo: 5 minutos por dia já contam. Abra «Hoje», faça uma lição e feche."]},
-    {t:"Lições: 5 volumes",p:["<b>1 Pronúncia</b> (sons e letras) · <b>2 Vocabulário</b> (palavras por tema) · <b>3 Jogos</b>.","Comece por esses três. <b>4 Gramática</b> e <b>5 Conversação</b> ficam para depois, quando você já conhecer palavras suficientes.","Em Lições você escolhe o idioma (Francês, Italiano, Inglês ou Alemão, este ainda em construção)."]},
+    {t:"«Hoje»: seu ponto de partida",p:["O cartão grande do Início, com o botão «Começar». Ele escolhe a próxima coisa para você: uma Cena nova, uma revisão ou palavras para reforçar.","Exemplo: 5 minutos já contam. Toque em «Começar», faça uma lição e feche."]},
+    {t:"Lições: Cenas e 5 volumes",p:["Comece pelas <b>Cenas do dia a dia</b>: situações reais, como pedir um café.","Para praticar por assunto: <b>Pronúncia</b>, <b>Vocabulário</b>, <b>Jogos</b>, <b>Gramática</b> e <b>Conversação</b>. Gramática e Conversação ficam melhores depois que você já conhece algumas palavras.","Em Lições você escolhe o idioma (Francês, Italiano, Inglês ou Alemão, este ainda em construção)."]},
     {t:"Livros",p:["Textos clássicos de domínio público, em capítulos, com «Ver tradução» em cada parágrafo.","Toque numa palavra para ver o significado e guardar no caderno. As citações que você gostar vão para o Álbum."]},
     {t:"Treino e Dicionário",p:["<b>Treino</b>: revisão das palavras que estão vencendo (Ciclo da palavra, Cartões e Memória). Errar e esquecer faz parte: elas voltam sozinhas.","<b>Dicionário</b>: busque uma palavra, veja sílabas, exemplos e palavras parecidas."]},
-    {t:"Seu espaço",p:["<b>Perfil</b>: nome, logo e livro favorito. <b>Ajustes</b>: estilo visual (um por livro), som, lembretes e tamanho da letra.","<b>Conta</b> é opcional: ela guarda seu progresso na nuvem e libera <b>Amigos</b>. Sem conta, tudo fica só neste aparelho; baixe um backup em Ajustes → Dados de vez em quando."]}
+    {t:"Seu espaço",p:["<b>Perfil</b> (toque no seu nome, no Início): nome, logo e livro favorito. <b>Ajustes</b> (a chave, no alto do Início): estilo visual (um por livro), som, lembretes e tamanho da letra.","<b>Conta</b> é opcional: ela guarda seu progresso na nuvem e libera <b>Amigos</b>. Sem conta, tudo fica só neste aparelho; baixe um backup em Ajustes → Dados de vez em quando."]}
   ];
   let box=null,i=0,lastFocus=null;
   function draw(){

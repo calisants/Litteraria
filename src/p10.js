@@ -57,7 +57,7 @@ function dueItems(max){
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
   {
-    /* cartão grande do «Hoje» (v1.103): a ilustração da cena, o que fazer e um botão */
+    /* cartão grande do «Hoje» (v1.102): a ilustração da cena, o que fazer e um botão */
     const p=todayPlan(),cp=p.ref&&p.ref.page.type==="cena"&&typeof cenaPic==="function"?cenaPic(p.ref.page):null,n1=p.n>1?"palavras":"palavra";
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
     const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
@@ -115,7 +115,7 @@ function startDrill(kind,tid){
   const items=[];
   if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
   else for(let i=0;i<10;i++)items.push(kind==="v"?drillConj(tid):drillWord());
-  if(!items.length){openSheet("Nenhuma palavra errada","<p class=\"help\">Você não tem palavras erradas em "+esc(LNAME[S.lang])+" no momento. Continue as lições e as palavras que você errar aparecem aqui.</p>",false);return;}
+  if(!items.length){openSheet("Nada para rever agora","<p class=\"help\">Não há palavras para reforçar em "+esc(LNAME[S.lang])+". Conforme você estuda, as que precisarem de mais prática aparecem aqui.</p>",false);return;}
   gm.items=items;gm.ids=items.map((_,i)=>"d|"+i);gm.types=items.map(()=>"drill");gm.review=false;gm.drill=true;gm.i=0;gm.miss=0;gm.open=false;
   loadGram();
 }

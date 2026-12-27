@@ -332,7 +332,7 @@
       const kinds={words:pages.filter(r=>r.page.cat),fr:pages.filter(r=>r.page.book),rd:pages.filter(r=>r.page.rd)};
       const cnt=a=>a.filter(r=>isDoneId(r.page)).length+" de "+a.length;
       const pct=pages.length?Math.round(100*doneN/pages.length):0,pw=tot?Math.round(100*known/tot):0;
-      /* v1.103: o essencial à vista (capa, uma barra, um botão); números e atalhos em «Mais deste livro» */
+      /* v1.102: o essencial à vista (capa, uma barra, um botão); números e atalhos em «Mais deste livro» */
       const cov=COVERS.indexOf(b.id)>=0?"img/fundos/"+b.id+".webp":"img/d/book.webp",tx=TI[b.id];
       const cur=S.bkp[b.id]&&tx?tx.chs.find(c=>c.n===S.bkp[b.id][0]):null;
       const go1=nx?'<button type="button" class="btn'+(tx?"":" primary")+'" data-bk-go="'+esc(nx.page.id)+'" data-bk-vol="'+nx.vol+'">'+(doneN?"Continuar as lições":"Começar as lições")+"</button>":'<p class="bkc-ok">Lições concluídas ✓</p>';

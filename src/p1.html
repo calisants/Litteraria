@@ -715,7 +715,7 @@ svg{display:block}
 .cn-tk{min-height:44px;padding:6px 12px;border:var(--bw) solid var(--grid);border-radius:var(--radius);background:var(--surface);font-size:1rem;cursor:pointer}
 .cn-ans .cn-tk{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .cn-nav{margin-top:12px}
-/* ===== v1.103: «bati o olho e entendi»: ilustração grande, um botão principal, sem repetição, barra de baixo ===== */
+/* ===== v1.102: «bati o olho e entendi»: ilustração grande, um botão principal, sem repetição, barra de baixo ===== */
 :root{--sh:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent),0 3px 12px color-mix(in srgb,var(--ink) 5%,transparent)}
 .lab,.toc-sec .sub{letter-spacing:0!important;text-transform:none;font-family:var(--font-title);font-size:1.12rem;font-weight:600;color:var(--ink)}
 .toc-sec .lab{border-bottom:0}
@@ -784,4 +784,18 @@ svg{display:block}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .cn-gal{padding-top:14px}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-h{margin-top:0}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-row{margin:0 -14px;padding:2px 14px 0}
+.toc-more{padding:0 2px;text-align:left}.toc-more[hidden]{display:none}
+/* computador: a barra vira menu lateral com as áreas em grupos */
+.side,.side-h,.side-b{display:none}
+@media(min-width:900px) and (min-height:480px){
+#app{max-width:1120px;flex-direction:row}
+.tabs{order:-1;width:220px;display:flex;flex-direction:column;gap:2px;padding:20px 12px;overflow-y:auto;box-shadow:1px 0 0 var(--line)}
+.tab,.tab.side{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:48px;padding:4px 10px;font-size:1rem;text-align:left}
+.tab img{width:32px;height:32px}.tab:hover{background:var(--soft)}
+.side-b{display:block;margin:0 10px 8px;font-family:var(--font-title);font-weight:600;font-size:1.6rem;color:var(--accent)}
+.side-h{display:block;margin:12px 10px 2px;font-family:var(--font-title);font-weight:600;font-size:.98rem;color:var(--muted)}
+.tabs:not([hidden])~.sheet{z-index:30}
+#s-home .fold,#s-home .hgear,#s-home .brand{display:none}#s-home .htop{margin-bottom:14px}
+}
+@media(max-width:350px){.seg button{min-width:0;padding-left:3px;padding-right:3px;font-size:.84rem}.seg{min-width:0;flex-wrap:wrap}}
 </style>
