@@ -1,5 +1,5 @@
 """Testa (v1.103): Séries em alemão (series.js): botão em Lições, ficha com fonte, leitura, conversa, exercícios, revisão, retomar, e fora da trilha «Hoje».
-Uso (na pasta src/):  python3 -I tests/t54.py [pasta para capturas de tela]"""
+Uso (na pasta src/):  python3 -I tests/t55.py [pasta para capturas de tela]"""
 import subprocess,time,os,sys
 from playwright.sync_api import sync_playwright
 root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'));OUT=sys.argv[1] if len(sys.argv)>1 else ''
