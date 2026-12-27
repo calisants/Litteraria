@@ -1,4 +1,4 @@
-"""Testa (v1.78; v1.90): Cenas do dia a dia (todas as cenas dos 3 idiomas; exercícios intercalados, escrever, ouvir, diálogo com escolha, estrutura).
+"""Testa (v1.78; v1.90): Cenas do dia a dia (todas as cenas dos 4 idiomas; exercícios intercalados, escrever, ouvir, diálogo com escolha, estrutura).
 Uso (na pasta src/):  python3 -I tests/t49.py"""
 import subprocess,time,os
 from playwright.sync_api import sync_playwright
@@ -80,7 +80,7 @@ try:
     pg.goto('http://localhost:8789/index.html');pg.wait_for_timeout(1200)
     info=pg.evaluate("()=>({fr:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='fr').length,it:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='it').length,en:VOLUME3.pages.filter(p=>p.type==='cena'&&p.langs[0]==='en').length})")
     assert info['fr']>=2 and info['it']>=2 and info['en']>=2,info
-    for LG in ['fr','it','en']:
+    for LG in ['fr','it','en','de']:
      ids=pg.evaluate("(l)=>__cenaData[l].map(c=>c.id)",LG)
      for k,cid in enumerate(ids):
       d=pg.evaluate("([l,k])=>__cenaData[l][k]",[LG,k])
@@ -93,7 +93,7 @@ try:
         if w['d'].startswith('img:'): assert os.path.exists(os.path.join(root,'img','d',w['d'][4:]+'.webp')),w
       run(pg,k,cid,LG)
     # a trilha começa pela cena de cumprimentos de cada idioma
-    for LG in ['fr','it','en']:
+    for LG in ['fr','it','en','de']:
       f=pg.evaluate("(l)=>{S.lang=l;S.done={};S.sk={};S.rvv={};save();return lessonPath().find(eligible).page.id}",LG)
       assert f.startswith('cena-'+LG+'-'),(LG,f)
     print('ok t49 errs',errs);assert not errs,errs

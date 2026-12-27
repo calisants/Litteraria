@@ -2,10 +2,10 @@
    Fica só no aparelho (e no backup da conta, se ela tiver uma). Não é enviado a amigos. */
 (function(){
   const sel=$("#fbook");if(!sel)return;
-  const LN={fr:"Francês",it:"Italiano",en:"Inglês"};
+  const LN={fr:"Francês",it:"Italiano",en:"Inglês",de:"Alemão"};
   function fill(){
     let h='<option value="">Nenhum (escolha um livro)</option>';
-    ["fr","it","en"].forEach(l=>{
+    ["fr","it","en","de"].forEach(l=>{
       const bs=BOOKS.filter(b=>b.lang===l);if(!bs.length)return;
       h+='<optgroup label="'+LN[l]+'">'+bs.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</optgroup>";
     });

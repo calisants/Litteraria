@@ -1,17 +1,17 @@
 /* ===== Jogos novos (v1.71): «Gênero das palavras» (le/la, il/lo/la) e «Ditado de frases (com áudio)» =====
-   Volume 3 · Jogos. Gênero: só francês e italiano, só palavras com artigo definido que mostra o gênero (le/la; il/lo/la). As palavras com «l'» ficam de fora,
+   Volume 3 · Jogos. Gênero: francês, italiano e alemão (der/die/das), só palavras com artigo definido que mostra o gênero (le/la; il/lo/la). As palavras com «l'» ficam de fora,
    porque o app não guarda o gênero delas. Acertos NÃO contam como palavra conhecida (só os erros vão para a revisão), para um chute certo não liberar a gramática.
    Ditado: as frases de «Construção de frases» e dos diálogos (nunca frases de livros); sem áudio há o botão «Mostrar a frase». */
 (function(){
   const cnt=t=>VOLUME.pages.filter(p=>p.type===t).length;
   VOLUME.types=VOLUME.types.concat([
-    ["genero","Gênero das palavras: le ou la? il, lo ou la?","Gênero (le/la)"],
+    ["genero","Gênero das palavras: le ou la? il, lo ou la? der, die ou das?","Gênero das palavras"],
     ["ditado","Ouça a frase e escreva","Ditado de frases (com áudio)"]]);
   GAMENAME.genero="Gênero das palavras";GAMENAME.ditado="Ditado de frases (com áudio)";
   ["genero","ditado"].forEach(t=>{STAGES[t]="#gstage";DOCKS[t]="none";});
   GAMEFN.genero=startGenero;GAMEFN.ditado=startDitado;
 
-  const ART={fr:["le","la"],it:["il","lo","la"]};
+  const ART={fr:["le","la"],it:["il","lo","la"],de:["der","die","das"]};
   const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h;};
   const genPool=lang=>{
     const seen=new Set(),out=[];
@@ -27,11 +27,11 @@
     add(FRASES[lang]);add(DIALOGS[lang]);
     return out;
   };
-  window.__genPool=genPool;window.__dictLines=dictLines;
+  window.__genArts=ART;window.__genPool=genPool;window.__dictLines=dictLines;
 
   /* ---- páginas ---- */
   const byW={};
-  ["fr","it"].forEach(lang=>{
+  const mkGen=lang=>{
     const pool=genPool(lang).sort((a,b)=>hash(lang+a.w)-hash(lang+b.w)),PER=12;
     byW[lang]={};pool.forEach(e=>{byW[lang][e.w.toLowerCase()]=e;});
     const n=Math.max(1,Math.ceil(pool.length/PER));
@@ -39,7 +39,8 @@
       const part=pool.slice(Math.round(i*pool.length/n),Math.round((i+1)*pool.length/n));
       VOLUME.pages.push({id:"genero-"+lang+"-"+(i+1),type:"genero",n:cnt("genero")+1,langs:[lang],themes:[],sub:"Artigo certo",meta:"Artigo certo · parte "+(i+1)+" de "+n,words:part.map(e=>e.w.toLowerCase())});
     }
-  });
+  };
+  ["fr","it"].forEach(mkGen);window.__mkGen=mkGen;  /* alemão: cenas.js chama depois de registrar as palavras das Cenas */
   ["fr","it","en"].forEach(lang=>{
     const L=dictLines(lang),PER=5,n=Math.floor(L.length/PER);
     for(let i=0;i<n;i++){
@@ -87,7 +88,7 @@
 
   /* ---- Ditado ---- */
   const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:«»"“”()¿¡…\-–—]/g," ").replace(/\s+/g," ").trim();
-  const plain=s=>norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const plain=s=>norm(s).replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"");
   window.__dictNorm=norm;window.__dictPlain=plain;
   let dt=null;
   function startDitado(){

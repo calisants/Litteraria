@@ -60,7 +60,7 @@
     let lv=null;try{lv=window.gamLevel?gamLevel():null;}catch(_){}
     return {p_avatar:(S.avatar&&AVATARS[S.avatar])?S.avatar:null,p_motto:S.motto||"",p_level:lv,p_langs:langs};
   }
-  const LORD=["fr","it","en"];
+  const LORD=["fr","it","en","de"];
   function myGarden(){const g={};try{LORD.forEach(l=>{const c=window.gdCounts?gdCounts(l):null;if(c&&c[0]+c[1]+c[2]+c[3]>0)g[l]=c;});}catch(_){}return g;}
   async function pushStats(){if(!ses()||!on())return;try{await rpc("friends_stats",myStats());if(me&&(me.share_profile||me.share_langs))await rpc("friends_profile",myProfile());if(me&&me.share_garden)await rpc("friends_garden",{p_garden:myGarden()});await pushCh();}catch(_){}syncSub();}
   async function load(){

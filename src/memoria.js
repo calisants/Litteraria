@@ -1,10 +1,10 @@
 /* ===== Jogo da memória: palavra × desenho (Volume 3 · Jogos) =====
-   Só entram palavras que têm desenho em DRAW (francês, italiano e inglês). Cada página: até 6 pares = 12 cartas, na ordem dos temas.
+   Só entram palavras que têm desenho em DRAW (francês, italiano, inglês e alemão). Cada página: até 6 pares = 12 cartas, na ordem dos temas.
    Não usa áudio. Ao achar um par, mostra o significado em português. */
 (function(){
   const byW={},PER=6;
   VOLUME.types=VOLUME.types.concat([["memoria","Memória: palavra e desenho","Memória"]]);
-  ["fr","it","en"].forEach(lang=>{
+  const mkMem=lang=>{
     const m=byW[lang]={},list=[];
     Object.keys(VOCAB[lang]||{}).forEach(cat=>VOCAB[lang][cat].forEach(e=>{
       const k=e.w.toLowerCase();
@@ -24,7 +24,8 @@
     parts.forEach((part,i)=>{
       VOLUME.pages.push({id:"memoria-"+lang+"-"+(i+1),type:"memoria",n:i+1,langs:[lang],themes:[],sub:"Palavras com desenho",meta:"Palavras com desenho · parte "+(i+1)+" de "+n,words:part});
     });
-  });
+  };
+  ["fr","it","en"].forEach(mkMem);window.__mkMem=mkMem;  /* alemão: cenas.js chama depois de registrar as palavras das Cenas */
   GAMENAME.memoria="Memória";
   STAGES.memoria="#gstage";DOCKS.memoria="none";GAMEFN.memoria=startMemoria;
   let mm=null;window.memState=()=>mm;

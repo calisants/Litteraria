@@ -7,7 +7,7 @@ sys.path.insert(0,'.')
 import syl_fr,syl_en,pyphen,cmudict,os
 CL={'s':'substantivo','v':'verbo','adj':'adjetivo','adv':'advérbio','prep':'preposição','conj':'conjunção','pron':'pronome'}
 CHUNK=40
-py=pyphen.Pyphen(lang='en_US');cm=cmudict.dict();pyit=pyphen.Pyphen(lang='it_IT')
+py=pyphen.Pyphen(lang='en_US');cm=cmudict.dict();pyit=pyphen.Pyphen(lang='it_IT');pyde=pyphen.Pyphen(lang='de_DE')
 IT_HY=json.load(open('it_hy.json',encoding='utf8'))   # hifenização do Wikcionário (Kaikki) das palavras dos livros
 def it_art(w,g):
     if re.match('[aeiouàèéìòù]',w):return "l'"
@@ -25,11 +25,11 @@ def sy(lang,w):
     for t in re.split("([-'’ ])",w):
         if not t:continue
         if t in "-'’ ":out.append(t);continue
-        p=(syl_fr.OVR.get(t) or syl_fr.syl(t,True)) if lang=='fr' else (syl_en.pick(t,py,cm) if lang=='en' else it_syl(t))
+        p=(syl_fr.OVR.get(t) or syl_fr.syl(t,True)) if lang=='fr' else (syl_en.pick(t,py,cm) if lang=='en' else (pyde.inserted(t).split('-') if lang=='de' else it_syl(t)))
         assert ''.join(p)==t,(w,p)
         out.append('·'.join(p))
     return ''.join(out)
-BOOKS=[("pp","fr","francês","O Pequeno Príncipe","pp_words.txt"),("verne","fr","francês","A Volta ao Mundo em 80 Dias","livro_verne.txt"),("pinocchio","it","italiano","As Aventuras de Pinóquio","livro_pinocchio.txt"),("alice","en","inglês","Alice no País das Maravilhas","livro_alice.txt"),("peter","en","inglês","Peter Rabbit","livro_peter.txt"),("wind","en","inglês","O Vento nos Salgueiros","livro_wind.txt"),("sherlock","en","inglês","As Aventuras de Sherlock Holmes","livro_sherlock.txt"),("frank","en","inglês","Frankenstein","livro_frank.txt"),("musq","fr","francês","Os Três Mosqueteiros","livro_musq.txt"),("principe","it","italiano","O Príncipe","livro_principe.txt"),("dante","it","italiano","A Divina Comédia","livro_dante.txt"),("perrault","fr","francês","Contos de Perrault","livro_perrault.txt"),("grimm","en","inglês","Contos dos Irmãos Grimm","livro_grimm.txt"),("racconti","it","italiano","I racconti delle fate (Collodi)","livro_racconti.txt")]
+BOOKS=[("pp","fr","francês","O Pequeno Príncipe","pp_words.txt"),("verne","fr","francês","A Volta ao Mundo em 80 Dias","livro_verne.txt"),("pinocchio","it","italiano","As Aventuras de Pinóquio","livro_pinocchio.txt"),("alice","en","inglês","Alice no País das Maravilhas","livro_alice.txt"),("peter","en","inglês","Peter Rabbit","livro_peter.txt"),("wind","en","inglês","O Vento nos Salgueiros","livro_wind.txt"),("sherlock","en","inglês","As Aventuras de Sherlock Holmes","livro_sherlock.txt"),("frank","en","inglês","Frankenstein","livro_frank.txt"),("musq","fr","francês","Os Três Mosqueteiros","livro_musq.txt"),("principe","it","italiano","O Príncipe","livro_principe.txt"),("dante","it","italiano","A Divina Comédia","livro_dante.txt"),("perrault","fr","francês","Contos de Perrault","livro_perrault.txt"),("grimm","en","inglês","Contos dos Irmãos Grimm","livro_grimm.txt"),("racconti","it","italiano","I racconti delle fate (Collodi)","livro_racconti.txt"),("grimmde","de","alemão","O mingau doce (Grimm)","livro_grimmde.txt")]
 miss=[]
 out=[]
 ASP={'houppe','hutte','houle','halte'}   # h aspirado: sem elisão (la houppe)
@@ -45,7 +45,7 @@ def load(fn,lang):
         if len(p)<3:continue
         if lang=='en' and p[0] not in cm:miss.append(p[0])
         d={'w':p[0],'pt':p[1],'c':CL[p[2]],'sy':sy(lang,p[0])}
-        if len(p)>3 and p[3]:d['a']=it_art(p[0],p[3]) if lang=='it' else (fr_art(p[0],p[3]) if lang=='fr' else p[3])
+        if len(p)>3 and p[3]:d['a']=it_art(p[0],p[3]) if lang=='it' else (fr_art(p[0],p[3]) if lang=='fr' else {'m':'der','f':'die','n':'das'}[p[3]] if lang=='de' else p[3])
         ws.append(d)
     return ws
 for bid,lang,ln,name,fn in BOOKS:

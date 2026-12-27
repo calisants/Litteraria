@@ -3,7 +3,7 @@ Uso: python3 -I tools/mk_glos.py"""
 import os,json
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 G={}
-for l in ('fr','it','en'):
+for l in ('fr','it','en','de'):
     d={}
     f='glos_%s.txt'%l
     if os.path.exists(f):

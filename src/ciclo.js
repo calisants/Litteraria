@@ -25,7 +25,7 @@
   function build(cd){
     const e=entry(cd);if(!e)return null;
     let f=formOf(cd),c=null;
-    {const m=cd.k&&/^(fr|it|en):v\|(.+)$/.exec(cd.k);if(m&&typeof gdLastForm==="function"&&gdLastForm(m[1],m[2])===f)f=(f+1)%4;}
+    {const m=cd.k&&/^(fr|it|en|de):v\|(.+)$/.exec(cd.k);if(m&&typeof gdLastForm==="function"&&gdLastForm(m[1],m[2])===f)f=(f+1)%4;}
     if(f===3){c=ctxFor(e);if(!c)f=2;}
     const o={cd:cd,e:e,f:f,c:c,res:null};
     if(f<2)Object.assign(o,opts(e));
