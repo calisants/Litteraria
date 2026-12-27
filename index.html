@@ -235,6 +235,7 @@ svg{display:block}
 .rule .in p{margin:6px 0 0;line-height:1.45}
 .rule .rex{margin:0;padding-left:18px;display:grid;gap:4px}
 .rule .rex span{color:var(--muted)}
+.leg{margin:6px 0 4px;padding-left:18px}.leg li{margin:2px 0}
 .srcbox{margin:8px 0}.srcbox>summary{cursor:pointer;font-size:.85rem;color:var(--muted);padding:4px 0;list-style:none}.srcbox>summary::before{content:"▸ "}.srcbox[open]>summary::before{content:"▾ "}.srcbox>summary::-webkit-details-marker{display:none}.srcbox>p{margin:4px 0 0}
 .rule .src{font-size:.85rem;color:var(--muted)}
 .gq{white-space:normal}
@@ -895,7 +896,7 @@ svg{display:block}
     </header>
     <div class="scroll">
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
-      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já existem 3 Cenas (cumprimentos, café e padaria), a página dos artigos, jogos com essas palavras, uma parte sobre séries e o conto «O mingau doce», dos Grimm. O resto ainda não foi feito.</p>
+      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já existem a Pronúncia (alfabeto e sons), 3 Cenas (cumprimentos, café e padaria), a página dos artigos, jogos com essas palavras, uma parte sobre séries e o conto «O mingau doce», dos Grimm. O resto ainda não foi feito.</p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
             <div class="tiles one">
         <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="cn-cov" id="vol-cov" src="img/cenas/cafe.webp" alt="" aria-hidden="true"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
@@ -1267,7 +1268,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.103.0",d:"2026-12-27"};
+const APP_REL={v:"1.104.0",d:"2026-12-27"};
 
 
 const RAW={
@@ -2527,7 +2528,7 @@ const BOOKTHEMES=BOOKS.map(b=>["livro-"+b.id,b.name+" ("+b.ln+")"]);
   });
 })();
 /* Página sem «langs» = existe em francês, italiano e inglês. No alemão (piloto) dessas só vale a página de gramática que já foi escrita. */
-const pageInLang=p=>p.langs?p.langs.indexOf(S.lang)>=0:(S.lang!=="de"||!!(GRAM.items.de[p.type]&&GRAM.items.de[p.type][p.n-1]));
+const pageInLang=p=>p.langs?p.langs.indexOf(S.lang)>=0:(S.lang!=="de"||p.type==="alfabeto"||!!({sons:SONS,fala:FALA}[p.type]||{de:GRAM.items.de[p.type]||[]}).de[p.n-1]);
 const bookNote=l=>l==="de"?"Tema «O mingau doce (Grimm)»: palavras escolhidas do conto em alemão. Gênero dos substantivos conferido no Wikcionário em alemão (pacote german-nouns); traduções escritas por Claude, sem fonte conferida.":BOOKS.filter(b=>b.lang===l).map(b=>"Temas «"+b.name+"»: palavras escolhidas do texto do livro por frequência (só as palavras; nenhuma frase foi copiada). A existência de cada palavra"+(l==="en"?" foi conferida no dicionário de pronúncia CMU":(l==="it"?", o gênero dos substantivos e as sílabas foram conferidos no Wikcionário (2 palavras sem sílabas lá foram divididas pelo padrão de hifenização do LibreOffice)":" e o gênero dos substantivos foram conferidos no Wikcionário"))+"; a tradução foi escrita por Claude, sem fonte conferida."+(b.id==="dante"?" Dante escreveu no século XIV: escolhi só palavras que ainda existem no italiano de hoje, mas no poema elas aparecem em formas e usos antigos.":"")).join(" ");
 
 /* ===== Liga cada palavra ao desenho pelo significado em português =====
@@ -2861,6 +2862,57 @@ const SONS={
 ]
 ]
 };
+
+/* ===== Volume 1 · Pronúncia em alemão (v1.104, pedido dela em 27/12/2026) =====
+   Mesmos formatos de content2.js e sons.js. No ALFA, o 5º campo é o nome da letra mostrado na tela, quando o texto enviado à voz é outro
+   (ex.: «Zeh» tem o mesmo som do nome do C e a voz do aparelho não erra).
+   IPA: ipa-dict (dados do Wikcionário em alemão), comparado com o WikiPron; tools/chk_pron_de.py confere palavra por palavra.
+   Nomes das letras e regras: Wikipédia em inglês «German orthography» e «Standard German phonology», abertas em 27/12/2026. */
+LEGENDA.de=["ü = lábios de «u», língua de «i»","ö = lábios de «ô», língua de «ê»","hj = o «ich» alemão: um sopro, com a língua na posição do «i»","rr = som de garganta, como em «carro» no Rio","ch = como em «chave»","aa, ii, êê = vogal longa; h no começo = soprado; MAIÚSCULAS = sílaba forte"];
+const LEGFONTE={de:"Conferido: o IPA (a escrita dos sons, entre barras) no Wikcionário em alemão, pelos dados do ipa-dict; os nomes das letras na Wikipédia em inglês, «German orthography». O «como fala», em verde, é uma aproximação para quem fala português. Ele e as traduções foram escritos por Claude, sem fonte conferida."};
+ALFA.de=[
+ "A|A|aː|aa","B|B|beː|bêê|Be","C|Zeh|t͡seː|tsêê|Ce","D|D|deː|dêê|De","E|E|eː|êê","F|F|ɛf|éf|Ef","G|geh|ɡeː|guêê|Ge","H|H|haː|haa (h soprado)|Ha","I|I|iː|ii","J|Jott|jɔt|iót","K|K|kaː|kaa|Ka","L|L|ɛl|él|El","M|M|ɛm|ém|Em","N|N|ɛn|én|En","O|O|oː|ôô",
+ "P|P|peː|pêê|Pe","Q|Kuh|kuː|kuu|Qu","R|R|ɛʁ|ér (r de garganta)|Er","S|es|ɛs|és|Es","T|Tee|teː|têê|Te","U|U|uː|uu","V|Vau|faʊ̯|fáu","W|Weh|veː|vêê|We","X|X|ɪks|iks|Ix","Y|Ypsilon|ˈʏpsilɔn|ÜP-si-lon","Z|Zett|t͡sɛt|tsét","Ä|Ä|ɛː|éé","Ö|Ö|øː|öö","Ü|Ü|yː|üü","ß|Eszett|ɛsˈt͡sɛt|és-TSÉT (som de «ss»)"];
+SONS.de=[
+[
+"schon|ʃoːn|choon|já||schön|ʃøːn|chöön (ö)|bonito",
+"drucken|ˈdʁʊkn̩|DRU-ken (u normal)|imprimir||drücken|ˈdʁʏkn̩|DRÜ-ken (ü)|apertar",
+"Bett|bɛt|bét (curto)|cama||Beet|beːt|bêêt (longo)|canteiro",
+"Stadt|ʃtat|chtat (a curto)|cidade||Staat|ʃtaːt|chtaat (a longo)|Estado, país"
+],
+[
+"Kirche|ˈkɪʁçə|KIR-hje (hj: sopro)|igreja||Kirsche|ˈkɪʁʃə|KIR-che (ch de «chave»)|cereja",
+"Nacht|naxt|narrt (rr: garganta)|noite||nackt|nakt|nakt (k)|nu",
+"vier|fiːɐ̯|fíia (v com som de «f»)|quatro||wir|viːɐ̯|víia (w com som de «v»)|nós",
+"Wald|valt|valt (o d final soa «t»)|floresta||bald|balt|balt (b)|logo, em breve"
+],
+[
+"für|fyːɐ̯|füüa (ü)|para||vier|fiːɐ̯|fíia (i)|quatro",
+"Kuchen|ˈkuːxn̩|KUU-rren (u longo; rr: garganta)|bolo||Küchen|ˈkʏçn̩|KÜ-hjen (ü curto; hj: sopro)|cozinhas",
+"lesen|ˈleːzn̩|LÊÊ-zen (ê)|ler||lösen|ˈløːzn̩|LÖÖ-zen (ö)|resolver; soltar",
+"Kissen|ˈkɪsn̩|KI-ssen (i)|almofada, travesseiro||küssen|ˈkʏsn̩|KÜ-ssen (ü)|beijar"
+],
+[
+"Zeit|t͡saɪ̯t|tsait (z = «ts»)|tempo||seit|zaɪ̯t|zait (s = «z»)|desde",
+"Tasse|ˈtasə|TA-sse (ss)|xícara||Tasche|ˈtaʃə|TA-che (ch de «chave»)|bolsa; bolso",
+"reisen|ˈʁaɪ̯zn̩|RAI-zen (z)|viajar||reißen|ˈʁaɪ̯sn̩|RAI-ssen (ß = «ss»)|rasgar",
+"Schal|ʃaːl|chaal (ch de «chave»)|cachecol||Saal|zaːl|zaal (s = «z»)|salão"
+],
+[
+"Ofen|ˈoːfn̩|ÔÔ-fen (o longo)|forno||offen|ˈɔfn̩|Ó-fen (o curto e aberto)|aberto",
+"Miete|ˈmiːtə|MII-te (i longo)|aluguel||Mitte|ˈmɪtə|MI-te (i curto)|meio, centro",
+"Höhle|ˈhøːlə|HÖÖ-le (ö longo)|caverna||Hölle|ˈhœlə|HÖ-le (ö curto e aberto)|inferno",
+"fühlen|ˈfyːlən|FÜÜ-len (ü longo)|sentir||füllen|ˈfʏlən|FÜ-len (ü curto)|encher"
+],
+[
+"Wein|vaɪ̯n|vain (ei = «ai»)|vinho||Wien|viːn|viin (ie = «i» longo)|Viena",
+"Eis|aɪ̯s|ais (sem h)|gelo; sorvete||heiß|haɪ̯s|hais (h soprado)|quente",
+"Rose|ˈʁoːzə|RÔÔ-ze (r de garganta)|rosa (flor)||Hose|ˈhoːzə|HÔÔ-ze (h soprado)|calça",
+"Feier|ˈfaɪ̯ɐ|FAI-a (ei = «ai»)|festa||Feuer|ˈfɔɪ̯ɐ|FÓI-a (eu = «ói»)|fogo"
+]];
+FALA.de=[[
+ "hallo|ˈhalo|HA-lo (h soprado)|oi, olá","danke|ˈdaŋkə|DAN-ke|obrigado","bitte|ˈbɪtə|BI-te|por favor; de nada","tschüss|t͡ʃʏs|tchüs|tchau","ja|jaː|iaa|sim","nein|naɪ̯n|nain|não","Wasser|ˈvasɐ|VA-ssa|água","Brot|bʁoːt|brôôt|pão","Milch|mɪlç|milhj (hj: sopro)|leite","Apfel|ˈap͡fl̩|A-pfel (p e f juntos)|maçã","Freund|fʁɔɪ̯nt|fróint (o d final soa «t»)|amigo","Haus|haʊ̯s|haus (h soprado)|casa"],[
+ "sprechen|ˈʃpʁɛçn̩|CHPRÉ-hjen (sp = «chp»)|falar","Straße|ˈʃtʁaːsə|CHTRAA-sse (st = «cht»)|rua","zwei|t͡svaɪ̯|tsvai|dois","fünf|fʏnf|fünf|cinco","acht|axt|arrt (rr: garganta)|oito","Buch|buːx|buurr (rr: garganta)|livro","Mädchen|ˈmɛːtçən|MÉÉT-hjen|menina","Frühstück|ˈfʁyːˌʃtʏk|FRÜÜ-chtük|café da manhã","Österreich|ˈøːstəʁaɪ̯ç|ÖÖS-te-raihj|Áustria","Geburtstag|ɡəˈbuːɐ̯t͡sˌtaːk|gue-BUUATS-taak (o g final soa «k»)|aniversário","Schmetterling|ˈʃmɛtɐlɪŋ|CHMÉ-ta-ling|borboleta","Eichhörnchen|ˈaɪ̯çˌhœʁnçən|AIHJ-hörn-hjen|esquilo"]];
 
 /* ===== Núcleo: estado, tema, sons, navegação ===== */
 const APP_VERSION="v6"; /* mesma versão do CACHE no sw.js */
@@ -4056,7 +4108,8 @@ function startListen(){
   const L=S.lang;
   ls.items=[];ls.pairs=[];
   if(P.type==="alfabeto"){
-    ls.items=ALFA[L].slice((P.n-1)*13,P.n*13).map(r=>{const p=r.split("|");return {w:p[0],say:p[1],ipa:p[2],pt:p[3],tr:"nome da letra: "+p[1]};});
+    const m=Math.ceil(ALFA[L].length/2); /* metade das letras: 13 em fr/it/en, 15 em alemão */
+    ls.items=ALFA[L].slice((P.n-1)*m,P.n*m).map(r=>{const p=r.split("|"),nm=p[4]||p[1];return {w:p[0],say:p[1],ipa:p[2],pt:p[3],nm:nm,tr:"nome da letra: "+nm};});
   }else if(P.type==="sons"){
     ls.pairs=SONS[L][P.n-1].map(r=>{const h=r.split("||").map(x=>x.split("|"));return h.map(p=>({w:p[0],say:p[0],ipa:p[1],pt:p[2],tr:p[3]}));});
     ls.items=ls.pairs.flat();
@@ -4077,11 +4130,14 @@ function lsDock(){
 function ipaLine(it){return '<span class="ipa">/'+esc(it.ipa)+'/</span> <span class="how">'+esc(it.pt)+"</span>";}
 function renderStudy(){
   lsDock();
-  let h='<p class="note">'+esc(LEGENDA[S.lang])+(P.type==="tema"?" Aqui o IPA e o \"como fala\" valem para a palavra sem o artigo.":"")+"</p>";
+  const lg=LEGENDA[S.lang];
+  /* alemão: legenda em lista curta e fontes recolhidas */
+  let h=Array.isArray(lg)?'<div class="note"><b>Como ler o verde</b><ul class="leg">'+lg.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><details class="srcbox"><summary>Fontes</summary><p>'+esc(LEGFONTE[S.lang])+"</p></details></div>"
+    :'<p class="note">'+esc(lg)+(P.type==="tema"?" Aqui o IPA e o \"como fala\" valem para a palavra sem o artigo.":"")+"</p>";
   if(P.type==="sons"){
     h+=ls.pairs.map(pr=>'<div class="prow pair">'+pr.map(it=>'<div class="pcell"><b>'+esc(it.w)+"</b>"+speakBtn(it.say)+"<br>"+ipaLine(it)+"<br><small>"+esc(it.tr)+"</small></div>").join("")+"</div>").join("");
   }else{
-    h+=ls.items.map(it=>'<div class="prow"><span class="big">'+esc(it.w)+'</span><span class="pc">'+ipaLine(it)+"<br><small>"+esc(P.type==="alfabeto"?"se diz «"+it.say+"»":it.tr)+"</small></span>"+speakBtn(it.say)+"</div>").join("");
+    h+=ls.items.map(it=>'<div class="prow"><span class="big">'+esc(it.w)+'</span><span class="pc">'+ipaLine(it)+"<br><small>"+esc(P.type==="alfabeto"?"se diz «"+it.nm+"»":it.tr)+"</small></span>"+speakBtn(it.say)+"</div>").join("");
   }
   $("#lstage").innerHTML=h;
   setStatus("#ls-status","Leia e ouça. Quando quiser, comece o teste de ouvido.");
@@ -4137,8 +4193,8 @@ $("#ls-replay").addEventListener("click",()=>{if(ls.phase==="quiz")speak(ls.roun
 $("#ls-submit").addEventListener("click",()=>{
   if(ls.solved||ls.sel===null)return;
   const r=ls.rounds[ls.i];
-  if(r.opts[ls.sel].ok){if(!r.bad)skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.say:(r.ans.tr||r.ans.pt),true);ls.solved=true;sfx("ok");renderRound(false);setStatus("#ls-status","Certo!","ok");}
-  else{if(!r.bad){r.bad=true;skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.say:(r.ans.tr||r.ans.pt),false);}sfx("bad");shake($('#lstage .lopt[aria-pressed="true"]'));setStatus("#ls-status","Ainda não. Ouça de novo e tente outra opção.","bad");}
+  if(r.opts[ls.sel].ok){if(!r.bad)skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.nm:(r.ans.tr||r.ans.pt),true);ls.solved=true;sfx("ok");renderRound(false);setStatus("#ls-status","Certo!","ok");}
+  else{if(!r.bad){r.bad=true;skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.nm:(r.ans.tr||r.ans.pt),false);}sfx("bad");shake($('#lstage .lopt[aria-pressed="true"]'));setStatus("#ls-status","Ainda não. Ouça de novo e tente outra opção.","bad");}
 });
 $("#ls-next").addEventListener("click",()=>{
   if(!ls.solved)return;
@@ -12710,6 +12766,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.104.0", "d": "2026-12-27", "t": ["Alemão: o Volume 1 · Pronúncia chegou, com 10 páginas. Para abrir: Lições → Deutsch → Pronúncia", "Alfabeto completo, com Ä, Ö, Ü e ß", "24 pares de palavras parecidas, para treinar o ouvido. Exemplo: «schon» (já) e «schön» (bonito)", "24 palavras para falar, das mais usadas às mais difíceis, como «Eichhörnchen» (esquilo)", "Em Hoje, as páginas de som aparecem entre as Cenas do alemão"]},
 {"v": "1.103.0", "d": "2026-12-27", "t": ["Séries nos 4 idiomas: uma parte nova em Lições, com 3 séries feitas em cada língua", "Francês: «Lupin», «Dix pour cent» e «Les Revenants». Italiano: «L'amica geniale», «Il commissario Montalbano» e «La legge di Lidia Poët». Inglês: «Stranger Things», «Sherlock» e «Downton Abbey». Alemão: «Dark», «Die Kaiserin» e «Deutschland 83»", "Cada série tem ficha com fonte, 14 palavras com áudio, frases para falar da série, uma leitura curta, uma conversa e exercícios. Sem spoiler do final", "Os textos, as frases e as ilustrações são nossos: nada foi copiado das séries"]},
 {"v": "1.102.0", "d": "2026-12-27", "t": ["Início mais calmo: um cartão grande com a lição de hoje e, logo abaixo, as próximas cenas", "Barra fixa embaixo com Início, Lições, Treino, Jardim e Livros. No computador, ela vira um menu do lado esquerdo", "Seu nome, no alto do Início, abre o Perfil. A chave, ao lado, abre os Ajustes", "Lições: as Cenas aparecem com as ilustrações, e os 5 volumes ficam em cartões", "Listas longas mostram poucas lições de cada vez. O botão «Ver todas» abre o resto", "Livros com capa, e botões menos usados guardados em «Mais deste livro»", "Nada mudou nas lições, nos jogos, na conta, no progresso nem nas notificações"]},
 {"v": "1.101.0", "d": "2026-12-27", "t": ["Alemão chegou como teste, marcado «em construção». Para abrir: Lições → Deutsch", "3 Cenas em Berlim: cumprimentar a vizinha, pedir café com bolo e comprar pão. As palavras vêm com der, die ou das, têm áudio e voltam na revisão e no jardim", "Uma página de gramática sobre os artigos: por que se diz «der Kuchen», mas «Ich nehme den Kuchen»", "O conto «Der süße Brei» (O mingau doce), dos Irmãos Grimm, no original de 1857, com tradução literal e natural (em Livros)", "O resto do alemão ainda não existe: pronúncia, temas de vocabulário e os outros assuntos de gramática"]},

@@ -68,7 +68,9 @@ try:
     pg.evaluate("()=>{closeSheet();S.lang='de';save();dictOpen()}");pg.fill('#dict-q','zeitreise');assert 'die Zeitreise' in pg.inner_text('#dict-list')
     # reabrir o app em alemão e ir direto a Lições: sem volumes vazios
     pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('vol')")
-    assert pg.locator('[data-game="serie"]').is_visible() and not pg.locator('[data-pick-vol="2"]').is_visible()
+    assert pg.locator('[data-game="serie"]').is_visible()
+    # cada botão só aparece se houver página no idioma (desde a v1.104 a Pronúncia existe em alemão)
+    assert pg.evaluate("""()=>[...document.querySelectorAll('#s-vol [data-pick-vol]')].every(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);return b.hidden===!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game))})""")
     # o piloto continua com as Cenas na trilha
     assert pg.evaluate("()=>lessonPath().filter(r=>pageInLang(r.page))[0].page.id")=='cena-de-hallo'
     assert not errs,errs;print('t55 ok');b.close()

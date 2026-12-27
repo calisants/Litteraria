@@ -24,7 +24,8 @@ function startListen(){
   const L=S.lang;
   ls.items=[];ls.pairs=[];
   if(P.type==="alfabeto"){
-    ls.items=ALFA[L].slice((P.n-1)*13,P.n*13).map(r=>{const p=r.split("|");return {w:p[0],say:p[1],ipa:p[2],pt:p[3],tr:"nome da letra: "+p[1]};});
+    const m=Math.ceil(ALFA[L].length/2); /* metade das letras: 13 em fr/it/en, 15 em alemão */
+    ls.items=ALFA[L].slice((P.n-1)*m,P.n*m).map(r=>{const p=r.split("|"),nm=p[4]||p[1];return {w:p[0],say:p[1],ipa:p[2],pt:p[3],nm:nm,tr:"nome da letra: "+nm};});
   }else if(P.type==="sons"){
     ls.pairs=SONS[L][P.n-1].map(r=>{const h=r.split("||").map(x=>x.split("|"));return h.map(p=>({w:p[0],say:p[0],ipa:p[1],pt:p[2],tr:p[3]}));});
     ls.items=ls.pairs.flat();
@@ -45,11 +46,14 @@ function lsDock(){
 function ipaLine(it){return '<span class="ipa">/'+esc(it.ipa)+'/</span> <span class="how">'+esc(it.pt)+"</span>";}
 function renderStudy(){
   lsDock();
-  let h='<p class="note">'+esc(LEGENDA[S.lang])+(P.type==="tema"?" Aqui o IPA e o \"como fala\" valem para a palavra sem o artigo.":"")+"</p>";
+  const lg=LEGENDA[S.lang];
+  /* alemão: legenda em lista curta e fontes recolhidas */
+  let h=Array.isArray(lg)?'<div class="note"><b>Como ler o verde</b><ul class="leg">'+lg.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><details class="srcbox"><summary>Fontes</summary><p>'+esc(LEGFONTE[S.lang])+"</p></details></div>"
+    :'<p class="note">'+esc(lg)+(P.type==="tema"?" Aqui o IPA e o \"como fala\" valem para a palavra sem o artigo.":"")+"</p>";
   if(P.type==="sons"){
     h+=ls.pairs.map(pr=>'<div class="prow pair">'+pr.map(it=>'<div class="pcell"><b>'+esc(it.w)+"</b>"+speakBtn(it.say)+"<br>"+ipaLine(it)+"<br><small>"+esc(it.tr)+"</small></div>").join("")+"</div>").join("");
   }else{
-    h+=ls.items.map(it=>'<div class="prow"><span class="big">'+esc(it.w)+'</span><span class="pc">'+ipaLine(it)+"<br><small>"+esc(P.type==="alfabeto"?"se diz «"+it.say+"»":it.tr)+"</small></span>"+speakBtn(it.say)+"</div>").join("");
+    h+=ls.items.map(it=>'<div class="prow"><span class="big">'+esc(it.w)+'</span><span class="pc">'+ipaLine(it)+"<br><small>"+esc(P.type==="alfabeto"?"se diz «"+it.nm+"»":it.tr)+"</small></span>"+speakBtn(it.say)+"</div>").join("");
   }
   $("#lstage").innerHTML=h;
   setStatus("#ls-status","Leia e ouça. Quando quiser, comece o teste de ouvido.");
@@ -105,8 +109,8 @@ $("#ls-replay").addEventListener("click",()=>{if(ls.phase==="quiz")speak(ls.roun
 $("#ls-submit").addEventListener("click",()=>{
   if(ls.solved||ls.sel===null)return;
   const r=ls.rounds[ls.i];
-  if(r.opts[ls.sel].ok){if(!r.bad)skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.say:(r.ans.tr||r.ans.pt),true);ls.solved=true;sfx("ok");renderRound(false);setStatus("#ls-status","Certo!","ok");}
-  else{if(!r.bad){r.bad=true;skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.say:(r.ans.tr||r.ans.pt),false);}sfx("bad");shake($('#lstage .lopt[aria-pressed="true"]'));setStatus("#ls-status","Ainda não. Ouça de novo e tente outra opção.","bad");}
+  if(r.opts[ls.sel].ok){if(!r.bad)skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.nm:(r.ans.tr||r.ans.pt),true);ls.solved=true;sfx("ok");renderRound(false);setStatus("#ls-status","Certo!","ok");}
+  else{if(!r.bad){r.bad=true;skRec(r.ans.bare||r.ans.w,P.type==="alfabeto"?"letra "+r.ans.nm:(r.ans.tr||r.ans.pt),false);}sfx("bad");shake($('#lstage .lopt[aria-pressed="true"]'));setStatus("#ls-status","Ainda não. Ouça de novo e tente outra opção.","bad");}
 });
 $("#ls-next").addEventListener("click",()=>{
   if(!ls.solved)return;
