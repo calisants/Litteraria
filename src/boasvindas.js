@@ -5,7 +5,7 @@
 (function(){
   const K="mots-parole-tour";
   const STEPS=[
-    {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano, inglês e o começo do alemão aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
+    {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano, inglês e alemão aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
     {t:"«Hoje»: seu ponto de partida",p:["O cartão grande do Início, com o botão «Começar». Ele escolhe a próxima coisa para você: uma Cena nova, uma revisão ou palavras para reforçar.","Exemplo: 5 minutos já contam. Toque em «Começar», faça uma lição e feche."]},
     {t:"Lições: Cenas e 5 volumes",p:["Comece pelas <b>Cenas do dia a dia</b>: situações reais, como pedir um café.","Para praticar por assunto: <b>Pronúncia</b>, <b>Vocabulário</b>, <b>Jogos</b>, <b>Gramática</b> e <b>Conversação</b>. Gramática e Conversação ficam melhores depois que você já conhece algumas palavras.","Em Lições você escolhe o idioma (Francês, Italiano, Inglês ou Alemão, este ainda em construção)."]},
     {t:"Livros",p:["Textos clássicos de domínio público, em capítulos, com «Ver tradução» em cada parágrafo.","Toque numa palavra para ver o significado e guardar no caderno. As citações que você gostar vão para o Álbum."]},

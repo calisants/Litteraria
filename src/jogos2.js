@@ -41,7 +41,7 @@
     }
   };
   ["fr","it"].forEach(mkGen);window.__mkGen=mkGen;  /* alemão: cenas.js chama depois de registrar as palavras das Cenas */
-  ["fr","it","en"].forEach(lang=>{
+  ["fr","it","en","de"].forEach(lang=>{
     const L=dictLines(lang),PER=5,n=Math.floor(L.length/PER);
     for(let i=0;i<n;i++){
       VOLUME.pages.push({id:"ditado-"+lang+"-"+(i+1),type:"ditado",n:cnt("ditado")+1,langs:[lang],themes:[],sub:"Frases do dia a dia",meta:"Frases do dia a dia · parte "+(i+1)+" de "+n,lines:L.slice(i*PER,(i+1)*PER).map(l=>({s:l.s,pt:l.pt}))});

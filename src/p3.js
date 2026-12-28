@@ -496,7 +496,7 @@ function renderMe(){
 }
 
 /* ----- resumo do caderno (tela inicial) ----- */
-const GAMENAME={conheca:"Conheça",reco:"Reconheça",completar:"Complete",embaralhar:"Embaralhe",escreva:"Escreva",frases:"Frases",artigos:"Artigos",plural:"Plural",presente:"Presente",passado:"Passado",negacao:"Negação",prep:"Preposições",classes:"Classes",falsos:"Falsos amigos",cross:"Cruzadas",search:"Caça-palavras",connect:"Conecte",odd:"Intruso",sentence:"Conversação",resposta:"Respostas",alfabeto:"Alfabeto",sons:"Pares de sons",fala:"Sons difíceis",tema:"Palavras",ditado:"Ditado",frases:"Frases"};
+const GAMENAME={conheca:"Conheça",reco:"Reconheça",completar:"Complete",embaralhar:"Embaralhe",escreva:"Escreva",frases:"Frases",artigos:"Artigos",plural:"Plural",presente:"Presente",passado:"Passado",negacao:"Negação",prep:"Preposições",classes:"Classes",falsos:"Falsos amigos",cross:"Cruzadas",search:"Caça-palavras",connect:"Conecte",odd:"Intruso",sentence:"Conversação",resposta:"Respostas",alfabeto:"Alfabeto",sons:"Pares de sons",fala:"Sons difíceis",tema:"Palavras",ditpal:"Ditado",frases:"Frases"};
 function vocabSet(){const set=new Set();Object.values(VOCAB[S.lang]).flat().forEach(it=>set.add(it.w.toLowerCase()));return set;}
 function renderStats(){
   const L=S.lang,pl=S.plays[L]||{},sk=S.sk[L]||{};
@@ -508,7 +508,7 @@ function renderStats(){
   const all=Object.keys(S.plays).reduce((n,l)=>n+Object.values(S.plays[l]).reduce((a,b)=>a+b,0),0);
   $("#st-line").textContent=doneN+" páginas · "+mastered+" palavras dominadas";
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
-  const more=["odd","sentence","resposta","tema","ditado","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0])).filter(t=>pl[t]).map(t=>GAMENAME[t]+" "+pl[t]).join(" · ");
+  const more=["odd","sentence","resposta","tema","ditpal","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0])).filter(t=>pl[t]).map(t=>GAMENAME[t]+" "+pl[t]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
   const pct=n=>Math.round(100*n/Math.max(1,pages));
   $("#st-body").innerHTML=
@@ -562,7 +562,7 @@ function syncPrefs(){
   $$("#avgrid button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.av===S.avatar)));
   renderMe();
   $("#vol-lang").textContent=LNAME[S.lang];
-  /* alemão (piloto): só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
+  /* alemão: só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
   $("#vol-pilot").hidden=S.lang!=="de";
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
@@ -598,11 +598,11 @@ $("#clear-done").addEventListener("click",()=>{
   S.done={};S.cap={};S.bkp={};save();clearArmed=false;$("#clear-note").textContent="Marcas apagadas.";
 });
 
-const STAGES={cross:"#stage",search:"#stage",connect:"#cstage",sentence:"#sstage",frases:"#sstage",odd:"#ostage",alfabeto:"#lstage",sons:"#lstage",fala:"#lstage",tema:"#lstage",ditado:"#lstage",resposta:"#rstage"};
+const STAGES={cross:"#stage",search:"#stage",connect:"#cstage",sentence:"#sstage",frases:"#sstage",odd:"#ostage",alfabeto:"#lstage",sons:"#lstage",fala:"#lstage",tema:"#lstage",ditpal:"#lstage",resposta:"#rstage"};
 const GRAMTYPES=VOLUME4.types.map(t=>t[0]);
 VOLUME4.types.forEach(t=>{GAMENAME[t[0]]=t[2];});
 GRAMTYPES.forEach(t=>{STAGES[t]="#gstage";});
-const DOCKS={cross:"cross",search:"search",connect:"connect",sentence:"sentence",frases:"sentence",odd:"odd",alfabeto:"listen",sons:"listen",fala:"listen",tema:"listen",ditado:"listen",resposta:"resp"};
+const DOCKS={cross:"cross",search:"search",connect:"connect",sentence:"sentence",frases:"sentence",odd:"odd",alfabeto:"listen",sons:"listen",fala:"listen",tema:"listen",ditpal:"listen",resposta:"resp"};
 GRAMTYPES.forEach(t=>{DOCKS[t]="gram";});
 function startPage(id){
   P=curVol().pages.find(p=>p.id===id);
@@ -619,7 +619,7 @@ function startPage(id){
   newGame();
   applyGridZoom();
 }
-const GAMEFN={cross:startCross,search:startSearch,connect:startConnect,sentence:startSentence,frases:startSentence,odd:startOdd,alfabeto:startListen,sons:startListen,fala:startListen,tema:startListen,ditado:startListen,resposta:startResp};
+const GAMEFN={cross:startCross,search:startSearch,connect:startConnect,sentence:startSentence,frases:startSentence,odd:startOdd,alfabeto:startListen,sons:startListen,fala:startListen,tema:startListen,ditpal:startListen,resposta:startResp};
 GRAMTYPES.forEach(t=>{GAMEFN[t]=startGram;});
 function newGame(){GAMEFN[P.type]();}
 $("#g-new").addEventListener("click",newGame);

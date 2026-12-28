@@ -16,7 +16,7 @@
     return new RegExp("(^|[^\\p{L}\\p{N}])"+e.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu").test(r.s)?r:null;
   };
   const TEMA={};
-  ["fr","it","en"].forEach(lang=>{
+  ["fr","it","en","de"].forEach(lang=>{
     Object.keys(VOCAB[lang]||{}).forEach(cat=>{
       if(BOOKCAT[cat])return;
       const ws=[];VOCAB[lang][cat].forEach(e=>{const c=ctxOf(lang,e);if(c&&!ws.some(x=>x.e.w===e.w))ws.push({e:e,c:c});});

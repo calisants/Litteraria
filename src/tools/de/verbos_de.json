@@ -1,0 +1,1010 @@
+{
+"sein": {
+"pres": [
+"bin",
+"bist",
+"ist",
+"sind",
+"seid",
+"sind"
+],
+"pret": [
+"war",
+"warst",
+"war",
+"waren",
+"wart",
+"waren"
+],
+"k2": [
+"wäre",
+"wärst",
+"wäre",
+"wären",
+"wärt",
+"wären"
+],
+"p2": "gewesen",
+"aux": "sein"
+},
+"haben": {
+"pres": [
+"habe",
+"hast",
+"hat",
+"haben",
+"habt",
+"haben"
+],
+"pret": [
+"hatte",
+"hattest",
+"hatte",
+"hatten",
+"hattet",
+"hatten"
+],
+"k2": [
+"hätte",
+"hättest",
+"hätte",
+"hätten",
+"hättet",
+"hätten"
+],
+"p2": "gehabt",
+"aux": "haben"
+},
+"werden": {
+"pres": [
+"werde",
+"wirst",
+"wird",
+"werden",
+"werdet",
+"werden"
+],
+"pret": [
+"wurde",
+"wurdest",
+"wurde",
+"wurden",
+"wurdet",
+"wurden"
+],
+"k2": [
+"würde",
+"würdest",
+"würde",
+"würden",
+"würdet",
+"würden"
+],
+"p2": "geworden",
+"aux": "sein"
+},
+"gehen": {
+"pres": [
+"gehe",
+"gehst",
+"geht",
+"gehen",
+"geht",
+"gehen"
+],
+"pret": [
+"ging",
+"gingst",
+"ging",
+"gingen",
+"gingt",
+"gingen"
+],
+"k2": [
+"ginge",
+"gingest",
+"ginge",
+"gingen",
+"ginget",
+"gingen"
+],
+"p2": "gegangen",
+"aux": "sein"
+},
+"kommen": {
+"pres": [
+"komme",
+"kommst",
+"kommt",
+"kommen",
+"kommt",
+"kommen"
+],
+"pret": [
+"kam",
+"kamst",
+"kam",
+"kamen",
+"kamt",
+"kamen"
+],
+"k2": [
+"käme",
+"kämest",
+"käme",
+"kämen",
+"kämet",
+"kämen"
+],
+"p2": "gekommen",
+"aux": "sein"
+},
+"machen": {
+"pres": [
+"mache",
+"machst",
+"macht",
+"machen",
+"macht",
+"machen"
+],
+"pret": [
+"machte",
+"machtest",
+"machte",
+"machten",
+"machtet",
+"machten"
+],
+"k2": [
+"machte",
+"machtest",
+"machte",
+"machten",
+"machtet",
+"machten"
+],
+"p2": "gemacht",
+"aux": "haben"
+},
+"sprechen": {
+"pres": [
+"spreche",
+"sprichst",
+"spricht",
+"sprechen",
+"sprecht",
+"sprechen"
+],
+"pret": [
+"sprach",
+"sprachst",
+"sprach",
+"sprachen",
+"spracht",
+"sprachen"
+],
+"k2": [
+"spräche",
+"sprächest",
+"spräche",
+"sprächen",
+"sprächet",
+"sprächen"
+],
+"p2": "gesprochen",
+"aux": "haben"
+},
+"essen": {
+"pres": [
+"esse",
+"isst",
+"isst",
+"essen",
+"esst",
+"essen"
+],
+"pret": [
+"aß",
+"aßt",
+"aß",
+"aßen",
+"aßt",
+"aßen"
+],
+"k2": [
+"äße",
+"äßest",
+"äße",
+"äßen",
+"äßet",
+"äßen"
+],
+"p2": "gegessen",
+"aux": "haben"
+},
+"fahren": {
+"pres": [
+"fahre",
+"fährst",
+"fährt",
+"fahren",
+"fahrt",
+"fahren"
+],
+"pret": [
+"fuhr",
+"fuhrst",
+"fuhr",
+"fuhren",
+"fuhrt",
+"fuhren"
+],
+"k2": [
+"führe",
+"führest",
+"führe",
+"führen",
+"führet",
+"führen"
+],
+"p2": "gefahren",
+"aux": "sein"
+},
+"sehen": {
+"pres": [
+"sehe",
+"siehst",
+"sieht",
+"sehen",
+"seht",
+"sehen"
+],
+"pret": [
+"sah",
+"sahst",
+"sah",
+"sahen",
+"saht",
+"sahen"
+],
+"k2": [
+"sähe",
+"sähest",
+"sähe",
+"sähen",
+"sähet",
+"sähen"
+],
+"p2": "gesehen",
+"aux": "haben"
+},
+"lesen": {
+"pres": [
+"lese",
+"liest",
+"liest",
+"lesen",
+"lest",
+"lesen"
+],
+"pret": [
+"las",
+"last",
+"las",
+"lasen",
+"last",
+"lasen"
+],
+"k2": [
+"läse",
+"läsest",
+"läse",
+"läsen",
+"läset",
+"läsen"
+],
+"p2": "gelesen",
+"aux": "haben"
+},
+"nehmen": {
+"pres": [
+"nehme",
+"nimmst",
+"nimmt",
+"nehmen",
+"nehmt",
+"nehmen"
+],
+"pret": [
+"nahm",
+"nahmst",
+"nahm",
+"nahmen",
+"nahmt",
+"nahmen"
+],
+"k2": [
+"nähme",
+"nähmest",
+"nähme",
+"nähmen",
+"nähmet",
+"nähmen"
+],
+"p2": "genommen",
+"aux": "haben"
+},
+"geben": {
+"pres": [
+"gebe",
+"gibst",
+"gibt",
+"geben",
+"gebt",
+"geben"
+],
+"pret": [
+"gab",
+"gabst",
+"gab",
+"gaben",
+"gabt",
+"gaben"
+],
+"k2": [
+"gäbe",
+"gäbest",
+"gäbe",
+"gäben",
+"gäbet",
+"gäben"
+],
+"p2": "gegeben",
+"aux": "haben"
+},
+"schlafen": {
+"pres": [
+"schlafe",
+"schläfst",
+"schläft",
+"schlafen",
+"schlaft",
+"schlafen"
+],
+"pret": [
+"schlief",
+"schliefst",
+"schlief",
+"schliefen",
+"schlieft",
+"schliefen"
+],
+"k2": [
+"schliefe",
+"schliefest",
+"schliefe",
+"schliefen",
+"schliefet",
+"schliefen"
+],
+"p2": "geschlafen",
+"aux": "haben"
+},
+"arbeiten": {
+"pres": [
+"arbeite",
+"arbeitest",
+"arbeitet",
+"arbeiten",
+"arbeitet",
+"arbeiten"
+],
+"pret": [
+"arbeitete",
+"arbeitetest",
+"arbeitete",
+"arbeiteten",
+"arbeitetet",
+"arbeiteten"
+],
+"k2": [
+"arbeitete",
+"arbeitetest",
+"arbeitete",
+"arbeiteten",
+"arbeitetet",
+"arbeiteten"
+],
+"p2": "gearbeitet",
+"aux": "haben"
+},
+"wohnen": {
+"pres": [
+"wohne",
+"wohnst",
+"wohnt",
+"wohnen",
+"wohnt",
+"wohnen"
+],
+"pret": [
+"wohnte",
+"wohntest",
+"wohnte",
+"wohnten",
+"wohntet",
+"wohnten"
+],
+"k2": [
+"wohnte",
+"wohntest",
+"wohnte",
+"wohnten",
+"wohntet",
+"wohnten"
+],
+"p2": "gewohnt",
+"aux": "haben"
+},
+"lernen": {
+"pres": [
+"lerne",
+"lernst",
+"lernt",
+"lernen",
+"lernt",
+"lernen"
+],
+"pret": [
+"lernte",
+"lerntest",
+"lernte",
+"lernten",
+"lerntet",
+"lernten"
+],
+"k2": [
+"lernte",
+"lerntest",
+"lernte",
+"lernten",
+"lerntet",
+"lernten"
+],
+"p2": "gelernt",
+"aux": "haben"
+},
+"trinken": {
+"pres": [
+"trinke",
+"trinkst",
+"trinkt",
+"trinken",
+"trinkt",
+"trinken"
+],
+"pret": [
+"trank",
+"trankst",
+"trank",
+"tranken",
+"trankt",
+"tranken"
+],
+"k2": [
+"tränke",
+"tränkest",
+"tränke",
+"tränken",
+"tränket",
+"tränken"
+],
+"p2": "getrunken",
+"aux": "haben"
+},
+"schreiben": {
+"pres": [
+"schreibe",
+"schreibst",
+"schreibt",
+"schreiben",
+"schreibt",
+"schreiben"
+],
+"pret": [
+"schrieb",
+"schriebst",
+"schrieb",
+"schrieben",
+"schriebt",
+"schrieben"
+],
+"k2": [
+"schriebe",
+"schriebest",
+"schriebe",
+"schrieben",
+"schriebet",
+"schrieben"
+],
+"p2": "geschrieben",
+"aux": "haben"
+},
+"finden": {
+"pres": [
+"finde",
+"findest",
+"findet",
+"finden",
+"findet",
+"finden"
+],
+"pret": [
+"fand",
+"fandest",
+"fand",
+"fanden",
+"fandet",
+"fanden"
+],
+"k2": [
+"fände",
+"fändest",
+"fände",
+"fänden",
+"fändet",
+"fänden"
+],
+"p2": "gefunden",
+"aux": "haben"
+},
+"wissen": {
+"pres": [
+"weiß",
+"weißt",
+"weiß",
+"wissen",
+"wisst",
+"wissen"
+],
+"pret": [
+"wusste",
+"wusstest",
+"wusste",
+"wussten",
+"wusstet",
+"wussten"
+],
+"k2": [
+"wüsste",
+"wüsstest",
+"wüsste",
+"wüssten",
+"wüsstet",
+"wüssten"
+],
+"p2": "gewusst",
+"aux": "haben"
+},
+"können": {
+"pres": [
+"kann",
+"kannst",
+"kann",
+"können",
+"könnt",
+"können"
+],
+"pret": [
+"konnte",
+"konntest",
+"konnte",
+"konnten",
+"konntet",
+"konnten"
+],
+"k2": [
+"könnte",
+"könntest",
+"könnte",
+"könnten",
+"könntet",
+"könnten"
+],
+"p2": "gekonnt",
+"aux": "haben"
+},
+"müssen": {
+"pres": [
+"muss",
+"musst",
+"muss",
+"müssen",
+"müsst",
+"müssen"
+],
+"pret": [
+"musste",
+"musstest",
+"musste",
+"mussten",
+"musstet",
+"mussten"
+],
+"k2": [
+"müsste",
+"müsstest",
+"müsste",
+"müssten",
+"müsstet",
+"müssten"
+],
+"p2": "gemusst",
+"aux": "haben"
+},
+"wollen": {
+"pres": [
+"will",
+"willst",
+"will",
+"wollen",
+"wollt",
+"wollen"
+],
+"pret": [
+"wollte",
+"wolltest",
+"wollte",
+"wollten",
+"wolltet",
+"wollten"
+],
+"k2": [
+"wollte",
+"wolltest",
+"wollte",
+"wollten",
+"wolltet",
+"wollten"
+],
+"p2": "gewollt",
+"aux": "haben"
+},
+"dürfen": {
+"pres": [
+"darf",
+"darfst",
+"darf",
+"dürfen",
+"dürft",
+"dürfen"
+],
+"pret": [
+"durfte",
+"durftest",
+"durfte",
+"durften",
+"durftet",
+"durften"
+],
+"k2": [
+"dürfte",
+"dürftest",
+"dürfte",
+"dürften",
+"dürftet",
+"dürften"
+],
+"p2": "gedurft",
+"aux": "haben"
+},
+"sollen": {
+"pres": [
+"soll",
+"sollst",
+"soll",
+"sollen",
+"sollt",
+"sollen"
+],
+"pret": [
+"sollte",
+"solltest",
+"sollte",
+"sollten",
+"solltet",
+"sollten"
+],
+"k2": [
+"sollte",
+"solltest",
+"sollte",
+"sollten",
+"solltet",
+"sollten"
+],
+"p2": "gesollt",
+"aux": "haben"
+},
+"mögen": {
+"pres": [
+"mag",
+"magst",
+"mag",
+"mögen",
+"mögt",
+"mögen"
+],
+"pret": [
+"mochte",
+"mochtest",
+"mochte",
+"mochten",
+"mochtet",
+"mochten"
+],
+"k2": [
+"möchte",
+"möchtest",
+"möchte",
+"möchten",
+"möchtet",
+"möchten"
+],
+"p2": "gemocht",
+"aux": "haben"
+},
+"kaufen": {
+"pres": [
+"kaufe",
+"kaufst",
+"kauft",
+"kaufen",
+"kauft",
+"kaufen"
+],
+"pret": [
+"kaufte",
+"kauftest",
+"kaufte",
+"kauften",
+"kauftet",
+"kauften"
+],
+"k2": [
+"kaufte",
+"kauftest",
+"kaufte",
+"kauften",
+"kauftet",
+"kauften"
+],
+"p2": "gekauft",
+"aux": "haben"
+},
+"denken": {
+"pres": [
+"denke",
+"denkst",
+"denkt",
+"denken",
+"denkt",
+"denken"
+],
+"pret": [
+"dachte",
+"dachtest",
+"dachte",
+"dachten",
+"dachtet",
+"dachten"
+],
+"k2": [
+"dächte",
+"dächtest",
+"dächte",
+"dächten",
+"dächtet",
+"dächten"
+],
+"p2": "gedacht",
+"aux": "haben"
+},
+"heißen": {
+"pres": [
+"heiße",
+"heißt",
+"heißt",
+"heißen",
+"heißt",
+"heißen"
+],
+"pret": [
+"hieß",
+"hießt",
+"hieß",
+"hießen",
+"hießt",
+"hießen"
+],
+"k2": [
+"hieße",
+"hießest",
+"hieße",
+"hießen",
+"hießet",
+"hießen"
+],
+"p2": "geheißen",
+"aux": "haben"
+},
+"laufen": {
+"pres": [
+"laufe",
+"läufst",
+"läuft",
+"laufen",
+"lauft",
+"laufen"
+],
+"pret": [
+"lief",
+"liefst",
+"lief",
+"liefen",
+"lieft",
+"liefen"
+],
+"k2": [
+"liefe",
+"liefest",
+"liefe",
+"liefen",
+"liefet",
+"liefen"
+],
+"p2": "gelaufen",
+"aux": "sein"
+},
+"spielen": {
+"pres": [
+"spiele",
+"spielst",
+"spielt",
+"spielen",
+"spielt",
+"spielen"
+],
+"pret": [
+"spielte",
+"spieltest",
+"spielte",
+"spielten",
+"spieltet",
+"spielten"
+],
+"k2": [
+"spielte",
+"spieltest",
+"spielte",
+"spielten",
+"spieltet",
+"spielten"
+],
+"p2": "gespielt",
+"aux": "haben"
+},
+"bleiben": {
+"pres": [
+"bleibe",
+"bleibst",
+"bleibt",
+"bleiben",
+"bleibt",
+"bleiben"
+],
+"pret": [
+"blieb",
+"bliebst",
+"blieb",
+"blieben",
+"bliebt",
+"blieben"
+],
+"k2": [
+"bliebe",
+"bliebest",
+"bliebe",
+"blieben",
+"bliebet",
+"blieben"
+],
+"p2": "geblieben",
+"aux": "sein"
+},
+"bringen": {
+"pres": [
+"bringe",
+"bringst",
+"bringt",
+"bringen",
+"bringt",
+"bringen"
+],
+"pret": [
+"brachte",
+"brachtest",
+"brachte",
+"brachten",
+"brachtet",
+"brachten"
+],
+"k2": [
+"brächte",
+"brächtest",
+"brächte",
+"brächten",
+"brächtet",
+"brächten"
+],
+"p2": "gebracht",
+"aux": "haben"
+},
+"helfen": {
+"pres": [
+"helfe",
+"hilfst",
+"hilft",
+"helfen",
+"helft",
+"helfen"
+],
+"pret": [
+"half",
+"halfst",
+"half",
+"halfen",
+"halft",
+"halfen"
+],
+"k2": [
+"hälfe",
+"hälfest",
+"hälfe",
+"hälfen",
+"hälfet",
+"hälfen"
+],
+"p2": "geholfen",
+"aux": "haben"
+},
+"treffen": {
+"pres": [
+"treffe",
+"triffst",
+"trifft",
+"treffen",
+"trefft",
+"treffen"
+],
+"pret": [
+"traf",
+"trafst",
+"traf",
+"trafen",
+"traft",
+"trafen"
+],
+"k2": [
+"träfe",
+"träfest",
+"träfe",
+"träfen",
+"träfet",
+"träfen"
+],
+"p2": "getroffen",
+"aux": "haben"
+}
+}

@@ -147,7 +147,7 @@
     }
   });
   /* ---- alfabeto, sons, sons difíceis, tema e ditado ---- */
-  RESUME.reg(["alfabeto","sons","fala","tema","ditado"],{
+  RESUME.reg(["alfabeto","sons","fala","tema","ditpal"],{
     get(){return ls.items.length?{phase:ls.phase,i:ls.i,solved:!!ls.solved}:null;},
     set(st){
       if(st.phase==="quiz"){

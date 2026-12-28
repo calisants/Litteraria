@@ -29,13 +29,13 @@ function startListen(){
   }else if(P.type==="sons"){
     ls.pairs=SONS[L][P.n-1].map(r=>{const h=r.split("||").map(x=>x.split("|"));return h.map(p=>({w:p[0],say:p[0],ipa:p[1],pt:p[2],tr:p[3]}));});
     ls.items=ls.pairs.flat();
-  }else if(P.type==="tema"||P.type==="ditado"){
+  }else if(P.type==="tema"||P.type==="ditpal"){
     ls.items=themeItems(L,P.cat);
   }else{
     ls.items=FALA[L][P.n-1].map(r=>{const p=r.split("|");return {w:p[0],say:p[0],ipa:p[1],pt:p[2],tr:p[3]};});
   }
   ls.phase="study";
-  if(P.type==="ditado"){startQuiz();return;}
+  if(P.type==="ditpal"){startQuiz();return;}
   renderStudy();
 }
 function lsDock(){
@@ -48,7 +48,7 @@ function renderStudy(){
   lsDock();
   const lg=LEGENDA[S.lang];
   /* alemão: legenda em lista curta e fontes recolhidas */
-  let h=Array.isArray(lg)?'<div class="note"><b>Como ler o verde</b><ul class="leg">'+lg.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><details class="srcbox"><summary>Fontes</summary><p>'+esc(LEGFONTE[S.lang])+"</p></details></div>"
+  let h=Array.isArray(lg)?'<div class="note"><b>Como ler o verde</b><ul class="leg">'+lg.map(x=>"<li>"+esc(x)+"</li>").join("")+'</ul><details class="srcbox"><summary>Fontes</summary><p>'+esc(LEGFONTE[S.lang])+"</p></details></div>"+(P.type==="tema"?'<p class="help">Aqui o IPA e o «como fala» valem para a palavra sem o artigo. O «como fala» foi calculado a partir do IPA.</p>':"")
     :'<p class="note">'+esc(lg)+(P.type==="tema"?" Aqui o IPA e o \"como fala\" valem para a palavra sem o artigo.":"")+"</p>";
   if(P.type==="sons"){
     h+=ls.pairs.map(pr=>'<div class="prow pair">'+pr.map(it=>'<div class="pcell"><b>'+esc(it.w)+"</b>"+speakBtn(it.say)+"<br>"+ipaLine(it)+"<br><small>"+esc(it.tr)+"</small></div>").join("")+"</div>").join("");
@@ -62,12 +62,12 @@ $("#ls-go").addEventListener("click",startQuiz);
 $("#ls-study").addEventListener("click",()=>{ls.phase="study";renderStudy();});
 function startQuiz(){
   seedNow();
-  const N=P.type==="tema"||P.type==="ditado"?8:6,items=ls.items;ls.rounds=[];ls.all=ls.items;
+  const N=P.type==="tema"||P.type==="ditpal"?8:6,items=ls.items;ls.rounds=[];ls.all=ls.items;
   if(P.type==="sons"){
     shuffle(ls.pairs.flatMap(pr=>pr.map(ans=>({pr:pr,ans:ans})))).forEach(x=>{
       ls.rounds.push({say:x.ans.say,ask:"Qual palavra você ouviu?",opts:shuffle(x.pr.map(it=>({t:it.w,ok:it===x.ans}))),ans:x.ans,show:x.pr});
     });
-  }else if(P.type==="ditado"){
+  }else if(P.type==="ditpal"){
     shuffle(items).slice(0,N).forEach(ans=>{
       ls.rounds.push({say:ans.say,ask:"Como se escreve a palavra que você ouviu?",opts:ditadoOpts(ans),ans:ans,show:[ans]});
     });
