@@ -63,11 +63,10 @@ function trlWater(p){
   trlData(p).words.forEach(w=>{const v=S.rvv[S.lang+":v|"+w.w.toLowerCase()];if(!v)return;if(v[0]<=now)due++;else if(!next||v[0]<next)next=v[0];});
   return {due:due,days:next?Math.max(1,Math.round((next-rvDue(0))/864e5)):0};
 }
-{const _sk=skRec;skRec=function(w,label,ok){
-  const r=_sk.apply(this,arguments);
-  if(label==="ciclo"&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
-  return r;
-};}
+/* chamada pelo Ciclo da palavra depois de cada resposta (ciclo.js) */
+function trlCycle(w){
+  trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
+}
 /* ----- o que estudar agora: a Cena vem primeiro; a revisão fica numa linha menor (renderToday, p10.js) ----- */
 function studyPlan(){
   const a=trlPending();if(a)return {kind:"trail",ref:trlRef(a,trlStep(a)),scene:a,step:trlStep(a)};

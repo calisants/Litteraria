@@ -939,7 +939,7 @@ svg{display:block}
     </header>
     <div class="scroll">
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
-      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já estão prontos: Pronúncia, os 23 temas de palavras, os jogos, a Gramática com os verbos e as conversas. Ainda são poucos: há 3 Cenas (cumprimentos, café e padaria) e 1 conto, «O mingau doce», dos Grimm. <small>Traduções: escritas por Claude, sem fonte conferida.</small></p>
+      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já estão prontos: Pronúncia, os 23 temas de palavras, os jogos, a Gramática com os verbos e as conversas. Ainda são poucos: há 3 Cenas (cumprimentos, café e padaria) e 1 conto, «O mingau doce», dos Grimm. <small>Traduções: escritas por Claude, sem fonte conferida. <span id="rev-de"></span></small></p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
       <section id="trl-w"><h2 class="lab vh">Estudar agora</h2><div class="trl" id="trl"></div></section>
       <details class="volcat" id="vol-cat"><summary><span><b>Ver catálogo completo</b><small>Todas as Cenas, as séries e os 5 volumes</small></span></summary>
@@ -3083,7 +3083,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(typeof sv.fbook==="string"&&/^[a-z0-9]{1,12}$/.test(sv.fbook))S.fbook=sv.fbook;
   if(sv.bkp&&typeof sv.bkp==="object")Object.keys(sv.bkp).slice(0,40).forEach(k=>{const v=sv.bkp[k];if(/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=1&&v[0]<=999)S.bkp[k]=[v[0],Math.min(99,Math.max(0,Math.floor(+v[1])||0))];});
   if(typeof sv.avatar==="string"&&/^[a-z]+$/.test(sv.avatar))S.avatar=sv.avatar;
-  if(sv.plays&&typeof sv.plays==="object")Object.keys(sv.plays).forEach(l=>{if(LNAME[l]&&sv.plays[l]&&typeof sv.plays[l]==="object"){S.plays[l]={};Object.keys(sv.plays[l]).forEach(t=>{const n=+sv.plays[l][t];if(/^[a-z]+$/.test(t)&&n>0)S.plays[l][t]=Math.min(n,1e6);});}});
+  if(sv.plays&&typeof sv.plays==="object")Object.keys(sv.plays).forEach(l=>{if(LNAME[l]&&sv.plays[l]&&typeof sv.plays[l]==="object"){S.plays[l]={};Object.keys(sv.plays[l]).forEach(t=>{const n=+sv.plays[l][t];if(/^[a-z][a-z0-9]*$/.test(t)&&n>0)S.plays[l][t]=Math.min(n,1e6);});}});
   if(sv.gs&&typeof sv.gs==="object")Object.keys(sv.gs).forEach(l=>{if(LNAME[l]&&sv.gs[l]&&typeof sv.gs[l]==="object"){S.gs[l]={};Object.keys(sv.gs[l]).slice(0,60).forEach(k=>{const a=sv.gs[l][k];if(/^[a-z]{2,20}$/.test(k)&&Array.isArray(a)&&a.length>=2)S.gs[l][k]=[Math.min(100000,Math.max(0,+a[0]||0)),Math.min(100000,Math.max(0,+a[1]||0))];});}});
   if(sv.sk&&typeof sv.sk==="object")Object.keys(sv.sk).forEach(l=>{if(LNAME[l]&&sv.sk[l]&&typeof sv.sk[l]==="object"){S.sk[l]={};Object.keys(sv.sk[l]).forEach(k=>{const a=sv.sk[l][k];if(Array.isArray(a)&&a.length>=2)S.sk[l][k]=[Math.max(0,+a[0]||0),Math.max(0,+a[1]||0),String(a[2]||"").slice(0,120)];});}});
   if(sv.rv&&typeof sv.rv==="object")Object.keys(sv.rv).forEach(k=>{const a=sv.rv[k];if(/^(fr|it|en|de):[a-z]+\|\d+\|\d+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.rv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0)),Math.min(99,Math.max(0,+a[2]||0))];});
@@ -3344,6 +3344,15 @@ function gsRec(t,ok){
   if(!t||GRAMTYPES.indexOf(t)<0)return;
   const L=S.gs[S.lang]||(S.gs[S.lang]={}),a=L[t]||(L[t]=[0,0]);a[ok?0:1]++;
 }
+/* tradução mostrada ao lado da palavra. Até a v1.106.2, o Ciclo, a Lição do Jardim e as Cenas gravavam o nome do exercício no lugar dela (ex.: «stipendio» = «ciclo») */
+function skPt(L,k){
+  const a=(S.sk[L]||{})[k],t=(a&&a[2])||"";
+  if(t!=="ciclo"&&t!=="jardim"&&t!=="cena")return t;
+  const e=(vIdx()[L]||{})[k];return e?e.pt:"";
+}
+/* Revisão humana das partes novas: 0 = nenhuma, 1 = em parte, 2 = completa. Mude aqui quando alguém revisar; as telas acompanham. */
+const REVIS={de:0,series:0,som:0};
+const revNote=p=>["Ainda sem revisão humana.","Revisão humana feita em parte.","Revisado por uma pessoa."][REVIS[p]]||"";
 function skRec(w,label,ok){
   if(!w)return;
   const L=S.sk[S.lang]||(S.sk[S.lang]={}),k=String(w).toLowerCase().slice(0,100);
@@ -3510,22 +3519,27 @@ function vocabSet(){const set=new Set();Object.values(VOCAB[S.lang]).flat().forE
 function renderStats(){
   const L=S.lang,pl=S.plays[L]||{},sk=S.sk[L]||{};
   const pages=VOLUMES.reduce((n,v)=>n+v.pages.filter(pageInLang).length,0);
-  const doneN=Object.keys(S.done).filter(k=>k.indexOf(L+":")===0).length;
+  /* só entram as páginas que existem hoje; as de jogos retirados continuam guardadas e aparecem à parte */
+  const here=new Set();VOLUMES.forEach(v=>v.pages.forEach(p=>{if(pageInLang(p))here.add(L+":"+p.id);}));
+  const doneAll=Object.keys(S.done).filter(k=>k.indexOf(L+":")===0),doneN=doneAll.filter(k=>here.has(k)).length,gone=doneAll.length-doneN;
   const vs=vocabSet(),vocabN=vs.size;
   let mastered=0;Object.keys(sk).forEach(k=>{if(vs.has(k)&&sk[k][0]>=2&&sk[k][0]>sk[k][1])mastered++;});
   const total=Object.values(pl).reduce((a,b)=>a+b,0);
   const all=Object.keys(S.plays).reduce((n,l)=>n+Object.values(S.plays[l]).reduce((a,b)=>a+b,0),0);
-  $("#st-line").textContent=doneN+" páginas · "+mastered+" palavras dominadas";
+  $("#st-line").textContent=doneN+(doneN===1?" página · ":" páginas · ")+mastered+(mastered===1?" palavra dominada":" palavras dominadas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
-  const more=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0])).filter(t=>pl[t]).map(t=>GAMENAME[t]+" "+pl[t]).join(" · ");
+  const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
+  const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
+  const rest=Object.keys(pl).filter(t=>pl[t]&&mainT.indexOf(t)<0&&ord.indexOf(t)<0),oldG=rest.filter(t=>OLDG.indexOf(t)>=0||!GAMENAME[t]).reduce((n,t)=>n+pl[t],0);
+  const more=ord.filter((t,i)=>pl[t]&&ord.indexOf(t)===i).concat(rest.filter(t=>OLDG.indexOf(t)<0&&GAMENAME[t])).map(t=>GAMENAME[t]+" "+pl[t]).concat(oldG?["Jogos que saíram do app "+oldG]:[]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
   const pct=n=>Math.round(100*n/Math.max(1,pages));
   $("#st-body").innerHTML=
     "<div><h3>Partidas concluídas em "+LNAME[L]+"</h3><div class=\"sgrid\">"+main+"</div>"+
     '<p class="help">'+(more?esc(more)+". ":"")+"Total em "+LNAME[L]+": "+total+(all!==total?" · em todos os idiomas: "+all:"")+".</p></div>"+
-    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+".</p></div>"+
+    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+"."+(gone?" Mais "+gone+(gone===1?" de um jogo que saiu do app.":" de jogos que saíram do app."):"")+"</p></div>"+
     "<div><h3>Palavras dominadas</h3><div class=\"bar2\"><i style=\"width:"+Math.round(100*mastered/Math.max(1,vocabN))+"%\"></i></div><p class=\"help\">"+mastered+" de "+vocabN+" palavras. Conta quando você acerta a palavra pelo menos 2 vezes e acerta mais do que erra.</p></div>"+
-    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(sk[k][2]||"")+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>";
+    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(skPt(L,k))+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>";
 }
 function buildSettings(){
   buildThemeSelect();
@@ -3573,7 +3587,7 @@ function syncPrefs(){
   $("#vol-lang").textContent=LNAME[S.lang];
   /* alemão: só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
-  $("#vol-pilot").hidden=S.lang!=="de";$("#vol-cat").open=S.cat;
+  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");$("#vol-cat").open=S.cat;
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
   if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;
@@ -6350,6 +6364,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       +'<p class="note">'+hl(esc(g.r))+"</p>"+rows
       +'<details class="srcbox"><summary>Como ler o verde</summary><p>'+(Array.isArray(lg)?lg.map(esc).join("<br>"):esc(lg))+"</p></details>"
       +'<details class="srcbox"><summary>Fontes</summary><p>'+esc(SRC(S.lang))+"</p></details>"
+      +'<p class="help">'+esc("Dicas e traduções: Claude. "+revNote("som"))+"</p>"
       +'<div class="row"><button type="button" class="btn primary" id="sm-go">Começar a escrever</button></div>';
   }
   const SRC=l=>"Conferido: a pronúncia entre barras (IPA) vem do Wikcionário, pelos dados do "+(l==="it"?"WikiPron":"ipa-dict e do WikiPron")+". Os sons das letras foram comparados com a Wikipédia em inglês, «"+{fr:"French",it:"Italian",en:"English",de:"German"}[l]+" orthography», consultada em 28/12/2026. O «como fala», em verde, é uma aproximação para quem fala português. Ele, as dicas de boca e as traduções foram escritos por Claude, sem fonte conferida.";
@@ -10743,7 +10758,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
       h+='<div class="cn-list">'+c.words.map(w=>'<div class="cn-wr">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>").join("")+"</div>";
-      h+='<p class="help">'+esc(c.srcW)+"</p>";
+      h+='<p class="help">'+esc(c.srcW)+(c.serie||S.lang==="de"?" "+esc(revNote(c.serie?"series":"de")):"")+"</p>";
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       const es=estrOf(c);
@@ -10820,7 +10835,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   function recWords(r,ok){
     const e=r.e,txt=e.t==="ordenar"?e.s:e.t==="escrever"?fw(e.w):e.t==="ouvir"?e.s:(e.t==="ver"?r.opts[r.ans]:(e.fr||r.opts[r.ans]));
     vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||(cn.recd[w.w]||0)>=2)return;cn.recd[w.w]=(cn.recd[w.w]||0)+1;
-      window.GDFORM=FORM[e.t]!==undefined?FORM[e.t]:3;try{skRec(w.w,"cena",ok);}finally{window.GDFORM=undefined;}});
+      window.GDFORM=FORM[e.t]!==undefined?FORM[e.t]:3;try{skRec(w.w,(vIdx()[S.lang][w.w.toLowerCase()]||w).pt,ok);}finally{window.GDFORM=undefined;}});
   }
   /* no fim, as palavras do vocabulário que a cena mostrou e ainda não estão na fila voltam no Ciclo da palavra (amanhã as não praticadas, em 2 dias as acertadas) */
   function scheduleScene(){
@@ -11357,7 +11372,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     return h;
   }
   /* ---- eventos ---- */
-  function rec(e,ok,form){window.GDFORM=form;try{skRec(e.w,"jardim",ok);}finally{window.GDFORM=undefined;}}
+  function rec(e,ok,form){window.GDFORM=form;try{skRec(e.w,e.pt||"",ok);}finally{window.GDFORM=undefined;}}
   function sayHl(i){
     const seg=L.D.segs[i];if(!seg)return;L.listening=i;render0(i,true);
     const done=()=>{if(L.listening===i){L.listening=-1;if(L.scr===1)render0(i,false);}};
@@ -11585,7 +11600,8 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   }
   function feedback(good,said){
     const e=cur.e,w=e._c?e.w:full(e);
-    grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f;try{skRec(e.w,"ciclo",good);}finally{window.GDFORM=undefined;}}
+    grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;}}
+    trlCycle(e.w);
     good?ok++:bad++;
     const dr=drawSvg(S.lang,e.w,e.pt);
     openSheet("Ciclo da palavra",head()+'<p><b>'+(good?"Certo!":"Ainda não.")+"</b></p>"+(dr?'<div class="wdraw">'+dr+"</div>":"")+
@@ -11977,7 +11993,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     };
     h+=part("Vocabulário",rows)+part("Gramática",gl);
     const weak=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,5);
-    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
+    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(skPt(L,k)?" ("+esc(skPt(L,k))+")":"")).join(" · ")+'</p>';
     return h+'<div class="row"><button type="button" class="btn primary" id="gam-train">Treinar o que preciso reforçar</button></div>';
   }
 
@@ -11990,7 +12006,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       dots+='<span class="gd'+(set.has(dstr(d))?" on":"")+(i===0?" now":"")+'"><i></i><small>'+"DSTQQSS".charAt(d.getDay())+"</small></span>";
     }
     const earned=BADGES.filter(x=>S.gam.seen.indexOf(x[0])>=0).length;
-    let h='<div class="gam-top"><b class="gam-n">'+s.n+"</b><span>"+(s.n===1?"dia":"dias")+" seguidos"+(s.today?"":" · hoje ainda não contou")+"</span></div>"+
+    let h='<div class="gam-top"><b class="gam-n">'+s.n+"</b><span>"+(s.n===1?"dia seguido":"dias seguidos")+(s.today?"":" · hoje ainda não contou")+"</span></div>"+
       '<div class="gdots" role="img" aria-label="Últimos 7 dias">'+dots+"</div>"+
       '<p class="help">Recorde: '+S.gam.best+" dias · lições concluídas: "+S.gam.les+" · maior série de acertos: "+S.gam.bc+"</p>"+
       '<p class="gam-lv"><b>'+S.gam.pts+"</b> pontos</p>"+(window.cefrShort?cefrShort(S.lang):"")+
@@ -12458,11 +12474,10 @@ function trlWater(p){
   trlData(p).words.forEach(w=>{const v=S.rvv[S.lang+":v|"+w.w.toLowerCase()];if(!v)return;if(v[0]<=now)due++;else if(!next||v[0]<next)next=v[0];});
   return {due:due,days:next?Math.max(1,Math.round((next-rvDue(0))/864e5)):0};
 }
-{const _sk=skRec;skRec=function(w,label,ok){
-  const r=_sk.apply(this,arguments);
-  if(label==="ciclo"&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
-  return r;
-};}
+/* chamada pelo Ciclo da palavra depois de cada resposta (ciclo.js) */
+function trlCycle(w){
+  trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
+}
 /* ----- o que estudar agora: a Cena vem primeiro; a revisão fica numa linha menor (renderToday, p10.js) ----- */
 function studyPlan(){
   const a=trlPending();if(a)return {kind:"trail",ref:trlRef(a,trlStep(a)),scene:a,step:trlStep(a)};
@@ -13195,7 +13210,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   function chips(f){
     const c=[];
-    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia":"dias")+" seguidos</span>");
+    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia seguido":"dias seguidos")+"</span>");
     if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
     if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
     return c.join("");
@@ -13259,7 +13274,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   function devLine(){
     if(!devSt)return '<p class="help">Não consegui verificar este aparelho agora.</p>';
     const falta=[];
-    if(!devSt.rm)falta.push("ligar os <b>lembretes com o app fechado</b> (Ajustes → Lembretes e cartão)");
+    if(!devSt.rm)falta.push("ligar os <b>lembretes com o app fechado</b> (Ajustes → Lembretes)");
     else if(devSt.perm!=="granted")falta.push("permitir <b>notificações</b> para o Litteraria nas configurações do navegador ou do celular");
     else if(!devSt.sub)falta.push("ativar de novo os lembretes com o app fechado: este aparelho ainda não tem endereço de envio");
     if(me&&me.poke_ok===false)falta.push("marcar «Aceitar avisos dos amigos» acima");
@@ -13452,6 +13467,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
 {"v": "1.109.0", "d": "2026-12-28", "t": ["Trilha da Cena: cada Cena agora tem 5 passos. Palavras e gênero, frase na situação, ouvir e escrever, leitura do tema e regar no Jardim. Para abrir: Lições", "Início: o cartão grande é a Cena de hoje. A revisão ficou numa linha menor, logo abaixo", "Lições: a trilha fica em cima, e «Ver catálogo completo» abre as Cenas, as séries e os 5 volumes", "Cada volume diz para que serve e qual é a próxima lição recomendada", "Filtros: «Jogo» agora se chama «Atividade», e a caixa fica fechada quando não há filtro em uso", "Treino e Estatísticas mostram um objetivo curto. Exemplo: rever «stipendio» e fechar a Cena «No restaurante»", "As Cenas que você já fez continuam feitas"]},
+{"v": "1.108.1", "d": "2026-12-28", "t": ["Estatísticas: a tradução ao lado da palavra voltou a ser a certa. Exemplo: «stipendio» aparecia como «ciclo», e agora aparece como «salário»", "Estatísticas: a conta de páginas usa só as que existem hoje, e a lista de partidas mostra todos os tipos de lição", "Alemão, Séries e «Do som à escrita» agora dizem se alguém já revisou o texto", "Amigos: «1 dia seguido», no singular"]},
 {"v": "1.108.0", "d": "2026-12-28", "t": ["O nível por pontos («Nív. 27») saiu. No lugar, o app estima o seu nível em cada idioma, na escala europeia que vai de A1 a C2", "A conta usa 4 coisas: palavras dominadas, cenas e conversas, assuntos de gramática e leituras de livros. Exemplo: o A1 pede 650 palavras, 5 cenas e 5 assuntos de gramática", "Em Estatísticas, você vê quanto falta para o próximo nível e como o app calcula, com as fontes", "É uma estimativa, não um certificado. Só conta o que você fez no app, e ele nunca dá C1 nem C2, porque não avalia fala livre nem redação", "No Início, o nível do idioma aparece no alto. Pontos, sequência e conquistas continuam iguais", "Consertado: o app esquecia as palavras mais antigas de um idioma depois de 1.500 palavras. Agora ele guarda até 4.000"]},
 {"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]},
 {"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]},
