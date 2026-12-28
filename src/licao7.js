@@ -237,7 +237,7 @@
     return h;
   }
   /* ---- eventos ---- */
-  function rec(e,ok,form){window.GDFORM=form;try{skRec(e.w,"jardim",ok);}finally{window.GDFORM=undefined;}}
+  function rec(e,ok,form){window.GDFORM=form;try{skRec(e.w,e.pt||"",ok);}finally{window.GDFORM=undefined;}}
   function sayHl(i){
     const seg=L.D.segs[i];if(!seg)return;L.listening=i;render0(i,true);
     const done=()=>{if(L.listening===i){L.listening=-1;if(L.scr===1)render0(i,false);}};

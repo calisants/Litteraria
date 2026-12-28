@@ -167,7 +167,7 @@
     };
     h+=part("Vocabulário",rows)+part("Gramática",gl);
     const weak=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,5);
-    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(sk[k][2]?" ("+esc(sk[k][2])+")":"")).join(" · ")+'</p>';
+    if(weak.length)h+='<h4 class="skh">Para praticar mais</h4><p class="help">'+weak.map(k=>"<b>"+esc(k)+"</b>"+(skPt(L,k)?" ("+esc(skPt(L,k))+")":"")).join(" · ")+'</p>';
     return h+'<div class="row"><button type="button" class="btn primary" id="gam-train">Treinar o que preciso reforçar</button></div>';
   }
 
@@ -180,7 +180,7 @@
       dots+='<span class="gd'+(set.has(dstr(d))?" on":"")+(i===0?" now":"")+'"><i></i><small>'+"DSTQQSS".charAt(d.getDay())+"</small></span>";
     }
     const earned=BADGES.filter(x=>S.gam.seen.indexOf(x[0])>=0).length;
-    let h='<div class="gam-top"><b class="gam-n">'+s.n+"</b><span>"+(s.n===1?"dia":"dias")+" seguidos"+(s.today?"":" · hoje ainda não contou")+"</span></div>"+
+    let h='<div class="gam-top"><b class="gam-n">'+s.n+"</b><span>"+(s.n===1?"dia seguido":"dias seguidos")+(s.today?"":" · hoje ainda não contou")+"</span></div>"+
       '<div class="gdots" role="img" aria-label="Últimos 7 dias">'+dots+"</div>"+
       '<p class="help">Recorde: '+S.gam.best+" dias · lições concluídas: "+S.gam.les+" · maior série de acertos: "+S.gam.bc+"</p>"+
       '<p class="gam-lv"><b>'+S.gam.pts+"</b> pontos</p>"+(window.cefrShort?cefrShort(S.lang):"")+
