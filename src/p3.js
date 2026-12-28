@@ -70,7 +70,7 @@ racconti:{name:"Contos à Luz de Vela",desc:"Inspirado em I racconti delle fate:
 /* v1.39: ícones do app (um por estilo), cartão da tela inicial, lembretes e gamificação opcional */
 const WD_SRC=["hoje","msg","frase","livro","palavra","off"];
 const DAYRE=/^\d{4}-\d\d-\d\d$/;
-const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},crv:{},cad:[],rd:{fs:0,bg:"pad",lh:0},
+const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},crv:{},trl:{},cat:false,cad:[],rd:{fs:0,bg:"pad",lh:0},
   sq:0,lgt:"",wkd:{},bkp:{},gd:{},gdt:0,gam:{on:false,pts:0,last:"",streak:0,best:0,les:0,bc:0,days:[],seen:[],rest:true,hide:false},rm:{on:false,h:19,q:22,st:"anim"},wd:{src:"off",bk:"all",u:0}};
 try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_){}
 (function load(){
@@ -117,6 +117,8 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
   if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<40&&typeof c.pt==="string"&&c.pt.length<120&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
   /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
+  if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
+  S.cat=sv.cat===true;
   if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
   if(sv.qrv&&typeof sv.qrv==="object")Object.keys(sv.qrv).slice(0,200).forEach(k=>{const a=sv.qrv[k];if(/^[a-z]+:\d{1,2}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.qrv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0))];});
   if(sv.cap&&typeof sv.cap==="object")Object.keys(sv.cap).forEach(k=>{if(/^[a-z]+-\d{1,3}$/.test(k))S.cap[k]=1;});
@@ -382,7 +384,7 @@ function go(name){
   {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
-  if(name==="index")renderIndex();
+  if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
   if(name==="home"){renderMe();}
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
@@ -414,24 +416,27 @@ function buildThemeSelect(){
   const sel=$("#f-theme");
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
+const fltOn=()=>S.fTheme!=="all"||S.fGame!=="all"||(S.vol===1&&S.fLevel!=="all");
 const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
   $("#vol-title").textContent=LNAME[S.lang]+" · "+V.title;
-  $("#f-game").innerHTML='<option value="all">Todos os tipos de lição</option>'+V.types.map(t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>").join("");
+  $("#f-game").innerHTML='<option value="all">Todas</option>'+V.types.map(t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>").join("");
   $("#f-game").value=S.fGame;
   const num={};V.pages.forEach((p,i)=>{num[p.id]=i+1;});
   $("#f-theme").value=S.fTheme;$("#f-level").value=S.fLevel;
-  {const act=S.fTheme!=="all"||S.fGame!=="all"||(S.vol===1&&S.fLevel!=="all");$("#flt-sum").textContent="Filtrar a lista"+(act?" · filtros ativos":"");}
+  const act=fltOn();
+  {const nm=[];if(S.vol!==4&&S.fTheme!=="all")nm.push($("#f-theme").selectedOptions[0].textContent);if(S.fGame!=="all")nm.push($("#f-game").selectedOptions[0].textContent);if(S.vol===1&&S.fLevel!=="all")nm.push($("#f-level").selectedOptions[0].textContent);
+  $("#flt-sum").textContent=nm.length?"Filtro: "+nm.join(" · "):"Filtrar a lista";$("#flt-clear").hidden=!act;}
   $("#f-level-w").hidden=S.vol!==1;
   $("#f-theme-w").hidden=S.vol===4;
-  $("#filters").classList.toggle("one",S.vol!==1);
-  $("#f-theme-w").classList.toggle("one",S.vol!==1);
+  $("#f-game-w").classList.toggle("one",S.vol===4);
   /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
   const sr=S.fGame==="serie",cn=(sr||S.fGame==="cena")&&typeof cenaPic==="function";
   $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):"Escolha a lição";
   $("#fltw").hidden=cn&&S.fTheme==="all";
+  renderVolHead(!act&&!cn);
   if(cn&&S.fTheme==="all"){
     const cs=V.pages.filter(p=>p.type===S.fGame&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
     $("#vol-title").textContent=LNAME[S.lang];
@@ -456,8 +461,8 @@ function renderIndex(){
     }).join("");
     return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
-  $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema, o nível ou o jogo.</p>';
-  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" lições. Comece por onde quiser.";
+  $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema'+(S.vol===1?", o nível":"")+' ou a atividade.</p>';
+  $("#toc-help").textContent=act?shown+(shown===1?" lição":" lições")+" com este filtro.":V.pages.filter(p=>pageInLang(p)&&isDone(p)).length+" de "+shown+" lições feitas. Não é preciso fazer todas: siga a trilha e use a lista para reforçar.";
   syncPrefs();
   renderStats();
 }
@@ -470,6 +475,7 @@ function onFilter(e){
 $("#f-theme").addEventListener("change",onFilter);
 $("#f-level").addEventListener("change",onFilter);
 $("#f-game").addEventListener("change",onFilter);
+$("#flt-clear").addEventListener("click",()=>{S.fTheme=S.fLevel=S.fGame="all";save();renderIndex();});
 
 /* ----- perfil do jogador: logos desenhadas em SVG ----- */
 const AVATARS={
@@ -591,7 +597,7 @@ function syncPrefs(){
   $("#vol-lang").textContent=LNAME[S.lang];
   /* alemão: só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
-  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");
+  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");$("#vol-cat").open=S.cat;
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
   if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;
@@ -633,6 +639,7 @@ GRAMTYPES.forEach(t=>{STAGES[t]="#gstage";});
 const DOCKS={cross:"cross",search:"search",connect:"connect",sentence:"sentence",frases:"sentence",odd:"odd",alfabeto:"listen",sons:"listen",fala:"listen",tema:"listen",ditpal:"listen",resposta:"resp"};
 GRAMTYPES.forEach(t=>{DOCKS[t]="gram";});
 function startPage(id){
+  window.__cnPart=window.__cnNext||null;window.__cnNext=null; /* parte da Cena pedida pela trilha; «de novo» repete a mesma parte */
   P=curVol().pages.find(p=>p.id===id);
   go("game");
   $("#g-title").textContent=pageTitle(P);

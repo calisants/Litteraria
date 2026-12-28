@@ -79,8 +79,8 @@
     const e=cur.e,n=norm(v);
     feedback(n===norm(e.w)||(cur.f===2&&n===norm(full(e))),v);
   }
-  function start(){
-    deck=typeof dueWords==="function"?dueWords():[];ci=0;ok=0;bad=0;seen=[];
+  function start(only){ /* only: Set de chaves, para regar só as palavras de uma Cena (trilha.js) */
+    deck=only instanceof Set?dueKeys().filter(x=>x[2]===1&&only.has(x[1])).slice(0,10).map(x=>({t:"v",k:x[1]})):typeof dueWords==="function"?dueWords():[];ci=0;ok=0;bad=0;seen=[];
     if(typeof gdCap==="function"){const ok2=new Set(gdCap(deck.map(d=>d.k||d)));deck=deck.filter(d=>!d.k||ok2.has(d.k));}
     if(!deck.length){openSheet("Nenhuma palavra para hoje",'<p class="help">Não há palavras vencidas em '+esc(LNAME[S.lang])+' agora. As palavras em que você erra nas lições voltam aqui no dia seguinte, cada vez numa forma diferente: ver, ouvir, escrever e usar na frase.</p>',false);return;}
     render();

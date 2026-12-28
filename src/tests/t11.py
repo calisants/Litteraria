@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8780/index.html');pg.wait_for_timeout(500)
     print('goal:',pg.inner_text('#goal-txt'),'|',pg.inner_text('#today-sub'))
     # dica de alternativa errada
-    pg.click('#go-games');pg.click('#s-vol [data-k=lang][data-v=fr]');pg.click('[data-pick-vol="4"]');pg.click('.toc-row[data-id="presente-1"]')
+    pg.click('#go-games');pg.click('#s-vol [data-k=lang][data-v=fr]');pg.evaluate("()=>{document.querySelector('#vol-cat').open=true}");pg.click('[data-pick-vol="4"]');pg.click('.toc-row[data-id="presente-1"]')
     d=pg.evaluate("()=>gm.items[gm.i].d");bad=[k for k,o in enumerate(pg.evaluate("()=>gm.items[gm.i].o")) if pg.evaluate("(k)=>gm.items[gm.i].d&&gm.items[gm.i].d[gm.items[gm.i].o[k]]",k)][0]
     pg.click(f'#gstage .lopt[data-k="{bad}"]');pg.click('#gm-submit');print('hint:',pg.inner_text('#gm-status'))
     print('goal n apos 1 resposta:',pg.evaluate("()=>dayN()"))
@@ -15,7 +15,7 @@ with sync_playwright() as p:
     # vocabulario errado entra na fila
     pg.evaluate("()=>{skRec('bonjour','bom dia',false);skRec('bonsoir','x',false);Object.keys(S.rvv).forEach(k=>S.rvv[k][0]=Date.now()-5);save();renderMe();}")
     print('rvv:',pg.evaluate("()=>Object.keys(S.rvv)"),'| due:',pg.evaluate("()=>dueCount()"))
-    pg.click('#go-today');pg.wait_for_timeout(100)
+    pg.click('#go-review');pg.wait_for_timeout(100)
     assert 'Ciclo da palavra' in pg.inner_text('#sheet-title'),'Hoje deve abrir o Ciclo da palavra'
     for i in range(2):
         c=pg.evaluate("()=>__ciclo().cur")

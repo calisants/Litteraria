@@ -150,6 +150,7 @@ const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!=
 const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
+  const tr=trlPendRef();if(tr)return tr; /* v1.109: primeiro fecha a Cena começada (trilha.js) */
   const up=lessonPath().find(eligible)||null;
   if(S.sq>=2&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
   return up;
@@ -157,6 +158,7 @@ function nextNewPage(){
 /* «Próximo» (folha de página concluída): segue a trilha a partir da página que acabou de terminar, sem voltar ao início.
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
+  const tr=trlAfter(p);if(tr)return tr;
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
   _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{
@@ -211,4 +213,4 @@ function planText(){
   const p=todayPlan();
   return p.kind==="review"?p.n+" para revisar"+(typeof gdWiltCount==="function"&&gdWiltCount()?" ("+gdWiltCount()+" precisa"+(gdWiltCount()>1?"m":"")+" de água)":""):p.kind==="weak"?"reforçar "+p.n+" palavras que errou":p.kind==="revisit"?"revisitar a cena «"+(p.ref.page.sub||"")+"»":p.kind==="refresh"?"rever: "+lessonName(p.ref):p.kind==="lesson"?"próxima: "+lessonName(p.ref):p.gated?"aprenda mais palavras para liberar a gramática":"tudo em dia";
 }
-function startLesson(r){S.vol=r.vol;S.fGame="all";S.fTheme="all";save();startPage(r.page.id);}
+function startLesson(r){window.__cnNext=r.part||null;S.vol=r.vol;S.fGame="all";S.fTheme="all";save();startPage(r.page.id);}

@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` e `t62` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t64` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -597,19 +597,28 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
 - Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
 
-## v1.110.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
-- As 14 Cenas que faltavam, em arquivo próprio: `src/cenas_de.js` (`window.CENAS_DE`, carregado antes de `cenas.js`, que o junta a `CENAS.de`). Ids: gasthaus, wochenmarkt, bahnhof, kleidung, ubahn, hotel, weg, apotheke, flughafen, morgens, deutschkurs, labor, geburtstag, weihnachtsmarkt (ordem em `ORD`, temas em `TEMAS`, gramática em `ESTR`, tudo em `cenas.js`).
-- Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.
-- Ilustração: tabela `IMG` no fim do arquivo (`id:[descrição, pinos, legenda]`, imagem em `img/cenas/de-<id>.webp`). Cena sem entrada em `IMG` fica escondida (`off`).
-- Fatos só de páginas abertas em 27/12/2026 (fonte em cada item). Gênero: german-nouns 1.2.5. Frases e explicações de língua: Claude, sem fonte conferida. Imagens: Canva, referência `MAHe5OF5Mg0`.
-- Teste: `t49.py` e `t53.py` (17 Cenas em alemão); `t62.py` confere que o alemão alcança o A1. Cache `mots-parole-v169`. Falta a etapa 3: mais contos dos Grimm em alemão.
-
 ## v1.108.1 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
 - «stipendio = ciclo»: `skRec(palavra, rótulo, acerto)` guarda o rótulo em `S.sk[idioma][palavra][2]`, e Ciclo, Lição do Jardim e Cenas passavam o nome do exercício. **O rótulo é sempre a tradução.** `skPt` (`p3.js`) corrige na tela o que já estava salvo.
 - Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos.
 - Contagens conferidas (v1.106.2): páginas fr 1618, it 1462, en 1927, de 874; palavras 2072, 1683, 2748, 557. «Do som à escrita»: 10 + 8 + 8 + 9 = 35.
 - Avisos: `REVIS` e `revNote` (`p3.js`) guardam o estado da revisão humana do alemão, das Séries e de «Do som à escrita» (0 nenhuma, 1 em parte, 2 completa). Quando alguém revisar, mude só ali.
 - Teste: `t64.py`. Cache `mots-parole-v167`.
+
+## v1.109.0 (28/12/2026): Trilha da Cena, catálogo e filtros
+- Pedido dela (28/12/2026): a Cena como espinha do estudo, separar «Estudar agora» do «Ver catálogo completo», papel de cada volume, próximo passo em Estatísticas e filtros mais leves.
+- `src/trilha.js` (depois de `jardimcomp.js`): 5 passos por Cena (palavras e gênero → frase na situação → ouvir e escrever → leitura do tema, com a série que usa palavra da Cena → regar no Jardim). A ordem é julgamento de Claude, sem fonte. `S.trl["idioma:cena-…"]=[bits, data]` (1, 2, 4, 8, 16 = passos; 32 = «Pular para a próxima Cena»), validado no `load`. O passo 5 depende do dia e não segura a próxima Cena. Cena concluída antes desta versão não vira pendência.
+- `studyPlan()` decide o cartão do Início (sempre a Cena); a revisão é a linha `#go-review`, com 10 itens por vez, e a pronúncia é `#go-sound`. `todayPlan`/`startToday` não mudaram (lembretes continuam com a revisão primeiro).
+- A Cena abre em partes: `window.__cnPart` "frases" (retoma depois das palavras) ou "ouvir" (passo 3: 3 frases para ouvir e 4 palavras para escrever, `owIds` em `cenas.js`).
+- Lições: Cenas, Séries e os 5 volumes ficam em `<details id="vol-cat">` (fechado; `S.cat` guarda a escolha). **Nos testes, ponha `S.cat=true` antes de `go('vol')`** para achar os botões. `VOLROLE` explica o papel de cada volume no topo da lista (`#vol-head`), com um próximo passo recomendado.
+- Filtros: Tema, Atividade (antes «Jogo») e Nível (só onde há níveis); fechados se nenhum estiver ativo; «Limpar filtro» (`#flt-clear`).
+- Treino e Estatísticas: `focusGoal()` = até 3 palavras críticas + fechar a Cena da vez. Teste: `t63.py`. Cache `mots-parole-v168`.
+
+## v1.110.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
+- As 14 Cenas que faltavam, em arquivo próprio: `src/cenas_de.js` (`window.CENAS_DE`, carregado antes de `cenas.js`, que o junta a `CENAS.de`). Ids: gasthaus, wochenmarkt, bahnhof, kleidung, ubahn, hotel, weg, apotheke, flughafen, morgens, deutschkurs, labor, geburtstag, weihnachtsmarkt (ordem em `ORD`, temas em `TEMAS`, gramática em `ESTR`, tudo em `cenas.js`).
+- Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.
+- Ilustração: tabela `IMG` no fim do arquivo (`id:[descrição, pinos, legenda]`, imagem em `img/cenas/de-<id>.webp`). Cena sem entrada em `IMG` fica escondida (`off`).
+- Fatos só de páginas abertas em 27/12/2026 (fonte em cada item). Gênero: german-nouns 1.2.5. Frases e explicações de língua: Claude, sem fonte conferida. Imagens: Canva, referência `MAHe5OF5Mg0`.
+- Teste: `t49.py` e `t53.py` (17 Cenas em alemão); `t62.py` confere que o alemão alcança o A1. Cache `mots-parole-v169`. Falta a etapa 3: mais contos dos Grimm em alemão.
 
 ## v1.111.0 (28/12/2026): 4 séries novas e exercícios de mensagem, tom e escuta
 - Aprovado por ela em 27/12/2026 («pode seguir»); as séries saíram da lista dela no Drive. `src/series3.js`: it `guida` («Guida astrologica per cuori infranti»), en `abbott` («Abbott Elementary»), fr `plancoeur` («Plan Cœur»), de `biohackers` («Biohackers»). Total: 17 séries (5 em italiano, 4 em cada outro idioma). Mesmas regras de direitos autorais da v1.103.0.

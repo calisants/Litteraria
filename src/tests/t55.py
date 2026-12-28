@@ -16,7 +16,7 @@ try:
     LN={'fr':'francês','it':'italiano','en':'inglês','de':'alemão'};todos=[]
     # o botão e a lista de séries em cada idioma
     for L in IDS:
-        pg.evaluate("(l)=>{S.lang=l;save();go('vol')}",L);assert pg.locator('[data-game="serie"]').is_visible()
+        pg.evaluate("(l)=>{S.lang=l;S.cat=true;save();go('vol')}",L);assert pg.locator('[data-game="serie"]').is_visible()
         assert pg.inner_text('#serie-t')=='Séries em '+LN[L]
         if L=='fr': shot(pg,'1-licoes')
         pg.click('[data-game="serie"]');pg.wait_for_timeout(200)
