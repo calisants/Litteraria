@@ -582,9 +582,16 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Ilustrações do Canva com a referência `MAHdAktF6e0` (`MAHe-qjqBCk`, `MAHe-ljsI_s`), sem escrita falsa nem selo. Cache `mots-parole-v162`.
 - `t55.py` confere o progresso antigo de quem fez `amica` (revisão, jardim, listas). Notas de v1.99.0 a v1.101.0 foram para `novidades_antigas.js` (o `t52` aceita no máximo 10 em `NOVIDADES`).
 
+## v1.106.2 (28/12/2026): correções da auditoria visual e de áudio
+- Pedido dela (auditoria; escolheu «Textos e áudio» em 28/12/2026). Relatório: https://claude.ai/artifact/VhnjxmrNWx4TABLdo7UtAU.
+- Textos: o Álbum vazio não cita mais a «Frase do dia»; o lembrete diz «Hora de estudar» (`lembretes.js`, `sw.js`, `push/send.py`; ela não quer tom infantil); a caixa `#vol-pilot` avisa que as traduções do alemão são de Claude, sem fonte conferida (**não tire essa frase ao editar a caixa**).
+- Voz (`p3.js`): sem internet (`navigator.onLine===false`), `pickVoice` prefere a voz instalada (`localService`); com internet a escolha é a mesma de antes. `mkUtt` escuta o erro da fala e `voiceFail` avisa (máx. 1 vez por minuto; ignora canceled, interrupted e not-allowed). **Mudança na reprodução do áudio só com o ok dela.**
+- Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
+- Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
+
 ## v1.107.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
 - As 14 Cenas que faltavam, em arquivo próprio: `src/cenas_de.js` (`window.CENAS_DE`, carregado antes de `cenas.js`, que o junta a `CENAS.de`). Ids: gasthaus, wochenmarkt, bahnhof, kleidung, ubahn, hotel, weg, apotheke, flughafen, morgens, deutschkurs, labor, geburtstag, weihnachtsmarkt (ordem em `ORD`, temas em `TEMAS`, gramática em `ESTR`, tudo em `cenas.js`).
 - Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.
 - Ilustração: tabela `IMG` no fim do arquivo (`id:[descrição, pinos, legenda]`, imagem em `img/cenas/de-<id>.webp`). Cena sem entrada em `IMG` fica escondida (`off`).
 - Fatos só de páginas abertas em 27/12/2026 (fonte em cada item). Gênero: german-nouns 1.2.5. Frases e explicações de língua: Claude, sem fonte conferida. Imagens: Canva, referência `MAHe5OF5Mg0`.
-- Falta a etapa 3: mais contos dos Grimm em alemão.
+- Teste: `t49.py` e `t53.py` (17 Cenas em alemão). Cache `mots-parole-v165`. Falta a etapa 3: mais contos dos Grimm em alemão.

@@ -1,6 +1,6 @@
 // Service worker do Litteraria: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do index.html, troque o número em CACHE (v6 -> v7, e APP_VERSION no index.html).
-const CACHE = "mots-parole-v163"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
+const CACHE = "mots-parole-v165"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
 // Ilustrações (v1.79): guardadas à parte, na 1ª vez que aparecem; não se apagam a cada versão.
 const IMGCACHE = "litt-img-v3";
 const ASSETS = [
@@ -138,10 +138,10 @@ async function lembrete() {
     const c = st.cards[dia] || st.cards[Object.keys(st.cards)[0]];
     title = c.k; body = c.t + (c.s ? "\n" + c.s : "");
   } else {
-    title = "📚 " + (st.name ? st.name + ", " : "") + "hora de brincar com as palavras!";
+    title = st.name ? st.name + ", hora de estudar" : "Hora de estudar";
     const ontem = new Date(now.getTime() - 864e5), p = (n) => String(n).padStart(2, "0");
     const viva = st.gam && st.streak > 0 && st.last === ontem.getFullYear() + "-" + p(ontem.getMonth() + 1) + "-" + p(ontem.getDate());
-    body = viva ? "Sua sequência de " + st.streak + (st.streak === 1 ? " dia" : " dias") + " está esperando. 5 minutos salvam o dia!" : "Que tal 5 minutos de " + (st.ln || "idiomas") + "? Uma lição curta já vale.";
+    body = viva ? "Sua sequência de " + st.streak + (st.streak === 1 ? " dia" : " dias") + " está esperando. Uma lição curta já conta." : "Que tal 5 minutos de " + (st.ln || "idiomas") + "? Uma lição curta já vale.";
   }
   await self.registration.showNotification(title, {
     body, icon: "icon-192.png", badge: "badge-96.png", vibrate: [120, 60, 120, 60, 220], tag: "mp-lembrete", renotify: true,
