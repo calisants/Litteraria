@@ -143,7 +143,7 @@
   });
   SERIES.fr.push({
     id:"plancoeur",serie:1,t:"Plan Cœur",pt:"Amor Ocasional",who:"Inès",cultT:"A história por trás da série",place:"a série e Paris",
-    img:"serie-plancoeur",alt:"Ilustração em aquarela: varanda em Paris no fim da tarde, com telhados de zinco ao fundo, um cordão de luzes, vasos de flores, uma cadeira e uma mesinha com dois copos e um celular",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-plancoeur",alt:"Ilustração em aquarela: varanda em Paris no fim da tarde, com telhados de zinco ao fundo, um cordão de luzes, vasos de flores, uma cadeira e uma mesinha com dois copos e um celular",pins:[[45,17],[54,4],[7,25],[87,64],[60,70],[46,55]],
     intro:"Inès escreve para você no fim do trabalho: quer ver uma comédia romântica. Aqui você aprende a marcar um encontro, a falar de amizade e um pouco de gíria de Paris.",
     fic:[["Título original","Plan Cœur"],["Língua original","francês"],["Criação","Noémie Saglio, Julien Teisseire e Chris Lang"],["Quando saiu","de 07/12/2018 a 01/01/2022"],["Tamanho","3 temporadas e 1 especial, 21 episódios"],["Do que trata","Elsa, quase com trinta anos, ainda pensa no ex. As amigas contratam um homem para sair com ela, e ela não sabe."]],
     ficS:HOO,avis:"Classificação no Brasil: 16 anos.",avisS:PDC("Amor Ocasional"),

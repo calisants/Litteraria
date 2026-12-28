@@ -600,7 +600,18 @@ svg{display:block}
 .gam-top{display:flex;align-items:baseline;gap:8px}.gam-n{font-family:var(--font-title);font-size:2.6rem;line-height:1;color:var(--accent)}
 .gdots{display:flex;gap:8px;margin:10px 0}.gd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;color:var(--muted)}
 .gd i{width:26px;height:26px;border-radius:50%;border:2px solid var(--box);background:transparent}.gd.on i{background:var(--accent);border-color:var(--accent)}.gd.now i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--box)}
-.gam-lv{margin:8px 0 0}.gbadges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gam-lv{margin:8px 0 0}
+/* nível estimado A1 a C2 (cefr.js) */
+.cefr-c{white-space:nowrap}.cefr-c i{font-style:normal}.me .who b{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.gchip .cefr-c{flex-direction:column;align-items:flex-start;gap:0;line-height:1.2}.cefr-c i{display:none}}
+.cefr{padding:14px;border-radius:var(--radius);background:var(--surface);box-shadow:var(--sh)}.cefr .help{margin:8px 0 0}
+.cefr-n{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0}.cefr-n span{color:var(--muted)}.cefr-n b{font-family:var(--font-title);font-weight:600;font-size:1.6rem;line-height:1.15}
+.cefr-r{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0 0;font-size:.8rem;font-weight:700;text-align:center;color:var(--muted)}.cefr-r i{display:block;height:8px;margin-bottom:4px;border-radius:4px;background:var(--surface-2)}.cefr-r .on{color:var(--ink)}.cefr-r .on i{background:var(--accent)}.cefr-r .half i{background:linear-gradient(90deg,var(--accent) 50%,var(--surface-2) 50%)}.cefr-r .off i{background:none;border:1px dashed var(--grid)}
+.cefr-h{margin:14px 0 2px;font-size:.95rem}.cefr-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;margin:8px 0 0;font-size:.92rem}.cefr-l .gbar{grid-column:1/-1;margin-top:3px}.cefr-l .gbar i{background:var(--accent)}.cefr-l small{grid-column:1/-1;margin-top:3px;color:var(--muted)}
+.cefr-o{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;font-size:.85rem}.cefr-o span{padding:4px 10px;border-radius:99px;background:var(--soft)}
+.cefr-d{margin-top:10px}.cefr-d>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}.cefr-d ul{margin:8px 0 0;padding-left:18px}.cefr-d li{margin:6px 0}
+.cefr-t{width:100%;margin:8px 0 0;border-collapse:collapse;font-size:.85rem}.cefr-t th,.cefr-t td{padding:6px 2px;text-align:center;border-bottom:1px solid var(--line)}
+.gbadges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .gb{padding:6px 10px;border:var(--bw) solid var(--line);border-radius:var(--radius);opacity:.55}.gb.got{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
 .gb b{display:block;font-size:.88rem}.gb small{color:var(--muted);font-size:.74rem;line-height:1.25}
 /* cartão do dia, ícone do app, jogos de ordenar */
@@ -873,6 +884,7 @@ svg{display:block}
         <button type="button" data-k="lang" data-v="en">English</button>
         <button type="button" data-k="lang" data-v="de">Deutsch</button>
       </div>
+      <section id="cefr-box"></section>
       <p class="help" id="st-line" style="margin-top:10px"></p>
       <div class="stats open"><div class="in" id="st-body"></div></div>
       <h2 class="lab" style="margin-top:18px">Apagar estatísticas</h2>
@@ -1038,7 +1050,7 @@ svg{display:block}
               <button type="button" data-goal="20">20</button>
               <button type="button" data-goal="40">40</button>
             </div>
-          </section><section id="sec-gam"><h2 class="lab">Pontos e sequências</h2><p class="help">Opcional. Liga pontos, sequência de dias, nível e conquistas, com um resumo na tela inicial. Sem punição: se um dia passar em branco, a sequência recomeça e o recorde fica guardado. Desligado, nada disso aparece.</p><div class="seg" role="group" aria-label="Pontos e sequências" id="gam-seg"><button type="button" data-gam="on">Ligados</button><button type="button" data-gam="off">Desligados</button></div></section><section>
+          </section><section id="sec-gam"><h2 class="lab">Pontos e sequências</h2><p class="help">Opcional. Liga pontos, sequência de dias e conquistas, com um resumo na tela inicial. Sem punição: se um dia passar em branco, a sequência recomeça e o recorde fica guardado. Desligado, nada disso aparece.</p><div class="seg" role="group" aria-label="Pontos e sequências" id="gam-seg"><button type="button" data-gam="on">Ligados</button><button type="button" data-gam="off">Desligados</button></div></section><section>
             <h2 class="lab">Zoom com dois dedos</h2>
             <p class="help">Ligado: você pode ampliar a tela com o gesto de pinça. O toque duplo nunca amplia, esteja ligado ou não. Desligado é o padrão.</p>
             <div class="seg" role="group" aria-label="Zoom com dois dedos" id="zoom-seg">
@@ -1275,7 +1287,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.106.2",d:"2026-12-28"};
+const APP_REL={v:"1.108.0",d:"2026-12-28"};
 
 
 const RAW={
@@ -3072,7 +3084,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   const ci=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||0));
   if(Number.isInteger(sv.sq)&&sv.sq>=0&&sv.sq<100)S.sq=sv.sq;
   if(typeof sv.lgt==="string"&&/^[a-z]{0,20}$/.test(sv.lgt))S.lgt=sv.lgt;
-  if(sv.gd&&typeof sv.gd==="object"&&!Array.isArray(sv.gd)){const g={};Object.keys(sv.gd).slice(0,2000).forEach(k=>{const a=sv.gd[k];if(/^(fr|it|en|de):[^|]{1,40}$/.test(k)&&Array.isArray(a))g[k]=[ci(a[0],0,3),ci(a[1],0,99999),ci(a[2],0,63),ci(a[3],0,999),ci(a[4],0,1),ci(a[5],0,99999),ci(a[6],-1,5)];});S.gd=g;}
+  if(sv.gd&&typeof sv.gd==="object"&&!Array.isArray(sv.gd)){const g={};Object.keys(sv.gd).slice(0,8000).forEach(k=>{const a=sv.gd[k];if(/^(fr|it|en|de):[^|]{1,40}$/.test(k)&&Array.isArray(a))g[k]=[ci(a[0],0,3),ci(a[1],0,99999),ci(a[2],0,63),ci(a[3],0,999),ci(a[4],0,1),ci(a[5],0,99999),ci(a[6],-1,5)];});S.gd=g;}
   S.gdt=ci(sv.gdt,0,99999);
   if(sv.wkd&&typeof sv.wkd==="object"&&!Array.isArray(sv.wkd)){const w={};Object.keys(sv.wkd).filter(k=>DAYRE.test(k)).sort().slice(-21).forEach(k=>{w[k]=ci(sv.wkd[k],0,30);});S.wkd=w;}
   if(sv.gam&&typeof sv.gam==="object"){
@@ -3307,7 +3319,7 @@ function skRec(w,label,ok){
   const a=L[k]||(L[k]=[0,0,""]);
   a[ok?0:1]++;if(label)a[2]=String(label).slice(0,120);
   const ks=Object.keys(L);
-  if(ks.length>1500)ks.slice(0,ks.length-1500).forEach(x=>delete L[x]);
+  if(ks.length>4000)ks.slice(0,ks.length-4000).forEach(x=>delete L[x]);
   save();
 }
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
@@ -3548,7 +3560,8 @@ $("#player").addEventListener("input",e=>{S.player=e.target.value.slice(0,24);sa
 $("#motto").addEventListener("input",e=>{S.motto=e.target.value.slice(0,60);save();renderMe();});
 $("#avgrid").addEventListener("click",e=>{const b=e.target.closest("[data-av]");if(!b)return;S.avatar=b.dataset.av;save();syncPrefs();const bx=$("#avbox");if(bx)bx.open=false;});
 $(".me").addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gam-chip"))return;go("profile");});
-$("#s-stats").addEventListener("click",e=>{onPrefClick(e);renderStats();});
+$("#s-stats").addEventListener("click",e=>{if(e.target.closest("#cefr-box"))return; /* redesenhar aqui fecharia o «Como o app calcula» no toque */
+  onPrefClick(e);renderStats();});
 $("#s-profile").addEventListener("click",onPrefClick);
 $("#s-vol").addEventListener("click",onPrefClick);
 $("#clear-stats").addEventListener("click",()=>{
@@ -7269,7 +7282,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     HOO=W("The Hook Up Plan"),VER=W("Verlan"),ZIN="Conferido: UNESCO, «Skills of Parisian zinc roofers and ornamentalists», "+DIA,BIO=W("Biohackers"),UFR=W("University of Freiburg"),BAE=W("Freiburg Bächle");
   SERIES.it.push({
     id:"guida",serie:1,t:"Guida astrologica per cuori infranti",pt:"Guia Astrológico para Corações Partidos",who:"Giulia",cultT:"A história por trás da série",place:"a série e Turim",
-    img:"serie-guida",alt:"Ilustração em aquarela: pequeno estúdio de televisão em Turim, com uma câmera, um refletor, um sofá, estrelas de papel penduradas, uma xícara numa mesinha e uma janela com a cidade e os Alpes",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-guida",alt:"Ilustração em aquarela: pequeno estúdio de televisão em Turim, com uma câmera, um refletor, um sofá, estrelas de papel penduradas, uma xícara numa mesinha e uma janela com a cidade e os Alpes",pins:[[84,8],[29,36],[29,7],[30,55],[56,31],[73,74]],
     intro:"Giulia tem uma entrevista de emprego amanhã e quer relaxar com uma comédia romântica. Aqui você aprende a falar de trabalho, de amizade e de signos.",
     fic:[["Título original","Guida astrologica per cuori infranti"],["Língua original","italiano"],["Criação","Bindu De Stoppani, a partir do livro de Silvia Zucca"],["Quando saiu","1ª temporada em 27/10/2021; 2ª em 08/03/2022"],["Tamanho","2 temporadas, 12 episódios"],["Do que trata","Alice é assistente numa pequena televisão de Turim. O ex-namorado vai se casar, e um ator que entende de astrologia vira o guia dela."]],
     ficS:GUI,avis:"Classificação no Brasil: 14 anos.",avisS:PDC("Guia Astrológico para Corações Partidos"),
@@ -7335,7 +7348,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   });
   SERIES.en.push({
     id:"abbott",serie:1,t:"Abbott Elementary",pt:"Abbott Elementary",who:"Tanya",cultT:"A história por trás da série",place:"a série e as escolas dos Estados Unidos",
-    img:"serie-abbott",alt:"Ilustração em aquarela: sala de aula de uma escola americana, com uma janela grande, uma estante de livros, um globo, uma mochila numa cadeira, a mesa da professora e uma maçã",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-abbott",alt:"Ilustração em aquarela: sala de aula de uma escola americana, com uma janela grande, uma estante de livros, um globo, uma mochila numa cadeira, a mesa da professora e uma maçã",pins:[[42,5],[75,10],[57,24],[21,80],[62,68],[39,53]],
     intro:"Tanya é professora na Filadélfia e chegou cansada do trabalho. Vocês procuram uma comédia, e ela conhece uma que parece a escola dela.",
     fic:[["Título original","Abbott Elementary"],["Língua original","inglês (dos Estados Unidos)"],["Criação","Quinta Brunson"],["Quando saiu","estreou em 07/12/2021"],["Tamanho","5 temporadas e 93 episódios, segundo a página consultada"],["Do que trata","Professores de uma escola pública da Filadélfia, com pouco dinheiro, tentam ajudar os alunos. Tudo é filmado como um documentário."]],
     ficS:ABB,avis:"Classificação no Brasil: 12 anos.",avisS:JW("Abbott Elementary"),
@@ -7401,7 +7414,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   });
   SERIES.fr.push({
     id:"plancoeur",serie:1,t:"Plan Cœur",pt:"Amor Ocasional",who:"Inès",cultT:"A história por trás da série",place:"a série e Paris",
-    img:"serie-plancoeur",alt:"Ilustração em aquarela: varanda em Paris no fim da tarde, com telhados de zinco ao fundo, um cordão de luzes, vasos de flores, uma cadeira e uma mesinha com dois copos e um celular",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-plancoeur",alt:"Ilustração em aquarela: varanda em Paris no fim da tarde, com telhados de zinco ao fundo, um cordão de luzes, vasos de flores, uma cadeira e uma mesinha com dois copos e um celular",pins:[[45,17],[54,4],[7,25],[87,64],[60,70],[46,55]],
     intro:"Inès escreve para você no fim do trabalho: quer ver uma comédia romântica. Aqui você aprende a marcar um encontro, a falar de amizade e um pouco de gíria de Paris.",
     fic:[["Título original","Plan Cœur"],["Língua original","francês"],["Criação","Noémie Saglio, Julien Teisseire e Chris Lang"],["Quando saiu","de 07/12/2018 a 01/01/2022"],["Tamanho","3 temporadas e 1 especial, 21 episódios"],["Do que trata","Elsa, quase com trinta anos, ainda pensa no ex. As amigas contratam um homem para sair com ela, e ela não sabe."]],
     ficS:HOO,avis:"Classificação no Brasil: 16 anos.",avisS:PDC("Amor Ocasional"),
@@ -11966,15 +11979,151 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   const _rm=renderMe;renderMe=function(){_rm.apply(this,arguments);try{show();}catch(_){}};
 })();
 
+/* ===== Nível estimado por idioma, de A1 a B2 na escala A1–C2 do Quadro Europeu (v1.108) =====
+   Pedido dela (28/12/2026): sai o nível numérico por pontos («Nív. 27»), entra uma estimativa por idioma. É só conta sobre o progresso que já existe:
+   nada novo é gravado. Sempre com «~» ou «rumo ao», porque é estimativa do app e não certificado.
+   Um nível só vale quando os 4 critérios são cumpridos: palavras, cenas e conversas, gramática e leitura.
+   PALAVRAS (com fonte): A1 650 e B1 2.400 = listas dos exames do Goethe-Institut; A2 1.250 = descrição do exame Fit in Deutsch 2; B2 3.250 = começo da faixa medida
+   para o inglês por Milton e Alexiou. São números do alemão e do inglês, usados como referência nos 4 idiomas.
+   CENAS, GRAMÁTICA, LEITURA e o peso 3/4 da palavra solta: julgamento de Claude, sem fonte.
+   TETO: C1 e C2 nunca são dados pelo app (ele não avalia fala livre nem redação). E o app não estima acima do que o conteúdo do idioma permite (cefrOf().max). */
+(function(){
+  const LV=["A1","A2","B1","B2"],ALL=["A1","A2","B1","B2","C1","C2"];
+  const REQ=[
+    {w:650, s:5, g:5, r:0},
+    {w:1250,s:10,g:10,r:2},
+    {w:2400,s:15,g:15,r:8},
+    {w:3250,s:20,g:17,r:25}
+  ];
+  const PESO=0.75;      /* palavra dominada, mas nunca usada em frase nem escrita */
+  const QUASE=0.7;      /* a partir daqui a faixa mostra dois níveis: ~A1/A2 */
+  const CTX=(1<<2)|(1<<3); /* formas do jardim: 2 = escrever, 3 = frase */
+  const CENAT=new Set(["cena","serie","conversa"]),CTXT=new Set(["contexto","escreva"]);
+  const SRC=[
+    ["Goethe-Institut, lista de palavras do exame A1 (cerca de 650)","https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf"],
+    ["Goethe-Institut, descrição do exame A2 «Fit in Deutsch 2» (cerca de 1.250)","https://goethe.de/pro/relaunch/prf/de/Pruefungsziele_Testbeschreibung_A2_Fit2.pdf"],
+    ["Goethe-Institut, lista de palavras do exame B1 (cerca de 2.400)","https://www.goethe.de/pro/relaunch/prf/da/Goethe-Zertifikat_B1_Wortliste.pdf"],
+    ["Milton e Alexiou, tamanho do vocabulário por nível (B2 em inglês: 3.250 a 3.750)","https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&Alexiou.pdf"],
+    ["Conselho da Europa, o que cada nível descreve","https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale"]
+  ];
+  /* conteúdo do idioma: não muda enquanto o app está aberto */
+  const INV={};
+  function inv(l){
+    if(INV[l])return INV[l];
+    const o={words:new Set(),scenes:[],gram:{},read:[],ctx:[]},cur=S.lang;
+    Object.values(VOCAB[l]||{}).forEach(a=>a.forEach(e=>o.words.add(String(e.w).toLowerCase())));
+    S.lang=l; /* pageInLang olha o idioma atual */
+    try{VOLUMES.forEach(v=>v.pages.forEach(p=>{
+      if(!pageInLang(p))return;
+      if(CENAT.has(p.type))o.scenes.push(p.id);
+      else if(p.type==="leitura")o.read.push(p.id);
+      else if(CTXT.has(p.type)&&p.cat&&p.part)o.ctx.push(p);
+      if(v.id===4)(o.gram[p.type]=o.gram[p.type]||[]).push(p.id);
+    }));}finally{S.lang=cur;}
+    o.caps=[];BOOKS.forEach(b=>{const t=(window.BOOKTXT_INFO||{})[b.id];if(b.lang===l&&t)t.chs.forEach(c=>o.caps.push(b.id+"-"+c.n));});
+    return INV[l]=o;
+  }
+  /* palavras que ela já praticou em frase ou por escrito: pelo registro do jardim e pelas páginas concluídas (vale para o progresso antigo) */
+  function ctxWords(l,o){
+    const set=new Set();
+    o.ctx.forEach(p=>{if(!S.done[l+":"+p.id])return;
+      const a=(VOCAB[l]||{})[p.cat]||[],K=p.K||2,n=a.length;
+      a.slice(Math.round((p.part-1)*n/K),Math.round(p.part*n/K)).forEach(e=>set.add(String(e.w).toLowerCase()));});
+    return set;
+  }
+  const meets=(h,q)=>h.w>=q.w&&h.s>=q.s&&h.g>=q.g&&h.r>=q.r;
+  function cefrOf(l){
+    const o=inv(l),sk=S.sk[l]||{},cx=ctxWords(l,o),done=id=>!!S.done[l+":"+id];
+    let full=0,solo=0;
+    for(const k in sk){
+      const a=sk[k];if(!o.words.has(k)||a[0]<2||a[0]<=a[1])continue;
+      const g=S.gd[l+":"+k.slice(0,40)];
+      if(cx.has(k)||(g&&(g[2]&CTX)))full++;else solo++;
+    }
+    const gt=Object.keys(o.gram);
+    const have={w:Math.floor(full+solo*PESO),s:o.scenes.filter(done).length,g:gt.filter(t=>o.gram[t].every(done)).length,
+      r:o.caps.filter(k=>S.cap[k]).length+o.read.filter(done).length};
+    const top={w:o.words.size,s:o.scenes.length,g:gt.length,r:o.caps.length+o.read.length};
+    let i=-1,max=-1;
+    while(i+1<REQ.length&&meets(have,REQ[i+1]))i++;
+    while(max+1<REQ.length&&meets(top,REQ[max+1]))max++;
+    const n=REQ[i+1]||null;let near=0;
+    if(n){near=1;["w","s","g","r"].forEach(k=>{if(n[k])near=Math.min(near,have[k]/n[k]);});}
+    const half=i>=0&&n&&near>=QUASE;
+    return {lang:l,i:i,max:max,any:full+solo+have.s+have.g+have.r>0,full:full,solo:solo,have:have,top:top,
+      next:n?LV[i+1]:null,need:n,code:i<0?"<A1":half?LV[i]+"/"+LV[i+1]:LV[i]};
+  }
+  const codeText=c=>c==="<A1"?"rumo ao A1":"~"+c;
+  const CODES=["<A1","A1","A1/A2","A2","A2/B1","B1","B1/B2","B2"];
+  window.cefrOf=cefrOf;
+  window.cefrLabel=r=>codeText(r.code);
+  window.cefrCodeText=c=>CODES.indexOf(c)>=0?codeText(c):"";
+  /* só para Amigos, e só se a pessoa deixar marcado */
+  window.cefrCodes=()=>{const o={};Object.keys(LNAME).forEach(l=>{const r=cefrOf(l);if(r.any)o[l]=r.code;});return o;};
+
+  const num=n=>String(n).replace(/\B(?=(\d{3})+$)/g,".");
+  function ruler(r){
+    return '<div class="cefr-r" aria-hidden="true">'+ALL.map((x,k)=>'<span class="'+(k<=r.i?"on":k===r.i+1&&r.code.indexOf("/")>0?"half":"")+(k>3?" off":"")+'"><i></i>'+x+"</span>").join("")+"</div>";
+  }
+  const NOME=[["w","Palavras"],["s","Cenas e conversas"],["g","Assuntos de gramática"],["r","Leituras de livros"]];
+  function falta(r){
+    if(!r.need)return '<p class="help">Você cumpriu tudo o que o app consegue medir. Para saber se já é C1 ou C2, só um exame que avalie também fala e redação.</p>';
+    const q=r.need;
+    let h='<h3 class="cefr-h">Para chegar ao '+r.next+"</h3>"+NOME.filter(n=>q[n[0]]>0).map(n=>{
+      const a=r.have[n[0]],b=q[n[0]],ok=a>=b;
+      return '<div class="cefr-l"><span>'+n[1]+"</span><b>"+(ok?"✓ ":"")+num(a)+" de "+num(b)+'</b><span class="gbar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(100*a/b))+'%"></i></span>'+(n[0]==="w"&&r.solo&&!ok?"<small>Você dominou "+num(r.full+r.solo)+". As "+num(r.solo)+" que só apareceram em jogos valem ¾.</small>":"")+"</div>";
+    }).join("");
+    if(r.i+1>r.max){
+      const m=NOME.filter(n=>r.top[n[0]]<q[n[0]]).map(n=>n[1].toLowerCase()+" ("+num(r.top[n[0]])+")");
+      h+='<p class="help">O app ainda não tem conteúdo suficiente em '+LNAME[r.lang].toLowerCase()+" para estimar "+r.next+". Falta ampliar: "+m.join(", ")+".</p>";
+    }
+    return h;
+  }
+  function comoHtml(){
+    return '<p class="help"><b>É uma estimativa do app, não um certificado.</b> Ela olha só o que você fez aqui. Se você já estudou esse idioma em outro lugar, o seu nível real pode ser maior.</p>'+
+      '<p class="help">Para receber um nível, é preciso cumprir todos os critérios dele:</p>'+
+      '<table class="cefr-t"><thead><tr><th scope="col">Nível</th><th scope="col">Palavras</th><th scope="col">Cenas</th><th scope="col">Gramática</th><th scope="col">Leituras</th></tr></thead><tbody>'+
+      REQ.map((q,k)=>'<tr><th scope="row">'+LV[k]+"</th><td>"+num(q.w)+"</td><td>"+q.s+"</td><td>"+q.g+"</td><td>"+(q.r||"—")+"</td></tr>").join("")+"</tbody></table>"+
+      '<ul class="help"><li><b>Palavras:</b> contam as dominadas, isto é, com 2 acertos ou mais e mais acertos do que erros. Se você já usou a palavra em frase ou por escrito, ela vale 1. Se só a viu em jogos, vale ¾. Exemplo: 100 palavras só de jogos valem 75.</li>'+
+      "<li><b>Cenas:</b> Cenas do dia a dia, séries e conversas com escolhas que você concluiu.</li>"+
+      "<li><b>Gramática:</b> assuntos com todas as páginas concluídas.</li>"+
+      "<li><b>Leituras:</b> capítulos de livros e páginas de Leitura.</li>"+
+      "<li><b>Dois níveis juntos</b>, como ~A1/A2: você tem o primeiro e já fez pelo menos 70% de cada critério do segundo.</li>"+
+      "<li><b>C1 e C2:</b> o app nunca dá. Esses níveis pedem fala livre e redação, que o app não avalia.</li></ul>"+
+      '<details class="srcbox"><summary>Fontes</summary><p class="help">Os números de palavras vêm de exames e pesquisas de alemão e inglês. Aqui servem de referência para os 4 idiomas:</p><ul class="help">'+
+      SRC.map(s=>'<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+"</a></li>").join("")+
+      '</ul><p class="help">Páginas abertas em 28/12/2026. As quantidades de cenas, gramática e leituras, o peso ¾ e os 70% foram escolhidos por Claude, sem fonte conferida.</p></details>';
+  }
+  function head(r){return '<p class="cefr-n"><span>'+LNAME[r.lang]+"</span><b>"+codeText(r.code)+"</b></p>";}
+  /* resumo curto, para o painel de pontos */
+  window.cefrShort=l=>{const r=cefrOf(l);return '<h3 class="sub">Nível estimado</h3>'+head(r)+ruler(r)+'<p class="help">Estimativa do app, não é certificado. Os detalhes estão em Estatísticas.</p>';};
+  function boxHtml(l){
+    const r=cefrOf(l),ot=Object.keys(LNAME).filter(x=>x!==l).map(cefrOf).filter(x=>x.any);
+    return '<div class="cefr">'+head(r)+ruler(r)+
+      '<p class="help">'+(r.any?"Estimativa do app pelo que você praticou aqui. Não é certificado.":"Faça a primeira lição para a estimativa começar.")+"</p>"+falta(r)+
+      (ot.length?'<p class="cefr-o">'+ot.map(x=>"<span>"+LNAME[x.lang]+" <b>"+codeText(x.code)+"</b></span>").join("")+"</p>":"")+
+      '<details class="cefr-d"><summary>Como o app calcula</summary>'+comoHtml()+"</details></div>";
+  }
+  window.openCefr=()=>openSheet("Nível estimado",boxHtml(S.lang),false);
+  const _rs=renderStats;
+  renderStats=function(){
+    _rs.apply(this,arguments);
+    const el=$("#cefr-box");if(!el)return;
+    const d=el.querySelector(".cefr-d"),op=!!(d&&d.open),s=el.querySelector(".srcbox"),os=!!(s&&s.open);
+    el.innerHTML='<h2 class="lab" style="margin-top:14px">Nível estimado</h2>'+boxHtml(S.lang);
+    if(op)el.querySelector(".cefr-d").open=true;
+    if(os)el.querySelector(".srcbox").open=true;
+  };
+})();
+
 /* ===== Pontos, sequências e conquistas (opcional, v1.39) =====
    Desligado por padrão: Ajustes → Estudo → «Pontos e sequências». Os dias estudados são anotados sempre (para a sequência já existir quando ela ligar),
-   mas pontos, nível e conquistas só contam e aparecem com a opção ligada.
+   mas pontos e conquistas só contam e aparecem com a opção ligada.
    Um dia «conta» quando a pessoa conclui uma lição ou cumpre a meta diária. Sem punição: se um dia passa em branco a sequência recomeça e o recorde fica guardado. */
 (function(){
   const pad=n=>String(n).padStart(2,"0");
   const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-  const lvStart=n=>50*n*(n-1);               /* nível 2 = 100, 3 = 300, 4 = 600, 5 = 1000 ... */
-  const levelOf=p=>{let n=1;while(p>=lvStart(n+1))n++;return n;};
+  /* v1.108: o nível numérico (por pontos) saiu; o nível é a estimativa A1 a C2 de cefr.js */
   let combo=0,pend=null;
   const on=()=>S.gam.on&&!window.__night;
 
@@ -11995,7 +12144,6 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   }
   window.studiedToday=()=>S.gam.days.indexOf(ymd())>=0||dayN()>0;
   window.gamStreak=streak;
-  window.gamLevel=()=>S.gam.on?levelOf(S.gam.pts):null;
   function markDay(){
     const t=ymd(),d=S.gam.days;
     if(d.indexOf(t)>=0)return false;
@@ -12081,8 +12229,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   /* recompensa no começo da folha «Página concluída» */
   function rewardHtml(){
     if(!pend)return "";
-    const l=levelOf(S.gam.pts);
-    let h='<div class="gam-r"><b>+'+pend.pts+" pontos</b>"+(pend.streak>=2?" · sequência de "+pend.streak+" dias":"")+" · nível "+l;
+    let h='<div class="gam-r"><b>+'+pend.pts+" pontos</b>"+(pend.streak>=2?" · sequência de "+pend.streak+" dias":"");
     if(pend.badges.length)h+='<br><span class="gam-b">Conquista: '+pend.badges.map(esc).join(", ")+"</span>";
     return h+"</div>";
   }
@@ -12097,13 +12244,14 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   const STAR='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/></svg>';
   function renderGam(){
     const el=$("#gam-chip");if(!el)return;
-    if(!on()){el.hidden=true;return;}
-    const s=streak(),l=levelOf(S.gam.pts);
+    const cf=window.cefrOf?cefrOf(S.lang):null,o=on(),cl=cf&&cf.any?cefrLabel(cf):"";
+    if(!o&&!cl){el.hidden=true;return;}
+    const s=streak();
     el.hidden=false;
-    el.classList.toggle("idle",!s.today);
-    el.classList.toggle("idle",!s.today&&!S.gam.hide);
-    el.innerHTML=(S.gam.hide?"":"<span>"+FLAME+" "+s.n+"</span>")+"<span>"+STAR+" Nív. "+l+"</span>";
-    el.setAttribute("aria-label","Sequência de "+s.n+" dias, nível "+l+". Toque para ver detalhes.");
+    el.classList.toggle("idle",o&&!s.today&&!S.gam.hide);
+    const sq=o&&!S.gam.hide;
+    el.innerHTML=(sq?"<span>"+FLAME+" "+s.n+"</span>":"")+(cl?'<span class="cefr-c">'+LNAME[S.lang]+' <i>·</i> <b>'+cl+"</b></span>":sq?"":"<span>"+STAR+" "+S.gam.pts+"</span>");
+    el.setAttribute("aria-label",(sq?"Sequência de "+s.n+" dias. ":"")+(cl?"Nível estimado em "+LNAME[S.lang]+": "+cl.replace("~","cerca de ")+". ":sq?"":S.gam.pts+" pontos. ")+"Toque para ver detalhes.");
   }
   window.renderGam=renderGam;
   const _rm2=renderMe;renderMe=function(){_rm2();renderGam();};
@@ -12142,7 +12290,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   }
 
   function openGam(){
-    const s=streak(),l=levelOf(S.gam.pts),a=lvStart(l),b=lvStart(l+1),pc=Math.round(100*(S.gam.pts-a)/(b-a));
+    const s=streak();
     const set=new Set(S.gam.days),now=new Date();now.setHours(12,0,0,0);
     let dots="";
     for(let i=6;i>=0;i--){
@@ -12153,20 +12301,19 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     let h='<div class="gam-top"><b class="gam-n">'+s.n+"</b><span>"+(s.n===1?"dia":"dias")+" seguidos"+(s.today?"":" · hoje ainda não contou")+"</span></div>"+
       '<div class="gdots" role="img" aria-label="Últimos 7 dias">'+dots+"</div>"+
       '<p class="help">Recorde: '+S.gam.best+" dias · lições concluídas: "+S.gam.les+" · maior série de acertos: "+S.gam.bc+"</p>"+
-      '<p class="gam-lv"><b>Nível '+l+"</b> · "+S.gam.pts+" pontos</p><span class=\"gbar\" aria-hidden=\"true\"><i style=\"width:"+pc+"%\"></i></span>"+
-      '<p class="help">Faltam '+(b-S.gam.pts)+" pontos para o nível "+(l+1)+'.</p>'+
+      '<p class="gam-lv"><b>'+S.gam.pts+"</b> pontos</p>"+(window.cefrShort?cefrShort(S.lang):"")+
       skillsHtml()+
       '<h3 class="sub">Conquistas · '+earned+" de "+BADGES.length+"</h3><div class=\"gbadges\">"+
       BADGES.map(x=>{const got=S.gam.seen.indexOf(x[0])>=0;return '<div class="gb'+(got?" got":"")+'"><b>'+esc(x[1])+"</b><small>"+esc(x[2])+"</small></div>";}).join("")+"</div>"+
       '<h3 class="sub">Como os pontos funcionam</h3><p class="help">+10 por resposta certa de primeira; +5 a cada 5 acertos seguidos; +50 ao concluir uma página nova (+10 ao repetir); bônus ao começar um novo dia de sequência. Se passar mais de um dia em branco (ou qualquer dia, com «dia de descanso» desligado), a sequência recomeça e o recorde fica guardado. Nada é tirado de você.</p>'+
       '<h3 class="sub">Sem culpa pela sequência</h3><div class="row"><button type="button" class="btn" id="gam-rest" aria-pressed="'+(S.gam.rest!==false)+'">Dia de descanso: '+(S.gam.rest!==false?"sim":"não")+'</button> <button type="button" class="btn" id="gam-hide" aria-pressed="'+(!!S.gam.hide)+'">Esconder a sequência: '+(S.gam.hide?"sim":"não")+'</button></div>'+
-      '<p class="help">Com «dia de descanso» ligado, um dia em branco no meio não quebra a sequência'+(s.rest?" (a sua tem "+s.rest+(s.rest===1?" dia":" dias")+" de descanso)":"")+'. Esconder tira o número do início; os pontos e o nível continuam.</p>'+
+      '<p class="help">Com «dia de descanso» ligado, um dia em branco no meio não quebra a sequência'+(s.rest?" (a sua tem "+s.rest+(s.rest===1?" dia":" dias")+" de descanso)":"")+'. Esconder tira o número do início; os pontos continuam.</p>'+
       '<div class="row"><button type="button" class="btn" id="gam-off">Desligar pontos e sequências</button></div>';
     openSheet("Pontos e sequência",h,false);
   }
   window.openGam=openGam;
   document.addEventListener("click",e=>{
-    if(e.target.closest&&e.target.closest("#gam-chip")){openGam();return;}
+    if(e.target.closest&&e.target.closest("#gam-chip")){if(on())openGam();else if(window.openCefr)openCefr();return;}
     if(e.target.closest&&e.target.closest("#gam-train")){closeSheet();if(typeof openTrainMenu==="function")openTrainMenu();return;}
     if(e.target.closest&&e.target.closest("#gam-rest")){S.gam.rest=S.gam.rest===false;save();renderGam();openGam();return;}
     if(e.target.closest&&e.target.closest("#gam-hide")){S.gam.hide=!S.gam.hide;save();renderGam();openGam();return;}
@@ -12217,7 +12364,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   }
   const _sr=skRec;
   skRec=function(w,label,ok){
-    try{rec(S.lang,w,ok,typeof window.GDFORM==="number"?window.GDFORM:4);}catch(e){}
+    try{rec(S.lang,w,ok,typeof window.GDFORM==="number"?window.GDFORM:P&&P.type==="contexto"?3:P&&P.type==="escreva"?2:4);}catch(e){}
     return _sr.apply(this,arguments);
   };
   /* degraus que a fila de revisão perde ao errar: 1 se a palavra é Flor/Fruto, 2 nos demais */
@@ -12251,7 +12398,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       }
     });
     S.gdt=t; /* sem save próprio: gravar aqui criaria o progresso numa instalação nova */
-    const ks=Object.keys(S.gd);if(ks.length>2000){ks.sort((a,b)=>S.gd[a][5]-S.gd[b][5]).slice(0,ks.length-2000).forEach(k=>delete S.gd[k]);ch=true;}
+    const ks=Object.keys(S.gd);if(ks.length>8000){ks.sort((a,b)=>S.gd[a][5]-S.gd[b][5]).slice(0,ks.length-8000).forEach(k=>delete S.gd[k]);ch=true;}
     if(ch)save();
   }
   window.gdTick=tick;
@@ -12835,7 +12982,7 @@ window.CLOUDCFG={url:"https://uunfcvgiomzgwtpckzdx.supabase.co",key:"sb_publisha
 /* ===== Política de Privacidade (texto que aparece no app) =====
    Descreve o que o app realmente faz. As partes sobre conta e lembretes só aparecem quando esses recursos estão ligados (CLOUDCFG / PUSHCFG).
    Mudou algo no que o app guarda ou envia? Atualize o texto e PRIV_VER. */
-const PRIV_VER="2026-10-28b";
+const PRIV_VER="2026-12-28a";
 function privSections(){
   const cloud=!!(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key),push=!!(window.PUSHCFG&&PUSHCFG.sink);
   const s=[];
@@ -12843,7 +12990,7 @@ function privSections(){
   s.push(["Onde o app fica hospedado","O app é um site hospedado no GitHub Pages, com endereço próprio registrado no Registro.br. Como em qualquer site, ao abrir o app o seu aparelho se conecta a esses serviços, que podem registrar o seu endereço IP e dados técnicos da conexão, segundo as regras deles. A criadora do app não usa esses registros para identificar ninguém."]);
   s.push(["Sem conta, nada sai do seu aparelho","O progresso, os ajustes, o nome que você digitar, o caderno de palavras e as citações favoritas ficam só no armazenamento deste aparelho. O app não tem anúncios e não usa ferramentas de estatística de terceiros."]);
   if(cloud)s.push(["Conta (opcional)","Se você criar uma conta, guardamos: o seu e-mail; uma cópia do seu progresso (lições feitas, pontuações, revisões, caderno de palavras, favoritos, ajustes e o nome que você digitou); e a data em que você aceitou esta política e confirmou ter 13 anos ou mais. Isso serve só para você recuperar o progresso se trocar de celular e usar o app em mais de um aparelho. Usamos o seu e-mail só para duas coisas: enviar o código de entrada e, raramente, avisos importantes sobre a conta ou sobre mudanças no app que afetem os seus dados (por exemplo, uma mudança de endereço). Não enviamos propaganda nem compartilhamos o e-mail com ninguém. O código sai por uma conta de e-mail do Google (Gmail) da criadora, então o Google processa essa mensagem. Os servidores do Supabase podem ficar fora do Brasil. Os dados ficam no Supabase, um serviço de terceiros; eles não ficam no GitHub nem em outro lugar do app. Cada conta só consegue ler e alterar os próprios dados. Tecnicamente, quem administra o projeto tem acesso a eles; esse acesso é para manter o serviço e atender pedidos seus."]);
-  if(cloud)s.push(["Amigos (opcional, só com conta)","Desligado até você ativar. Ao ativar, guardamos: um apelido que você escolher (2 a 20 letras; não use seu nome completo), um código de amigo gerado pelo app, a lista de amigos e convites, e, só se você marcar, a sua sequência de dias, o total de palavras acertadas e quantos dos últimos 7 dias você estudou. Também só se você marcar: o ícone e a frase do seu Perfil, o seu nível, e os idiomas que você estuda com o número de páginas concluídas em cada um. Cada uma dessas opções é separada e começa desligada; ao desligar, o dado é apagado do servidor. Também só se você marcar (começa desligado): o seu jardim, isto é, quantas plantas você tem em cada estágio (sombra, semente, flor, fruto) em cada idioma; nunca as palavras nem os seus erros. Seus amigos aceitos veem apenas o apelido e o que você marcou. Ninguém te encontra por busca: só entra quem tiver o seu código. Não há chat, foto nem mensagens. Você pode remover amigos, bloquear e denunciar (a denúncia guarda quem denunciou, quem foi denunciado e o texto que você escrever, até 300 letras, para a criadora do app analisar). Cutucadas: um amigo aceito pode te mandar um lembrete para estudar (1 por dia por amigo, no máximo 5 por dia no total); você pode desligar em «Aceitar avisos dos amigos». Esse mesmo botão controla os avisos de convite de amizade, de convite aceito, de desafio proposto e de desafio aceito: cada aviso leva o seu apelido e sai pelo mesmo endereço de envio do seu aparelho (no máximo 1 de cada tipo por pessoa por dia e 10 por dia no total). Regar o jardim: se você mostrar o seu jardim, um amigo aceito pode «regá-lo» 1 vez por dia (no máximo 5 regas por dia no total); é só uma brincadeira, não muda o seu progresso. Guardamos quem regou o seu jardim e o dia, por 7 dias, e ao regar o app mostra «fulano regou o seu jardim hoje». Se você aceita avisos dos amigos e tem o aparelho inscrito, chega uma notificação com o apelido de quem regou, em tom brincalhão (ou neutro, se você desmarcar essa opção). Desligar «mostrar o meu jardim» apaga as quantidades do servidor, e desativar Amigos apaga também as regas. Desafio semanal: um amigo aceito pode te propor um desafio, que só começa se você aceitar. Enquanto ele estiver ativo, guardamos só o total de lições que você concluiu na semana (segunda a domingo) e o da semana anterior, e os dois amigos veem esses totais (nenhum idioma, dia ou lição). Ao encerrar o desafio (qualquer um dos dois), remover o amigo, bloquear ou desativar Amigos, esses totais são apagados. Para as cutucadas guardamos o endereço de envio de notificação do seu aparelho (fornecido pela Apple, Google ou Mozilla) e as chaves dele, e registramos quem cutucou quem por poucos dias, só para aplicar os limites. Ao desativar Amigos ou sair da conta neste aparelho, apagamos esses endereços; ao desativar, apagamos também apelido, código, convites e amizades."]);
+  if(cloud)s.push(["Amigos (opcional, só com conta)","Desligado até você ativar. Ao ativar, guardamos: um apelido que você escolher (2 a 20 letras; não use seu nome completo), um código de amigo gerado pelo app, a lista de amigos e convites, e, só se você marcar, a sua sequência de dias, o total de palavras acertadas e quantos dos últimos 7 dias você estudou. Também só se você marcar: o ícone e a frase do seu Perfil, os idiomas que você estuda com o número de páginas concluídas em cada um, e a estimativa de nível que o app faz em cada idioma (por exemplo, A1). Cada uma dessas opções é separada e começa desligada; ao desligar, o dado é apagado do servidor. Também só se você marcar (começa desligado): o seu jardim, isto é, quantas plantas você tem em cada estágio (sombra, semente, flor, fruto) em cada idioma; nunca as palavras nem os seus erros. Seus amigos aceitos veem apenas o apelido e o que você marcou. Ninguém te encontra por busca: só entra quem tiver o seu código. Não há chat, foto nem mensagens. Você pode remover amigos, bloquear e denunciar (a denúncia guarda quem denunciou, quem foi denunciado e o texto que você escrever, até 300 letras, para a criadora do app analisar). Cutucadas: um amigo aceito pode te mandar um lembrete para estudar (1 por dia por amigo, no máximo 5 por dia no total); você pode desligar em «Aceitar avisos dos amigos». Esse mesmo botão controla os avisos de convite de amizade, de convite aceito, de desafio proposto e de desafio aceito: cada aviso leva o seu apelido e sai pelo mesmo endereço de envio do seu aparelho (no máximo 1 de cada tipo por pessoa por dia e 10 por dia no total). Regar o jardim: se você mostrar o seu jardim, um amigo aceito pode «regá-lo» 1 vez por dia (no máximo 5 regas por dia no total); é só uma brincadeira, não muda o seu progresso. Guardamos quem regou o seu jardim e o dia, por 7 dias, e ao regar o app mostra «fulano regou o seu jardim hoje». Se você aceita avisos dos amigos e tem o aparelho inscrito, chega uma notificação com o apelido de quem regou, em tom brincalhão (ou neutro, se você desmarcar essa opção). Desligar «mostrar o meu jardim» apaga as quantidades do servidor, e desativar Amigos apaga também as regas. Desafio semanal: um amigo aceito pode te propor um desafio, que só começa se você aceitar. Enquanto ele estiver ativo, guardamos só o total de lições que você concluiu na semana (segunda a domingo) e o da semana anterior, e os dois amigos veem esses totais (nenhum idioma, dia ou lição). Ao encerrar o desafio (qualquer um dos dois), remover o amigo, bloquear ou desativar Amigos, esses totais são apagados. Para as cutucadas guardamos o endereço de envio de notificação do seu aparelho (fornecido pela Apple, Google ou Mozilla) e as chaves dele, e registramos quem cutucou quem por poucos dias, só para aplicar os limites. Ao desativar Amigos ou sair da conta neste aparelho, apagamos esses endereços; ao desativar, apagamos também apelido, código, convites e amizades."]);
   if(push)s.push(["Lembretes com o app fechado (opcional)","Se você ativar, enviamos para uma planilha da criadora do app: o endereço de envio do seu aparelho (fornecido pela Apple, Google ou Mozilla), o horário escolhido, o estilo do lembrete, o idioma e se você já estudou naquele dia. Sem nome, sem e-mail, sem progresso. Uma rotina do GitHub lê essa planilha e manda o aviso. Desligar os lembretes remove a sua linha."]);
   s.push(["Sugestões e avisos de erro","O que você escrever no formulário de sugestões vai para um Google Formulários da criadora. Se a caixa «Enviar junto a versão do app, o idioma e o modelo do aparelho» estiver marcada (ela vem marcada, e você pode desmarcar), vão junto: a versão do app, o idioma e o volume que você estava vendo, o tamanho da tela e a identificação do navegador e do aparelho (o «user agent»). O seu progresso, o seu nome e o seu e-mail não vão. Não escreva dados pessoais na mensagem."]);
   if(cloud)s.push(["Seus direitos","Você pode, a qualquer momento e sem justificar: baixar tudo o que guardamos sobre você («Baixar meus dados»), apagar a conta e todos os dados da nuvem («Apagar minha conta e dados») e sair do aparelho. Pode também pedir correção ou esclarecimentos pelo formulário de sugestões. Apagar a conta não apaga o progresso que já está no seu aparelho."]);
@@ -13107,7 +13254,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 })();
 
 /* ===== Amigos (opcional, v1.43) =====
-   Só com conta. Tudo desligado até a pessoa ativar. Mostra só apelido + o que cada um escolher compartilhar (sequência, palavras, dias na semana, ícone, frase, nível, idiomas). Sem chat, sem foto enviada, sem busca: entra-se só por código. Bloquear, denunciar e sair.
+   Só com conta. Tudo desligado até a pessoa ativar. Mostra só apelido + o que cada um escolher compartilhar (sequência, palavras, dias na semana, ícone, frase, idiomas, nível estimado por idioma). Sem chat, sem foto enviada, sem busca: entra-se só por código. Bloquear, denunciar e sair.
    Servidor: nuvem/amigos.sql (funções friends_*). O cliente só chama essas funções. */
 (function(){
   const FK="mots-parole-friends";
@@ -13162,15 +13309,20 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
     }catch(_){}
   }
   window.cloudBeforeOut=async function(){if(!on())return;try{const sub=await getSub();if(sub)await rpc("push_drop",{p_endpoint:sub.endpoint});}catch(_){}lastEp="";};
-  /* ícone, frase, nível e páginas concluídas por idioma (o servidor só guarda o que a pessoa deixou marcado) */
+  /* ícone, frase e páginas concluídas por idioma (o servidor só guarda o que a pessoa deixou marcado) */
   function myProfile(){
     const langs={};Object.keys(S.done||{}).forEach(k=>{const l=k.split(":")[0];if(LNAME[l])langs[l]=(langs[l]||0)+1;});
-    let lv=null;try{lv=window.gamLevel?gamLevel():null;}catch(_){}
-    return {p_avatar:(S.avatar&&AVATARS[S.avatar])?S.avatar:null,p_motto:S.motto||"",p_level:lv,p_langs:langs};
+    return {p_avatar:(S.avatar&&AVATARS[S.avatar])?S.avatar:null,p_motto:S.motto||"",p_level:null,p_langs:langs};
+  }
+  /* nível estimado (A1 a B2) por idioma: opção própria, desligada por padrão; precisa de nuvem/nivel.sql (sem ele, me.share_cefr não existe e a opção não aparece) */
+  function cefrLine(f){
+    if(!f.cefr||typeof f.cefr!=="object")return "";
+    const a=LORD.map(l=>[l,window.cefrCodeText?cefrCodeText(f.cefr[l]):""]).filter(x=>x[1]).map(x=>"<b>"+h(LNAME[x[0]])+"</b> "+h(x[1]));
+    return a.length?'<div class="frl">Nível estimado: '+a.join(" · ")+"</div>":"";
   }
   const LORD=["fr","it","en","de"];
   function myGarden(){const g={};try{LORD.forEach(l=>{const c=window.gdCounts?gdCounts(l):null;if(c&&c[0]+c[1]+c[2]+c[3]>0)g[l]=c;});}catch(_){}return g;}
-  async function pushStats(){if(!ses()||!on())return;try{await rpc("friends_stats",myStats());if(me&&(me.share_profile||me.share_langs))await rpc("friends_profile",myProfile());if(me&&me.share_garden)await rpc("friends_garden",{p_garden:myGarden()});await pushCh();}catch(_){}syncSub();}
+  async function pushStats(){if(!ses()||!on())return;try{await rpc("friends_stats",myStats());if(me&&(me.share_profile||me.share_langs))await rpc("friends_profile",myProfile());if(me&&me.share_garden)await rpc("friends_garden",{p_garden:myGarden()});if(me&&me.share_cefr)await rpc("friends_cefr",{p_cefr:cefrCodes()});await pushCh();}catch(_){}syncSub();}
   async function load(){
     try{me=await rpc("friends_me");if(me){setOn(true);await pushStats();lst=await rpc("friends_list");if(hasCh()){try{await pushCh();lst=await rpc("friends_list");}catch(_){}}}else{setOn(false);lst=null;}msg="";}
     catch(e){msg=e.message;}
@@ -13187,7 +13339,6 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   function chips(f){
     const c=[];
-    if(f.level!=null)c.push('<span class="frc"><b>Nív. '+h(f.level)+"</b></span>");
     if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia":"dias")+" seguidos</span>");
     if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
     if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
@@ -13225,11 +13376,11 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
       '<p class="help">Regar é só uma brincadeira: você pode regar o jardim de cada amigo 1 vez por dia e isso não muda o progresso de ninguém. Se '+nn+" aceita avisos, chega uma notificação.</p>"+note;
   }
   function friendCard(f){
-    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!f.garden;
+    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!cefrLine(f)&&!f.garden;
     const u=h(f.uid),nn=h(f.nick),ag=ago(f.at);
     return '<article class="frcard"><div class="frtop">'+avt(f,44)+'<div class="frw"><b class="frn">'+nn+"</b>"+
       (ag&&(f.streak!=null||f.words!=null)?'<small class="frs">'+h(ag)+"</small>":"")+(f.motto?'<div class="frm">“'+h(f.motto)+"”</div>":"")+"</div></div>"+
-      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
+      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+cefrLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
       '<div class="fract"><button type="button" class="btn primary" data-fr="poke" data-u="'+u+'" aria-label="Cutucar '+nn+'">👋 Cutucar</button>'+(f.garden?'<button type="button" class="btn" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">🌱 Jardim</button>':"")+(f.ch?"":'<button type="button" class="btn" data-fr="chp" data-u="'+u+'" aria-label="Desafiar '+nn+' na semana">🏁 Desafiar</button>')+"</div>"+
       '<details class="frmore"><summary>Mais opções</summary><div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
   }
@@ -13271,7 +13422,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
         '<input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Apelido (não use seu nome completo)">'+
         '<label class="chk"><input type="checkbox" id="fr-s1"> Mostrar minha sequência de dias</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s2"> Mostrar palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone, minha frase e meu nível</label>'+
+        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone e minha frase</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s4"> Mostrar os idiomas que estudo</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s5"> Mostrar o meu jardim (só quantas plantas há em cada estágio) para os amigos poderem regá-lo</label>'+
         '<button type="button" class="btn primary wide" id="fr-on" style="margin-top:8px">Ativar Amigos</button>'+note;
@@ -13295,8 +13446,9 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
       o+='<div class="frset"><h3 class="lab">O que meus amigos veem</h3>'+
         '<label class="chk"><input type="checkbox" id="fr-s1" '+(me.share_streak?"checked":"")+'> Minha sequência de dias</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s2" '+(me.share_words?"checked":"")+'> Palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone, minha frase e meu nível (o ícone e a frase vêm do Perfil)</label>'+
+        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone e minha frase (vêm do Perfil)</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s4" '+(me.share_langs?"checked":"")+'> Os idiomas que estudo e quantas páginas concluí em cada um</label>'+
+        (typeof me.share_cefr==="boolean"?'<label class="chk"><input type="checkbox" id="fr-s6" '+(me.share_cefr?"checked":"")+'> Meu nível estimado em cada idioma (exemplo: Italiano ~A1)</label>':"")+
         '<label class="chk"><input type="checkbox" id="fr-s5" '+(me.share_garden?"checked":"")+'> O meu jardim: a cena e quantas plantas tenho em cada estágio, por idioma (nunca as palavras). Quem é seu amigo pode regá-lo 1 vez por dia, de brincadeira.</label>'+
         '<h3 class="lab">Avisos</h3>'+
         '<label class="chk"><input type="checkbox" id="fr-tone" '+(me.cheeky!==false?"checked":"")+'> Avisos de rega em tom brincalhão (desmarcado, o aviso é neutro)</label>'+
@@ -13419,6 +13571,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   document.addEventListener("change",e=>{
     const t=e.target;if(t&&t.id==="fr-poke"&&me){act(async()=>{await rpc("friends_pokes_set",{p_on:t.checked});me=await rpc("friends_me");msg="Preferência salva.";});return;}
     if(t&&me&&(t.id==="fr-s5"||t.id==="fr-tone")){act(async()=>{await rpc("friends_share3",{p_garden:$("#fr-s5").checked,p_cheeky:$("#fr-tone").checked});me=await rpc("friends_me");await pushStats();msg="Preferência salva.";});return;}
+    if(t&&me&&t.id==="fr-s6"){act(async()=>{await rpc("friends_share4",{p_cefr:t.checked});me=await rpc("friends_me");await pushStats();msg="Preferência salva.";});return;}
     if(!t||!/^fr-s[1-4]$/.test(t.id)||!me)return;
     act(async()=>{
       if(t.id==="fr-s1"||t.id==="fr-s2")await rpc("friends_share",{p_streak:$("#fr-s1").checked,p_words:$("#fr-s2").checked});
@@ -13442,6 +13595,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.108.0", "d": "2026-12-28", "t": ["O nível por pontos («Nív. 27») saiu. No lugar, o app estima o seu nível em cada idioma, na escala europeia que vai de A1 a C2", "A conta usa 4 coisas: palavras dominadas, cenas e conversas, assuntos de gramática e leituras de livros. Exemplo: o A1 pede 650 palavras, 5 cenas e 5 assuntos de gramática", "Em Estatísticas, você vê quanto falta para o próximo nível e como o app calcula, com as fontes", "É uma estimativa, não um certificado. Só conta o que você fez no app, e ele nunca dá C1 nem C2, porque não avalia fala livre nem redação", "No Início, o nível do idioma aparece no alto. Pontos, sequência e conquistas continuam iguais", "Consertado: o app esquecia as palavras mais antigas de um idioma depois de 1.500 palavras. Agora ele guarda até 4.000"]},
 {"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]},
 {"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]},
 {"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]},

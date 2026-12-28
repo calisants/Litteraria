@@ -1,5 +1,5 @@
 /* ===== Amigos (opcional, v1.43) =====
-   Só com conta. Tudo desligado até a pessoa ativar. Mostra só apelido + o que cada um escolher compartilhar (sequência, palavras, dias na semana, ícone, frase, nível, idiomas). Sem chat, sem foto enviada, sem busca: entra-se só por código. Bloquear, denunciar e sair.
+   Só com conta. Tudo desligado até a pessoa ativar. Mostra só apelido + o que cada um escolher compartilhar (sequência, palavras, dias na semana, ícone, frase, idiomas, nível estimado por idioma). Sem chat, sem foto enviada, sem busca: entra-se só por código. Bloquear, denunciar e sair.
    Servidor: nuvem/amigos.sql (funções friends_*). O cliente só chama essas funções. */
 (function(){
   const FK="mots-parole-friends";
@@ -54,15 +54,20 @@
     }catch(_){}
   }
   window.cloudBeforeOut=async function(){if(!on())return;try{const sub=await getSub();if(sub)await rpc("push_drop",{p_endpoint:sub.endpoint});}catch(_){}lastEp="";};
-  /* ícone, frase, nível e páginas concluídas por idioma (o servidor só guarda o que a pessoa deixou marcado) */
+  /* ícone, frase e páginas concluídas por idioma (o servidor só guarda o que a pessoa deixou marcado) */
   function myProfile(){
     const langs={};Object.keys(S.done||{}).forEach(k=>{const l=k.split(":")[0];if(LNAME[l])langs[l]=(langs[l]||0)+1;});
-    let lv=null;try{lv=window.gamLevel?gamLevel():null;}catch(_){}
-    return {p_avatar:(S.avatar&&AVATARS[S.avatar])?S.avatar:null,p_motto:S.motto||"",p_level:lv,p_langs:langs};
+    return {p_avatar:(S.avatar&&AVATARS[S.avatar])?S.avatar:null,p_motto:S.motto||"",p_level:null,p_langs:langs};
+  }
+  /* nível estimado (A1 a B2) por idioma: opção própria, desligada por padrão; precisa de nuvem/nivel.sql (sem ele, me.share_cefr não existe e a opção não aparece) */
+  function cefrLine(f){
+    if(!f.cefr||typeof f.cefr!=="object")return "";
+    const a=LORD.map(l=>[l,window.cefrCodeText?cefrCodeText(f.cefr[l]):""]).filter(x=>x[1]).map(x=>"<b>"+h(LNAME[x[0]])+"</b> "+h(x[1]));
+    return a.length?'<div class="frl">Nível estimado: '+a.join(" · ")+"</div>":"";
   }
   const LORD=["fr","it","en","de"];
   function myGarden(){const g={};try{LORD.forEach(l=>{const c=window.gdCounts?gdCounts(l):null;if(c&&c[0]+c[1]+c[2]+c[3]>0)g[l]=c;});}catch(_){}return g;}
-  async function pushStats(){if(!ses()||!on())return;try{await rpc("friends_stats",myStats());if(me&&(me.share_profile||me.share_langs))await rpc("friends_profile",myProfile());if(me&&me.share_garden)await rpc("friends_garden",{p_garden:myGarden()});await pushCh();}catch(_){}syncSub();}
+  async function pushStats(){if(!ses()||!on())return;try{await rpc("friends_stats",myStats());if(me&&(me.share_profile||me.share_langs))await rpc("friends_profile",myProfile());if(me&&me.share_garden)await rpc("friends_garden",{p_garden:myGarden()});if(me&&me.share_cefr)await rpc("friends_cefr",{p_cefr:cefrCodes()});await pushCh();}catch(_){}syncSub();}
   async function load(){
     try{me=await rpc("friends_me");if(me){setOn(true);await pushStats();lst=await rpc("friends_list");if(hasCh()){try{await pushCh();lst=await rpc("friends_list");}catch(_){}}}else{setOn(false);lst=null;}msg="";}
     catch(e){msg=e.message;}
@@ -79,7 +84,6 @@
   }
   function chips(f){
     const c=[];
-    if(f.level!=null)c.push('<span class="frc"><b>Nív. '+h(f.level)+"</b></span>");
     if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia":"dias")+" seguidos</span>");
     if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
     if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
@@ -117,11 +121,11 @@
       '<p class="help">Regar é só uma brincadeira: você pode regar o jardim de cada amigo 1 vez por dia e isso não muda o progresso de ninguém. Se '+nn+" aceita avisos, chega uma notificação.</p>"+note;
   }
   function friendCard(f){
-    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!f.garden;
+    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!cefrLine(f)&&!f.garden;
     const u=h(f.uid),nn=h(f.nick),ag=ago(f.at);
     return '<article class="frcard"><div class="frtop">'+avt(f,44)+'<div class="frw"><b class="frn">'+nn+"</b>"+
       (ag&&(f.streak!=null||f.words!=null)?'<small class="frs">'+h(ag)+"</small>":"")+(f.motto?'<div class="frm">“'+h(f.motto)+"”</div>":"")+"</div></div>"+
-      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
+      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+cefrLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
       '<div class="fract"><button type="button" class="btn primary" data-fr="poke" data-u="'+u+'" aria-label="Cutucar '+nn+'">👋 Cutucar</button>'+(f.garden?'<button type="button" class="btn" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">🌱 Jardim</button>':"")+(f.ch?"":'<button type="button" class="btn" data-fr="chp" data-u="'+u+'" aria-label="Desafiar '+nn+' na semana">🏁 Desafiar</button>')+"</div>"+
       '<details class="frmore"><summary>Mais opções</summary><div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
   }
@@ -163,7 +167,7 @@
         '<input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Apelido (não use seu nome completo)">'+
         '<label class="chk"><input type="checkbox" id="fr-s1"> Mostrar minha sequência de dias</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s2"> Mostrar palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone, minha frase e meu nível</label>'+
+        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone e minha frase</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s4"> Mostrar os idiomas que estudo</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s5"> Mostrar o meu jardim (só quantas plantas há em cada estágio) para os amigos poderem regá-lo</label>'+
         '<button type="button" class="btn primary wide" id="fr-on" style="margin-top:8px">Ativar Amigos</button>'+note;
@@ -187,8 +191,9 @@
       o+='<div class="frset"><h3 class="lab">O que meus amigos veem</h3>'+
         '<label class="chk"><input type="checkbox" id="fr-s1" '+(me.share_streak?"checked":"")+'> Minha sequência de dias</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s2" '+(me.share_words?"checked":"")+'> Palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone, minha frase e meu nível (o ícone e a frase vêm do Perfil)</label>'+
+        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone e minha frase (vêm do Perfil)</label>'+
         '<label class="chk"><input type="checkbox" id="fr-s4" '+(me.share_langs?"checked":"")+'> Os idiomas que estudo e quantas páginas concluí em cada um</label>'+
+        (typeof me.share_cefr==="boolean"?'<label class="chk"><input type="checkbox" id="fr-s6" '+(me.share_cefr?"checked":"")+'> Meu nível estimado em cada idioma (exemplo: Italiano ~A1)</label>':"")+
         '<label class="chk"><input type="checkbox" id="fr-s5" '+(me.share_garden?"checked":"")+'> O meu jardim: a cena e quantas plantas tenho em cada estágio, por idioma (nunca as palavras). Quem é seu amigo pode regá-lo 1 vez por dia, de brincadeira.</label>'+
         '<h3 class="lab">Avisos</h3>'+
         '<label class="chk"><input type="checkbox" id="fr-tone" '+(me.cheeky!==false?"checked":"")+'> Avisos de rega em tom brincalhão (desmarcado, o aviso é neutro)</label>'+
@@ -311,6 +316,7 @@
   document.addEventListener("change",e=>{
     const t=e.target;if(t&&t.id==="fr-poke"&&me){act(async()=>{await rpc("friends_pokes_set",{p_on:t.checked});me=await rpc("friends_me");msg="Preferência salva.";});return;}
     if(t&&me&&(t.id==="fr-s5"||t.id==="fr-tone")){act(async()=>{await rpc("friends_share3",{p_garden:$("#fr-s5").checked,p_cheeky:$("#fr-tone").checked});me=await rpc("friends_me");await pushStats();msg="Preferência salva.";});return;}
+    if(t&&me&&t.id==="fr-s6"){act(async()=>{await rpc("friends_share4",{p_cefr:t.checked});me=await rpc("friends_me");await pushStats();msg="Preferência salva.";});return;}
     if(!t||!/^fr-s[1-4]$/.test(t.id)||!me)return;
     act(async()=>{
       if(t.id==="fr-s1"||t.id==="fr-s2")await rpc("friends_share",{p_streak:$("#fr-s1").checked,p_words:$("#fr-s2").checked});
