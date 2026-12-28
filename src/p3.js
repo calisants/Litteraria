@@ -247,14 +247,28 @@ function pickVoice(lang){
   try{
     const vs=speechSynthesis.getVoices()||[],pre=lang.toLowerCase().replace("_","-"),base=pre.split("-")[0];
     const sc=v=>{const l=(v.lang||"").toLowerCase().replace("_","-");if(l!==pre&&l.split("-")[0]!==base)return -1;return (l===pre?10:0)+(v.localService?0:2)+(/google|natural|neural|enhanced|premium/i.test(v.name)?3:0);};
-    let best=null,bs=-1;vs.forEach(v=>{const x=sc(v);if(x>bs){bs=x;best=v;}});
-    return best;
+    const top=a=>{let best=null,bs=-1;a.forEach(v=>{const x=sc(v);if(x>bs){bs=x;best=v;}});return best;};
+    /* sem internet, a voz da rede fica muda: usa a instalada no aparelho, se houver (v1.106.2) */
+    return (navigator.onLine===false&&top(vs.filter(v=>v.localService)))||top(vs);
   }catch(_){return null;}
 }
 function mkUtt(t,lang){
   const u=new SpeechSynthesisUtterance(String(t).replace(/\u00a0/g," "));u.lang=lang||SPEECH[S.lang];u.rate=.9;
   const v=pickVoice(u.lang);if(v)u.voice=v;
+  if(u.addEventListener)u.addEventListener("error",e=>voiceFail(e.error));
   return u;
+}
+function voiceToast(t){
+  document.querySelectorAll(".toast.vt").forEach(x=>x.remove());
+  const d=document.createElement("div");d.className="toast vt";d.setAttribute("role","status");d.textContent=t;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),6000);
+}
+/* a voz falhou: avisa, no máximo 1 vez por minuto. Parar uma fala para começar outra, ou o navegador esperar o 1º toque, não é falha. */
+let _failAt=-6e4;
+function voiceFail(err){
+  if(["canceled","interrupted","not-allowed"].indexOf(err)>=0||document.querySelector(".toast.vt")||performance.now()-_failAt<6e4)return;
+  _failAt=performance.now();
+  voiceToast("O som não saiu agora."+(navigator.onLine===false?" Você está sem internet.":"")+" Para testar a voz: Ajustes → Som e vibração.");
 }
 let _noVoiceWarned={};
 function speak(t){
@@ -264,8 +278,7 @@ function speak(t){
     speechSynthesis.cancel();speechSynthesis.speak(u);
     const vs=speechSynthesis.getVoices();
     if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[S.lang]){_noVoiceWarned[S.lang]=1;
-      const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent="Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.";
-      document.body.appendChild(d);setTimeout(()=>d.remove(),6000);}
+      voiceToast("Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
   }catch(_){}
 }
 if(!("speechSynthesis" in window))$("#app").classList.add("no-speech");

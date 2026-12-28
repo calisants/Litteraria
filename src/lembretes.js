@@ -107,8 +107,8 @@
   function textFor(style){
     const s=window.gamStreak?gamStreak():{n:0,today:false},nm=(S.player||"").split(" ")[0];
     if(style==="calma")return {title:"Uma lição curta de "+LNAME[S.lang],body:"Quando puder, sem pressa."};
-    const body=S.gam.on&&s.n>0&&!s.today?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" está esperando. 5 minutos salvam o dia!":"Que tal 5 minutos de "+LNAME[S.lang]+"? Uma lição curta já vale.";
-    return {title:"📚 "+(nm?nm+", ":"")+"hora de brincar com as palavras!",body:body};
+    const body=S.gam.on&&s.n>0&&!s.today?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" está esperando. Uma lição curta já conta.":"Que tal 5 minutos de "+LNAME[S.lang]+"? Uma lição curta já vale.";
+    return {title:nm?nm+", hora de estudar":"Hora de estudar",body:body};
   }
   async function showNow(style){
     if(!can()||Notification.permission!=="granted")return false;

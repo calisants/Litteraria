@@ -915,7 +915,7 @@ svg{display:block}
     </header>
     <div class="scroll">
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
-      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já estão prontos: Pronúncia, os 23 temas de palavras, os jogos, a Gramática com os verbos e as conversas. Ainda são poucos: há 3 Cenas (cumprimentos, café e padaria) e 1 conto, «O mingau doce», dos Grimm.</p>
+      <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já estão prontos: Pronúncia, os 23 temas de palavras, os jogos, a Gramática com os verbos e as conversas. Ainda são poucos: há 3 Cenas (cumprimentos, café e padaria) e 1 conto, «O mingau doce», dos Grimm. <small>Traduções: escritas por Claude, sem fonte conferida.</small></p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
             <div class="tiles one">
         <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="cn-cov" id="vol-cov" src="img/cenas/cafe.webp" alt="" aria-hidden="true"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
@@ -3208,14 +3208,28 @@ function pickVoice(lang){
   try{
     const vs=speechSynthesis.getVoices()||[],pre=lang.toLowerCase().replace("_","-"),base=pre.split("-")[0];
     const sc=v=>{const l=(v.lang||"").toLowerCase().replace("_","-");if(l!==pre&&l.split("-")[0]!==base)return -1;return (l===pre?10:0)+(v.localService?0:2)+(/google|natural|neural|enhanced|premium/i.test(v.name)?3:0);};
-    let best=null,bs=-1;vs.forEach(v=>{const x=sc(v);if(x>bs){bs=x;best=v;}});
-    return best;
+    const top=a=>{let best=null,bs=-1;a.forEach(v=>{const x=sc(v);if(x>bs){bs=x;best=v;}});return best;};
+    /* sem internet, a voz da rede fica muda: usa a instalada no aparelho, se houver (v1.106.2) */
+    return (navigator.onLine===false&&top(vs.filter(v=>v.localService)))||top(vs);
   }catch(_){return null;}
 }
 function mkUtt(t,lang){
   const u=new SpeechSynthesisUtterance(String(t).replace(/\u00a0/g," "));u.lang=lang||SPEECH[S.lang];u.rate=.9;
   const v=pickVoice(u.lang);if(v)u.voice=v;
+  if(u.addEventListener)u.addEventListener("error",e=>voiceFail(e.error));
   return u;
+}
+function voiceToast(t){
+  document.querySelectorAll(".toast.vt").forEach(x=>x.remove());
+  const d=document.createElement("div");d.className="toast vt";d.setAttribute("role","status");d.textContent=t;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),6000);
+}
+/* a voz falhou: avisa, no máximo 1 vez por minuto. Parar uma fala para começar outra, ou o navegador esperar o 1º toque, não é falha. */
+let _failAt=-6e4;
+function voiceFail(err){
+  if(["canceled","interrupted","not-allowed"].indexOf(err)>=0||document.querySelector(".toast.vt")||performance.now()-_failAt<6e4)return;
+  _failAt=performance.now();
+  voiceToast("O som não saiu agora."+(navigator.onLine===false?" Você está sem internet.":"")+" Para testar a voz: Ajustes → Som e vibração.");
 }
 let _noVoiceWarned={};
 function speak(t){
@@ -3225,8 +3239,7 @@ function speak(t){
     speechSynthesis.cancel();speechSynthesis.speak(u);
     const vs=speechSynthesis.getVoices();
     if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[S.lang]){_noVoiceWarned[S.lang]=1;
-      const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent="Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.";
-      document.body.appendChild(d);setTimeout(()=>d.remove(),6000);}
+      voiceToast("Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
   }catch(_){}
 }
 if(!("speechSynthesis" in window))$("#app").classList.add("no-speech");
@@ -4188,7 +4201,12 @@ function renderStudy(){
   $("#lstage").innerHTML=h;
   setStatus("#ls-status","Leia e ouça. Quando quiser, comece o teste de ouvido.");
 }
-$("#ls-go").addEventListener("click",startQuiz);
+/* sem fala no navegador, o teste de ouvido não tem resposta possível: explica e oferece a volta à lista (v1.106.2) */
+$("#ls-go").addEventListener("click",()=>{
+  if("speechSynthesis" in window)return startQuiz();
+  openSheet("Este navegador não tem som",'<p>O teste de ouvido precisa da voz do aparelho, e este navegador não tem essa função. A página de estudo continua aberta para você ler.</p><p>Para ouvir, abra o Litteraria em outro navegador, como o Chrome ou o Safari.</p><button type="button" class="btn wide primary" id="ls-nosom">Voltar à lista</button>',false);
+  $("#ls-nosom").addEventListener("click",()=>{closeSheet();go("index");});
+});
 $("#ls-study").addEventListener("click",()=>{ls.phase="study";renderStudy();});
 function startQuiz(){
   seedNow();
@@ -5318,7 +5336,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     $("#album-list").innerHTML=ids.length?ids.map(id=>{
       const p=phById[id],b=BK[p.book];
       return '<article class="alb"><p class="alb-k">'+esc(b.name)+" · "+esc(LNAME[p.lang])+'</p><p class="alb-s">'+esc(p.s)+(p.lang===S.lang?" "+speakBtn(p.s):"")+'</p><p class="alb-pt">'+esc(p.pt)+'</p><p class="alb-n">'+hl(p.note)+"</p>"+favBtn(id)+imgBtn(id)+"</article>";
-    }).join(""):'<p class="help">Seu álbum está vazio. Toque em «Guardar no álbum» nas frases dos livros, na Frase do dia ou nos jogos de citação.</p>';
+    }).join(""):'<p class="help">Seu álbum está vazio. Toque em «Guardar no álbum» nas frases dos livros ou nos jogos de citação.</p>';
   }
 
   /* ---- toque em qualquer palavra do capítulo + caderno de vocabulário ---- */
@@ -12417,8 +12435,8 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   function textFor(style){
     const s=window.gamStreak?gamStreak():{n:0,today:false},nm=(S.player||"").split(" ")[0];
     if(style==="calma")return {title:"Uma lição curta de "+LNAME[S.lang],body:"Quando puder, sem pressa."};
-    const body=S.gam.on&&s.n>0&&!s.today?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" está esperando. 5 minutos salvam o dia!":"Que tal 5 minutos de "+LNAME[S.lang]+"? Uma lição curta já vale.";
-    return {title:"📚 "+(nm?nm+", ":"")+"hora de brincar com as palavras!",body:body};
+    const body=S.gam.on&&s.n>0&&!s.today?"Sua sequência de "+s.n+(s.n===1?" dia":" dias")+" está esperando. Uma lição curta já conta.":"Que tal 5 minutos de "+LNAME[S.lang]+"? Uma lição curta já vale.";
+    return {title:nm?nm+", hora de estudar":"Hora de estudar",body:body};
   }
   async function showNow(style){
     if(!can()||Notification.permission!=="granted")return false;
@@ -13203,6 +13221,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
 {"v": "1.108.0", "d": "2026-12-28", "t": ["O nível por pontos («Nív. 27») saiu. No lugar, o app estima o seu nível em cada idioma, na escala europeia que vai de A1 a C2", "A conta usa 4 coisas: palavras dominadas, cenas e conversas, assuntos de gramática e leituras de livros. Exemplo: o A1 pede 650 palavras, 5 cenas e 5 assuntos de gramática", "Em Estatísticas, você vê quanto falta para o próximo nível e como o app calcula, com as fontes", "É uma estimativa, não um certificado. Só conta o que você fez no app, e ele nunca dá C1 nem C2, porque não avalia fala livre nem redação", "No Início, o nível do idioma aparece no alto. Pontos, sequência e conquistas continuam iguais", "Consertado: o app esquecia as palavras mais antigas de um idioma depois de 1.500 palavras. Agora ele guarda até 4.000"]},
+{"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]},
 {"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]},
 {"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]},
 {"v": "1.105.0", "d": "2026-12-28", "t": ["Alemão bem maior. Para abrir: Lições → Deutsch", "Vocabulário: 23 temas, com 483 palavras. Cada uma tem der, die ou das, áudio, pronúncia e uma frase de exemplo", "Gramática: os 17 assuntos que os outros idiomas já tinham. Exemplo: por que se diz «Heute gehe ich ins Kino», com o verbo em segundo lugar", "Treino: conjugar 24 verbos em 5 tempos, como «ich bin», «ich war» e «ich bin gewesen»", "Jogos e conversas em alemão: ligar palavras, intruso, ditado, falsos amigos («Rat» é conselho, não rato), 18 diálogos e 3 conversas com escolhas", "Consertado em todos os idiomas: o «Ditado: como se escreve», do Vocabulário, não abria", "Em alemão ainda há só 3 Cenas e 1 conto. As próximas Cenas vêm depois"]},
