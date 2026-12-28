@@ -12892,7 +12892,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   function devLine(){
     if(!devSt)return '<p class="help">Não consegui verificar este aparelho agora.</p>';
     const falta=[];
-    if(!devSt.rm)falta.push("ligar os <b>lembretes com o app fechado</b> (Ajustes → Lembretes e cartão)");
+    if(!devSt.rm)falta.push("ligar os <b>lembretes com o app fechado</b> (Ajustes → Lembretes)");
     else if(devSt.perm!=="granted")falta.push("permitir <b>notificações</b> para o Litteraria nas configurações do navegador ou do celular");
     else if(!devSt.sub)falta.push("ativar de novo os lembretes com o app fechado: este aparelho ainda não tem endereço de envio");
     if(me&&me.poke_ok===false)falta.push("marcar «Aceitar avisos dos amigos» acima");
