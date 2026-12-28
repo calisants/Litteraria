@@ -39,7 +39,7 @@ try:
     start(pg,'fr',1,'citacao-fr-1');wrong=pg.evaluate("()=>{const q=quizState().qs[0];return q.opts.findIndex(x=>x!==q.ans)}")
     pg.click(f'.opt[data-o="{wrong}"]');assert pg.is_visible('.opt.right') and pg.is_visible('.opt.wrong') and 'Era' in pg.inner_text('#gstage')
     # mini-leitura: 12 trechos (sem Verne e Pinóquio), palavra do vocabulário abre o significado, tradução liga e desliga
-    rids=pg.evaluate("()=>VOLUME3.pages.filter(p=>p.type==='leitura').map(p=>p.id+'|'+p.langs[0])");print(len(rids),'trechos');assert len(rids)==16
+    rids=pg.evaluate("()=>VOLUME3.pages.filter(p=>p.type==='leitura').map(p=>p.id+'|'+p.langs[0])");print(len(rids),'trechos');assert len(rids)==18
     for x in rids:
         pid,lang=x.split('|');start(pg,lang,3,pid)
         assert pg.locator('.rd-line').count()>=3,pid

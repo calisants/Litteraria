@@ -15,8 +15,8 @@ try:
     pg.evaluate("()=>{S.lang='de';save();go('vol')}")
     # o alemão tem os mesmos tipos de página que o francês (menos os que dependem de mais livros)
     r=pg.evaluate("""()=>{const T=l=>{S.lang=l;const m={};VOLUMES.forEach(v=>v.pages.forEach(p=>{if(pageInLang(p))m[p.type]=(m[p.type]||0)+1}));return m};const f=T('fr'),d=T('de');return {falta:Object.keys(f).filter(t=>!d[t]),d:d,f:f}}""")
-    print('tipos que faltam:',r['falta']);assert set(r['falta'])=={'citacao','regra','ouvir','trecho','leitura'},r['falta']
-    for t in ("contexto","tema",'connect','odd','frases','sentence','resposta','conversa','presente','passado'):assert r['d'][t]==(6 if t=='frases' else r['f'][t]),t
+    print('tipos que faltam:',r['falta']);assert r['falta']==[],r['falta']
+    for t in ("contexto","tema",'connect','odd','frases','sentence','resposta','conversa','presente','passado'):assert r['d'][t]==(8 if t=='frases' else r['f'][t]),t
     # dados: 23 temas, palavra aparece na própria frase, substantivo com artigo e maiúscula, sem repetição entre temas
     v=pg.evaluate("""()=>{const bad=[],seen={};let n=0;CATS.forEach(c=>{const a=VOCAB.de[c[0]]||[];if(a.length<20)bad.push(['poucas',c[0]]);a.forEach(e=>{n++;const k=e.w.toLowerCase();if(seen[k])bad.push(['repetida',e.w]);seen[k]=1;
       const x=CTXC.de[e.w];if(!x||x[0].toLowerCase().indexOf(k)<0||!x[1])bad.push(['frase',e.w]);if(e.a&&(['der','die','das'].indexOf(e.a)<0||e.w[0]!==e.w[0].toUpperCase()))bad.push(['artigo',e.w]);if(!e.pt)bad.push(['pt',e.w])})});return [n,bad]}""")

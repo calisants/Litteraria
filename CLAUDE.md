@@ -618,7 +618,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.
 - Ilustração: tabela `IMG` no fim do arquivo (`id:[descrição, pinos, legenda]`, imagem em `img/cenas/de-<id>.webp`). Cena sem entrada em `IMG` fica escondida (`off`).
 - Fatos só de páginas abertas em 27/12/2026 (fonte em cada item). Gênero: german-nouns 1.2.5. Frases e explicações de língua: Claude, sem fonte conferida. Imagens: Canva, referência `MAHe5OF5Mg0`.
-- Teste: `t49.py` e `t53.py` (17 Cenas em alemão); `t62.py` confere que o alemão alcança o A1. Cache `mots-parole-v168`. Falta a etapa 3: mais contos dos Grimm em alemão.
+- Teste: `t49.py` e `t53.py` (17 Cenas em alemão); `t62.py` confere que o alemão alcança o A1. Cache `mots-parole-v168`. A etapa 3 (contos dos Grimm) saiu na v1.110.0.
 
 ## v1.109.0 (28/12/2026): 4 séries novas e exercícios de mensagem, tom e escuta
 - Aprovado por ela em 27/12/2026 («pode seguir»); as séries saíram da lista dela no Drive. `src/series3.js`: it `guida` («Guida astrologica per cuori infranti»), en `abbott` («Abbott Elementary»), fr `plancoeur` («Plan Cœur»), de `biohackers` («Biohackers»). Total: 17 séries (5 em italiano, 4 em cada outro idioma). Mesmas regras de direitos autorais da v1.103.0.
@@ -627,3 +627,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Ilustrações do Canva com a referência `MAHdAktF6e0`: `MAHe_clX54Y`, `MAHe_WEMpI4`, `MAHe_d0cngs`, `MAHe_XGCf9Y`; sem escrita falsa nem selo. Idade indicada: Papo de Cinema e JustWatch Brasil. Gênero do italiano, sem fonte conferida (rótulo na tela).
 - Teste: `t55.py`. Cache `mots-parole-v168`.
 - Trilha, 14 Cenas do alemão e séries saíram juntas na v1.109.0. **Pedido dela (28/12/2026): juntar os pedidos em fases de publicação, com uma bateria de testes só por fase, sem repetir trabalho.** O `t49` leva de 5 a 7 minutos: rode sozinho.
+
+## v1.110.0 (28/12/2026): alemão completo, etapa 3 (contos dos Grimm)
+- Pedido dela (cartão de 28/12/2026: «5 contos conhecidos»). O livro `grimmde` («Contos dos Grimm em alemão») tem 6 contos: O mingau doce, Chapeuzinho Vermelho, Os músicos de Bremen, O Príncipe Sapo, Rumpelstiltskin e As moedas de estrelas. Texto da 7ª ed. (1857), Wikisource em alemão, com a escrita da época; tradução natural e literal de Claude, sem fonte conferida.
+- `tools/prep_grimmde.py <pasta>` lê o HTML do Wikisource (`0.html` … `4.html`; o host `de.wikisource.org` está liberado, mas a API responde 429 depois de 2 pedidos: use a página normal `/wiki/<título>`). Conto novo entra no fim da lista `T`, para não mudar os números.
+- Glossário `tools/glos_de.txt`: todas as palavras dos 6 contos têm significado (1.123 entradas, forma exata do texto, com a grafia de hoje entre parênteses). Vocabulário novo em `livro_grimmde_2.txt` (43 palavras, gênero conferido no german-nouns).
+- `citacao`, `trecho`, `regra`, `ouvir` e `leitura` agora existem em alemão (`BOOKFRASES.grimmde`, `BOOKREAD.grimmde`, `STOP.de` em `livros2.js`). Idioma novo com frases de livro precisa de uma lista em `STOP`, senão a Citação dá erro.
+- `chk_frases.py` confere também `grimmde.txt` (junte os parágrafos de `livros_txt/grimmde/orig.json`). Cache `mots-parole-v169`.

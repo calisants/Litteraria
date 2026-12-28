@@ -1,0 +1,43 @@
+Jäger|caçador|s|m
+Haube|touca|s|f
+Stimme|voz|s|f
+Freude|alegria|s|f
+Schürze|avental|s|f
+Hahn|galo|s|m
+Räuber|ladrão|s|m
+Mühle|moinho|s|f
+Licht|luz|s|n
+Feuer|fogo|s|n
+Gespenst|fantasma|s|n
+Hexe|bruxa|s|f
+Kraft|força|s|f
+Frosch|sapo, rã|s|m
+König|rei|s|m
+Königin|rainha|s|f
+Brunnen|poço|s|m
+Kugel|bola, esfera|s|f
+Krone|coroa|s|f
+Riese|gigante|s|m
+Ring|anel|s|m
+Stroh|palha|s|n
+Gold|ouro|s|n
+Schatz|tesouro|s|m
+Bote|mensageiro|s|m
+Müller|moleiro|s|m
+Dorf|aldeia|s|n
+Gott|Deus|s|m
+weinen|chorar|v
+versprechen|prometer|v
+fürchten|temer|v
+springen|saltar|v
+klopfen|bater (à porta)|v
+rufen|chamar, gritar|v
+tragen|carregar, usar (roupa)|v
+fallen|cair|v
+schreien|gritar|v
+sterben|morrer|v
+tief|fundo|adj
+treu|fiel|adj
+böse|mau|adj
+jung|jovem|adj
+tot|morto|adj
