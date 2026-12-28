@@ -77,7 +77,7 @@
   });
   SERIES.en.push({
     id:"abbott",serie:1,t:"Abbott Elementary",pt:"Abbott Elementary",who:"Tanya",cultT:"A história por trás da série",place:"a série e as escolas dos Estados Unidos",
-    img:"serie-abbott",alt:"Ilustração em aquarela: sala de aula de uma escola americana, com uma janela grande, uma estante de livros, um globo, uma mochila numa cadeira, a mesa da professora e uma maçã",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-abbott",alt:"Ilustração em aquarela: sala de aula de uma escola americana, com uma janela grande, uma estante de livros, um globo, uma mochila numa cadeira, a mesa da professora e uma maçã",pins:[[42,5],[75,10],[57,24],[21,80],[62,68],[39,53]],
     intro:"Tanya é professora na Filadélfia e chegou cansada do trabalho. Vocês procuram uma comédia, e ela conhece uma que parece a escola dela.",
     fic:[["Título original","Abbott Elementary"],["Língua original","inglês (dos Estados Unidos)"],["Criação","Quinta Brunson"],["Quando saiu","estreou em 07/12/2021"],["Tamanho","5 temporadas e 93 episódios, segundo a página consultada"],["Do que trata","Professores de uma escola pública da Filadélfia, com pouco dinheiro, tentam ajudar os alunos. Tudo é filmado como um documentário."]],
     ficS:ABB,avis:"Classificação no Brasil: 12 anos.",avisS:JW("Abbott Elementary"),
