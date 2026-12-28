@@ -3429,7 +3429,7 @@
       next="Conhecer as palavras";
     }else if(s.k==="palavras"){
       h+='<div class="cn-list">'+c.words.map(w=>'<div class="cn-wr">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>").join("")+"</div>";
-      h+='<p class="help">'+esc(c.srcW)+"</p>";
+      h+='<p class="help">'+esc(c.srcW)+(c.serie||S.lang==="de"?" "+esc(revNote(c.serie?"series":"de")):"")+"</p>";
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       const es=estrOf(c);
@@ -3506,7 +3506,7 @@
   function recWords(r,ok){
     const e=r.e,txt=e.t==="ordenar"?e.s:e.t==="escrever"?fw(e.w):e.t==="ouvir"?e.s:(e.t==="ver"?r.opts[r.ans]:(e.fr||r.opts[r.ans]));
     vocW(cn.c).forEach(w=>{if(!hasW(txt,w.w)||(cn.recd[w.w]||0)>=2)return;cn.recd[w.w]=(cn.recd[w.w]||0)+1;
-      window.GDFORM=FORM[e.t]!==undefined?FORM[e.t]:3;try{skRec(w.w,"cena",ok);}finally{window.GDFORM=undefined;}});
+      window.GDFORM=FORM[e.t]!==undefined?FORM[e.t]:3;try{skRec(w.w,(vIdx()[S.lang][w.w.toLowerCase()]||w).pt,ok);}finally{window.GDFORM=undefined;}});
   }
   /* no fim, as palavras do vocabulário que a cena mostrou e ainda não estão na fila voltam no Ciclo da palavra (amanhã as não praticadas, em 2 dias as acertadas) */
   function scheduleScene(){

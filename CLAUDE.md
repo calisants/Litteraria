@@ -597,6 +597,13 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
 - Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
 
+## v1.108.1 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
+- «stipendio = ciclo»: `skRec(palavra, rótulo, acerto)` guarda o rótulo em `S.sk[idioma][palavra][2]`, e Ciclo, Lição do Jardim e Cenas passavam o nome do exercício. **O rótulo é sempre a tradução.** `skPt` (`p3.js`) corrige na tela o que já estava salvo.
+- Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos.
+- Contagens conferidas (v1.106.2): páginas fr 1618, it 1462, en 1927, de 874; palavras 2072, 1683, 2748, 557. «Do som à escrita»: 10 + 8 + 8 + 9 = 35.
+- Avisos: `REVIS` e `revNote` (`p3.js`) guardam o estado da revisão humana do alemão, das Séries e de «Do som à escrita» (0 nenhuma, 1 em parte, 2 completa). Quando alguém revisar, mude só ali.
+- Teste: `t64.py`. Cache `mots-parole-v167`.
+
 ## v1.110.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
 - As 14 Cenas que faltavam, em arquivo próprio: `src/cenas_de.js` (`window.CENAS_DE`, carregado antes de `cenas.js`, que o junta a `CENAS.de`). Ids: gasthaus, wochenmarkt, bahnhof, kleidung, ubahn, hotel, weg, apotheke, flughafen, morgens, deutschkurs, labor, geburtstag, weihnachtsmarkt (ordem em `ORD`, temas em `TEMAS`, gramática em `ESTR`, tudo em `cenas.js`).
 - Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.

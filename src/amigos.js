@@ -84,7 +84,7 @@
   }
   function chips(f){
     const c=[];
-    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia":"dias")+" seguidos</span>");
+    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia seguido":"dias seguidos")+"</span>");
     if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
     if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
     return c.join("");
@@ -148,7 +148,7 @@
   function devLine(){
     if(!devSt)return '<p class="help">Não consegui verificar este aparelho agora.</p>';
     const falta=[];
-    if(!devSt.rm)falta.push("ligar os <b>lembretes com o app fechado</b> (Ajustes → Lembretes e cartão)");
+    if(!devSt.rm)falta.push("ligar os <b>lembretes com o app fechado</b> (Ajustes → Lembretes)");
     else if(devSt.perm!=="granted")falta.push("permitir <b>notificações</b> para o Litteraria nas configurações do navegador ou do celular");
     else if(!devSt.sub)falta.push("ativar de novo os lembretes com o app fechado: este aparelho ainda não tem endereço de envio");
     if(me&&me.poke_ok===false)falta.push("marcar «Aceitar avisos dos amigos» acima");
