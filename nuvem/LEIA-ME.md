@@ -52,3 +52,7 @@ Só quantidades por estágio (sombra, semente, flor, fruto) por idioma vão ao s
 1. SQL Editor: rode de novo `jardim.sql` (pode rodar quantas vezes quiser). Ele passa a devolver o motivo quando o aviso não sai.
 2. Edge Functions → poke → Code: cole o `poke/index.ts` novo e clique em «Deploy updates».
 3. Para receber avisos, o aparelho do amigo precisa de: lembretes com o app fechado ligados (Ajustes), permissão de notificações e «Aceitar avisos dos amigos» marcado. Amigos → Ajustes mostra o que falta.
+
+## Nível estimado para os amigos (v1.108)
+1. Rode `nuvem/nivel.sql` depois de `jardim.sql`. Pode rodar mais de uma vez. Se rodar `jardim.sql` de novo, rode este logo depois.
+2. Em Amigos → Ajustes aparece a opção «Meu nível estimado em cada idioma», desligada por padrão.

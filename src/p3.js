@@ -123,7 +123,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   const ci=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||0));
   if(Number.isInteger(sv.sq)&&sv.sq>=0&&sv.sq<100)S.sq=sv.sq;
   if(typeof sv.lgt==="string"&&/^[a-z]{0,20}$/.test(sv.lgt))S.lgt=sv.lgt;
-  if(sv.gd&&typeof sv.gd==="object"&&!Array.isArray(sv.gd)){const g={};Object.keys(sv.gd).slice(0,2000).forEach(k=>{const a=sv.gd[k];if(/^(fr|it|en|de):[^|]{1,40}$/.test(k)&&Array.isArray(a))g[k]=[ci(a[0],0,3),ci(a[1],0,99999),ci(a[2],0,63),ci(a[3],0,999),ci(a[4],0,1),ci(a[5],0,99999),ci(a[6],-1,5)];});S.gd=g;}
+  if(sv.gd&&typeof sv.gd==="object"&&!Array.isArray(sv.gd)){const g={};Object.keys(sv.gd).slice(0,8000).forEach(k=>{const a=sv.gd[k];if(/^(fr|it|en|de):[^|]{1,40}$/.test(k)&&Array.isArray(a))g[k]=[ci(a[0],0,3),ci(a[1],0,99999),ci(a[2],0,63),ci(a[3],0,999),ci(a[4],0,1),ci(a[5],0,99999),ci(a[6],-1,5)];});S.gd=g;}
   S.gdt=ci(sv.gdt,0,99999);
   if(sv.wkd&&typeof sv.wkd==="object"&&!Array.isArray(sv.wkd)){const w={};Object.keys(sv.wkd).filter(k=>DAYRE.test(k)).sort().slice(-21).forEach(k=>{w[k]=ci(sv.wkd[k],0,30);});S.wkd=w;}
   if(sv.gam&&typeof sv.gam==="object"){
@@ -345,7 +345,7 @@ function skRec(w,label,ok){
   const a=L[k]||(L[k]=[0,0,""]);
   a[ok?0:1]++;if(label)a[2]=String(label).slice(0,120);
   const ks=Object.keys(L);
-  if(ks.length>1500)ks.slice(0,ks.length-1500).forEach(x=>delete L[x]);
+  if(ks.length>4000)ks.slice(0,ks.length-4000).forEach(x=>delete L[x]);
   save();
 }
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
@@ -586,7 +586,8 @@ $("#player").addEventListener("input",e=>{S.player=e.target.value.slice(0,24);sa
 $("#motto").addEventListener("input",e=>{S.motto=e.target.value.slice(0,60);save();renderMe();});
 $("#avgrid").addEventListener("click",e=>{const b=e.target.closest("[data-av]");if(!b)return;S.avatar=b.dataset.av;save();syncPrefs();const bx=$("#avbox");if(bx)bx.open=false;});
 $(".me").addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gam-chip"))return;go("profile");});
-$("#s-stats").addEventListener("click",e=>{onPrefClick(e);renderStats();});
+$("#s-stats").addEventListener("click",e=>{if(e.target.closest("#cefr-box"))return; /* redesenhar aqui fecharia o «Como o app calcula» no toque */
+  onPrefClick(e);renderStats();});
 $("#s-profile").addEventListener("click",onPrefClick);
 $("#s-vol").addEventListener("click",onPrefClick);
 $("#clear-stats").addEventListener("click",()=>{
