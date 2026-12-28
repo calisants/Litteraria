@@ -1,9 +1,9 @@
 """Confere que cada frase de livros_frases.js e cada trecho de livros_leitura.js aparece palavra por palavra no texto do livro.
-Uso: python3 -I tools/chk_frases.py <pasta com os textos: verne.txt, pinocchio.txt, carroll-alice.txt, peter.txt, wind.txt, sherlock.txt, frank.txt, musq.txt, principe.txt, dante.txt>
+Uso: python3 -I tools/chk_frases.py <pasta com os textos: verne.txt, pinocchio.txt, carroll-alice.txt, peter.txt, wind.txt, sherlock.txt, frank.txt, musq.txt, principe.txt, dante.txt, grimmde.txt (texto de livros_txt/grimmde/orig.json)>
 Normaliza só aspas/apóstrofos curvos, espaços e o espaço antes de ! ? ; : (tipografia francesa); a 1ª letra pode ser maiúscula/minúscula (início de frase). Livro sem arquivo na pasta é avisado e pulado."""
 import re,sys,os
 d=sys.argv[1]
-src={"verne":"verne.txt","pinocchio":"pinocchio.txt","alice":"carroll-alice.txt","peter":"peter.txt","wind":"wind.txt","sherlock":"sherlock.txt","frank":"frank.txt","musq":"musq.txt","principe":"principe.txt","dante":"dante.txt"}
+src={"verne":"verne.txt","pinocchio":"pinocchio.txt","alice":"carroll-alice.txt","peter":"peter.txt","wind":"wind.txt","sherlock":"sherlock.txt","frank":"frank.txt","musq":"musq.txt","principe":"principe.txt","dante":"dante.txt","grimmde":"grimmde.txt"}
 js=open(os.path.join(os.path.dirname(__file__),"..","livros_frases.js"),encoding="utf8").read()
 def norm(x):
     x=x.replace("\u2019","'").replace("\u2018","'").replace("\u201c",'"').replace("\u201d",'"').replace("\u00a0"," ")
@@ -27,6 +27,6 @@ for b,f in src.items():
     t=norm(open(fp,encoding="utf8",errors="ignore").read())
     i=lj.index(" "+b+":[");m=re.search(r"\n [a-z]+:\[|\n\};",lj[i+5:]);part=lj[i:i+5+(m.start() if m else len(lj))]
     for mm in re.finditer(r'\{s:"((?:[^"\\]|\\.)*)",pt:',part):
-        s0=mm.group(1).replace('\\"','"');tot+=1
+        s0=norm(mm.group(1).replace('\\"','"'));tot+=1
         if not(s0 in t or s0[0].swapcase()+s0[1:] in t):bad+=1;print("NÃO ACHEI (leitura)",b,"|",s0)
 print("ok" if not bad else "erros",bad,"| frases conferidas:",tot)

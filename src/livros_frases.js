@@ -35,6 +35,17 @@ const BOOKFRASES={
   {s:"The Cat only grinned when it saw Alice.",pt:"O Gato só sorriu quando viu Alice.",note:"«Grinned» e «saw» são passados; «saw» é irregular (see → saw)."},
   {s:"I wish you were down here with me!",pt:"Queria que você estivesse aqui embaixo comigo!",note:"Depois de «I wish», usa-se «were» para um desejo irreal, mesmo com «you»."},
   {s:"Come away, my dears!",pt:"Venham, queridos!",note:"O imperativo é o próprio infinitivo: come. «Away» reforça o movimento."}],
+ grimmde:[
+  {s:"Es war einmal ein kleines Mädchen",pt:"Era uma vez uma menina pequena",note:"«Es war einmal» é o «era uma vez» do alemão. «Mädchen» é neutro (das), por isso «ein kleines»."},
+  {s:"wo hinaus so früh, Rothkäppchen?",pt:"para onde vai tão cedo, Chapeuzinho Vermelho?",note:"«Wo hinaus» = para onde. Hoje é mais comum «wohin». O nome hoje se escreve «Rotkäppchen»."},
+  {s:"Was trägst du unter der Schürze?",pt:"O que você leva debaixo do avental?",note:"«Trägst» vem de «tragen» (carregar): o «a» vira «ä» com «du» e com «er, sie, es»."},
+  {s:"Ei, Großmutter, was hast du für große Ohren!",pt:"Ai, avó, que orelhas grandes você tem!",note:"«Was … für» serve para exclamar: que orelhas grandes! O verbo fica no meio das duas palavras."},
+  {s:"etwas besseres als den Tod findest du überall",pt:"coisa melhor do que a morte você encontra em qualquer lugar",note:"«Besser als» = melhor do que. O verbo vem na 2ª posição, antes de «du». Hoje se escreve «Besseres», com maiúscula."},
+  {s:"und ist so lustig haußen in dem Wald.",pt:"e aqui fora, na floresta, é tão alegre.",note:"«In dem» = no, na. Hoje se diz «draußen» (lá fora) no lugar de «haußen»."},
+  {s:"meine Kleider, meine Perlen und Edelsteine, auch noch die goldene Krone, die ich trage.",pt:"os meus vestidos, as minhas pérolas e pedras preciosas, e até a coroa de ouro que estou usando.",note:"«Meine» acompanha palavras no plural. Em «die ich trage» (que eu uso), o verbo vai para o fim."},
+  {s:"ich bin müde, ich will schlafen so gut wie du",pt:"estou cansado, quero dormir tão bem quanto você",note:"«Will» vem de «wollen» (querer) e não é futuro. «So gut wie» = tão bem quanto."},
+  {s:"Ich habe nichts mehr, das ich geben könnte",pt:"Não tenho mais nada que eu pudesse dar",note:"«Nichts mehr» = mais nada. «Könnte» = poderia, pudesse; o verbo conjugado fica no fim da segunda parte."},
+  {s:"nun, Frau Königin, wie heiß ich?",pt:"então, senhora rainha, como eu me chamo?",note:"«Heiß» aqui é «heiße», do verbo «heißen» (chamar-se), sem o «e» final. Não é o adjetivo «heiß» (quente)."}],
  peter:[
   {s:"Once upon a time there were four little Rabbits",pt:"Era uma vez quatro coelhinhos",note:"«There were» (havia) fica no plural porque «four little Rabbits» é plural; no singular seria «there was»."},
   {s:"They lived with their Mother in a sand-bank",pt:"Eles moravam com a mãe num banco de areia",note:"«Lived» é o passado simples (live + d). «Their» (deles) vem antes do substantivo: their Mother."},

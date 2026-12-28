@@ -12,9 +12,9 @@
   GAMEFN.regra=startQuiz2;GAMEFN.ouvir=startQuiz2;GAMEFN.trecho=startOrd;
 
   /* ---- páginas ---- */
-  ["fr","it","en"].forEach(lang=>{
+  ["fr","it","en","de"].forEach(lang=>{
     const bs=BOOKS.filter(b=>b.lang===lang);
-    if(bs.length<3)return;
+    if(!bs.length)return;
     const L=window.phLangList(lang),PER=6,n=Math.max(1,Math.ceil(L.length/PER));
     for(let i=0;i<n&&L.length>=4;i++){
       const part=L.slice(Math.round(i*L.length/n),Math.round((i+1)*L.length/n));
@@ -29,7 +29,7 @@
   });
 
   const litRec=ok=>{bump();if(typeof gamAns==="function")gamAns(ok);};
-  const phMap={};["fr","it","en"].forEach(l=>window.phLangList(l).forEach(p=>{phMap[p.id]=p;}));
+  const phMap={};["fr","it","en","de"].forEach(l=>window.phLangList(l).forEach(p=>{phMap[p.id]=p;}));
   const mask=t=>t.replace(/«[^»]*»/g,"«…»");
 
   /* ---- Qual o sentido? / Ouça e escolha ---- */

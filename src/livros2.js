@@ -132,7 +132,7 @@
   VOLUME.types=VOLUME.types.concat([["citacao","Complete a citação","Citação"]]);
   VOLUME3.types=VOLUME3.types.concat([["leitura","Leitura de um trecho","Leitura"]]);
   const PER=6;
-  ["fr","it","en"].forEach(lang=>{
+  ["fr","it","en","de"].forEach(lang=>{
     const L=interleave(lang);if(!L.length)return;
     const n=Math.max(1,Math.ceil(L.length/PER));
     ["citacao"].forEach(type=>{
@@ -152,6 +152,7 @@
 
   /* ---- Complete a citação ---- */
   const STOP={
+    de:"aber auch auf aus bei dann das dass daß dein deine dem den der des dich die dies dir doch ein eine einem einen einer eines einmal etwas für gleich habe haben hast hat hatte ihr ihre immer ist kann kein keine mehr mein meine mich mir mit nach nicht noch nun nur oder ohne schon sehr sein seine sich sie sind über und uns unter von vor war warum was weil wenn wer wie wieder wird wurde ward zum zur überall auch noch".split(" "),
     en:"the and but for nor not you your that this with from have has had was were are been will would could shall into onto over what when where which who whom they them their there then than very just only also".split(" "),
     fr:"les des une est sont que qui dans pour avec par sur sous plus mais très son ses leur leurs nous vous ils elles elle lui moi toi cette ces aux ont été avait avaient était étaient fut sans chez".split(" "),
     it:"gli del della delle dello dei che per con una uno non più sono era erano come questo questa questi queste suo sua suoi sue loro egli ella essi tra fra nel nella nelle negli dal dalla dai alle agli".split(" ")};
@@ -442,7 +443,7 @@
     if(hasLit())h+='<div class="row trmode"><span class="help">Tradução:</span><button type="button" class="btn" id="rdr-mode" aria-pressed="'+(S.trad==="lit")+'">'+(S.trad==="lit"?"Literal (segue a ordem do original)":"Natural (soa melhor em português)")+'</button></div>';
     h+=ctxHtml((CX(RK.id).ch||{})[c.n],"Contexto histórico e cultural",false);
     if(RK.id==="racconti"&&c.n>=10)h+='<p class="note"><small>Este conto não é um dos contos de Perrault: faz parte da mesma coletânea do livro.</small></p>';
-    if(RK.id==="grimmde")h+='<p class="note" style="margin:10px 0"><small>Texto original da 7ª edição dos Grimm (1857), conferido no Wikisource em alemão em 27/12/2026. A escrita é a da época. Hoje se escreve: ging (gieng), Armut (Armuth), Not (Noth), dass (daß), isst (ißt), wusste (wußte), musste (mußte) e Hirsebrei (Hirsenbrei). A lista de formas de hoje foi escrita por Claude, sem fonte conferida.</small></p>';
+    if(RK.id==="grimmde")h+='<p class="note" style="margin:10px 0"><small>Texto original da 7ª edição dos Grimm (1857), do Wikisource em alemão («O mingau doce»: página conferida em 27/12/2026; os outros 5 contos: 28/12/2026). A escrita é a da época. Hoje se escreve: ging e fing (gieng, fieng), Tür e Tier (Thür, Thier), tat (that), rot (roth), tot (todt), Not e Rat (Noth, Rath), dass (daß), musste (mußte) e wusste (wußte). A lista de formas de hoje foi escrita por Claude, sem fonte conferida.</small></p>';
     h+='<div class="rd" id="rdr-pars">'+c.p.map((_,i)=>parHtml(i)).join("")+"</div>";
     h+='<div class="rd-def" id="rdr-def" aria-live="polite">'+(Object.keys(RK.found).length?"Toque numa palavra sublinhada para ver o significado. As que você já acertou nos exercícios aparecem em negrito e com cor.":"Neste capítulo não aparece nenhuma palavra do vocabulário deste livro no app.")+"</div>";
     h+='<details class="srcbox"><summary>Fonte da tradução</summary><p class="note"><small>Texto do livro «'+esc(b.name)+'». Tradução ('+(hasLit()?"literal e natural":"natural")+'): escrita por Claude, sem fonte conferida. As palavras sublinhadas são as do vocabulário do livro neste app.</small></p></details>';

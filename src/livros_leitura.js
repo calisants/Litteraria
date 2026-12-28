@@ -1,6 +1,18 @@
 /* ===== Mini-leitura: trechos reais dos livros de domínio público (cópia literal do texto); tradução, contexto e nota: Claude, sem fonte conferida.
    Conferência palavra por palavra: tools/chk_frases.py. Verne e Pinóquio ficam sem leitura até haver o texto do livro para conferir. ===== */
 const BOOKREAD={
+ grimmde:[
+  {ctx:"«Chapeuzinho Vermelho»: o lobo está na cama, vestido com as roupas da avó.",gn:"«Daß ich dich besser hören kann» (para eu ouvir você melhor): depois de «dass», o verbo conjugado vai para o fim. «Dich» = você, te. Hoje se escreve «dass», com ss.",segs:[
+   {s:"Ei, Großmutter, was hast du für große Ohren!",pt:"Ai, avó, que orelhas grandes você tem!"},
+   {s:"Daß ich dich besser hören kann.",pt:"É para ouvir você melhor."},
+   {s:"Ei, Großmutter, was hast du für große Augen!",pt:"Ai, avó, que olhos grandes você tem!"},
+   {s:"Daß ich dich besser sehen kann.",pt:"É para ver você melhor."},
+   {s:"Ei, Großmutter, was hast du für große Hände!",pt:"Ai, avó, que mãos grandes você tem!"},
+   {s:"Daß ich dich besser packen kann.",pt:"É para agarrar você melhor."}]},
+  {ctx:"«As moedas de estrelas»: a menina já deu quase tudo o que tinha.",gn:"«Gab» (deu) é o passado de «geben», e «kam» (veio) é o de «kommen». «That» é a escrita antiga de «tat», de «tun» (fazer).",segs:[
+   {s:"Da kam ein Kind das jammerte und sprach „es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“",pt:"Veio então uma criança, que se lamentava e disse: «Sinto tanto frio na cabeça! Dê-me alguma coisa para eu me cobrir.»"},
+   {s:"Da that es seine Mütze ab und gab sie ihm.",pt:"Então ela tirou o seu gorro e o deu à criança."},
+   {s:"Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror: da gab es ihm seins",pt:"Depois de andar mais um pouco, veio outra criança, que não tinha corpete e passava frio. Então ela lhe deu o seu"}]}],
  peter:[
   {ctx:"Abertura do conto: a mãe avisa os filhotes.",gn:"«Don't go» (não vá) é a ordem negativa: don't + verbo. E «he was put in a pie» é voz passiva: was + particípio.",segs:[
    {s:"Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.",pt:"Era uma vez quatro coelhinhos, e os nomes deles eram Flopsy, Mopsy, Cotton-tail e Peter."},
