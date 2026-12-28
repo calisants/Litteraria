@@ -32,7 +32,7 @@ declare k text; v jsonb; clean jsonb := '{}'::jsonb; i int; ok boolean;
 begin
   if jsonb_typeof(p_garden) is distinct from 'object' then return; end if;
   for k, v in select key, value from jsonb_each(p_garden) loop
-    continue when k not in ('fr', 'it', 'en');
+    continue when k not in ('fr', 'it', 'en', 'de');
     continue when jsonb_typeof(v) is distinct from 'array' or jsonb_array_length(v) <> 4;
     ok := true;
     for i in 0..3 loop
