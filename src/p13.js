@@ -30,7 +30,7 @@ function lessonPath(){
   if(cenas.length){
     const byL={};cenas.forEach(p=>{const l=(p.langs||[""])[0];(byL[l]=byL[l]||[]).push(p);});
     const mx=Math.max(...Object.values(byL).map(a=>a.length));
-    for(let i=0;i<mx;i++){Object.values(byL).forEach(a=>{if(a[i])out.push({vol:3,page:a[i],cena:true});});if(i<3&&pron.length)out.push({vol:2,page:pron.shift(),audio:true});}
+    for(let i=0;i<mx;i++){Object.values(byL).forEach(a=>{if(a[i])out.push({vol:3,page:a[i],cena:true});});if(i<8&&pron.length)out.push({vol:2,page:pron.shift(),audio:true});}
   }
   pron.splice(0,cenas.length?0:3).forEach(p=>out.push({vol:2,page:p,audio:true}));
   const gids=GROUPS.map(g=>g[0]).filter(g=>CATS.some(c=>c[2]===g));
@@ -147,7 +147,7 @@ function sceneCats(){
   return _scS;
 }
 const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!==_themeOK&&sceneCats().has(refCat(r));
-const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
+const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const up=lessonPath().find(eligible)||null;

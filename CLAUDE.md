@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t57` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -566,3 +566,11 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - `pageInLang` (`livros.js`): agora toda página sem `langs` vale também em alemão, menos as de som e de gramática sem conteúdo no idioma. Tipo novo de página comum precisa ter dados em `de`.
 - **Erro antigo corrigido (todos os idiomas)**: as 23 páginas «Ditado: como se escreve» davam erro desde a v1.71, porque o jogo «Ditado de frases» usava o mesmo tipo `ditado`. O tipo do ditado por tema agora é `ditpal`; os ids (`ditado-<tema>`) não mudaram.
 - Teste: `t57.py`; `t53.py` abre todas as páginas do alemão. Cache `mots-parole-v160`.
+
+## v1.106.0 (28/12/2026): «Do som à escrita»
+- Ideia dela em 28/12/2026: aprender a pronúncia escrevendo, principalmente nas palavras pequenas (ex.: «eau» soa «ô»). Tipo `som` no Volume 1 (ids `som-1`…, `src/som.js`): 10 páginas em fr, 8 em it, 8 em en e 9 em de. Cada página = um grupo de letras, um som e 8 palavras curtas.
+- Passos: estudo → escrever o som com letras do português (3) → completar as letras (3) → escrever a palavra (4). A palavra errada volta uma vez no fim. Só a 1ª tentativa conta. Quem repete a escrita da língua no 1º passo recebe um aviso, sem erro. Funciona sem áudio.
+- Dados: edite `src/tools/som/som.txt` (letras do som entre colchetes) e rode `python3 -I tools/som/mk_som.py <pasta>` → `src/som_data.js`. O IPA vem sempre do ipa-dict e do WikiPron (Wikcionário); palavra fora deles interrompe a geração. As regras foram comparadas com as páginas «… orthography» da Wikipédia em inglês. «Como fala», dicas de boca e traduções: Claude, sem fonte conferida.
+- Respostas: `canon()` aceita variações razoáveis («bo», «bô», «boh»; ö = e/eu/oe; ü = u/ue); o 4º campo do `som.txt` traz outras respostas aceitas. Só entra em `S.sk` a palavra que existe no vocabulário com o mesmo sentido (`voc`; «est» = «é» não é o «est» = «leste»).
+- Trilha: as páginas `som` se alternam com os Pares de sons depois do alfabeto, e a pronúncia agora aparece depois de cada uma das 8 primeiras Cenas (antes, 3).
+- Teste: `t58.py`. Cache `mots-parole-v161`.
