@@ -11,7 +11,7 @@
     HOO=W("The Hook Up Plan"),VER=W("Verlan"),ZIN="Conferido: UNESCO, «Skills of Parisian zinc roofers and ornamentalists», "+DIA,BIO=W("Biohackers"),UFR=W("University of Freiburg"),BAE=W("Freiburg Bächle");
   SERIES.it.push({
     id:"guida",serie:1,t:"Guida astrologica per cuori infranti",pt:"Guia Astrológico para Corações Partidos",who:"Giulia",cultT:"A história por trás da série",place:"a série e Turim",
-    img:"serie-guida",alt:"Ilustração em aquarela: pequeno estúdio de televisão em Turim, com uma câmera, um refletor, um sofá, estrelas de papel penduradas, uma xícara numa mesinha e uma janela com a cidade e os Alpes",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-guida",alt:"Ilustração em aquarela: pequeno estúdio de televisão em Turim, com uma câmera, um refletor, um sofá, estrelas de papel penduradas, uma xícara numa mesinha e uma janela com a cidade e os Alpes",pins:[[84,8],[29,36],[29,7],[30,55],[56,31],[73,74]],
     intro:"Giulia tem uma entrevista de emprego amanhã e quer relaxar com uma comédia romântica. Aqui você aprende a falar de trabalho, de amizade e de signos.",
     fic:[["Título original","Guida astrologica per cuori infranti"],["Língua original","italiano"],["Criação","Bindu De Stoppani, a partir do livro de Silvia Zucca"],["Quando saiu","1ª temporada em 27/10/2021; 2ª em 08/03/2022"],["Tamanho","2 temporadas, 12 episódios"],["Do que trata","Alice é assistente numa pequena televisão de Turim. O ex-namorado vai se casar, e um ator que entende de astrologia vira o guia dela."]],
     ficS:GUI,avis:"Classificação no Brasil: 14 anos.",avisS:PDC("Guia Astrológico para Corações Partidos"),
