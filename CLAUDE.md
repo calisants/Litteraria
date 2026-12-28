@@ -594,4 +594,4 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos. O limite de palavras em `S.sk` por idioma subiu de 1500 para 4000, porque o vocabulário já passa de 1500 e as mais antigas seriam apagadas.
 - Contagens conferidas (v1.106.2): páginas fr 1618, it 1462, en 1927, de 874; palavras 2072, 1683, 2748, 557. «Do som à escrita»: 10 + 8 + 8 + 9 = 35.
 - Avisos: `REVIS` e `revNote` (`p3.js`) guardam o estado da revisão humana do alemão, das Séries e de «Do som à escrita» (0 nenhuma, 1 em parte, 2 completa). Quando alguém revisar, mude só ali.
-- Teste: `t62.py`. Cache `mots-parole-v165`.
+- Teste: `t64.py`. Cache `mots-parole-v167 (v165 e v166, t62 e t63 são de outras PRs)`.

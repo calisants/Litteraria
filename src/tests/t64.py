@@ -1,14 +1,14 @@
 """Testa (v1.106.3) a tradução em Estatísticas, as contagens, «1 dia seguido» e os avisos por revisão humana.
-Uso (na pasta src/):  python3 -I tests/t62.py"""
+Uso (na pasta src/):  python3 -I tests/t64.py"""
 import subprocess,time,os
 from playwright.sync_api import sync_playwright
 root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
-srv=subprocess.Popen(['python3','-m','http.server','8862','-d',root],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+srv=subprocess.Popen(['python3','-m','http.server','8864','-d',root],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 try:
   with sync_playwright() as p:
     b=p.chromium.launch();errs=[]
     pg=b.new_context(viewport={'width':390,'height':844},service_workers='block').new_page()
-    pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto('http://localhost:8862/index.html');pg.wait_for_timeout(900)
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto('http://localhost:8864/index.html');pg.wait_for_timeout(900)
     # rótulos antigos: a tela mostra a tradução; «scena» continua «cena» de verdade
     pg.evaluate("""()=>{S.lang='it';S.sk.it={stipendio:[0,4,'ciclo'],scena:[0,3,'cena'],giardino:[0,2,'ciclo'],naoexiste:[0,2,'jardim']};
       S.done={'it:som-1':1,'it:qualivro-it-1':1};S.plays={it:{cross:2,cena:3,qualivro:4,genero:1}};go('stats')}""")
@@ -38,5 +38,5 @@ try:
     assert 'skRec(e.w,"ciclo"' not in h and 'skRec(e.w,"jardim"' not in h and 'skRec(w.w,"cena"' not in h
     assert errs==[],errs
     b.close()
-  print('t62 ok')
+  print('t64 ok')
 finally: srv.terminate()
