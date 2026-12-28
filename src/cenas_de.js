@@ -325,7 +325,7 @@
 
   D({id:"apotheke",t:"In der Apotheke",pt:"Na farmácia",who:"Farmacêutica",
     intro:"Você está em Leipzig com tosse e dor de garganta e procura uma farmácia. Esta cena ensina a língua: não é conselho médico.",
-    words:[W("die Apotheke","farmácia","pharmacy"),W("die Apothekerin","farmacêutica"),W("das Medikament","remédio","medicine"),W("die Tablette","comprimido"),W("das Rezept","receita (do médico)"),W("der Husten","tosse"),W("der Hustensaft","xarope para tosse"),W("der Schnupfen","nariz escorrendo, resfriado"),W("das Fieber","febre","thermometer"),W("die Halsschmerzen","dor de garganta (sempre no plural)"),W("die Kopfschmerzen","dor de cabeça (sempre no plural)"),W("das Pflaster","curativo","bandage"),W("die Salbe","pomada"),W("die Allergie","alergia")],
+    words:[W("die Apotheke","farmácia","pharmacy"),W("die Apothekerin","farmacêutica"),W("das Medikament","remédio","medicine"),W("die Tablette","comprimido"),W("das Rezept","receita (do médico)"),W("der Husten","tosse"),W("der Hustensaft","xarope para tosse"),W("der Schnupfen","nariz escorrendo, resfriado"),W("das Fieber","febre","thermometer"),W("die Halsschmerzen","dor de garganta (usa-se no plural)"),W("die Kopfschmerzen","dor de cabeça (usa-se no plural)"),W("das Pflaster","curativo","bandage"),W("die Salbe","pomada"),W("die Allergie","alergia")],
     phrases:[
       ["Ich habe Husten und Halsschmerzen.","Estou com tosse e dor de garganta.","Para dizer o que você sente."],
       ["Haben Sie etwas gegen Husten?","A senhora tem algo para tosse?","«Gegen» = contra."],
