@@ -587,7 +587,18 @@ svg{display:block}
 .gam-top{display:flex;align-items:baseline;gap:8px}.gam-n{font-family:var(--font-title);font-size:2.6rem;line-height:1;color:var(--accent)}
 .gdots{display:flex;gap:8px;margin:10px 0}.gd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;color:var(--muted)}
 .gd i{width:26px;height:26px;border-radius:50%;border:2px solid var(--box);background:transparent}.gd.on i{background:var(--accent);border-color:var(--accent)}.gd.now i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--box)}
-.gam-lv{margin:8px 0 0}.gbadges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gam-lv{margin:8px 0 0}
+/* nível estimado A1 a C2 (cefr.js) */
+.cefr-c{white-space:nowrap}.cefr-c i{font-style:normal}.me .who b{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.gchip .cefr-c{flex-direction:column;align-items:flex-start;gap:0;line-height:1.2}.cefr-c i{display:none}}
+.cefr{padding:14px;border-radius:var(--radius);background:var(--surface);box-shadow:var(--sh)}.cefr .help{margin:8px 0 0}
+.cefr-n{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0}.cefr-n span{color:var(--muted)}.cefr-n b{font-family:var(--font-title);font-weight:600;font-size:1.6rem;line-height:1.15}
+.cefr-r{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0 0;font-size:.8rem;font-weight:700;text-align:center;color:var(--muted)}.cefr-r i{display:block;height:8px;margin-bottom:4px;border-radius:4px;background:var(--surface-2)}.cefr-r .on{color:var(--ink)}.cefr-r .on i{background:var(--accent)}.cefr-r .half i{background:linear-gradient(90deg,var(--accent) 50%,var(--surface-2) 50%)}.cefr-r .off i{background:none;border:1px dashed var(--grid)}
+.cefr-h{margin:14px 0 2px;font-size:.95rem}.cefr-l{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;margin:8px 0 0;font-size:.92rem}.cefr-l .gbar{grid-column:1/-1;margin-top:3px}.cefr-l .gbar i{background:var(--accent)}.cefr-l small{grid-column:1/-1;margin-top:3px;color:var(--muted)}
+.cefr-o{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;font-size:.85rem}.cefr-o span{padding:4px 10px;border-radius:99px;background:var(--soft)}
+.cefr-d{margin-top:10px}.cefr-d>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}.cefr-d ul{margin:8px 0 0;padding-left:18px}.cefr-d li{margin:6px 0}
+.cefr-t{width:100%;margin:8px 0 0;border-collapse:collapse;font-size:.85rem}.cefr-t th,.cefr-t td{padding:6px 2px;text-align:center;border-bottom:1px solid var(--line)}
+.gbadges{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .gb{padding:6px 10px;border:var(--bw) solid var(--line);border-radius:var(--radius);opacity:.55}.gb.got{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
 .gb b{display:block;font-size:.88rem}.gb small{color:var(--muted);font-size:.74rem;line-height:1.25}
 /* cartão do dia, ícone do app, jogos de ordenar */

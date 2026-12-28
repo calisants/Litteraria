@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` e `t63` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58` e `t61` a `t63` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -589,6 +589,14 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
 - Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
 
+## v1.108.0 (28/12/2026): nível estimado A1 a C2 por idioma
+- Pedido dela: sai o nível numérico por pontos, entra uma estimativa por idioma. `src/cefr.js` (antes de `gamif.js` no build), só conta sobre `S.sk`, `S.gd`, `S.done` e `S.cap`: **nada novo é gravado**. `cefrOf(idioma)` devolve `{code, i, max, have, top, need, next, any}`; `cefrLabel`, `cefrShort`, `openCefr`, `cefrCodes`.
+- Regra (`REQ`): todos os 4 critérios têm de ser cumpridos. Palavras 650 / 1.250 / 2.400 / 3.250 (Goethe-Institut A1, Fit in Deutsch 2 e B1; Milton e Alexiou para o B2 em inglês; páginas abertas em 28/12/2026). Cenas, gramática, leitura, o peso ¾ da palavra só de jogo e os 70% da faixa dupla (~A1/A2): julgamento de Claude, rotulado na tela. C1 e C2 nunca são dados. Sempre «~» ou «rumo ao», nunca como certificado.
+- O teto depende do conteúdo do idioma (`max`): hoje fr e it param em A2 (~A2/B1), en em B1 (~B1/B2) e de ainda não chega ao A1 (557 palavras). Sobe sozinho quando entram palavras, Cenas e livros.
+- Telas: `#gam-chip` no Início (aparece também com os pontos desligados, se há progresso no idioma), `#cefr-box` em Estatísticas, painel de pontos. O toque em `#cefr-box` não redesenha a tela.
+- Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
+- Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
+
 ## v1.109.0 (28/12/2026): Trilha da Cena, catálogo e filtros
 - Pedido dela (28/12/2026): a Cena como espinha do estudo, separar «Estudar agora» do «Ver catálogo completo», papel de cada volume, próximo passo em Estatísticas e filtros mais leves.
 - `src/trilha.js` (depois de `jardimcomp.js`): 5 passos por Cena (palavras e gênero → frase na situação → ouvir e escrever → leitura do tema, com a série que usa palavra da Cena → regar no Jardim). A ordem é julgamento de Claude, sem fonte. `S.trl["idioma:cena-…"]=[bits, data]` (1, 2, 4, 8, 16 = passos; 32 = «Pular para a próxima Cena»), validado no `load`. O passo 5 depende do dia e não segura a próxima Cena. Cena concluída antes desta versão não vira pendência.
@@ -596,4 +604,4 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - A Cena abre em partes: `window.__cnPart` "frases" (retoma depois das palavras) ou "ouvir" (passo 3: 3 frases para ouvir e 4 palavras para escrever, `owIds` em `cenas.js`).
 - Lições: Cenas, Séries e os 5 volumes ficam em `<details id="vol-cat">` (fechado; `S.cat` guarda a escolha). **Nos testes, ponha `S.cat=true` antes de `go('vol')`** para achar os botões. `VOLROLE` explica o papel de cada volume no topo da lista (`#vol-head`), com um próximo passo recomendado.
 - Filtros: Tema, Atividade (antes «Jogo») e Nível (só onde há níveis); fechados se nenhum estiver ativo; «Limpar filtro» (`#flt-clear`).
-- Treino e Estatísticas: `focusGoal()` = até 3 palavras críticas + fechar a Cena da vez. Teste: `t63.py`. Cache `mots-parole-v166`.
+- Treino e Estatísticas: `focusGoal()` = até 3 palavras críticas + fechar a Cena da vez. Teste: `t63.py`. Cache `mots-parole-v168`.
