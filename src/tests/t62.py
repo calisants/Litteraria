@@ -48,7 +48,7 @@ try:
     pg.click('.cefr-d>summary');pg.wait_for_timeout(100);assert '2.400' in pg.inner_text('#cefr-box') and pg.locator('#cefr-box .srcbox a').count()==5
     if out:pg.locator('#cefr-box .cefr-d').screenshot(path=f'{out}/como-calcula.png')
     pg.click('#s-stats [data-v=de]');assert 'rumo ao A1' in pg.inner_text('.cefr-n') and 'Para chegar ao A1' in pg.inner_text('#cefr-box') and 'não tem conteúdo suficiente' not in pg.inner_text('#cefr-box')
-    # v1.110: com as 17 Cenas o alemão alcança o A1; o aviso de falta de conteúdo passa a valer para o A2
+    # v1.109: com as 17 Cenas o alemão alcança o A1; o aviso de falta de conteúdo passa a valer para o A2
     assert pg.evaluate("()=>document.querySelector('.cefr-d').open")
     for w in (320,1280):
         pg.set_viewport_size({'width':w,'height':844});pg.wait_for_timeout(100)
