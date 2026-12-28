@@ -574,3 +574,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Respostas: `canon()` aceita variações razoáveis («bo», «bô», «boh»; ö = e/eu/oe; ü = u/ue); o 4º campo do `som.txt` traz outras respostas aceitas. Só entra em `S.sk` a palavra que existe no vocabulário com o mesmo sentido (`voc`; «est» = «é» não é o «est» = «leste»).
 - Trilha: as páginas `som` se alternam com os Pares de sons depois do alfabeto, e a pronúncia agora aparece depois de cada uma das 8 primeiras Cenas (antes, 3).
 - Teste: `t58.py`. Cache `mots-parole-v161`.
+
+## v1.106.2 (28/12/2026): correções da auditoria visual e de áudio
+- Pedido dela (auditoria; escolheu «Textos e áudio» em 28/12/2026). Relatório: https://claude.ai/artifact/VhnjxmrNWx4TABLdo7UtAU.
+- Textos: o Álbum vazio não cita mais a «Frase do dia»; o lembrete diz «Hora de estudar» (`lembretes.js`, `sw.js`, `push/send.py`; ela não quer tom infantil); a caixa `#vol-pilot` avisa que as traduções do alemão são de Claude, sem fonte conferida (**não tire essa frase ao editar a caixa**).
+- Voz (`p3.js`): sem internet (`navigator.onLine===false`), `pickVoice` prefere a voz instalada (`localService`); com internet a escolha é a mesma de antes. `mkUtt` escuta o erro da fala e `voiceFail` avisa (máx. 1 vez por minuto; ignora canceled, interrupted e not-allowed). **Mudança na reprodução do áudio só com o ok dela.**
+- Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
+- Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
