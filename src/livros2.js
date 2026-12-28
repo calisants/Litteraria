@@ -86,7 +86,7 @@
     $("#album-list").innerHTML=ids.length?ids.map(id=>{
       const p=phById[id],b=BK[p.book];
       return '<article class="alb"><p class="alb-k">'+esc(b.name)+" · "+esc(LNAME[p.lang])+'</p><p class="alb-s">'+esc(p.s)+(p.lang===S.lang?" "+speakBtn(p.s):"")+'</p><p class="alb-pt">'+esc(p.pt)+'</p><p class="alb-n">'+hl(p.note)+"</p>"+favBtn(id)+imgBtn(id)+"</article>";
-    }).join(""):'<p class="help">Seu álbum está vazio. Toque em «Guardar no álbum» nas frases dos livros, na Frase do dia ou nos jogos de citação.</p>';
+    }).join(""):'<p class="help">Seu álbum está vazio. Toque em «Guardar no álbum» nas frases dos livros ou nos jogos de citação.</p>';
   }
 
   /* ---- toque em qualquer palavra do capítulo + caderno de vocabulário ---- */

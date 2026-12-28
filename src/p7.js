@@ -58,7 +58,12 @@ function renderStudy(){
   $("#lstage").innerHTML=h;
   setStatus("#ls-status","Leia e ouça. Quando quiser, comece o teste de ouvido.");
 }
-$("#ls-go").addEventListener("click",startQuiz);
+/* sem fala no navegador, o teste de ouvido não tem resposta possível: explica e oferece a volta à lista (v1.106.2) */
+$("#ls-go").addEventListener("click",()=>{
+  if("speechSynthesis" in window)return startQuiz();
+  openSheet("Este navegador não tem som",'<p>O teste de ouvido precisa da voz do aparelho, e este navegador não tem essa função. A página de estudo continua aberta para você ler.</p><p>Para ouvir, abra o Litteraria em outro navegador, como o Chrome ou o Safari.</p><button type="button" class="btn wide primary" id="ls-nosom">Voltar à lista</button>',false);
+  $("#ls-nosom").addEventListener("click",()=>{closeSheet();go("index");});
+});
 $("#ls-study").addEventListener("click",()=>{ls.phase="study";renderStudy();});
 function startQuiz(){
   seedNow();
