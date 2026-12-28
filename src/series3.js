@@ -143,7 +143,7 @@
   });
   SERIES.fr.push({
     id:"plancoeur",serie:1,t:"Plan Cœur",pt:"Amor Ocasional",who:"Inès",cultT:"A história por trás da série",place:"a série e Paris",
-    img:"serie-plancoeur",alt:"Ilustração em aquarela: varanda em Paris no fim da tarde, com telhados de zinco ao fundo, um cordão de luzes, vasos de flores, uma cadeira e uma mesinha com dois copos e um celular",pins:[[45,17],[54,4],[7,25],[87,64],[60,70],[46,55]],
+    img:"serie-plancoeur",alt:"Ilustração em aquarela: varanda em Paris no fim da tarde, com telhados de zinco ao fundo, um cordão de luzes, vasos de flores, uma cadeira e uma mesinha com dois copos e um celular",pins:[[45,17],[54,8],[7,25],[87,64],[60,70],[46,55]],
     intro:"Inès escreve para você no fim do trabalho: quer ver uma comédia romântica. Aqui você aprende a marcar um encontro, a falar de amizade e um pouco de gíria de Paris.",
     fic:[["Título original","Plan Cœur"],["Língua original","francês"],["Criação","Noémie Saglio, Julien Teisseire e Chris Lang"],["Quando saiu","de 07/12/2018 a 01/01/2022"],["Tamanho","3 temporadas e 1 especial, 21 episódios"],["Do que trata","Elsa, quase com trinta anos, ainda pensa no ex. As amigas contratam um homem para sair com ela, e ela não sabe."]],
     ficS:HOO,avis:"Classificação no Brasil: 16 anos.",avisS:PDC("Amor Ocasional"),
@@ -209,7 +209,7 @@
   });
   SERIES.de.push({
     id:"biohackers",serie:1,t:"Biohackers",pt:"Biohackers",who:"Lena",cultT:"A história por trás da série",place:"a série e Freiburg",
-    img:"serie-biohackers",alt:"Ilustração em aquarela: laboratório de universidade em Freiburg, com um microscópio, uma planta que brilha, tubos de ensaio, um jaleco pendurado, um caderno e uma janela com a cidade velha e a Floresta Negra",pins:[[50,20],[50,50],[50,10],[50,70],[60,30],[70,80]],off:1,
+    img:"serie-biohackers",alt:"Ilustração em aquarela: laboratório de universidade em Freiburg, com um microscópio, uma planta num vaso, tubos de ensaio, um jaleco pendurado, um caderno e uma janela com a cidade velha e a Floresta Negra",pins:[[67,12],[36,69],[11,66],[51,60],[93,38],[60,78]],
     intro:"Lena mora numa república e chama você para ver um suspense sobre ciência. Aqui você aprende palavras da universidade e do laboratório.",
     fic:[["Título original","Biohackers"],["Língua original","alemão"],["Criação","Christian Ditter"],["Quando saiu","1ª temporada em 20/08/2020; 2ª em 09/07/2021"],["Tamanho","2 temporadas, 12 episódios"],["Do que trata","Mia estuda medicina em Freiburg. Ela investiga a morte do irmão e descobre experiências genéticas ilegais."]],
     ficS:BIO,avis:"Classificação no Brasil: 14 anos.",avisS:JW("Biohackers"),

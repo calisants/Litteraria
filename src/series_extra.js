@@ -1,4 +1,4 @@
-/* v1.108: complementos das séries (lista e ideias dela, aprovadas em 27/12/2026):
+/* v1.110: complementos das séries (lista e ideias dela, aprovadas em 27/12/2026):
    nível (estimativa nossa) e lugar da história na ficha, e 3 exercícios por série:
    "recado"   = traduzir uma mensagem curta entre amigos, montando a frase com palavras (x = palavras que sobram);
    "tom"      = escolher entre a frase formal e a informal;
