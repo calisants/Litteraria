@@ -8,7 +8,7 @@
     GI="Gênero e tradução das palavras: de Claude, sem fonte conferida. As palavras que já estavam no vocabulário do app mantêm a tradução de lá.",
     GE="Tradução das palavras: de Claude, sem fonte conferida. As palavras que já estavam no vocabulário do app mantêm a tradução de lá.";
   const LUP=W("Lupin (French TV series)"),ARS=W("Arsène Lupin"),PYR=W("Louvre Pyramid"),DPC=W("Call My Agent!"),REV=W("The Returned (French TV series)"),TIG=W("Tignes"),
-    AMI=W("My Brilliant Friend (TV series)"),NAP=W("Neapolitan language"),FER=W("Elena Ferrante"),MON=W("Inspector Montalbano (TV series)"),CAM=W("Andrea Camilleri"),ARA=W("Arancini"),
+    BAB=W("Baby (Italian TV series)"),SEI=W("Secondary education in Italy"),PAR=W("Parioli"),CUR=W("Curon"),LRE=W("Lake Reschen"),GRV=W("Graun im Vinschgau"),MON=W("Inspector Montalbano (TV series)"),CAM=W("Andrea Camilleri"),ARA=W("Arancini"),
     LEG=W("The Law According to Lidia Poët"),LID=W("Lidia Poët"),STR=W("Stranger Things"),DND=W("Dungeons & Dragons"),RUN=W("Running Up That Hill"),
     SHE=W("Sherlock (TV series)"),B221=W("221B Baker Street"),DOW=W("Downton Abbey"),HIG=W("Highclere Castle");
   SERIES.fr=[{
@@ -208,69 +208,134 @@
     ]
   }];
   SERIES.it=[{
-    id:"amica",serie:1,t:"L'amica geniale",pt:"My Brilliant Friend",who:"Chiara",cultT:"A história por trás da série",place:"a série e Nápoles",
-    img:"serie-amica",alt:"Ilustração em aquarela: pátio antigo de Nápoles com varandas floridas, roupa no varal, o Vesúvio ao fundo, uma fonte de pedra e, na escada, uma boneca de pano ao lado de um livro",pins:[[70,36],[60,20],[29,15],[13,56],[39,71],[88,62]],
-    intro:"Chiara leu «A Amiga Genial» e os outros livros de Elena Ferrante e quer conversar sobre a série, sobre duas amigas de um bairro pobre de Nápoles.",
-    fic:[["Título original","L'amica geniale"],["Línguas originais","napolitano e italiano"],["Criação","Saverio Costanzo"],["Quando saiu","na Itália, de 27/11/2018 a 09/12/2024"],["Tamanho","4 temporadas, 34 episódios"],["Do que trata","Elena conta a amizade com Lila, que começa quando as duas são meninas, na Nápoles dos anos 1950."]],
-    ficS:AMI,avis:SEM,avisS:"",
-    legend:[[1,"il vulcano","o vulcão"],[2,"il bucato","a roupa lavada"],[3,"il balcone","a varanda"],[4,"la bambola","a boneca"],[5,"il libro","o livro"],[6,"la fontana","a fonte"]],
+    id:"baby",serie:1,t:"Baby",pt:"Baby",who:"Giulia",cultT:"A história por trás da série",place:"a série e a Itália",
+    img:"serie-baby",alt:"Ilustração em aquarela: pátio de uma escola antiga em Roma, com escadaria e portão de madeira, uma lambreta verde, pinheiros altos, uma fonte e, num banco de pedra, uma mochila azul ao lado de um caderno",pins:[[33,22],[4,57],[74,69],[96,84],[91,47],[76,5]],
+    intro:"Giulia mora em Roma e quer conversar sobre «Baby», uma série italiana sobre alunos de um colégio de elite. Aqui você aprende a falar de escola, amizade, segredos e mentiras.",
+    fic:[["Título original","Baby"],["Língua original","italiano"],["Criação","GRAMS, um grupo de cinco roteiristas"],["Quando saiu","de 30/11/2018 a 16/09/2020"],["Tamanho","3 temporadas, 18 episódios"],["Do que trata","Chiara e Ludovica, alunas de um colégio de elite de Roma, passam a levar uma vida dupla."]],
+    ficS:BAB,avis:"Classificação na Netflix Brasil: 16 anos. A série trata de exploração sexual de adolescentes. Esta lição fala só da escola, da amizade e de Roma.",avisS:N("Baby"),
+    legend:[[1,"il portone","o portão do prédio"],[2,"il motorino","a lambreta"],[3,"lo zaino","a mochila"],[4,"il quaderno","o caderno"],[5,"la fontana","a fonte"],[6,"il pino","o pinheiro"]],
     words:[
-      {a:"l'",w:"amica",pt:"amiga",d:""},{a:"l'",w:"amicizia",pt:"amizade",d:""},{a:"il",w:"quartiere",pt:"bairro",d:""},{a:"il",w:"cortile",pt:"pátio",d:"img:courtyard"},
-      {a:"la",w:"bambola",pt:"boneca",d:""},{a:"la",w:"scuola",pt:"escola",d:"img:school"},{a:"la",w:"maestra",pt:"professora (de crianças)",d:""},{a:"il",w:"libro",pt:"livro",d:"img:book"},
-      {a:"il",w:"dialetto",pt:"dialeto",d:""},{a:"l'",w:"infanzia",pt:"infância",d:""},{a:"la",w:"scarpa",pt:"sapato",d:"img:shoe"},{a:"il",w:"vulcano",pt:"vulcão",d:"img:volcano"},
+      {a:"l'",w:"amica",pt:"amiga",d:""},{a:"l'",w:"amicizia",pt:"amizade",d:""},{a:"il",w:"segreto",pt:"segredo",d:""},{a:"la",w:"bugia",pt:"mentira",d:""},
+      {a:"la",w:"scuola",pt:"escola",d:"img:school"},{a:"il",w:"liceo",pt:"escola de ensino médio",d:""},{a:"il",w:"preside",pt:"diretor de escola",d:""},{a:"il",w:"compagno",pt:"colega, companheiro",d:""},
+      {a:"lo",w:"zaino",pt:"mochila",d:""},{a:"il",w:"motorino",pt:"lambreta, moto pequena",d:""},{a:"il",w:"genitore",pt:"pai ou mãe",d:""},{a:"il",w:"quartiere",pt:"bairro",d:""},
       {a:"la",w:"stagione",pt:"temporada; estação do ano",d:""},{a:"la",w:"puntata",pt:"episódio",d:""}
     ],
     srcW:GI,
     phrases:[
-      ["Hai visto «L'amica geniale»?","Você viu «L'amica geniale»?","Para começar o assunto."],
-      ["Ho letto prima il libro.","Li primeiro o livro.","Quando você conhece a história pelo livro."],
-      ["Di che cosa parla?","É sobre o quê?","Para perguntar o assunto."],
-      ["Parla di due amiche di Napoli.","É sobre duas amigas de Nápoles.","«Parla di…» responde «Di che cosa parla?»."],
-      ["Si conoscono da bambine.","Elas se conhecem desde meninas.","«Da» + fase da vida = desde."],
-      ["Non capisco il dialetto.","Não entendo o dialeto.","Ninguém estranha: é outra língua mesmo."],
-      ["Metto i sottotitoli in italiano.","Ponho as legendas em italiano.","Para contar como você assiste."],
-      ["Mi ha fatto piangere.","Me fez chorar.","Quando a história emociona."]
+      ["Che serie stai guardando?","Que série você está vendo?","Para começar o assunto."],
+      ["Di che cosa parla?","É sobre o quê?","Para perguntar o assunto da história."],
+      ["Parla di due compagne di scuola.","É sobre duas colegas de escola.","«Parla di…» responde «Di che cosa parla?»."],
+      ["È ambientata a Roma.","Ela se passa em Roma.","«Ambientata» termina em -a porque «la serie» é feminino."],
+      ["Hanno un segreto.","Elas têm um segredo.","Para contar a história sem estragar a surpresa."],
+      ["Non dire bugie!","Não diga mentiras!","Para falar com alguém próximo: «non» + verbo no infinitivo."],
+      ["Mi fido di te.","Confio em você.","«Fidarsi di» = confiar em."],
+      ["Non è una serie per bambini.","Não é uma série para crianças.","Para avisar que o tema é pesado."]
     ],
     txt:[
-      ["La serie racconta la storia di due amiche.","A série conta a história de duas amigas."],
-      ["Si chiamano Elena e Lila.","Elas se chamam Elena e Lila."],
-      ["Abitano in un quartiere povero di Napoli.","Moram num bairro pobre de Nápoles."],
-      ["A scuola sono tutte e due molto brave.","Na escola, as duas são muito boas."],
-      ["Elena continua a studiare, Lila no.","Elena continua a estudar, Lila não."],
-      ["La loro amicizia è forte, ma anche difficile.","A amizade delas é forte, mas também difícil."],
-      ["Molti anni dopo, Elena scrive tutto in un libro.","Muitos anos depois, Elena escreve tudo num livro."]
+      ["La serie racconta la storia di due compagne di scuola.","A série conta a história de duas colegas de escola."],
+      ["Si chiamano Chiara e Ludovica.","Elas se chamam Chiara e Ludovica."],
+      ["Studiano in un liceo esclusivo di Roma.","Estudam num colégio exclusivo de Roma."],
+      ["Abitano in un quartiere ricco.","Moram num bairro rico."],
+      ["Sono stanche della famiglia e dei compagni.","Estão cansadas da família e dos colegas."],
+      ["Diventano amiche e hanno un segreto.","Elas se tornam amigas e têm um segredo."],
+      ["Per nasconderlo, dicono molte bugie.","Para escondê-lo, dizem muitas mentiras."]
     ],
     dlg:[
-      ["s","Ciao! Hai visto «L'amica geniale»?","Oi! Você viu «L'amica geniale»?"],
-      ["c","Sì, ma ho letto prima il libro.","Vi, mas li primeiro o livro."],
-      ["s","Brava! E ti è piaciuta la serie?","Muito bem! E você gostou da série?"],
-      ["c","Moltissimo. Mi ha fatto piangere.","Muitíssimo. Me fez chorar."],
-      ["s","Anche a me! Capisci il dialetto?","A mim também! Você entende o dialeto?"],
-      ["c","No, metto i sottotitoli in italiano.","Não, ponho as legendas em italiano."],
-      ["s","Li mettono anche gli italiani!","Os italianos também põem!"],
-      ["c","Davvero? Allora non sono l'unica!","É mesmo? Então não sou a única!"],
-      ["s","No, tranquilla. Guardiamo insieme la prossima puntata?","Não, fique tranquila. Vamos ver juntas o próximo episódio?"]
+      ["s","Ciao! Che serie stai guardando?","Oi! Que série você está vendo?"],
+      ["c","Sto guardando «Baby», una serie italiana.","Estou vendo «Baby», uma série italiana."],
+      ["s","Non la conosco. Di che cosa parla?","Não conheço. É sobre o quê?"],
+      ["c","Parla di due compagne di scuola. Hanno un segreto.","É sobre duas colegas de escola. Elas têm um segredo."],
+      ["s","È ambientata ai Parioli, vero? Ci abita mia zia!","Ela se passa nos Parioli, não é? Minha tia mora lá!"],
+      ["c","Davvero? Com'è il quartiere?","É mesmo? Como é o bairro?"],
+      ["s","Elegante, e un po' caro! La serie ti piace?","Elegante, e um pouco caro! Você gosta da série?"],
+      ["c","Sì, ma non è una serie per bambini.","Gosto, mas não é uma série para crianças."],
+      ["s","Allora la guardo stasera. Non dirmi la fine!","Então vejo hoje à noite. Não me conte o final!"]
     ],
     srcP:SP,
     care:[
-      {t:"«Geniale» é inteligente, não simpática.",x:"Un'idea geniale = uma ideia brilhante. Para uma pessoa agradável, diz-se «simpatica».",s:CLA},
-      {t:"«Mi è piaciuta» concorda com a coisa.",x:"La serie mi è piaciuta (feminino). Il libro mi è piaciuto (masculino). O verbo combina com aquilo de que você gostou.",s:CLA},
-      {t:"«Bravo» não é bravo.",x:"Essere bravo a scuola = ir bem na escola. Para zangado, o italiano diz «arrabbiato».",s:CLA}
+      {t:"«Preside» não é presidente.",x:"Il preside (ou la preside, se for mulher) dirige a escola. O presidente do país é «il presidente».",s:CLA},
+      {t:"«Compagno» depende do que vem depois.",x:"Il compagno di classe = o colega de turma. Il mio compagno, sozinho, costuma ser o parceiro, o namorado que mora junto.",s:CLA},
+      {t:"«Fidarsi» pede «di».",x:"Em português, confiamos em alguém. Em italiano: mi fido di te, ti fidi di me, si fida di lui.",s:CLA}
     ],
     cult:[
-      {t:"O napolitano é uma língua",x:"Boa parte das falas está em napolitano. Os linguistas o tratam como língua próxima do italiano, com pronúncia e gramática próprias; na Itália ele não tem status oficial.",s:NAP},
-      {t:"Ninguém sabe quem é a autora",x:"«Elena Ferrante» é um pseudônimo. Desde o primeiro livro, em 1992, a identidade verdadeira nunca foi confirmada.",s:FER},
-      {t:"Quatro livros, quatro temporadas",x:"A série adapta os quatro romances napolitanos de Ferrante. Além da região de Nápoles, houve gravações em Pisa, Milão e Florença.",s:AMI}
+      {t:"Cinco anos de escola superior",x:"Na Itália, a «scuola superiore» vai dos 14 aos 19 anos. No fim há um exame com nota até 100. Para passar, são precisos 60 pontos.",s:SEI},
+      {t:"De onde vem o nome Parioli",x:"A série acompanha jovens dos Parioli, bairro de Roma. O nome vem dos Monti Parioli, colinas de tufo. Outra explicação é «peraioli», os colhedores de pera, porque ali havia pomares.",s:PAR},
+      {t:"Roteiristas quase da idade dos personagens",x:"Os cinco autores do grupo GRAMS tinham entre 21 e 28 anos quando deram entrevista sobre a série.",s:"Conferido: entrevista na Rolling Stone Italia, «Baby: noi, ragazzi dei Parioli», "+DIA}
     ],
     ex:[
-      {t:"ver",d:"img:volcano",o:["il vulcano","il cortile","la scuola","la scarpa"],why:"É o vulcão: «il vulcano». Em Nápoles, é o Vesúvio.",fr:"il vulcano",pt:"o vulcão"},
-      {t:"ver",d:"img:shoe",o:["la scarpa","la bambola","il libro","la maestra"],why:"É o sapato: «la scarpa». Em italiano é feminino.",fr:"la scarpa",pt:"o sapato"},
-      {t:"situacao",q:"Chiara pergunta: «Ti è piaciuta la serie?». Você adorou. O que responde?",o:["Moltissimo!","Buonanotte!","Non capisco il dialetto.","Si chiamano Elena e Lila."],why:"«Moltissimo» = muitíssimo.",fr:"Moltissimo!",pt:"Muitíssimo!"},
-      {t:"lacuna",h:"Elena e Lila moram na mesma parte da cidade.",s:"Abitano in un ___ povero di Napoli.",o:["quartiere","dialetto","libro","vulcano"],why:"«Il quartiere» = o bairro.",fr:"Abitano in un quartiere povero di Napoli.",pt:"Moram num bairro pobre de Nápoles."},
-      {t:"ordenar",s:"Metto i sottotitoli in italiano.",why:"«Metto» já diz «eu ponho»: não precisa de «io».",pt:"Ponho as legendas em italiano."},
-      {t:"situacao",q:"Você não entende as falas em napolitano. O que diz?",o:["Non capisco il dialetto.","Ho letto prima il libro.","Mi ha fatto piangere.","Parla di due amiche."],why:"«Capire» = entender: io capisco.",fr:"Non capisco il dialetto.",pt:"Não entendo o dialeto."},
-      {t:"situacao",q:"No texto que você leu: quem continua a estudar?",o:["Elena.","Lila.","As duas.","Nenhuma."],why:"«Elena continua a studiare, Lila no».",fr:"Elena continua a studiare, Lila no.",pt:"Elena continua a estudar, Lila não."},
-      {t:"cultura",q:"O que se sabe sobre a autora Elena Ferrante?",o:["O nome é um pseudônimo.","Ela atua na série.","Ela nasceu em Paris.","Ela escreve só em inglês."],why:"A identidade nunca foi confirmada.",src:FER}
+      {t:"ver",d:"img:school",o:["la scuola","il motorino","lo zaino","il quartiere"],why:"É a escola: «la scuola».",fr:"la scuola",pt:"a escola"},
+      {t:"lacuna",h:"Chiara e Ludovica vão à mesma escola.",s:"Studiano in un ___ esclusivo di Roma.",o:["liceo","motorino","segreto","compagno"],why:"«Il liceo» = escola de ensino médio.",fr:"Studiano in un liceo esclusivo di Roma.",pt:"Estudam num colégio exclusivo de Roma."},
+      {t:"situacao",q:"Giulia vai contar um segredo e quer saber se você confia nela. O que você diz?",o:["Mi fido di te.","Di che cosa parla?","È ambientata a Roma.","Abitano in un quartiere ricco."],why:"«Mi fido di te» = confio em você.",fr:"Mi fido di te.",pt:"Confio em você."},
+      {t:"lacuna",h:"Você quer ver o próximo episódio.",s:"Guardiamo un'altra ___?",o:["puntata","bugia","scuola","amica"],why:"«La puntata» = o episódio.",fr:"Guardiamo un'altra puntata?",pt:"Vamos ver outro episódio?"},
+      {t:"ordenar",s:"Non è una serie per bambini.",why:"O «non» fica antes do verbo: non è.",pt:"Não é uma série para crianças."},
+      {t:"situacao",q:"Um amigo está inventando uma história. O que você diz a ele?",o:["Non dire bugie!","Buonanotte!","Hanno un segreto.","Che serie stai guardando?"],why:"«La bugia» = a mentira.",fr:"Non dire bugie!",pt:"Não diga mentiras!"},
+      {t:"situacao",q:"No texto que você leu: do que Chiara e Ludovica estão cansadas?",o:["Da família e dos colegas.","Do trânsito de Roma.","Da comida da escola.","Do barulho do bairro."],why:"«Sono stanche della famiglia e dei compagni».",fr:"Sono stanche della famiglia e dei compagni.",pt:"Estão cansadas da família e dos colegas."},
+      {t:"cultura",q:"Quantos anos dura a «scuola superiore» na Itália?",o:["Cinco.","Dois.","Três.","Oito."],why:"Vai dos 14 aos 19 anos.",src:SEI}
+    ]
+  },{
+    id:"curon",serie:1,t:"Curon",pt:"Curon",who:"Sofia",cultT:"A história por trás da série",place:"a série e o lago",
+    img:"serie-curon",alt:"Ilustração em aquarela: campanário de pedra que sai da água de um lago, montanhas com neve ao fundo, um hotel de madeira na margem, um barco preso a um píer e uma chave sobre uma pedra",pins:[[40,32],[60,62],[56,14],[79,33],[37,66],[94,91]],
+    intro:"Sofia mora na montanha, no norte da Itália, perto do lago de «Curon», uma série de mistério e terror. Aqui você aprende a falar do lugar, da lenda e do medo, sem estragar as surpresas.",
+    fic:[["Título original","Curon"],["Línguas originais","italiano e alemão"],["Criação","Ezio Abbate, Ivano Fachin, Giovanni Galassi e Tommaso Matano"],["Quando saiu","10/06/2020"],["Tamanho","1 temporada, 7 episódios"],["Do que trata","Anna volta à cidade natal com os filhos gêmeos, depois de 17 anos. Quando ela desaparece, os dois precisam descobrir os segredos do lugar."]],
+    ficS:CUR,avis:"Classificação na Netflix Brasil: 16 anos. É uma série de terror.",avisS:N("Curon"),
+    legend:[[1,"il campanile","o campanário"],[2,"il lago","o lago"],[3,"la montagna","a montanha"],[4,"l'albergo","o hotel"],[5,"la barca","o barco"],[6,"la chiave","a chave"]],
+    words:[
+      {a:"il",w:"lago",pt:"lago",d:"img:lake"},{a:"il",w:"campanile",pt:"campanário, torre do sino",d:""},{a:"la",w:"campana",pt:"sino",d:"img:bell"},{a:"la",w:"diga",pt:"represa, barragem",d:""},
+      {a:"il",w:"ghiaccio",pt:"gelo",d:"img:ice"},{a:"la",w:"montagna",pt:"montanha",d:"img:mountain"},{a:"il",w:"bosco",pt:"bosque",d:"img:forest"},{a:"l'",w:"albergo",pt:"hotel",d:"img:hotel"},
+      {a:"la",w:"chiave",pt:"chave",d:"img:key"},{a:"la",w:"madre",pt:"mãe",d:""},{a:"il",w:"gemello",pt:"gêmeo",d:""},{a:"il",w:"mistero",pt:"mistério",d:""},
+      {a:"la",w:"leggenda",pt:"lenda",d:""},{a:"la",w:"paura",pt:"medo",d:""}
+    ],
+    srcW:GI,
+    phrases:[
+      ["Conosci la serie «Curon»?","Você conhece a série «Curon»?","Para começar o assunto."],
+      ["Si svolge in un paese di montagna.","Ela se passa numa cidadezinha de montanha.","«Svolgersi» = passar-se, acontecer."],
+      ["C'è un campanile in mezzo al lago.","Há um campanário no meio do lago.","«In mezzo a» = no meio de."],
+      ["La madre è scomparsa.","A mãe desapareceu.","«Scomparire» = desaparecer."],
+      ["Che cosa nasconde il paese?","O que a cidadezinha esconde?","Uma pergunta boa para histórias de mistério."],
+      ["Mi fa paura!","Isso me dá medo!","O italiano «faz» medo: fare paura."],
+      ["Non guardarla da sola di notte!","Não a veja sozinha à noite!","Para um homem: da solo."],
+      ["Secondo la leggenda, le campane suonano ancora.","Segundo a lenda, os sinos ainda tocam.","«Secondo» = segundo, de acordo com."]
+    ],
+    txt:[
+      ["Anna torna a Curon dopo diciassette anni.","Anna volta a Curon depois de dezessete anos."],
+      ["Con lei ci sono i suoi figli gemelli, Mauro e Daria.","Com ela estão os filhos gêmeos, Mauro e Daria."],
+      ["Curon è un paese di montagna vicino a un lago.","Curon é uma cidadezinha de montanha perto de um lago."],
+      ["In mezzo all'acqua c'è un vecchio campanile.","No meio da água há um velho campanário."],
+      ["Nessuno è contento del loro ritorno.","Ninguém está contente com a volta deles."],
+      ["Un giorno Anna scompare.","Um dia, Anna desaparece."],
+      ["I gemelli la cercano e scoprono i segreti del paese.","Os gêmeos a procuram e descobrem os segredos do lugar."]
+    ],
+    dlg:[
+      ["s","Ciao! Cerchi una serie per stasera?","Oi! Está procurando uma série para hoje à noite?"],
+      ["c","Sì! Conosci la serie «Curon»?","Sim! Você conhece a série «Curon»?"],
+      ["s","Certo! Si svolge vicino a casa mia.","Claro! Ela se passa perto da minha casa."],
+      ["c","Davvero? C'è un campanile in mezzo al lago?","É mesmo? Há um campanário no meio do lago?"],
+      ["s","Sì! D'inverno il lago gela e ci vai a piedi.","Sim! No inverno o lago congela e você vai até lá a pé."],
+      ["c","Che meraviglia! E la serie fa paura?","Que maravilha! E a série dá medo?"],
+      ["s","Un po' sì. Non guardarla da sola di notte!","Um pouco, sim. Não a veja sozinha à noite!"],
+      ["c","Allora la guardo con te!","Então vejo com você!"],
+      ["s","Va bene! Io porto la cioccolata calda.","Combinado! Eu levo o chocolate quente."]
+    ],
+    srcP:SP,
+    care:[
+      {t:"«Paese» é país e também cidadezinha.",x:"L'Italia è un bel paese = a Itália é um belo país. Un paese di montagna = uma cidadezinha de montanha. A frase mostra qual é.",s:CLA},
+      {t:"Campana, campanile, campanello.",x:"La campana é o sino. Il campanile é a torre onde ele fica. Il campanello é a campainha da porta.",s:CLA},
+      {t:"Gêmeos de sexos diferentes: «i gemelli».",x:"Mauro e Daria são «i gemelli», no masculino plural. Duas irmãs gêmeas são «le gemelle».",s:CLA}
+    ],
+    cult:[
+      {t:"O campanário existe",x:"Ele é de uma igreja do século XIV e fica no lago de Resia, perto de Curon Venosta. A represa ficou pronta em julho de 1950, e a água cobriu 163 casas.",s:LRE},
+      {t:"A lenda dos sinos",x:"Dizem que, no inverno, ainda se ouvem os sinos. Só que eles foram retirados em 18 de julho de 1950, antes de a igreja ser demolida.",s:LRE},
+      {t:"Uma cidade italiana que fala alemão",x:"Curon Venosta também se chama Graun im Vinschgau. No censo de 2024, o alemão era a primeira língua de 97% dos moradores.",s:GRV}
+    ],
+    ex:[
+      {t:"ver",d:"img:bell",o:["la campana","la chiave","il bosco","l'albergo"],why:"É o sino: «la campana».",fr:"la campana",pt:"o sino"},
+      {t:"ver",d:"img:key",o:["la chiave","la diga","il ghiaccio","la montagna"],why:"É a chave: «la chiave».",fr:"la chiave",pt:"a chave"},
+      {t:"lacuna",h:"Uma torre de igreja sai da água.",s:"C'è un ___ in mezzo al lago.",o:["campanile","gemello","albergo","bosco"],why:"«Il campanile» = a torre do sino.",fr:"C'è un campanile in mezzo al lago.",pt:"Há um campanário no meio do lago."},
+      {t:"situacao",q:"Um amigo pergunta onde se passa a série. O que você responde?",o:["Si svolge in un paese di montagna.","La madre è scomparsa.","Allora la guardo con te!","Mi fa paura!"],why:"«Svolgersi» = passar-se.",fr:"Si svolge in un paese di montagna.",pt:"Ela se passa numa cidadezinha de montanha."},
+      {t:"ordenar",s:"I gemelli cercano la madre.",why:"Primeiro quem procura (i gemelli), depois o verbo e quem é procurado.",pt:"Os gêmeos procuram a mãe."},
+      {t:"situacao",q:"Aparece uma cena assustadora. O que você diz?",o:["Mi fa paura!","Che meraviglia!","Buongiorno!","Va bene!"],why:"«Fare paura» = dar medo.",fr:"Mi fa paura!",pt:"Isso me dá medo!"},
+      {t:"situacao",q:"No texto que você leu: com quem Anna volta a Curon?",o:["Com os filhos gêmeos.","Com o marido.","Com uma amiga.","Sozinha."],why:"«Con lei ci sono i suoi figli gemelli».",fr:"Con lei ci sono i suoi figli gemelli, Mauro e Daria.",pt:"Com ela estão os filhos gêmeos, Mauro e Daria."},
+      {t:"cultura",q:"Qual é a primeira língua da maioria dos moradores de Curon Venosta?",o:["Alemão.","Italiano.","Francês.","Espanhol."],why:"A cidade fica no norte da Itália, no Alto Ádige, onde muita gente fala alemão.",src:GRV}
     ]
   },{
     id:"montalbano",serie:1,t:"Il commissario Montalbano",pt:"O Comissário Montalbano",who:"Marco",cultT:"A história por trás da série",place:"a série e a Sicília",

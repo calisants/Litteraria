@@ -12,7 +12,7 @@ try:
     b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2 if OUT else 1).new_page();errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8794/index.html');pg.wait_for_timeout(1000)
-    IDS={'fr':['lupin','dixpourcent','revenants'],'it':['amica','montalbano','lidia'],'en':['stranger','sherlock','downton'],'de':['dark','kaiserin','d83']}
+    IDS={'fr':['lupin','dixpourcent','revenants'],'it':['baby','curon','montalbano','lidia'],'en':['stranger','sherlock','downton'],'de':['dark','kaiserin','d83']}
     LN={'fr':'francês','it':'italiano','en':'inglês','de':'alemão'};todos=[]
     # o botão e a lista de séries em cada idioma
     for L in IDS:
@@ -66,6 +66,18 @@ try:
         assert pg.evaluate("()=>__cnState().c.words.every(w=>vIdx()[S.lang][w.w.toLowerCase()]&&S.rvv[S.lang+':v|'+w.w.toLowerCase()])"),'palavras na revisão'
     # dicionário mostra de onde veio a palavra
     pg.evaluate("()=>{closeSheet();S.lang='de';save();dictOpen()}");pg.fill('#dict-q','zeitreise');assert 'die Zeitreise' in pg.inner_text('#dict-list')
+    # a série que saiu (v1.106.1): a página não existe mais, mas as palavras dela continuam na revisão
+    assert not pg.evaluate("()=>VOLUMES.flatMap(v=>v.pages).some(p=>p.id==='serie-it-amica')")
+    assert pg.evaluate("()=>['bambola','maestra','dialetto','infanzia','vulcano','amica','puntata'].every(w=>vIdx().it[w]&&SIL.it[w])")
+    # progresso antigo de quem já fez «L'amica geniale»: abre sem erro, a palavra vence na revisão, está no jardim, e as listas seguem certas
+    pg.evaluate("()=>{closeSheet();S.lang='it';S.vol=3;S.done['it:serie-it-amica']=1;S.sk['it:vulcano']=[2,0];S.gd['it:vulcano']=[1,Math.floor(Date.now()/864e5),1,1,0,Math.floor(Date.now()/864e5),0];S.rvv={'it:v|vulcano':[Date.now()-1000,1,0]};save();go('home')}")
+    pg.reload();pg.wait_for_timeout(1000)
+    assert pg.evaluate("()=>S.done['it:serie-it-amica']===1&&dueWords().some(d=>d.k==='it:v|vulcano')&&!!S.gd['it:vulcano']")
+    pg.evaluate("()=>openTrainMenu()");pg.wait_for_timeout(200);assert "amica geniale" not in pg.inner_text('#sheet');pg.evaluate("()=>closeSheet()")
+    pg.evaluate("()=>go('garden')");pg.wait_for_timeout(200);assert 'vulcano' in pg.inner_text('#s-garden') and 'Outras palavras' in pg.inner_text('#s-garden')
+    pg.evaluate("()=>{S.fGame='all';S.vol=3;save();renderIndex();go('index')}");pg.wait_for_timeout(200)
+    while pg.locator('.toc-more:visible').count(): pg.locator('.toc-more:visible').first.click()
+    n=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id^=\"serie-\"]')].filter(b=>b.offsetParent).length");assert n==4,n
     # reabrir o app em alemão e ir direto a Lições: sem volumes vazios
     pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('vol')")
     assert pg.locator('[data-game="serie"]').is_visible()
