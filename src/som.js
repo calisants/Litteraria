@@ -70,6 +70,7 @@
       +'<p class="note">'+hl(esc(g.r))+"</p>"+rows
       +'<details class="srcbox"><summary>Como ler o verde</summary><p>'+(Array.isArray(lg)?lg.map(esc).join("<br>"):esc(lg))+"</p></details>"
       +'<details class="srcbox"><summary>Fontes</summary><p>'+esc(SRC(S.lang))+"</p></details>"
+      +'<p class="help">'+esc("Dicas e traduções: Claude. "+revNote("som"))+"</p>"
       +'<div class="row"><button type="button" class="btn primary" id="sm-go">Começar a escrever</button></div>';
   }
   const SRC=l=>"Conferido: a pronúncia entre barras (IPA) vem do Wikcionário, pelos dados do "+(l==="it"?"WikiPron":"ipa-dict e do WikiPron")+". Os sons das letras foram comparados com a Wikipédia em inglês, «"+{fr:"French",it:"Italian",en:"English",de:"German"}[l]+" orthography», consultada em 28/12/2026. O «como fala», em verde, é uma aproximação para quem fala português. Ele, as dicas de boca e as traduções foram escritos por Claude, sem fonte conferida.";

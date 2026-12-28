@@ -93,7 +93,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(typeof sv.fbook==="string"&&/^[a-z0-9]{1,12}$/.test(sv.fbook))S.fbook=sv.fbook;
   if(sv.bkp&&typeof sv.bkp==="object")Object.keys(sv.bkp).slice(0,40).forEach(k=>{const v=sv.bkp[k];if(/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=1&&v[0]<=999)S.bkp[k]=[v[0],Math.min(99,Math.max(0,Math.floor(+v[1])||0))];});
   if(typeof sv.avatar==="string"&&/^[a-z]+$/.test(sv.avatar))S.avatar=sv.avatar;
-  if(sv.plays&&typeof sv.plays==="object")Object.keys(sv.plays).forEach(l=>{if(LNAME[l]&&sv.plays[l]&&typeof sv.plays[l]==="object"){S.plays[l]={};Object.keys(sv.plays[l]).forEach(t=>{const n=+sv.plays[l][t];if(/^[a-z]+$/.test(t)&&n>0)S.plays[l][t]=Math.min(n,1e6);});}});
+  if(sv.plays&&typeof sv.plays==="object")Object.keys(sv.plays).forEach(l=>{if(LNAME[l]&&sv.plays[l]&&typeof sv.plays[l]==="object"){S.plays[l]={};Object.keys(sv.plays[l]).forEach(t=>{const n=+sv.plays[l][t];if(/^[a-z][a-z0-9]*$/.test(t)&&n>0)S.plays[l][t]=Math.min(n,1e6);});}});
   if(sv.gs&&typeof sv.gs==="object")Object.keys(sv.gs).forEach(l=>{if(LNAME[l]&&sv.gs[l]&&typeof sv.gs[l]==="object"){S.gs[l]={};Object.keys(sv.gs[l]).slice(0,60).forEach(k=>{const a=sv.gs[l][k];if(/^[a-z]{2,20}$/.test(k)&&Array.isArray(a)&&a.length>=2)S.gs[l][k]=[Math.min(100000,Math.max(0,+a[0]||0)),Math.min(100000,Math.max(0,+a[1]||0))];});}});
   if(sv.sk&&typeof sv.sk==="object")Object.keys(sv.sk).forEach(l=>{if(LNAME[l]&&sv.sk[l]&&typeof sv.sk[l]==="object"){S.sk[l]={};Object.keys(sv.sk[l]).forEach(k=>{const a=sv.sk[l][k];if(Array.isArray(a)&&a.length>=2)S.sk[l][k]=[Math.max(0,+a[0]||0),Math.max(0,+a[1]||0),String(a[2]||"").slice(0,120)];});}});
   if(sv.rv&&typeof sv.rv==="object")Object.keys(sv.rv).forEach(k=>{const a=sv.rv[k];if(/^(fr|it|en|de):[a-z]+\|\d+\|\d+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.rv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0)),Math.min(99,Math.max(0,+a[2]||0))];});
@@ -352,6 +352,15 @@ function gsRec(t,ok){
   if(!t||GRAMTYPES.indexOf(t)<0)return;
   const L=S.gs[S.lang]||(S.gs[S.lang]={}),a=L[t]||(L[t]=[0,0]);a[ok?0:1]++;
 }
+/* tradução mostrada ao lado da palavra. Até a v1.106.2, o Ciclo, a Lição do Jardim e as Cenas gravavam o nome do exercício no lugar dela (ex.: «stipendio» = «ciclo») */
+function skPt(L,k){
+  const a=(S.sk[L]||{})[k],t=(a&&a[2])||"";
+  if(t!=="ciclo"&&t!=="jardim"&&t!=="cena")return t;
+  const e=(vIdx()[L]||{})[k];return e?e.pt:"";
+}
+/* Revisão humana das partes novas: 0 = nenhuma, 1 = em parte, 2 = completa. Mude aqui quando alguém revisar; as telas acompanham. */
+const REVIS={de:0,series:0,som:0};
+const revNote=p=>["Ainda sem revisão humana.","Revisão humana feita em parte.","Revisado por uma pessoa."][REVIS[p]]||"";
 function skRec(w,label,ok){
   if(!w)return;
   const L=S.sk[S.lang]||(S.sk[S.lang]={}),k=String(w).toLowerCase().slice(0,100);
@@ -514,22 +523,27 @@ function vocabSet(){const set=new Set();Object.values(VOCAB[S.lang]).flat().forE
 function renderStats(){
   const L=S.lang,pl=S.plays[L]||{},sk=S.sk[L]||{};
   const pages=VOLUMES.reduce((n,v)=>n+v.pages.filter(pageInLang).length,0);
-  const doneN=Object.keys(S.done).filter(k=>k.indexOf(L+":")===0).length;
+  /* só entram as páginas que existem hoje; as de jogos retirados continuam guardadas e aparecem à parte */
+  const here=new Set();VOLUMES.forEach(v=>v.pages.forEach(p=>{if(pageInLang(p))here.add(L+":"+p.id);}));
+  const doneAll=Object.keys(S.done).filter(k=>k.indexOf(L+":")===0),doneN=doneAll.filter(k=>here.has(k)).length,gone=doneAll.length-doneN;
   const vs=vocabSet(),vocabN=vs.size;
   let mastered=0;Object.keys(sk).forEach(k=>{if(vs.has(k)&&sk[k][0]>=2&&sk[k][0]>sk[k][1])mastered++;});
   const total=Object.values(pl).reduce((a,b)=>a+b,0);
   const all=Object.keys(S.plays).reduce((n,l)=>n+Object.values(S.plays[l]).reduce((a,b)=>a+b,0),0);
-  $("#st-line").textContent=doneN+" páginas · "+mastered+" palavras dominadas";
+  $("#st-line").textContent=doneN+(doneN===1?" página · ":" páginas · ")+mastered+(mastered===1?" palavra dominada":" palavras dominadas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
-  const more=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0])).filter(t=>pl[t]).map(t=>GAMENAME[t]+" "+pl[t]).join(" · ");
+  const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
+  const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
+  const rest=Object.keys(pl).filter(t=>pl[t]&&mainT.indexOf(t)<0&&ord.indexOf(t)<0),oldG=rest.filter(t=>OLDG.indexOf(t)>=0||!GAMENAME[t]).reduce((n,t)=>n+pl[t],0);
+  const more=ord.filter((t,i)=>pl[t]&&ord.indexOf(t)===i).concat(rest.filter(t=>OLDG.indexOf(t)<0&&GAMENAME[t])).map(t=>GAMENAME[t]+" "+pl[t]).concat(oldG?["Jogos que saíram do app "+oldG]:[]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
   const pct=n=>Math.round(100*n/Math.max(1,pages));
   $("#st-body").innerHTML=
     "<div><h3>Partidas concluídas em "+LNAME[L]+"</h3><div class=\"sgrid\">"+main+"</div>"+
     '<p class="help">'+(more?esc(more)+". ":"")+"Total em "+LNAME[L]+": "+total+(all!==total?" · em todos os idiomas: "+all:"")+".</p></div>"+
-    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+".</p></div>"+
+    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+"."+(gone?" Mais "+gone+(gone===1?" de um jogo que saiu do app.":" de jogos que saíram do app."):"")+"</p></div>"+
     "<div><h3>Palavras dominadas</h3><div class=\"bar2\"><i style=\"width:"+Math.round(100*mastered/Math.max(1,vocabN))+"%\"></i></div><p class=\"help\">"+mastered+" de "+vocabN+" palavras. Conta quando você acerta a palavra pelo menos 2 vezes e acerta mais do que erra.</p></div>"+
-    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(sk[k][2]||"")+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>";
+    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(skPt(L,k))+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>";
 }
 function buildSettings(){
   buildThemeSelect();
@@ -577,7 +591,7 @@ function syncPrefs(){
   $("#vol-lang").textContent=LNAME[S.lang];
   /* alemão: só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
-  $("#vol-pilot").hidden=S.lang!=="de";
+  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
   if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;

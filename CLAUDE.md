@@ -597,6 +597,13 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
 - Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
 
+## v1.108.1 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
+- «stipendio = ciclo»: `skRec(palavra, rótulo, acerto)` guarda o rótulo em `S.sk[idioma][palavra][2]`, e Ciclo, Lição do Jardim e Cenas passavam o nome do exercício. **O rótulo é sempre a tradução.** `skPt` (`p3.js`) corrige na tela o que já estava salvo.
+- Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos.
+- Contagens conferidas (v1.106.2): páginas fr 1618, it 1462, en 1927, de 874; palavras 2072, 1683, 2748, 557. «Do som à escrita»: 10 + 8 + 8 + 9 = 35.
+- Avisos: `REVIS` e `revNote` (`p3.js`) guardam o estado da revisão humana do alemão, das Séries e de «Do som à escrita» (0 nenhuma, 1 em parte, 2 completa). Quando alguém revisar, mude só ali.
+- Teste: `t64.py`. Cache `mots-parole-v167`.
+
 ## v1.111.0 (28/12/2026): 4 séries novas e exercícios de mensagem, tom e escuta
 - Aprovado por ela em 27/12/2026 («pode seguir»); as séries saíram da lista dela no Drive. `src/series3.js`: it `guida` («Guida astrologica per cuori infranti»), en `abbott` («Abbott Elementary»), fr `plancoeur` («Plan Cœur»), de `biohackers` («Biohackers»). Total: 17 séries (5 em italiano, 4 em cada outro idioma). Mesmas regras de direitos autorais da v1.103.0.
 - `src/series_extra.js` (depois das séries e antes de `cenas.js` no build) completa as 17: `niv` (nível estimado por nós, com aviso na tela), `reg` (lugar da história) e 3 exercícios: `recado` (montar uma mensagem curta com palavras; `x` = as que sobram), `tom` (formal ou informal) e `lacouvir` (ouvir a frase na voz do aparelho e completar; só frases nossas, nunca trecho da série; funciona sem áudio). **Série nova precisa de entrada nesse arquivo.**
