@@ -567,7 +567,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - **Erro antigo corrigido (todos os idiomas)**: as 23 páginas «Ditado: como se escreve» davam erro desde a v1.71, porque o jogo «Ditado de frases» usava o mesmo tipo `ditado`. O tipo do ditado por tema agora é `ditpal`; os ids (`ditado-<tema>`) não mudaram.
 - Teste: `t57.py`; `t53.py` abre todas as páginas do alemão. Cache `mots-parole-v160`.
 
-## v1.106.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
+## v1.107.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
 - As 14 Cenas que faltavam, em arquivo próprio: `src/cenas_de.js` (`window.CENAS_DE`, carregado antes de `cenas.js`, que o junta a `CENAS.de`). Ids: gasthaus, wochenmarkt, bahnhof, kleidung, ubahn, hotel, weg, apotheke, flughafen, morgens, deutschkurs, labor, geburtstag, weihnachtsmarkt (ordem em `ORD`, temas em `TEMAS`, gramática em `ESTR`, tudo em `cenas.js`).
 - Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.
 - Ilustração: tabela `IMG` no fim do arquivo (`id:[descrição, pinos, legenda]`, imagem em `img/cenas/de-<id>.webp`). Cena sem entrada em `IMG` fica escondida (`off`).
