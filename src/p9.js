@@ -130,7 +130,7 @@ $("#gm-next").addEventListener("click",()=>{
   const goalLine=typeof goalText==="function"?'<p class="help">'+esc(goalText())+"</p>":"";
   if(gm.drill){
     sfx("done");
-    openSheet("Treino concluído",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn primary wide" id="drill-more" style="margin-bottom:10px">Mais 10</button>'+list,true);
+    openSheet("Treino concluído",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn'+(lastDrill&&lastDrill.kind==="f"?"":" primary")+' wide" id="drill-more" style="margin-bottom:10px">'+(lastDrill&&lastDrill.kind==="f"?"De novo":"Mais 10")+"</button>"+(lastDrill&&lastDrill.kind==="f"&&trlActive()?'<button type="button" class="btn primary wide" data-goal-go="scene" style="margin-bottom:10px">Continuar a Cena</button>':"")+list,true);
     setStatus("#gm-status","Treino concluído.","ok");return;
   }
   if(gm.review){

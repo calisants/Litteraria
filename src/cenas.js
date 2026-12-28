@@ -3345,12 +3345,13 @@
     return ids;
   }
   /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
-  function buildSteps(ex,rv,c){
+  function buildSteps(ex,rv,c,part){
     const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
     const push=(k,n)=>st.push({k:k,n:n});
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
-    if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
-    else{push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
+    if(part==="ouvir"){push("ow","Ouvir e escrever");ex.forEach((r,i)=>st.push({k:"ex",i:i}));}
+    else if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
+    else{if(part!=="frases"){push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);}push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
     ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
     push("fim","Pronto");return st;
@@ -3359,12 +3360,21 @@
     const by={};ids.forEach(id=>{const r=mkEx(c,id);if(!r)return;const k=GRP[r.e.t]||9;(by[k]=by[k]||[]).push(id);});
     return [1,2,3,4,9].flatMap(k=>shuffle(by[k]||[]));
   }
+  /* passo 3 da trilha: 3 frases para ouvir e 4 palavras para escrever (as de um termo só) */
+  function owIds(c){
+    const o=c.phrases.length>=4?shuffle(c.phrases.map((_,k)=>"o:"+k)).slice(0,3):[];
+    return o.concat(shuffle(c.words.filter(oneWord)).slice(0,4).map(w=>"w:"+w.w));
+  }
   function startCena(){
     seedNow();fitFn=null;
     const c=CENAS[S.lang][P.cn];
     const rv=!!window.__cnRevisit;window.__cnRevisit=false;
-    const ids=orderIds(c,pickIds(c)),ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
-    cn={c:c,st:buildSteps(ex,rv,c),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
+    /* v1.109, Trilha da Cena: «frases» = continua a Cena depois das palavras; «ouvir» = só ouvir e escrever (passo 3) */
+    const part=rv||c.serie?null:window.__cnPart||null;
+    let ids=part==="ouvir"?owIds(c):orderIds(c,pickIds(c));
+    if(part==="frases")ids=ids.filter(id=>GRP[mkEx(c,id).e.t]!==1);
+    const ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
+    cn={c:c,part:part,st:buildSteps(ex,rv,c,part),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
@@ -3401,7 +3411,10 @@
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
     h+='<p class="help cn-step">Passo '+(cn.i+1)+" de "+N+" · "+esc(s.n)+"</p>";$("#g-new").hidden=s.k!=="fim";
     let nav="",next="Continuar";
-    if(s.k==="rv"){
+    if(s.k==="ow"){
+      h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Agora sem ler antes: primeiro você ouve frases desta Cena, depois escreve as palavras. Sem áudio, toque em «Mostrar a frase».</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      next="Começar";
+    }else if(s.k==="rv"){
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
@@ -3436,7 +3449,7 @@
       else next=cn.i===N-2?"Ver o resultado":"Continuar";
     }else{
       const t=cn.ex.length,r=cn.pts/t;
-      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
+      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":cn.part==="ouvir"?"Ouvir e escrever: feito":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
       h+='<p class="help">Fatos sobre '+esc(c.place||"a França")+': conferidos nas fontes que aparecem '+(c.serie?"na ficha e em":"em")+' «Cuidado». Frases, diálogo, exercícios e traduções: escritos por Claude, sem fonte conferida.</p>';
       next="Concluir";
     }
@@ -3554,7 +3567,13 @@
     if(ev.target.closest("#cn-allpt")){cn.c.dlg.forEach((_,i)=>{cn.rev[i]=1;});renderCena();return;}
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
+      if(s.k==="fim"&&cn.part==="ouvir"){
+        trlMark(P,4);sfx("done");
+        openSheet("Ouvir e escrever: "+cn.pts+" de "+cn.ex.length,'<p class="help">Passo 3 de 5 da Trilha da Cena concluído.'+(cn.pts<cn.ex.length?" As palavras que escaparam voltam na revisão.":"")+"</p>",true);
+        return;
+      }
       if(s.k==="fim"){
+        if(!cn.c.serie&&!cn.revisit)trlMark(P,3);
         scheduleScene();if(!cn.c.serie)sceneRevisit();markDone();sfx("done");
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
         const es=estrOf(cn.c);
@@ -3563,7 +3582,9 @@
           '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta "+NM(cn.c)+" voltam no Ciclo da palavra nos próximos dias.</p>",true);
         return;
       }
-      cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);
+      cn.i=Math.min(cn.st.length-1,cn.i+1);
+      if(cn.st[cn.i].k==="frases"&&!cn.c.serie&&!cn.part)trlMark(P,1);
+      renderCena();window.scrollTo(0,0);
       const n=cn.st[cn.i];if(n.k==="ex"&&cn.ex[n.i].e.t==="escrever"){const inp=document.getElementById("cn-win");if(inp)inp.focus();}
       return;
     }
@@ -3583,7 +3604,7 @@
      Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
   const RSM={
     get(){if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
-      return {c:cn.c.id,rv:!!cn.revisit,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
+      return {c:cn.c.id,rv:!!cn.revisit,part:cn.part||null,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
         ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show}))};},
     set(st){
       if(!cn||!st||st.c!==cn.c.id||!Array.isArray(st.ids)||!Array.isArray(st.ex)||st.ids.length!==st.ex.length)return;
@@ -3597,7 +3618,7 @@
       st.ex.forEach((x,k)=>{const r=ex[k];
         if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else if(r.tk){r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
         r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;r.inp=String(x.inp||"").slice(0,80);r.acc=!!x.acc;if(x.sh)r.show=true;});
-      const stp=buildSteps(ex,!!st.rv,c);cn.revisit=!!st.rv;
+      const part=["frases","ouvir"].indexOf(st.part)>=0?st.part:null,stp=buildSteps(ex,!!st.rv,c,part);cn.revisit=!!st.rv;cn.part=part;
       const dlo={};if(st.dlo&&typeof st.dlo==="object")Object.keys(st.dlo).forEach(i=>{const a=st.dlo[i],l=c.dlg[+i];if(l&&Array.isArray(a)&&a.length&&a.length<=3&&a.indexOf(l[1])>=0&&a.every(x=>typeof x==="string"))dlo[+i]=a;});
       const dl={};if(st.dl&&typeof st.dl==="object")Object.keys(st.dl).forEach(i=>{const j=st.dl[i];if(dlo[+i]&&Number.isInteger(j)&&j>=0&&j<dlo[+i].length)dl[+i]=j;});
       cn.ex=ex;cn.st=stp;cn.dlo=dlo;cn.dl=dl;cn.dskip=!!st.dskip;

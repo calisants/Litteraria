@@ -806,6 +806,26 @@ svg{display:block}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-h{margin-top:0}
 :root[data-style]:not([data-style="padrao"]):not([data-style="fofo"]):not([data-style="soft"]) .nx-row{margin:0 -14px;padding:2px 14px 0}
 .toc-more{padding:0 2px;text-align:left}.toc-more[hidden]{display:none}
+/* ===== v1.109: Trilha da Cena, linhas menores no Início, catálogo recolhido e filtros compactos ===== */
+.also{display:grid;gap:8px;margin-top:10px}.also[hidden],.also-b[hidden]{display:none}
+.also-b{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 14px 4px 8px;border:0;border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:var(--sh);font-size:.95rem;text-align:left;cursor:pointer}.also-b .mic{width:36px;height:36px;border-radius:10px;object-fit:cover}.also-b::after{content:"›";margin-left:auto;font-size:1.3rem;color:var(--muted)}
+.nx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em}
+#nx-row{padding-bottom:2px}@media(min-width:640px){.nx-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trl{overflow:hidden;border-radius:18px;background:var(--surface);box-shadow:var(--sh)}.trl .cn-cov{max-height:240px}
+.trl-h{padding:12px 16px 4px}.trl-h small{color:var(--muted);font-size:.92rem}.trl-h h3{margin:0;font-family:var(--font-title);font-weight:600;font-size:1.45rem;line-height:1.15}
+.trl-l{list-style:none;margin:0;padding:4px 8px 8px}
+.trl-s{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 8px;border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:left}button.trl-s{cursor:pointer}button.trl-s:hover{background:var(--soft)}
+.trl-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--grid);font-weight:700;font-size:.92rem;color:var(--muted)}.ok .trl-n{border-color:var(--ok);color:var(--ok)}.on .trl-n{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.trl-t{flex:1;min-width:0}.trl-t b,.trl-t small{display:block}.trl-t b{font-size:1rem;line-height:1.25}.trl-t small{color:var(--muted);font-size:.88rem;line-height:1.3}
+.on .trl-s{background:var(--soft)}.trl-go{flex:none;padding:9px 14px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.92rem}
+.trl-x{display:block;width:100%;min-height:44px;padding:8px 16px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font-size:.92rem;text-align:left;cursor:pointer}
+.trl .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.volcat{margin-top:16px}.volcat>summary{display:flex;align-items:center;min-height:56px;padding:8px 16px;border-radius:14px;background:var(--surface);box-shadow:var(--sh);cursor:pointer;list-style:none}.volcat>summary::-webkit-details-marker{display:none}.volcat>summary::after{content:"▾";margin-left:auto;color:var(--muted)}.volcat[open]>summary::after{content:"▴"}.volcat>summary b,.volcat>summary small{display:block}.volcat>summary small{color:var(--muted);font-size:.88rem}
+#s-vol .volcat .tile.plain[hidden]{display:none}
+.volh{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--sh)}.volh[hidden]{display:none}.volh p{margin:0 0 10px;font-size:.95rem}.vh-n small,.vh-n b,.vh-n span{display:block}.vh-n small,.vh-n span{color:var(--muted);font-size:.9rem}.vh-n b{font-family:var(--font-title);font-weight:600;font-size:1.2rem;line-height:1.25}
+.filters{margin-top:4px;gap:8px 10px}.filters .flt{min-width:0;letter-spacing:0;text-transform:none;font-size:.9rem}.filters select.field{width:100%;min-width:0}@media(min-width:640px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}#flt-clear{justify-self:start;padding:0;align-self:end}#flt-clear[hidden]{display:none}
+.trgoal{margin-bottom:12px;color:var(--ink)}.trgoal .btn{margin-top:10px}
+.st-next h3:first-child{margin-top:4px}.st-next p{margin:0 0 8px}.st-next .btn{margin-bottom:6px}
 /* computador: a barra vira menu lateral com as áreas em grupos */
 .side,.side-h,.side-b{display:none}
 @media(min-width:900px) and (min-height:480px){
@@ -847,6 +867,10 @@ svg{display:block}
         <span class="td-pic"><img id="today-img" src="img/jardim/bg.webp" alt="" aria-hidden="true"></span>
         <span class="td-tx"><small id="today-sub"></small><b id="today-t">Hoje</b><span class="td-go" id="today-go">Começar</span></span>
       </button>
+      <div class="also" id="also" hidden>
+        <button type="button" class="also-b" id="go-review"><img class="mic" src="img/jardim/p1.webp" alt="" aria-hidden="true"><span id="rv-t"></span></button>
+        <button type="button" class="also-b" id="go-sound"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true"><span id="snd-t"></span></button>
+      </div>
       <section class="nexts" id="nexts" hidden>
         <div class="nx-h"><h2>Próximas cenas</h2><button type="button" class="nx-all" id="nx-all">Ver todas</button></div>
         <div class="nx-row" id="nx-row"></div>
@@ -905,18 +929,21 @@ svg{display:block}
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
       <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já estão prontos: Pronúncia, os 23 temas de palavras, os jogos, a Gramática com os verbos e as conversas. Ainda são poucos: há 3 Cenas (cumprimentos, café e padaria) e 1 conto, «O mingau doce», dos Grimm.</p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-            <div class="tiles one">
-        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="cn-cov" id="vol-cov" src="img/cenas/cafe.webp" alt="" aria-hidden="true"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
+      <section id="trl-w"><h2 class="lab vh">Estudar agora</h2><div class="trl" id="trl"></div></section>
+      <details class="volcat" id="vol-cat"><summary><span><b>Ver catálogo completo</b><small>Todas as Cenas, as séries e os 5 volumes</small></span></summary>
+        <div class="tiles one">
+          <button type="button" class="tile plain" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
         </div>
-      <h2 class="lab vh">Praticar por assunto</h2>
-      <div class="fold">
-        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>Volume 1</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Volume 2</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos</b><small>Volume 3</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Volume 4</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Volume 5</small></span></button>
-      </div>
+        <h2 class="lab vh">Volumes: reforço para cada parte da trilha</h2>
+        <div class="tiles one vols">
+          <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 1 · Pronúncia</b><small>Ouvir e reconhecer os sons do idioma</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 2 · Vocabulário</b><small>Fixar mais palavras de cada tema</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 3 · Jogos</b><small>Lembrar as palavras que você já viu</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 4 · Gramática</b><small>Entender a regra que apareceu na Cena</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 5 · Conversação</b><small>Usar as palavras em conversas e leituras</small></span></button>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -924,15 +951,17 @@ svg{display:block}
     <header class="bar">
       <button type="button" class="btn icon" data-back="vol" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl">
-        <h2 id="idx-h">Escolha o jogo</h2>
+        <h2 id="idx-h">Escolha a lição</h2>
         <p class="vol" id="vol-title">Volume 1</p>
       </div>
     </header>
     <div class="scroll">
+      <div class="volh" id="vol-head" hidden></div>
       <details class="fltw" id="fltw"><summary id="flt-sum">Filtrar a lista</summary><div class="filters" id="filters">
         <label class="flt" id="f-theme-w">Tema <select class="field" id="f-theme" aria-label="Filtrar por tema"></select></label>
+        <label class="flt" id="f-game-w">Atividade <select class="field" id="f-game" aria-label="Filtrar por atividade"></select></label>
         <label class="flt" id="f-level-w">Nível <select class="field" id="f-level" aria-label="Filtrar por nível"><option value="all">Todos</option><option value="easy">Fácil</option><option value="classic">Clássico</option><option value="adv">Avançado</option></select></label>
-        <label class="flt game" id="f-game-w">Jogo <select class="field" id="f-game" aria-label="Filtrar por jogo"></select></label>
+        <button type="button" class="nx-all" id="flt-clear" hidden>Limpar filtro</button>
       </div></details>
       <p class="help" id="toc-help">Cada página é fixa, como num livro impresso. Toque em uma para jogar.</p>
       <div id="toc"></div>
@@ -1275,7 +1304,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.106.1",d:"2026-12-28"};
+const APP_REL={v:"1.109.0",d:"2026-12-28"};
 
 
 const RAW={
@@ -3019,7 +3048,7 @@ racconti:{name:"Contos à Luz de Vela",desc:"Inspirado em I racconti delle fate:
 /* v1.39: ícones do app (um por estilo), cartão da tela inicial, lembretes e gamificação opcional */
 const WD_SRC=["hoje","msg","frase","livro","palavra","off"];
 const DAYRE=/^\d{4}-\d\d-\d\d$/;
-const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},crv:{},cad:[],rd:{fs:0,bg:"pad",lh:0},
+const S={lang:"fr",layout:"classic",mode:"auto",pal:"auto",style:"padrao",scheme:0,custom:"#7a3b8f",player:"",motto:"",avatar:"book",plays:{},sk:{},gs:{},sound:"on",snd:"mid",hap:"on",trem:"on",kb:false,vol:1,fTheme:"all",fLevel:"all",fGame:"all",done:{},rv:{},rvv:{},typed:false,goal:20,day:{d:"",n:0},zoom:false,bk:0,bks:0,since:0,fav:[],cap:{},trad:"lit",qrv:{},crv:{},trl:{},cat:false,cad:[],rd:{fs:0,bg:"pad",lh:0},
   sq:0,lgt:"",wkd:{},bkp:{},gd:{},gdt:0,gam:{on:false,pts:0,last:"",streak:0,best:0,les:0,bc:0,days:[],seen:[],rest:true,hide:false},rm:{on:false,h:19,q:22,st:"anim"},wd:{src:"off",bk:"all",u:0}};
 try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_){}
 (function load(){
@@ -3066,6 +3095,8 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
   if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<40&&typeof c.pt==="string"&&c.pt.length<120&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
   /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
+  if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
+  S.cat=sv.cat===true;
   if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
   if(sv.qrv&&typeof sv.qrv==="object")Object.keys(sv.qrv).slice(0,200).forEach(k=>{const a=sv.qrv[k];if(/^[a-z]+:\d{1,2}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.qrv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0))];});
   if(sv.cap&&typeof sv.cap==="object")Object.keys(sv.cap).forEach(k=>{if(/^[a-z]+-\d{1,3}$/.test(k))S.cap[k]=1;});
@@ -3309,7 +3340,7 @@ function go(name){
   {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
-  if(name==="index")renderIndex();
+  if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
   if(name==="home"){renderMe();}
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
@@ -3341,24 +3372,27 @@ function buildThemeSelect(){
   const sel=$("#f-theme");
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
+const fltOn=()=>S.fTheme!=="all"||S.fGame!=="all"||(S.vol===1&&S.fLevel!=="all");
 const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
   $("#vol-title").textContent=LNAME[S.lang]+" · "+V.title;
-  $("#f-game").innerHTML='<option value="all">Todos os tipos de lição</option>'+V.types.map(t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>").join("");
+  $("#f-game").innerHTML='<option value="all">Todas</option>'+V.types.map(t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>").join("");
   $("#f-game").value=S.fGame;
   const num={};V.pages.forEach((p,i)=>{num[p.id]=i+1;});
   $("#f-theme").value=S.fTheme;$("#f-level").value=S.fLevel;
-  {const act=S.fTheme!=="all"||S.fGame!=="all"||(S.vol===1&&S.fLevel!=="all");$("#flt-sum").textContent="Filtrar a lista"+(act?" · filtros ativos":"");}
+  const act=fltOn();
+  {const nm=[];if(S.vol!==4&&S.fTheme!=="all")nm.push($("#f-theme").selectedOptions[0].textContent);if(S.fGame!=="all")nm.push($("#f-game").selectedOptions[0].textContent);if(S.vol===1&&S.fLevel!=="all")nm.push($("#f-level").selectedOptions[0].textContent);
+  $("#flt-sum").textContent=nm.length?"Filtro: "+nm.join(" · "):"Filtrar a lista";$("#flt-clear").hidden=!act;}
   $("#f-level-w").hidden=S.vol!==1;
   $("#f-theme-w").hidden=S.vol===4;
-  $("#filters").classList.toggle("one",S.vol!==1);
-  $("#f-theme-w").classList.toggle("one",S.vol!==1);
+  $("#f-game-w").classList.toggle("one",S.vol===4);
   /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
   const sr=S.fGame==="serie",cn=(sr||S.fGame==="cena")&&typeof cenaPic==="function";
   $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):"Escolha a lição";
   $("#fltw").hidden=cn&&S.fTheme==="all";
+  renderVolHead(!act&&!cn);
   if(cn&&S.fTheme==="all"){
     const cs=V.pages.filter(p=>p.type===S.fGame&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
     $("#vol-title").textContent=LNAME[S.lang];
@@ -3383,8 +3417,8 @@ function renderIndex(){
     }).join("");
     return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
-  $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema, o nível ou o jogo.</p>';
-  $("#toc-help").textContent=shown+" de "+V.pages.filter(pageInLang).length+" lições. Comece por onde quiser.";
+  $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema'+(S.vol===1?", o nível":"")+' ou a atividade.</p>';
+  $("#toc-help").textContent=act?shown+(shown===1?" lição":" lições")+" com este filtro.":V.pages.filter(p=>pageInLang(p)&&isDone(p)).length+" de "+shown+" lições feitas. Não é preciso fazer todas: siga a trilha e use a lista para reforçar.";
   syncPrefs();
   renderStats();
 }
@@ -3397,6 +3431,7 @@ function onFilter(e){
 $("#f-theme").addEventListener("change",onFilter);
 $("#f-level").addEventListener("change",onFilter);
 $("#f-game").addEventListener("change",onFilter);
+$("#flt-clear").addEventListener("click",()=>{S.fTheme=S.fLevel=S.fGame="all";save();renderIndex();});
 
 /* ----- perfil do jogador: logos desenhadas em SVG ----- */
 const AVATARS={
@@ -3513,7 +3548,7 @@ function syncPrefs(){
   $("#vol-lang").textContent=LNAME[S.lang];
   /* alemão: só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
   $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
-  $("#vol-pilot").hidden=S.lang!=="de";
+  $("#vol-pilot").hidden=S.lang!=="de";$("#vol-cat").open=S.cat;
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
   if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;
@@ -3554,6 +3589,7 @@ GRAMTYPES.forEach(t=>{STAGES[t]="#gstage";});
 const DOCKS={cross:"cross",search:"search",connect:"connect",sentence:"sentence",frases:"sentence",odd:"odd",alfabeto:"listen",sons:"listen",fala:"listen",tema:"listen",ditpal:"listen",resposta:"resp"};
 GRAMTYPES.forEach(t=>{DOCKS[t]="gram";});
 function startPage(id){
+  window.__cnPart=window.__cnNext||null;window.__cnNext=null; /* parte da Cena pedida pela trilha; «de novo» repete a mesma parte */
   P=curVol().pages.find(p=>p.id===id);
   go("game");
   $("#g-title").textContent=pageTitle(P);
@@ -4368,7 +4404,7 @@ $("#gm-next").addEventListener("click",()=>{
   const goalLine=typeof goalText==="function"?'<p class="help">'+esc(goalText())+"</p>":"";
   if(gm.drill){
     sfx("done");
-    openSheet("Treino concluído",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn primary wide" id="drill-more" style="margin-bottom:10px">Mais 10</button>'+list,true);
+    openSheet("Treino concluído",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn'+(lastDrill&&lastDrill.kind==="f"?"":" primary")+' wide" id="drill-more" style="margin-bottom:10px">'+(lastDrill&&lastDrill.kind==="f"?"De novo":"Mais 10")+"</button>"+(lastDrill&&lastDrill.kind==="f"&&trlActive()?'<button type="button" class="btn primary wide" data-goal-go="scene" style="margin-bottom:10px">Continuar a Cena</button>':"")+list,true);
     setStatus("#gm-status","Treino concluído.","ok");return;
   }
   if(gm.review){
@@ -4441,20 +4477,24 @@ function dueItems(max){
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
   {
-    /* cartão grande do «Hoje» (v1.102): a ilustração da cena, o que fazer e um botão */
-    const p=todayPlan(),cp=p.ref&&p.ref.page.type==="cena"&&typeof cenaPic==="function"?cenaPic(p.ref.page):null,n1=p.n>1?"palavras":"palavra";
+    /* cartão grande (v1.102; v1.109): a Cena de hoje com o passo da trilha. A revisão e a pronúncia ficam em linhas menores logo abaixo.
+       Sem Cena nova nem começada, o cartão mostra o plano de sempre (revisão, palavras fracas, próxima lição). */
+    const p=studyPlan(),cp=p.scene?cenaPic(p.scene):null,n1=p.n>1?"palavras":"palavra";
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
     const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
     $("#today-img").src="img/"+(cp?"cenas/"+cp.img:p.ref?VI[p.ref.vol]||"d/book":p.kind==="done"?"d/book":"jardim/p1")+".webp";
     $("#go-today").classList.toggle("pic",!!cp);
-    $("#today-t").textContent=cp?p.ref.page.sub:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
-    el.textContent="Hoje em "+LNAME[S.lang]+(cp?p.kind==="revisit"?", rever uma cena":", cena nova":p.kind==="refresh"?", para relembrar":p.kind==="review"&&typeof gdWiltCount==="function"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
-    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="done"?"Ver mais":"Começar";
-    const V3=VOLUMES.find(v=>v.id===3),cs=V3&&typeof cenaPic==="function"?V3.pages.filter(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x)&&!(p.ref&&p.ref.page===x)).slice(0,6):[];
+    $("#today-t").textContent=cp?p.scene.sub:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
+    el.textContent=cp?LNAME[S.lang]+" · Cena de hoje"+(p.kind==="revisit"?", para rever":p.kind==="trail"?" · passo "+(p.step+1)+" de 5":""):"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
+    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"?"Continuar: "+TRL_STEPS[p.step][1].toLowerCase():p.kind==="done"?"Ver mais":"Começar";
+    const due=dueCount(),wk=weakWords().length,rv=cp?(due?"Revisão curta: "+(due>10?"10 de "+due+" na fila":due+(due>1?" itens":" item")):wk>=WEAK_MIN?"Reforçar "+wk+" palavras":""):"",sd=cp&&p.kind!=="revisit"?studySound():null;
+    $("#go-review").hidden=!rv;$("#rv-t").textContent=rv;
+    $("#go-sound").hidden=!sd;if(sd){$("#snd-t").textContent="Pronúncia: "+(sd.page.sub||VOLUME2.types.find(x=>x[0]===sd.page.type)[2]+" "+sd.page.n);$("#go-sound").dataset.id=sd.page.id;}
+    $("#also").hidden=!rv&&!sd;
+    const cs=trlScenes().filter(x=>!isDone(x)&&x!==p.scene).slice(0,4);
     $("#nexts").hidden=!cs.length;
     $("#nx-row").innerHTML=cs.map(x=>'<button type="button" class="nx" data-nx="'+x.id+'"><img src="img/cenas/'+cenaPic(x).img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(x.sub)+"</b></button>").join("");
-    const first=V3&&typeof cenaPic==="function"&&V3.pages.find(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x));
-    if(first)$("#vol-cov").src="img/cenas/"+cenaPic(first).img+".webp";
+    renderTrail();
   }
   const n=dayN();
   $("#goal-fill").style.width=Math.min(100,Math.round(100*n/S.goal))+"%";
@@ -4479,7 +4519,7 @@ function startReview(){
 }
 STAGES.revisao="#gstage";DOCKS.revisao="gram";GAMEFN.revisao=startReview;
 /* treino: itens novos a cada vez (verbos por tempo ou palavras PT -> idioma), sempre digitados */
-let lastDrill=null;
+let lastDrill=null; /* kind: v verbos · w palavras · r erradas · f foco sugerido (trilha.js) */
 function drillConj(tid){
   const rows=DRILL.bank[S.lang][tid],r=rows[R0(rows.length)],p=R0(6);
   const pre=r[1][p],ans=r[2][p],lab=DRILL.labels[S.lang][tid];
@@ -4495,9 +4535,10 @@ function drillWord(){
 function startDrill(kind,tid){
   lastDrill={kind:kind,tid:tid};
   P={id:"treino",type:"treino",n:0};
-  showGame("Treino",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
+  showGame("Treino",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
   const items=[];
-  if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
+  if(kind==="f")focusWords().l.forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});
+  else if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
   else for(let i=0;i<10;i++)items.push(kind==="v"?drillConj(tid):drillWord());
   if(!items.length){openSheet("Nada para rever agora","<p class=\"help\">Não há palavras para reforçar em "+esc(LNAME[S.lang])+". Conforme você estuda, as que precisarem de mais prática aparecem aqui.</p>",false);return;}
   gm.items=items;gm.ids=items.map((_,i)=>"d|"+i);gm.types=items.map(()=>"drill");gm.review=false;gm.drill=true;gm.i=0;gm.miss=0;gm.open=false;
@@ -4505,14 +4546,15 @@ function startDrill(kind,tid){
 }
 STAGES.treino="#gstage";DOCKS.treino="gram";GAMEFN.treino=()=>lastDrill?startDrill(lastDrill.kind,lastDrill.tid):openTrainMenu();
 function openTrainMenu(){
-  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0;
+  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0,gl=focusGoal();
   openSheet("Treino de "+LNAME[S.lang],
     '<p class="help">Idioma do treino (é o mesmo idioma do app):</p>'+
     '<div class="seg" role="group" aria-label="Idioma do treino" style="margin-bottom:12px">'+Object.keys(LNAME).map(l=>'<button type="button" data-trainlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("")+"</div>"+
     '<p class="help">Sem regra na tela: é para testar o que você já sabe. Cada acerto tira a palavra da lista de revisão.</p>'+
     /* v1.90 (auditoria): um botão principal escolhe sozinho (palavras vencidas → Ciclo da palavra; sem nada vencido → Só 5 minutos);
        as outras formas ficam recolhidas. Antes, sessao5.js e noite.js enfiavam botões aqui embrulhando openTrainMenu. */
-    '<button type="button" class="btn wide primary" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":"Treino rápido de 5 minutos")+"</button>"+
+    (gl.text?'<div class="note trgoal"><b>Objetivo de agora</b><br>'+esc(gl.text)+'<button type="button" class="btn wide primary" data-goal-go="'+(gl.words.l.length?"words":"scene")+'">Começar</button></div>':"")+
+    '<button type="button" class="btn wide'+(gl.text?"":" primary")+'" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":"Treino rápido de 5 minutos")+"</button>"+
     '<details class="trmore"><summary class="btn wide">Outras formas de treinar</summary><div style="margin-top:8px">'+
     '<button type="button" class="btn wide" id="train-five" style="margin-bottom:8px">Só 5 minutos (6 passos rápidos)</button>'+
     '<button type="button" class="btn wide" id="train-two" style="margin-bottom:8px">Só 2 minutos (3 passos)</button>'+
@@ -4547,7 +4589,9 @@ function startToday(){
   if(pl.gated)return openSheet("Mais palavras primeiro","<p class=\"help\">Por enquanto você fez todas as lições de palavras e jogos disponíveis em "+esc(LNAME[S.lang])+". Ainda restam "+pl.gated+" páginas de gramática e frases, que abrem aos poucos conforme você acerta mais palavras. Treine e revise as palavras (menu Treino) e elas vão aparecendo. Você pode abri-las quando quiser em Lições.</p>",false);
   openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente o Treino, que gera itens novos a cada rodada.</p>",false);
 }
-$("#go-today").addEventListener("click",startToday);
+$("#go-today").addEventListener("click",startStudy);
+$("#go-review").addEventListener("click",()=>{if(dueCount())startReview();else startDrill("r");});
+$("#go-sound").addEventListener("click",e=>{S.vol=2;S.fGame="all";S.fTheme="all";save();startPage(e.currentTarget.dataset.id);});
 $("#nx-row").addEventListener("click",e=>{const b=e.target.closest("[data-nx]");if(b){S.vol=3;S.fGame="cena";S.fTheme="all";save();startPage(b.dataset.nx);}});
 $("#nx-all").addEventListener("click",()=>{S.vol=3;S.fGame="cena";S.fTheme="all";save();go("index");});
 /* meta diária nos ajustes */
@@ -4947,6 +4991,7 @@ const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!=
 const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
+  const tr=trlPendRef();if(tr)return tr; /* v1.109: primeiro fecha a Cena começada (trilha.js) */
   const up=lessonPath().find(eligible)||null;
   if(S.sq>=2&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
   return up;
@@ -4954,6 +4999,7 @@ function nextNewPage(){
 /* «Próximo» (folha de página concluída): segue a trilha a partir da página que acabou de terminar, sem voltar ao início.
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
+  const tr=trlAfter(p);if(tr)return tr;
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
   _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{
@@ -5008,7 +5054,7 @@ function planText(){
   const p=todayPlan();
   return p.kind==="review"?p.n+" para revisar"+(typeof gdWiltCount==="function"&&gdWiltCount()?" ("+gdWiltCount()+" precisa"+(gdWiltCount()>1?"m":"")+" de água)":""):p.kind==="weak"?"reforçar "+p.n+" palavras que errou":p.kind==="revisit"?"revisitar a cena «"+(p.ref.page.sub||"")+"»":p.kind==="refresh"?"rever: "+lessonName(p.ref):p.kind==="lesson"?"próxima: "+lessonName(p.ref):p.gated?"aprenda mais palavras para liberar a gramática":"tudo em dia";
 }
-function startLesson(r){S.vol=r.vol;S.fGame="all";S.fTheme="all";save();startPage(r.page.id);}
+function startLesson(r){window.__cnNext=r.part||null;S.vol=r.vol;S.fGame="all";S.fTheme="all";save();startPage(r.page.id);}
 
 /* ===== Jogo da memória: palavra × desenho (Volume 3 · Jogos) =====
    Só entram palavras que têm desenho em DRAW (francês, italiano, inglês e alemão). Cada página: até 6 pares = 12 cartas, na ordem dos temas.
@@ -10585,12 +10631,13 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     return ids;
   }
   /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
-  function buildSteps(ex,rv,c){
+  function buildSteps(ex,rv,c,part){
     const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
     const push=(k,n)=>st.push({k:k,n:n});
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
-    if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
-    else{push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
+    if(part==="ouvir"){push("ow","Ouvir e escrever");ex.forEach((r,i)=>st.push({k:"ex",i:i}));}
+    else if(rv){push("rv","Revisitar");[1,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
+    else{if(part!=="frases"){push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);}push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
     ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
     push("fim","Pronto");return st;
@@ -10599,12 +10646,21 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     const by={};ids.forEach(id=>{const r=mkEx(c,id);if(!r)return;const k=GRP[r.e.t]||9;(by[k]=by[k]||[]).push(id);});
     return [1,2,3,4,9].flatMap(k=>shuffle(by[k]||[]));
   }
+  /* passo 3 da trilha: 3 frases para ouvir e 4 palavras para escrever (as de um termo só) */
+  function owIds(c){
+    const o=c.phrases.length>=4?shuffle(c.phrases.map((_,k)=>"o:"+k)).slice(0,3):[];
+    return o.concat(shuffle(c.words.filter(oneWord)).slice(0,4).map(w=>"w:"+w.w));
+  }
   function startCena(){
     seedNow();fitFn=null;
     const c=CENAS[S.lang][P.cn];
     const rv=!!window.__cnRevisit;window.__cnRevisit=false;
-    const ids=orderIds(c,pickIds(c)),ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
-    cn={c:c,st:buildSteps(ex,rv,c),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
+    /* v1.109, Trilha da Cena: «frases» = continua a Cena depois das palavras; «ouvir» = só ouvir e escrever (passo 3) */
+    const part=rv||c.serie?null:window.__cnPart||null;
+    let ids=part==="ouvir"?owIds(c):orderIds(c,pickIds(c));
+    if(part==="frases")ids=ids.filter(id=>GRP[mkEx(c,id).e.t]!==1);
+    const ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
+    cn={c:c,part:part,st:buildSteps(ex,rv,c,part),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
   const frLine=(t,pt)=>'<p class="cn-fr"><b>'+esc(t)+"</b> "+speakBtn(t)+"</p>"+(pt?'<p class="help">'+esc(pt)+"</p>":"");
   const fw=w=>!w.a?w.w:w.a==="l'"?"l'"+w.w:w.a+" "+w.w;
@@ -10641,7 +10697,10 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
     h+='<p class="help cn-step">Passo '+(cn.i+1)+" de "+N+" · "+esc(s.n)+"</p>";$("#g-new").hidden=s.k!=="fim";
     let nav="",next="Continuar";
-    if(s.k==="rv"){
+    if(s.k==="ow"){
+      h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Agora sem ler antes: primeiro você ouve frases desta Cena, depois escreve as palavras. Sem áudio, toque em «Mostrar a frase».</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
+      next="Começar";
+    }else if(s.k==="rv"){
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Revisita: só os exercícios desta cena, em outra ordem. Lembrar depois de alguns dias ajuda a guardar.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
       next="Começar";
     }else if(s.k==="cena"){
@@ -10676,7 +10735,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       else next=cn.i===N-2?"Ver o resultado":"Continuar";
     }else{
       const t=cn.ex.length,r=cn.pts/t;
-      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
+      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":cn.part==="ouvir"?"Ouvir e escrever: feito":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
       h+='<p class="help">Fatos sobre '+esc(c.place||"a França")+': conferidos nas fontes que aparecem '+(c.serie?"na ficha e em":"em")+' «Cuidado». Frases, diálogo, exercícios e traduções: escritos por Claude, sem fonte conferida.</p>';
       next="Concluir";
     }
@@ -10794,7 +10853,13 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     if(ev.target.closest("#cn-allpt")){cn.c.dlg.forEach((_,i)=>{cn.rev[i]=1;});renderCena();return;}
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
+      if(s.k==="fim"&&cn.part==="ouvir"){
+        trlMark(P,4);sfx("done");
+        openSheet("Ouvir e escrever: "+cn.pts+" de "+cn.ex.length,'<p class="help">Passo 3 de 5 da Trilha da Cena concluído.'+(cn.pts<cn.ex.length?" As palavras que escaparam voltam na revisão.":"")+"</p>",true);
+        return;
+      }
       if(s.k==="fim"){
+        if(!cn.c.serie&&!cn.revisit)trlMark(P,3);
         scheduleScene();if(!cn.c.serie)sceneRevisit();markDone();sfx("done");
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
         const es=estrOf(cn.c);
@@ -10803,7 +10868,9 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
           '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta "+NM(cn.c)+" voltam no Ciclo da palavra nos próximos dias.</p>",true);
         return;
       }
-      cn.i=Math.min(cn.st.length-1,cn.i+1);renderCena();window.scrollTo(0,0);
+      cn.i=Math.min(cn.st.length-1,cn.i+1);
+      if(cn.st[cn.i].k==="frases"&&!cn.c.serie&&!cn.part)trlMark(P,1);
+      renderCena();window.scrollTo(0,0);
       const n=cn.st[cn.i];if(n.k==="ex"&&cn.ex[n.i].e.t==="escrever"){const inp=document.getElementById("cn-win");if(inp)inp.focus();}
       return;
     }
@@ -10823,7 +10890,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
      Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
   const RSM={
     get(){if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
-      return {c:cn.c.id,rv:!!cn.revisit,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
+      return {c:cn.c.id,rv:!!cn.revisit,part:cn.part||null,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
         ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show}))};},
     set(st){
       if(!cn||!st||st.c!==cn.c.id||!Array.isArray(st.ids)||!Array.isArray(st.ex)||st.ids.length!==st.ex.length)return;
@@ -10837,7 +10904,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       st.ex.forEach((x,k)=>{const r=ex[k];
         if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else if(r.tk){r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
         r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;r.inp=String(x.inp||"").slice(0,80);r.acc=!!x.acc;if(x.sh)r.show=true;});
-      const stp=buildSteps(ex,!!st.rv,c);cn.revisit=!!st.rv;
+      const part=["frases","ouvir"].indexOf(st.part)>=0?st.part:null,stp=buildSteps(ex,!!st.rv,c,part);cn.revisit=!!st.rv;cn.part=part;
       const dlo={};if(st.dlo&&typeof st.dlo==="object")Object.keys(st.dlo).forEach(i=>{const a=st.dlo[i],l=c.dlg[+i];if(l&&Array.isArray(a)&&a.length&&a.length<=3&&a.indexOf(l[1])>=0&&a.every(x=>typeof x==="string"))dlo[+i]=a;});
       const dl={};if(st.dl&&typeof st.dl==="object")Object.keys(st.dl).forEach(i=>{const j=st.dl[i];if(dlo[+i]&&Number.isInteger(j)&&j>=0&&j<dlo[+i].length)dl[+i]=j;});
       cn.ex=ex;cn.st=stp;cn.dlo=dlo;cn.dl=dl;cn.dskip=!!st.dskip;
@@ -11502,8 +11569,8 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     const e=cur.e,n=norm(v);
     feedback(n===norm(e.w)||(cur.f===2&&n===norm(full(e))),v);
   }
-  function start(){
-    deck=typeof dueWords==="function"?dueWords():[];ci=0;ok=0;bad=0;seen=[];
+  function start(only){ /* only: Set de chaves, para regar só as palavras de uma Cena (trilha.js) */
+    deck=only instanceof Set?dueKeys().filter(x=>x[2]===1&&only.has(x[1])).slice(0,10).map(x=>({t:"v",k:x[1]})):typeof dueWords==="function"?dueWords():[];ci=0;ok=0;bad=0;seen=[];
     if(typeof gdCap==="function"){const ok2=new Set(gdCap(deck.map(d=>d.k||d)));deck=deck.filter(d=>!d.k||ok2.has(d.k));}
     if(!deck.length){openSheet("Nenhuma palavra para hoje",'<p class="help">Não há palavras vencidas em '+esc(LNAME[S.lang])+' agora. As palavras em que você erra nas lições voltam aqui no dia seguinte, cada vez numa forma diferente: ver, ouvir, escrever e usar na frase.</p>',false);return;}
     render();
@@ -12160,6 +12227,170 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   window.__jardimView=viewGarden;
   boot();
 })();
+
+/* ===== Trilha da Cena (v1.109) =====
+   A Cena é a espinha dorsal do estudo. Cinco passos, sempre na mesma ordem:
+     1 palavras e gênero → 2 frase na situação → 3 ouvir e escrever → 4 leitura do tema (ou uma série que usa as mesmas palavras) → 5 regar no Jardim.
+   Os passos 1 e 2 são a própria Cena; o 3 repete a Cena só com ouvir e escrever; o 4 é a Lição do Jardim do tema (licao7.js) ou a série; o 5 é o Ciclo da palavra com as palavras dela.
+   S.trl["idioma:cena-…"]=[bits, quando mexeu]: 1, 2, 4, 8 e 16 = passos 1 a 5; 32 = a pessoa pediu para seguir para a próxima.
+   Cena já concluída sem registro (feita antes desta versão) não vira pendência: fica só como sugestão quando não há Cena nova.
+   O passo 5 depende do dia (as palavras voltam em 1 ou 2 dias), por isso não segura a próxima Cena. A ordem dos passos é julgamento de Claude, sem fonte. */
+const TRL_STEPS=[[1,"Palavras e gênero","As palavras da Cena, com o artigo certo"],[2,"Frase na situação","Frases úteis e diálogo"],[4,"Ouvir e escrever","Ouça as frases e escreva as palavras"],[8,"Leitura do tema","Frases curtas para ler, com tradução"],[16,"Regar no Jardim","As palavras voltam para você lembrar"]];
+const trlScenes=()=>VOLUME3.pages.filter(p=>p.type==="cena"&&pageInLang(p));
+const trlKey=p=>S.lang+":"+p.id;
+const trlData=p=>__cenaData[S.lang][p.cn];
+const trlRec=p=>(S.trl||{})[trlKey(p)]||null;
+function trlBits(p){const r=trlRec(p);return (r?r[0]:0)|(isDone(p)?3:0);}
+/* passo 4: a primeira leitura ainda não feita dos temas da Cena */
+function trlReads(p){return VOLUME3.pages.filter(x=>x.type==="jardim"&&x.tema&&pageInLang(x)&&(p.themes||[]).indexOf(x.tema)>=0).sort((a,b)=>p.themes.indexOf(a.tema)-p.themes.indexOf(b.tema));}
+function trlRead(p){const l=trlReads(p);return l.find(x=>!isDone(x))||l[0]||null;}
+/* série que usa pelo menos uma palavra desta Cena: é a única ligação que o app afirma */
+function trlSerie(p){
+  const ws=trlData(p).words.map(w=>w.w);let best=null;
+  VOLUME3.pages.forEach(x=>{if(x.type!=="serie"||!pageInLang(x))return;
+    const c=trlData(x).words.map(w=>w.w).filter(w=>ws.indexOf(w)>=0);
+    if(c.length&&(!best||c.length>best.words.length))best={page:x,words:c};});
+  return best;
+}
+const trlOpen=p=>{const b=trlBits(p);return !(b&32)&&((b&7)!==7||(!(b&8)&&!!trlRead(p)));};
+/* Cena começada e ainda com passo de 1 a 4 por fazer: a mais recente */
+function trlPending(){return trlScenes().filter(p=>trlRec(p)&&trlOpen(p)).sort((a,b)=>trlRec(b)[1]-trlRec(a)[1])[0]||null;}
+/* Cena da vez: a começada; senão a próxima nova; senão uma já feita que ainda não passou pelos passos 3 e 4 */
+function trlActive(){const l=trlScenes();return trlPending()||l.find(p=>!isDone(p)&&!trlRec(p))||l.find(trlOpen)||null;}
+function trlStep(p){const b=trlBits(p);return !(b&1)?0:!(b&2)?1:!(b&4)?2:!(b&8)&&trlRead(p)?3:4;}
+function trlRef(p,i){
+  if(i===0)return {vol:3,page:p,cena:true};
+  if(i===1)return {vol:3,page:p,cena:true,part:trlBits(p)&1?"frases":null};
+  if(i===2)return {vol:3,page:p,cena:true,part:"ouvir"};
+  if(i===3){const r=trlRead(p);return r?{vol:3,page:r}:null;}
+  return null;
+}
+function trlPendRef(){const p=trlPending();return p?trlRef(p,trlStep(p)):null;}
+/* «Próximo» no fim de uma página da trilha: o passo seguinte da mesma Cena */
+function trlAfter(p){
+  const a=trlPending();if(!a)return null;
+  return p.id===a.id||(p.tema&&a.themes.indexOf(p.tema)>=0)||p.type==="serie"?trlRef(a,trlStep(a)):null;
+}
+function trlMark(p,bit){
+  const k=trlKey(p),r=trlRec(p);
+  if(!r&&isDone(p)&&bit<4)return; /* refazer uma Cena antiga não abre pendência */
+  if(!S.trl)S.trl={};
+  S.trl[k]=[trlBits(p)|bit,Date.now()];
+  const ks=Object.keys(S.trl);if(ks.length>200)ks.sort((a,b)=>S.trl[a][1]-S.trl[b][1]).slice(0,ks.length-200).forEach(x=>delete S.trl[x]);
+  save();
+}
+{const _md=markDone;markDone=function(){
+  const p=P;
+  if(p&&(p.tema||p.type==="serie")){
+    const a=trlActive();
+    if(a&&(trlBits(a)&3)===3&&!(trlBits(a)&8)&&(p.tema?a.themes.indexOf(p.tema)>=0:(trlSerie(a)||{}).page===p))trlMark(a,8);
+  }
+  return _md.apply(this,arguments);
+};}
+/* ----- passo 5: as palavras da Cena na fila de revisão ----- */
+function trlWater(p){
+  const now=Date.now();let due=0,next=0;
+  trlData(p).words.forEach(w=>{const v=S.rvv[S.lang+":v|"+w.w.toLowerCase()];if(!v)return;if(v[0]<=now)due++;else if(!next||v[0]<next)next=v[0];});
+  return {due:due,days:next?Math.max(1,Math.round((next-rvDue(0))/864e5)):0};
+}
+{const _sk=skRec;skRec=function(w,label,ok){
+  const r=_sk.apply(this,arguments);
+  if(label==="ciclo"&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
+  return r;
+};}
+/* ----- o que estudar agora: a Cena vem primeiro; a revisão fica numa linha menor (renderToday, p10.js) ----- */
+function studyPlan(){
+  const a=trlPending();if(a)return {kind:"trail",ref:trlRef(a,trlStep(a)),scene:a,step:trlStep(a)};
+  const d=dueScene();if(d)return {kind:"revisit",ref:{vol:3,page:d,cena:true},scene:d};
+  const n=trlScenes().find(p=>!isDone(p));if(n)return {kind:"scene",ref:trlRef(n,0),scene:n,step:0};
+  return todayPlan();
+}
+function startStudy(){
+  const p=studyPlan();
+  if(p.kind==="trail"||p.kind==="scene")return startLesson(p.ref);
+  if(p.kind==="revisit"){window.__cnRevisit=true;return startLesson(p.ref);}
+  return startToday();
+}
+/* página de pronúncia que vem antes da próxima Cena na trilha */
+function studySound(){const r=lessonPath().find(eligible);return r&&r.audio?r:null;}
+/* ----- objetivo curto: até 3 palavras críticas + fechar a Cena ativa (Treino e Estatísticas) ----- */
+function focusWords(){
+  const w=weakWords().slice(0,3);if(w.length)return {l:w,weak:true};
+  return {l:dueKeys().filter(k=>k[2]===1).slice(0,3).map(k=>rvVocab(k[1]).e),weak:false};
+}
+const listPt=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+function focusGoal(){
+  const f=focusWords(),a=trlActive(),left=a?TRL_STEPS.slice(0,4).filter((s,i)=>!(trlBits(a)&s[0])&&(i<3||trlRead(a))).length:0;
+  const t=[];
+  if(f.l.length)t.push("rever "+listPt(f.l.map(e=>"«"+e.w+"»")));
+  if(a&&left)t.push((trlRec(a)||isDone(a)?"fechar":"fazer")+" a Cena «"+a.sub+"»"+(trlRec(a)||isDone(a)?" (passo "+(trlStep(a)+1)+" de 5)":""));
+  const s=t.join(" e ");
+  return {words:f,scene:left?a:null,left:left,text:s?s.charAt(0).toUpperCase()+s.slice(1)+".":""};
+}
+function trlGo(p,i){const r=trlRef(p,i);if(r)startLesson(r);}
+function trlContinue(){const a=trlActive();if(a)trlGo(a,trlStep(a));}
+/* ----- cartão «Estudar agora» em Lições ----- */
+function renderTrail(){
+  const el=$("#trl");if(!el)return;
+  const a=trlActive()||trlScenes()[0];
+  $("#trl-w").hidden=!a;if(!a)return;
+  const b=trlBits(a),cur=trlStep(a),w=trlWater(a),se=trlSerie(a),read=trlRead(a),x=cenaPic(a);
+  const rows=TRL_STEPS.map((s,i)=>{
+    if(i===3&&!read)return "";
+    const ok=!!(b&s[0]),on=i===cur&&(i<4||w.due>0);
+    let d=s[2],lab=i===0?"Começar":"Continuar",can=i<4;
+    if(i===3)d=catName(read.tema)+": frases curtas para ler, com tradução";
+    if(i===4){
+      can=w.due>0;lab="Regar";
+      d=w.due?w.due+(w.due>1?" palavras precisam":" palavra precisa")+" de água hoje":w.days&&(b&3)===3?"As palavras voltam "+(w.days===1?"amanhã":"em "+w.days+" dias"):"As palavras voltam 1 ou 2 dias depois da Cena";
+    }
+    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":i+1)+'</span><span class="trl-t"><b>'+s[1]+"</b><small>"+esc(d)+"</small></span>";
+    return '<li class="'+(ok?"ok":"")+(on?" on":"")+'">'+(can?'<button type="button" class="trl-s" data-trl="'+i+'"'+(on?' aria-current="step"':"")+">"+body+(on?'<span class="trl-go">'+lab+"</span>":ok?'<span class="vh">feito</span>':"")+"</button>":'<div class="trl-s">'+body+"</div>")+"</li>";
+  }).join("");
+  el.innerHTML='<img class="cn-cov" id="vol-cov" src="img/cenas/'+x.img+'.webp" alt="" aria-hidden="true"><div class="trl-h"><small>Trilha da Cena</small><h3>'+esc(a.sub)+'</h3></div><ol class="trl-l">'+rows+"</ol>"+
+    (se&&(b&3)===3?'<button type="button" class="trl-x" data-trl="serie">Ou veja a série «'+esc(trlData(se.page).t)+"»: ela também usa "+esc(listPt(se.words.map(v=>"«"+v+"»")))+"</button>":"")+
+    (trlRec(a)&&(b&3)===3&&trlOpen(a)?'<button type="button" class="trl-x" data-trl="skip">Pular para a próxima Cena</button>':"");
+  el.dataset.id=a.id;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-trl]");
+  if(b){
+    const a=VOLUME3.pages.find(p=>p.id===$("#trl").dataset.id),v=b.dataset.trl;if(!a)return;
+    if(v==="skip"){trlMark(a,32);renderTrail();$("#trl").scrollIntoView({block:"start"});return;}
+    if(v==="serie"){const s=trlSerie(a);if(s)startLesson({vol:3,page:s.page});return;}
+    if(v==="4"){startCiclo(new Set(trlData(a).words.map(w=>S.lang+":v|"+w.w.toLowerCase())));return;}
+    trlGo(a,+v);return;
+  }
+  const g=e.target.closest&&e.target.closest("[data-goal-go]");
+  if(g){const k=g.dataset.goalGo;closeSheet();if(k==="words")startDrill("f");else trlContinue();}
+});
+/* ----- volumes: para que serve cada um e a próxima lição recomendada ----- */
+const VOLROLE={2:["Ouvir e reconhecer os sons do idioma.","ouvir e escrever"],5:["Fixar mais palavras de cada tema.","palavras e gênero"],1:["Lembrar, em jogos, as palavras que você já viu.","regar no Jardim"],4:["Entender a regra que apareceu na Cena.","frase na situação"],3:["Usar as palavras em conversas e leituras.","leitura do tema"]};
+function volNext(vid){
+  const a=trlActive(),V=VOLUMES.find(v=>v.id===vid),ok=p=>pageInLang(p)&&!isDone(p)&&p.type!=="cena"&&p.type!=="serie"&&!isBookPage(p);
+  if(a){
+    if(vid===4){const e=__cnEstr[S.lang+":"+trlData(a).id],p=e&&V.pages.find(x=>x.id===e[0]);if(p&&ok(p))return {page:p,scene:a};}
+    else for(const t of a.themes||[]){const r=lessonPath().find(x=>x.vol===vid&&ok(x.page)&&(x.page.themes||[]).indexOf(t)>=0);if(r)return {page:r.page,scene:a};}
+  }
+  const r=lessonPath().find(x=>x.vol===vid&&ok(x.page));if(r)return {page:r.page};
+  const p=V.pages.find(ok);return p?{page:p}:null;
+}
+function renderVolHead(show){
+  const el=$("#vol-head");el.hidden=!show;if(!show)return;
+  const r=VOLROLE[S.vol],n=volNext(S.vol);
+  el.innerHTML="<p><b>Para que serve:</b> "+r[0]+" Na Trilha da Cena, ajuda no passo «"+r[1]+"».</p>"+
+    (n?'<p class="vh-n"><small>Próximo passo recomendado'+(n.scene?", ligado à Cena «"+esc(n.scene.sub)+"»":"")+"</small><b>"+pageTitle(n.page)+"</b><span>"+esc(pageMeta(n.page))+'</span></p><button type="button" class="btn primary wide" data-id="'+n.page.id+'">Começar</button>':"<p>Você já fez todas as lições deste volume. Escolha uma para refazer.</p>");
+}
+$("#vol-head").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
+$("#vol-cat").addEventListener("toggle",()=>{const o=$("#vol-cat").open;if(!!S.cat!==o){S.cat=o;save();}});
+/* ----- Estatísticas: próximo passo e foco ----- */
+{const _rs=renderStats;renderStats=function(){
+  _rs.apply(this,arguments);
+  const g=focusGoal(),a=trlActive(),i=a?trlStep(a):0,f=g.words;
+  $("#st-body").insertAdjacentHTML("afterbegin",'<div class="st-next" id="st-next">'+
+    (g.scene?"<h3>Próximo passo recomendado</h3><p><b>"+esc(a.sub)+"</b><br>Passo "+(i+1)+" de 5: "+TRL_STEPS[i][1].toLowerCase()+'</p><button type="button" class="btn primary wide" data-goal-go="scene">'+(trlBits(a)?"Continuar a Cena":"Começar a Cena")+"</button>":"")+
+    "<h3>Foco sugerido</h3>"+(f.l.length?"<p>"+(f.weak?"Palavras que você mais erra: ":"Palavras para rever hoje: ")+listPt(f.l.map(e=>"<b>"+esc(full(e))+"</b> ("+esc(e.pt)+")"))+'.</p><button type="button" class="btn wide" data-goal-go="words">Rever agora</button>':'<p class="help">Nenhuma palavra crítica agora. Siga a Cena.</p>')+"</div>");
+};}
 
 /* ===== Cartão do dia («widget» dentro do app), lembretes e atalhos (v1.39) =====
    Limites reais (ditos na tela, em Ajustes):
@@ -13049,6 +13280,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.109.0", "d": "2026-12-28", "t": ["Trilha da Cena: cada Cena agora tem 5 passos. Palavras e gênero, frase na situação, ouvir e escrever, leitura do tema e regar no Jardim. Para abrir: Lições", "Início: o cartão grande é a Cena de hoje. A revisão ficou numa linha menor, logo abaixo", "Lições: a trilha fica em cima, e «Ver catálogo completo» abre as Cenas, as séries e os 5 volumes", "Cada volume diz para que serve e qual é a próxima lição recomendada", "Filtros: «Jogo» agora se chama «Atividade», e a caixa fica fechada quando não há filtro em uso", "Treino e Estatísticas mostram um objetivo curto. Exemplo: rever «stipendio» e fechar a Cena «No restaurante»", "As Cenas que você já fez continuam feitas"]},
 {"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]},
 {"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]},
 {"v": "1.105.0", "d": "2026-12-28", "t": ["Alemão bem maior. Para abrir: Lições → Deutsch", "Vocabulário: 23 temas, com 483 palavras. Cada uma tem der, die ou das, áudio, pronúncia e uma frase de exemplo", "Gramática: os 17 assuntos que os outros idiomas já tinham. Exemplo: por que se diz «Heute gehe ich ins Kino», com o verbo em segundo lugar", "Treino: conjugar 24 verbos em 5 tempos, como «ich bin», «ich war» e «ich bin gewesen»", "Jogos e conversas em alemão: ligar palavras, intruso, ditado, falsos amigos («Rat» é conselho, não rato), 18 diálogos e 3 conversas com escolhas", "Consertado em todos os idiomas: o «Ditado: como se escreve», do Vocabulário, não abria", "Em alemão ainda há só 3 Cenas e 1 conto. As próximas Cenas vêm depois"]},

@@ -24,6 +24,10 @@
         <span class="td-pic"><img id="today-img" src="img/jardim/bg.webp" alt="" aria-hidden="true"></span>
         <span class="td-tx"><small id="today-sub"></small><b id="today-t">Hoje</b><span class="td-go" id="today-go">Começar</span></span>
       </button>
+      <div class="also" id="also" hidden>
+        <button type="button" class="also-b" id="go-review"><img class="mic" src="img/jardim/p1.webp" alt="" aria-hidden="true"><span id="rv-t"></span></button>
+        <button type="button" class="also-b" id="go-sound"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true"><span id="snd-t"></span></button>
+      </div>
       <section class="nexts" id="nexts" hidden>
         <div class="nx-h"><h2>Próximas cenas</h2><button type="button" class="nx-all" id="nx-all">Ver todas</button></div>
         <div class="nx-row" id="nx-row"></div>
@@ -82,18 +86,21 @@
       <div class="seg" role="group" aria-label="Idioma" style="margin-bottom:10px"><button type="button" data-k="lang" data-v="fr">Français</button><button type="button" data-k="lang" data-v="it">Italiano</button><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="de">Deutsch</button></div>
       <p class="note" id="vol-pilot" style="margin-bottom:10px" hidden><b>Alemão em construção.</b> Já estão prontos: Pronúncia, os 23 temas de palavras, os jogos, a Gramática com os verbos e as conversas. Ainda são poucos: há 3 Cenas (cumprimentos, café e padaria) e 1 conto, «O mingau doce», dos Grimm.</p>
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-            <div class="tiles one">
-        <button type="button" class="tile plain cn-tile" data-pick-vol="3" data-game="cena"><img class="cn-cov" id="vol-cov" src="img/cenas/cafe.webp" alt="" aria-hidden="true"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
+      <section id="trl-w"><h2 class="lab vh">Estudar agora</h2><div class="trl" id="trl"></div></section>
+      <details class="volcat" id="vol-cat"><summary><span><b>Ver catálogo completo</b><small>Todas as Cenas, as séries e os 5 volumes</small></span></summary>
+        <div class="tiles one">
+          <button type="button" class="tile plain" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas do dia a dia</b><small>Situações reais: palavras, frases, diálogo e exercícios</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
         </div>
-      <h2 class="lab vh">Praticar por assunto</h2>
-      <div class="fold">
-        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>Volume 1</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Volume 2</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos</b><small>Volume 3</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Volume 4</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Volume 5</small></span></button>
-      </div>
+        <h2 class="lab vh">Volumes: reforço para cada parte da trilha</h2>
+        <div class="tiles one vols">
+          <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 1 · Pronúncia</b><small>Ouvir e reconhecer os sons do idioma</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 2 · Vocabulário</b><small>Fixar mais palavras de cada tema</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 3 · Jogos</b><small>Lembrar as palavras que você já viu</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 4 · Gramática</b><small>Entender a regra que apareceu na Cena</small></span></button>
+          <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Volume 5 · Conversação</b><small>Usar as palavras em conversas e leituras</small></span></button>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -101,15 +108,17 @@
     <header class="bar">
       <button type="button" class="btn icon" data-back="vol" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="ttl">
-        <h2 id="idx-h">Escolha o jogo</h2>
+        <h2 id="idx-h">Escolha a lição</h2>
         <p class="vol" id="vol-title">Volume 1</p>
       </div>
     </header>
     <div class="scroll">
+      <div class="volh" id="vol-head" hidden></div>
       <details class="fltw" id="fltw"><summary id="flt-sum">Filtrar a lista</summary><div class="filters" id="filters">
         <label class="flt" id="f-theme-w">Tema <select class="field" id="f-theme" aria-label="Filtrar por tema"></select></label>
+        <label class="flt" id="f-game-w">Atividade <select class="field" id="f-game" aria-label="Filtrar por atividade"></select></label>
         <label class="flt" id="f-level-w">Nível <select class="field" id="f-level" aria-label="Filtrar por nível"><option value="all">Todos</option><option value="easy">Fácil</option><option value="classic">Clássico</option><option value="adv">Avançado</option></select></label>
-        <label class="flt game" id="f-game-w">Jogo <select class="field" id="f-game" aria-label="Filtrar por jogo"></select></label>
+        <button type="button" class="nx-all" id="flt-clear" hidden>Limpar filtro</button>
       </div></details>
       <p class="help" id="toc-help">Cada página é fixa, como num livro impresso. Toque em uma para jogar.</p>
       <div id="toc"></div>

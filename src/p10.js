@@ -57,20 +57,24 @@ function dueItems(max){
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
   {
-    /* cartão grande do «Hoje» (v1.102): a ilustração da cena, o que fazer e um botão */
-    const p=todayPlan(),cp=p.ref&&p.ref.page.type==="cena"&&typeof cenaPic==="function"?cenaPic(p.ref.page):null,n1=p.n>1?"palavras":"palavra";
+    /* cartão grande (v1.102; v1.109): a Cena de hoje com o passo da trilha. A revisão e a pronúncia ficam em linhas menores logo abaixo.
+       Sem Cena nova nem começada, o cartão mostra o plano de sempre (revisão, palavras fracas, próxima lição). */
+    const p=studyPlan(),cp=p.scene?cenaPic(p.scene):null,n1=p.n>1?"palavras":"palavra";
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
     const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
     $("#today-img").src="img/"+(cp?"cenas/"+cp.img:p.ref?VI[p.ref.vol]||"d/book":p.kind==="done"?"d/book":"jardim/p1")+".webp";
     $("#go-today").classList.toggle("pic",!!cp);
-    $("#today-t").textContent=cp?p.ref.page.sub:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
-    el.textContent="Hoje em "+LNAME[S.lang]+(cp?p.kind==="revisit"?", rever uma cena":", cena nova":p.kind==="refresh"?", para relembrar":p.kind==="review"&&typeof gdWiltCount==="function"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
-    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="done"?"Ver mais":"Começar";
-    const V3=VOLUMES.find(v=>v.id===3),cs=V3&&typeof cenaPic==="function"?V3.pages.filter(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x)&&!(p.ref&&p.ref.page===x)).slice(0,6):[];
+    $("#today-t").textContent=cp?p.scene.sub:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
+    el.textContent=cp?LNAME[S.lang]+" · Cena de hoje"+(p.kind==="revisit"?", para rever":p.kind==="trail"?" · passo "+(p.step+1)+" de 5":""):"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
+    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"?"Continuar: "+TRL_STEPS[p.step][1].toLowerCase():p.kind==="done"?"Ver mais":"Começar";
+    const due=dueCount(),wk=weakWords().length,rv=cp?(due?"Revisão curta: "+(due>10?"10 de "+due+" na fila":due+(due>1?" itens":" item")):wk>=WEAK_MIN?"Reforçar "+wk+" palavras":""):"",sd=cp&&p.kind!=="revisit"?studySound():null;
+    $("#go-review").hidden=!rv;$("#rv-t").textContent=rv;
+    $("#go-sound").hidden=!sd;if(sd){$("#snd-t").textContent="Pronúncia: "+(sd.page.sub||VOLUME2.types.find(x=>x[0]===sd.page.type)[2]+" "+sd.page.n);$("#go-sound").dataset.id=sd.page.id;}
+    $("#also").hidden=!rv&&!sd;
+    const cs=trlScenes().filter(x=>!isDone(x)&&x!==p.scene).slice(0,4);
     $("#nexts").hidden=!cs.length;
     $("#nx-row").innerHTML=cs.map(x=>'<button type="button" class="nx" data-nx="'+x.id+'"><img src="img/cenas/'+cenaPic(x).img+'.webp" alt="" loading="lazy" decoding="async"><b>'+esc(x.sub)+"</b></button>").join("");
-    const first=V3&&typeof cenaPic==="function"&&V3.pages.find(x=>x.type==="cena"&&pageInLang(x)&&!isDone(x));
-    if(first)$("#vol-cov").src="img/cenas/"+cenaPic(first).img+".webp";
+    renderTrail();
   }
   const n=dayN();
   $("#goal-fill").style.width=Math.min(100,Math.round(100*n/S.goal))+"%";
@@ -95,7 +99,7 @@ function startReview(){
 }
 STAGES.revisao="#gstage";DOCKS.revisao="gram";GAMEFN.revisao=startReview;
 /* treino: itens novos a cada vez (verbos por tempo ou palavras PT -> idioma), sempre digitados */
-let lastDrill=null;
+let lastDrill=null; /* kind: v verbos · w palavras · r erradas · f foco sugerido (trilha.js) */
 function drillConj(tid){
   const rows=DRILL.bank[S.lang][tid],r=rows[R0(rows.length)],p=R0(6);
   const pre=r[1][p],ans=r[2][p],lab=DRILL.labels[S.lang][tid];
@@ -111,9 +115,10 @@ function drillWord(){
 function startDrill(kind,tid){
   lastDrill={kind:kind,tid:tid};
   P={id:"treino",type:"treino",n:0};
-  showGame("Treino",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
+  showGame("Treino",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
   const items=[];
-  if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
+  if(kind==="f")focusWords().l.forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});
+  else if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
   else for(let i=0;i<10;i++)items.push(kind==="v"?drillConj(tid):drillWord());
   if(!items.length){openSheet("Nada para rever agora","<p class=\"help\">Não há palavras para reforçar em "+esc(LNAME[S.lang])+". Conforme você estuda, as que precisarem de mais prática aparecem aqui.</p>",false);return;}
   gm.items=items;gm.ids=items.map((_,i)=>"d|"+i);gm.types=items.map(()=>"drill");gm.review=false;gm.drill=true;gm.i=0;gm.miss=0;gm.open=false;
@@ -121,14 +126,15 @@ function startDrill(kind,tid){
 }
 STAGES.treino="#gstage";DOCKS.treino="gram";GAMEFN.treino=()=>lastDrill?startDrill(lastDrill.kind,lastDrill.tid):openTrainMenu();
 function openTrainMenu(){
-  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0;
+  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0,gl=focusGoal();
   openSheet("Treino de "+LNAME[S.lang],
     '<p class="help">Idioma do treino (é o mesmo idioma do app):</p>'+
     '<div class="seg" role="group" aria-label="Idioma do treino" style="margin-bottom:12px">'+Object.keys(LNAME).map(l=>'<button type="button" data-trainlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("")+"</div>"+
     '<p class="help">Sem regra na tela: é para testar o que você já sabe. Cada acerto tira a palavra da lista de revisão.</p>'+
     /* v1.90 (auditoria): um botão principal escolhe sozinho (palavras vencidas → Ciclo da palavra; sem nada vencido → Só 5 minutos);
        as outras formas ficam recolhidas. Antes, sessao5.js e noite.js enfiavam botões aqui embrulhando openTrainMenu. */
-    '<button type="button" class="btn wide primary" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":"Treino rápido de 5 minutos")+"</button>"+
+    (gl.text?'<div class="note trgoal"><b>Objetivo de agora</b><br>'+esc(gl.text)+'<button type="button" class="btn wide primary" data-goal-go="'+(gl.words.l.length?"words":"scene")+'">Começar</button></div>':"")+
+    '<button type="button" class="btn wide'+(gl.text?"":" primary")+'" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":"Treino rápido de 5 minutos")+"</button>"+
     '<details class="trmore"><summary class="btn wide">Outras formas de treinar</summary><div style="margin-top:8px">'+
     '<button type="button" class="btn wide" id="train-five" style="margin-bottom:8px">Só 5 minutos (6 passos rápidos)</button>'+
     '<button type="button" class="btn wide" id="train-two" style="margin-bottom:8px">Só 2 minutos (3 passos)</button>'+
@@ -163,7 +169,9 @@ function startToday(){
   if(pl.gated)return openSheet("Mais palavras primeiro","<p class=\"help\">Por enquanto você fez todas as lições de palavras e jogos disponíveis em "+esc(LNAME[S.lang])+". Ainda restam "+pl.gated+" páginas de gramática e frases, que abrem aos poucos conforme você acerta mais palavras. Treine e revise as palavras (menu Treino) e elas vão aparecendo. Você pode abri-las quando quiser em Lições.</p>",false);
   openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente o Treino, que gera itens novos a cada rodada.</p>",false);
 }
-$("#go-today").addEventListener("click",startToday);
+$("#go-today").addEventListener("click",startStudy);
+$("#go-review").addEventListener("click",()=>{if(dueCount())startReview();else startDrill("r");});
+$("#go-sound").addEventListener("click",e=>{S.vol=2;S.fGame="all";S.fTheme="all";save();startPage(e.currentTarget.dataset.id);});
 $("#nx-row").addEventListener("click",e=>{const b=e.target.closest("[data-nx]");if(b){S.vol=3;S.fGame="cena";S.fTheme="all";save();startPage(b.dataset.nx);}});
 $("#nx-all").addEventListener("click",()=>{S.vol=3;S.fGame="cena";S.fTheme="all";save();go("index");});
 /* meta diária nos ajustes */
