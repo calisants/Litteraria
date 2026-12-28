@@ -12618,7 +12618,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   }
   function feedback(good,said){
     const e=cur.e,w=e._c?e.w:full(e);
-    grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;}}
+    grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f;window.__cicRec=true;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;window.__cicRec=false;}}
     good?ok++:bad++;
     const dr=drawSvg(S.lang,e.w,e.pt);
     openSheet("Ciclo da palavra",head()+'<p><b>'+(good?"Certo!":"Ainda não.")+"</b></p>"+(dr?'<div class="wdraw">'+dr+"</div>":"")+
@@ -13493,7 +13493,7 @@ function trlWater(p){
 }
 {const _sk=skRec;skRec=function(w,label,ok){
   const r=_sk.apply(this,arguments);
-  if(label==="ciclo"&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
+  if(window.__cicRec&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
   return r;
 };}
 /* ----- o que estudar agora: a Cena vem primeiro; a revisão fica numa linha menor (renderToday, p10.js) ----- */
