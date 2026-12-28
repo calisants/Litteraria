@@ -581,3 +581,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Ao tirar uma série ou Cena, guarde as palavras que só ela ensinava: `dueKeys` apaga da revisão a palavra que não existe mais no vocabulário. As 5 de `amica` ficam no tema escondido `cena_it_amica` («Outras palavras», `cenas.js`).
 - Ilustrações do Canva com a referência `MAHdAktF6e0` (`MAHe-qjqBCk`, `MAHe-ljsI_s`), sem escrita falsa nem selo. Cache `mots-parole-v162`.
 - `t55.py` confere o progresso antigo de quem fez `amica` (revisão, jardim, listas). Notas de v1.99.0 a v1.101.0 foram para `novidades_antigas.js` (o `t52` aceita no máximo 10 em `NOVIDADES`).
+
+## v1.106.2 (28/12/2026): correções da auditoria visual e de áudio
+- Pedido dela (auditoria; escolheu «Textos e áudio» em 28/12/2026). Relatório: https://claude.ai/artifact/VhnjxmrNWx4TABLdo7UtAU.
+- Textos: o Álbum vazio não cita mais a «Frase do dia»; o lembrete diz «Hora de estudar» (`lembretes.js`, `sw.js`, `push/send.py`; ela não quer tom infantil); a caixa `#vol-pilot` avisa que as traduções do alemão são de Claude, sem fonte conferida (**não tire essa frase ao editar a caixa**).
+- Voz (`p3.js`): sem internet (`navigator.onLine===false`), `pickVoice` prefere a voz instalada (`localService`); com internet a escolha é a mesma de antes. `mkUtt` escuta o erro da fala e `voiceFail` avisa (máx. 1 vez por minuto; ignora canceled, interrupted e not-allowed). **Mudança na reprodução do áudio só com o ok dela.**
+- Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
+- Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
