@@ -80,7 +80,7 @@
   function chips(f){
     const c=[];
     if(f.level!=null)c.push('<span class="frc"><b>Nív. '+h(f.level)+"</b></span>");
-    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia":"dias")+" seguidos</span>");
+    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia seguido":"dias seguidos")+"</span>");
     if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
     if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
     return c.join("");

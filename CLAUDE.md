@@ -588,3 +588,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Voz (`p3.js`): sem internet (`navigator.onLine===false`), `pickVoice` prefere a voz instalada (`localService`); com internet a escolha é a mesma de antes. `mkUtt` escuta o erro da fala e `voiceFail` avisa (máx. 1 vez por minuto; ignora canceled, interrupted e not-allowed). **Mudança na reprodução do áudio só com o ok dela.**
 - Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
 - Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
+
+## v1.106.3 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
+- «stipendio = ciclo»: `skRec(palavra, rótulo, acerto)` guarda o rótulo em `S.sk[idioma][palavra][2]`, e Ciclo, Lição do Jardim e Cenas passavam o nome do exercício. **O rótulo é sempre a tradução.** `skPt` (`p3.js`) corrige na tela o que já estava salvo.
+- Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos. O limite de palavras em `S.sk` por idioma subiu de 1500 para 4000, porque o vocabulário já passa de 1500 e as mais antigas seriam apagadas.
+- Contagens conferidas (v1.106.2): páginas fr 1618, it 1462, en 1927, de 874; palavras 2072, 1683, 2748, 557. «Do som à escrita»: 10 + 8 + 8 + 9 = 35.
+- Avisos: `REVIS` e `revNote` (`p3.js`) guardam o estado da revisão humana do alemão, das Séries e de «Do som à escrita» (0 nenhuma, 1 em parte, 2 completa). Quando alguém revisar, mude só ali.
+- Teste: `t62.py`. Cache `mots-parole-v165`.
