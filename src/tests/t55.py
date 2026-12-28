@@ -12,11 +12,11 @@ try:
     b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2 if OUT else 1).new_page();errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://localhost:8794/index.html');pg.wait_for_timeout(1000)
-    IDS={'fr':['lupin','dixpourcent','revenants'],'it':['baby','curon','montalbano','lidia'],'en':['stranger','sherlock','downton'],'de':['dark','kaiserin','d83']}
+    IDS={'fr':['lupin','dixpourcent','revenants','plancoeur'],'it':['baby','curon','montalbano','lidia','guida'],'en':['stranger','sherlock','downton','abbott'],'de':['dark','kaiserin','d83','biohackers']}
     LN={'fr':'francês','it':'italiano','en':'inglês','de':'alemão'};todos=[]
     # o botão e a lista de séries em cada idioma
     for L in IDS:
-        pg.evaluate("(l)=>{S.lang=l;save();go('vol')}",L);assert pg.locator('[data-game="serie"]').is_visible()
+        pg.evaluate("(l)=>{S.lang=l;S.cat=true;save();go('vol')}",L);assert pg.locator('[data-game="serie"]').is_visible()
         assert pg.inner_text('#serie-t')=='Séries em '+LN[L]
         if L=='fr': shot(pg,'1-licoes')
         pg.click('[data-game="serie"]');pg.wait_for_timeout(200)
@@ -28,13 +28,16 @@ try:
     for n,(L,pid) in enumerate(todos):
         pg.evaluate("([l,i])=>{closeSheet();S.lang=l;S.vol=3;S.rvv={};S.crv={};save();startPage(i)}",[L,pid]);pg.wait_for_timeout(300)
         d=pg.evaluate("()=>__cnState().c")
-        assert len(d['words'])==14 and len(d['ex'])==8 and len(d['legend'])==6 and len(d['pins'])==6 and 6<=len(d['fic']),pid
+        assert len(d['words'])==14 and len(d['ex'])==11 and len(d['legend'])==6 and len(d['pins'])==6 and 6<=len(d['fic']),pid
         assert os.path.exists(os.path.join(root,'img','cenas',d['img']+'.webp')),d['img']
         for w in d['words']:
             if w['d']: assert os.path.exists(os.path.join(root,'img','d',w['d'][4:]+'.webp')),w
         for e in d['ex']:
-            if e['t']!='ordenar': assert len(set(e['o']))==4,e
-        t=pg.inner_text('#gstage');assert 'Ficha da série' in t and 'Conferido' in t and 'sem ligação com quem fez a série' in t and 'Idade' in t
+            if e['t'] in ('ordenar','recado'):
+                if e['t']=='recado': assert len(e['x'])==2 and not set(e['x'])&set(e['s'].split(' ')),e
+            else: assert len(set(e['o']))==(2 if e['t']=='tom' else 4),e
+        assert [e['t'] for e in d['ex'][8:]]==['recado','tom','lacouvir'],pid
+        t=pg.inner_text('#gstage');assert 'Ficha da série' in t and 'Conferido' in t and 'sem ligação com quem fez a série' in t and 'Idade' in t and 'Onde se passa' in t and 'Nível para assistir' in t and 'estimativa nossa' in t
         shot(pg,'%d-serie'%(3+n));seen='';nex=0;kinds=[]
         while True:
             k=step(pg);kinds.append(k);s=pg.inner_text('#gstage');seen+=s;assert 'undefined' not in s,(pid,k)
@@ -50,16 +53,20 @@ try:
                 if n==0: shot(pg,'7-conversa')
                 pg.click('#cn-dskip')
             if k=='ex':
-                e=pg.evaluate("()=>{const c=__cnState(),r=c.ex[c.st[c.i].i];return {t:r.e.t,ans:r.ans,s:r.e.s||'',w:r.e.w?r.e.w.w:''}}");nex+=1
-                if e['t']=='ordenar':
+                e=pg.evaluate("()=>{const c=__cnState(),r=c.ex[c.st[c.i].i];return {t:r.e.t,ans:r.ans,s:r.e.s||'',pt:r.e.pt||'',fr:r.e.fr||'',w:r.e.w?r.e.w.w:''}}");nex+=1
+                if n==0 and e['t'] in ('recado','tom','lacouvir'): shot(pg,'8-'+e['t'])
+                if e['t']=='lacouvir': # sem áudio: a frase inteira não aparece escrita, e a tradução só a pedido
+                    assert e['fr'] not in s and e['pt'] not in s and 'Ouvir a frase' in pg.inner_html('#gstage');pg.click('#cn-oshow');assert e['pt'] in pg.inner_text('#gstage')
+                if e['t']=='recado': assert pg.locator('#cn-check').is_disabled()
+                if e['t'] in ('ordenar','recado'):
                     for w in e['s'].split(' '):
                         i=pg.evaluate("(w)=>{const c=__cnState(),r=c.ex[c.st[c.i].i];for(let k=0;k<r.tk.length;k++)if(r.tk[k]===w&&r.pick.indexOf(k)<0)return k}",w);pg.click('[data-ct="%d"]'%i)
                     pg.click('#cn-check')
                 elif e['t']=='escrever': pg.fill('#cn-win',e['w']);pg.click('#cn-wok')
                 else: pg.click('[data-cn="%d"]'%e['ans'])
             pg.click('#cn-next');pg.wait_for_timeout(40)
-        assert nex==10 and kinds.index('frases')<kinds.index('txt')<kinds.index('dlg'),kinds
-        assert pg.evaluate("()=>__cnState().pts")==10
+        assert nex==12 and kinds.index('frases')<kinds.index('txt')<kinds.index('dlg'),kinds
+        assert pg.evaluate("()=>__cnState().pts")==12
         assert 'Série concluída' in seen and 'cena concluída' not in seen.lower()
         pg.click('#cn-next');pg.wait_for_timeout(200);assert 'Série concluída' in pg.inner_text('#sheet-title')
         assert pg.evaluate("(i)=>S.done[S.lang+':'+i]===1&&!Object.keys(S.crv).length",pid)
@@ -77,7 +84,7 @@ try:
     pg.evaluate("()=>go('garden')");pg.wait_for_timeout(200);assert 'vulcano' in pg.inner_text('#s-garden') and 'Outras palavras' in pg.inner_text('#s-garden')
     pg.evaluate("()=>{S.fGame='all';S.vol=3;save();renderIndex();go('index')}");pg.wait_for_timeout(200)
     while pg.locator('.toc-more:visible').count(): pg.locator('.toc-more:visible').first.click()
-    n=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id^=\"serie-\"]')].filter(b=>b.offsetParent).length");assert n==4,n
+    n=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id^=\"serie-\"]')].filter(b=>b.offsetParent).length");assert n==5,n
     # reabrir o app em alemão e ir direto a Lições: sem volumes vazios
     pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('vol')")
     assert pg.locator('[data-game="serie"]').is_visible()

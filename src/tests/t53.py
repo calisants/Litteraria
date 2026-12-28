@@ -13,7 +13,7 @@ try:
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     pg.goto('http://localhost:8793/index.html');pg.wait_for_timeout(700)
     # Lições: seletor com Deutsch, aviso e só os volumes que existem
-    pg.evaluate("()=>go('vol')");pg.wait_for_timeout(200)
+    pg.evaluate("()=>{S.cat=true;go('vol')}");pg.wait_for_timeout(200)
     assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==7
     pg.click('#s-vol [data-k=lang][data-v=de]');pg.wait_for_timeout(200)
     assert pg.evaluate("()=>S.lang")=='de' and pg.is_visible('#vol-pilot') and 'em construção' in pg.inner_text('#vol-pilot')
@@ -27,10 +27,10 @@ try:
     for v,i in ids:
         pg.evaluate("([v,i])=>{closeSheet();S.vol=v;save();startPage(i)}",[v,i]);pg.wait_for_timeout(25)
         assert not errs,(i,errs)
-    # a trilha começa pelas 3 Cenas, com uma página de pronúncia entre elas
+    # a trilha começa pelas 17 Cenas, com uma página de pronúncia entre elas
     pg.evaluate("()=>{closeSheet();S.done={};S.rvv={};save();go('home')}")
     path=pg.evaluate("()=>lessonPath().filter(r=>pageInLang(r.page)).map(r=>r.page.id)");print('trilha:',path[:5])
-    assert [i for i in path if i.startswith('cena-')]==['cena-de-hallo','cena-de-imcafe','cena-de-baeckerei'] and path[:2]==['cena-de-hallo','alfabeto-1'],path[:6]
+    assert len([i for i in path if i.startswith('cena-')])==17 and [i for i in path if i.startswith('cena-')][:3]==['cena-de-hallo','cena-de-imcafe','cena-de-baeckerei'] and path[:2]==['cena-de-hallo','alfabeto-1'],path[:6]
     pg.click('#go-today');pg.wait_for_timeout(300);assert 'Guten Tag!' in pg.inner_text('#gstage');shot(pg,'2-cena-cumprimentos')
     for n,c in ((3,'imcafe'),(4,'baeckerei')):
         pg.evaluate("(c)=>startPage('cena-de-'+c)",c);pg.wait_for_timeout(300);shot(pg,'%d-cena-%s'%(n,c))
@@ -81,7 +81,7 @@ try:
     for s in ('vol','lang','stats'):
         pg.evaluate("(s)=>go(s)",s);assert pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"),s
     # volta ao francês: tudo como antes
-    pg.evaluate("()=>go('vol')");pg.click('#s-vol [data-k=lang][data-v=fr]');assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==7
+    pg.evaluate("()=>{S.cat=true;go('vol')}");pg.click('#s-vol [data-k=lang][data-v=fr]');assert not pg.is_visible('#vol-pilot') and pg.locator('#s-vol [data-pick-vol]:visible').count()==7
     print('erros:',errs);assert not errs
     b.close();print('t53 ok')
 finally: srv.terminate()

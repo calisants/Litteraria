@@ -7,7 +7,7 @@ sys.path.insert(0,'.')
 import syl_fr,syl_en,pyphen,cmudict
 py=pyphen.Pyphen(lang='en_US');cm=cmudict.dict();pyit=pyphen.Pyphen(lang='it_IT');pyde=pyphen.Pyphen(lang='de_DE')
 # exceções que o método separa errado (conferidas à mão: hiato «ma-e», vogal inicial isolada, «e» mudo)
-FIX={'it':{'amica':'a·mi·ca','maestra':'ma·e·stra'},'en':{'fireplace':'fire·place'}}
+FIX={'it':{'amica':'a·mi·ca','maestra':'ma·e·stra'},'en':{'fireplace':'fire·place'},'de':{'Blumenstrauß':'Blu·men·strauß'}}
 def sy(lang,w):
     if w in FIX.get(lang,{}):return FIX[lang][w]
     out=[]
