@@ -12,7 +12,7 @@ try:
         pg.goto('http://localhost:8854/index.html');pg.wait_for_timeout(1000);return pg
     pg=nova(390,844)
     # Início: a Cena de hoje com ilustração e só os atalhos que não estão na barra
-    assert 'img/cenas/' in pg.get_attribute('#today-img','src') and pg.inner_text('#today-go')=='Começar'
+    assert 'img/cenas/' in pg.get_attribute('#today-img','src') and pg.inner_text('#today-go')=='Começar' and pg.locator('.nx').count()==4
     assert pg.locator('#tabs .tab:visible').count()==5 and pg.locator('#s-home .fold .mrow:visible').count()==3
     assert pg.evaluate("()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).length")==0,'imagem quebrada'
     # barra: marca a tela atual, some na lição e volta depois
