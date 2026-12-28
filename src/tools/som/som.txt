@@ -1,0 +1,321 @@
+# Lições «Do som à escrita» (Volume 1). Fonte de src/som_data.js, gerada por mk_som.py.
+# @idioma ; = título | som (como fala) | regra ; palavra: pal[letras]avra|como fala|tradução|outras respostas aceitas (separadas por /)
+@fr
+= eau, au, ô, o|ô|As letras «eau» e «au» formam um som só: «ô». No fim da palavra, «o» e «ô» também soam «ô», e a consoante final fica muda.
+[eau]|ô|água
+[au]|ô|ao (à + le)
+h[au]t|ô (h e t mudos)|alto
+b[eau]|bô|bonito
+p[eau]|pô|pele
+ch[au]d|chô (d mudo)|quente
+m[o]t|mô (t mudo)|palavra
+tr[o]p|trô (p mudo)|demais
+= et, est, es, ez, ai|ê ou é|Palavras curtas com «et», «es» e «ez» soam «ê», de boca mais fechada. «Est» e «ai» costumam soar «é». As consoantes do fim ficam mudas.
+[et]|ê|e (ligação)
+[est]|é|é, está (verbo être)
+l[es]|lê|os, as
+m[es]|mê|meus, minhas
+n[ez]|nê|nariz
+ch[ez]|chê|na casa de
+l[ai]t|lé (t mudo)|leite
+vr[ai]|vré|verdadeiro
+= ou|u|Em francês, o nosso «u» se escreve com duas letras: «ou».
+[où]|u|onde
+[ou]|u|ou (escolha)
+v[ou]s|vu (s mudo)|vocês; o senhor, a senhora
+n[ou]s|nu (s mudo)|nós
+t[ou]t|tu (t mudo)|tudo
+s[ou]s|su (s mudo)|sob, embaixo de
+j[ou]r|jur|dia
+r[ou]ge|ruj|vermelho
+= oi|uá|As letras «oi» não soam «ói». O som é «uá».
+m[oi]|muá|mim, eu
+t[oi]|tuá|ti, você
+tr[oi]s|truá (s mudo)|três
+r[oi]|ruá|rei
+v[oi]x|vuá (x mudo)|voz
+d[oi]gt|duá (g e t mudos)|dedo
+n[oi]r|nuár|preto
+s[oi]r|suár|noite (começo da noite)
+= u|ü|O «u» francês não é o nosso «u». Faça a boca de «u» e tente dizer «i». Aqui escrevemos esse som com «ü».
+t[u]|tü|você (tu)
+d[u]|dü|do (de + le)
+r[u]e|rü (e mudo)|rua
+v[u]|vü|visto (de «ver»)
+j[u]s|jü (s mudo)|suco
+s[u]r|sür|sobre, em cima de
+[u]ne|ün (e mudo)|uma
+l[u]ne|lün (e mudo)|lua
+= eu, œu|ö|Para o som «ö», diga «ê» com os lábios em posição de «ô». Escreve-se «eu» ou «œu».
+p[eu]|pö|pouco
+d[eu]x|dö (x mudo)|dois
+f[eu]|fö|fogo
+j[eu]|jö|jogo
+bl[eu]|blö|azul
+s[œu]r|sör (ö aberto)|irmã
+c[œu]r|cör (ö aberto)|coração|kör
+[œu]f|öf (ö aberto)|ovo
+= in, ain, aim, ein|ẽ|«In», «ain», «aim» e «ein» têm o mesmo som: «ẽ», com ar pelo nariz. O «n» e o «m» não são ditos: a boca não fecha.
+v[in]|vẽ|vinho
+p[ain]|pẽ|pão
+m[ain]|mẽ|mão
+f[aim]|fẽ|fome
+f[in]|fẽ|fim
+tr[ain]|trẽ|trem
+pl[ein]|plẽ|cheio
+c[in]q|sẽk|cinco
+= an, en, em, on, om|ã e õ|Nestas palavras, «an», «en» e «em» soam «ã». Exceção comum: em «ien», como em «chien», o som é «ẽ». «On» e «om» soam «õ».
+[en]|ã|em
+[an]|ã|ano
+d[an]s|dã (s mudo)|dentro de
+t[em]ps|tã (p e s mudos)|tempo
+bl[an]c|blã (c mudo)|branco
+[on]|õ|a gente
+n[om]|nõ|nome
+b[on]|bõ|bom
+= ill, il|i rápido|Depois de uma vogal, «il» e «ill» soam como o «i» de «pai». Em «fille», o «l» também some. Exceções comuns: «ville» e «mille», em que o «l» é dito.
+f[ill]e|fii|filha, menina|fi
+fam[ill]e|fa-mii|família|fami
+trava[il]|tra-vái|trabalho
+sole[il]|so-léi|sol
+b[ill]et|bi-ié|bilhete, passagem|bie/biie
+orei[ll]e|o-réi|orelha
+œ[il]|öi|olho
+boute[ill]e|bu-téi|garrafa
+= ch, gn, qu|ch, nh, c|«Ch» soa como em «chave». «Gn» soa «nh». «Qu» soa «c» de «casa»: o «u» fica mudo.
+[ch]at|chá (t mudo)|gato
+[ch]ien|chiẽ|cachorro
+[qu]i|qui|quem|ki
+[qu]e|quö (ö fraco)|que|kö/que/ke/ko
+[qu]and|cã (d mudo)|quando|kã
+li[gn]e|linh|linha|linhe/lin
+a[gn]eau|a-nhô|cordeiro
+monta[gn]e|mõ-tanh|montanha|montanhe/montan
+@it
+= che, chi|quê, qui|Em italiano, «ch» tem som de «c» de «casa». O «h» só está ali para manter esse som antes de «e» e «i».
+[ch]e|quê|que
+[ch]i|qui|quem
+an[ch]e|AN-quê|também
+per[ch]é|per-QUÊ|por que, porque
+[ch]iave|QUIÁ-ve|chave
+[ch]iesa|QUIÉ-za|igreja
+oc[ch]io|ÓC-quio|olho
+po[ch]i|PÓ-qui|poucos
+= ce, ci|tchê, tchi|Antes de «e» e «i», a letra «c» soa «tch», como em «tchau». Em «cia» e «cio», o «i» quase não é dito.
+[c]i|tchi|nos (a nós); lá
+[c]iao|tcháo|oi, tchau|tchau
+[c]ena|TCHÊ-na|jantar
+[c]ibo|TCHI-bo|comida
+vo[c]e|VÔ-tche|voz
+lu[c]e|LU-tche|luz
+dol[c]e|DÔL-tche|doce
+ba[ci]o|BA-tcho|beijo|batchio
+= ge, gi, ghi|dj ou gui|«G» antes de «e» e «i» soa «dj». Com «h» no meio («ghe», «ghi»), volta a ser o «g» de «gato».
+[g]ente|DJÉN-te|gente
+[g]elato|dje-LA-to|sorvete
+[gi]orno|DJÔR-no|dia|djiorno
+[gi]allo|DJAL-lo (ll longo)|amarelo|djialo
+o[gg]i|ÓD-dji (dj longo)|hoje|odji
+fun[gh]i|FUN-gui|cogumelos|fungi
+[gh]iaccio|GUIÁT-tcho|gelo|guiatcho/guiatchio
+la[gh]i|LA-gui|lagos|lagi
+= gli|lhi|«Gli» soa como o nosso «lh». Entre vogais, o som é mais longo.
+[gli]|lhi|os (artigo)
+fi[gli]o|FI-lho|filho
+a[gli]o|A-lho|alho
+fo[gli]o|FÓ-lho|folha de papel
+mo[gli]e|MÔ-lhe|esposa
+me[gli]o|MÉ-lho|melhor
+vo[gli]o|VÓ-lho|quero
+fami[gli]a|fa-MI-lha|família
+= gn|nh|«Gn» soa como o nosso «nh».
+o[gn]i|Ô-nhi|cada, todo
+ba[gn]o|BA-nho|banheiro; banho
+le[gn]o|LÊ-nho|madeira
+so[gn]o|SÔ-nho|sonho
+[gn]occhi|NHÓC-qui|nhoque
+si[gn]ora|si-NHÔ-ra|senhora
+co[gn]ome|co-NHÔ-me|sobrenome
+monta[gn]a|mon-TA-nha|montanha
+= sce, sci|ch|«Sc» antes de «e» e «i» soa como o «ch» de «chave». Com «h» («sche», «schi»), o som muda para «sk».
+[sc]i|chi|esqui
+pe[sc]e|PÊ-che|peixe
+[sc]ena|CHÉ-na|cena (de teatro)
+u[sc]ita|u-CHI-ta|saída
+[sci]arpa|CHÁR-pa|cachecol|chiarpa
+la[sci]are|la-CHA-re|deixar|lachiare
+[sc]elta|CHÊL-ta|escolha
+[sch]iena|SQUIÉ-na|costas
+= letras dobradas|som longo|A consoante dobrada dura mais. Segure o som um instante antes de soltar. Ela muda o sentido: «sete» é sede, «sette» é sete.
+se[tt]e|SÉT-te (tt longo)|sete (número)
+no[tt]e|NÓT-te (tt longo)|noite
+le[tt]o|LÉT-to (tt longo)|cama
+ga[tt]o|GAT-to (tt longo)|gato
+no[nn]o|NÓN-no (nn longo)|avô
+pa[ll]a|PAL-la (ll longo)|bola
+ma[mm]a|MAM-ma (mm longo)|mamãe
+bi[rr]a|BIR-ra (rr longo)|cerveja
+= h mudo e acentos|o acento muda a palavra|O «h» no começo da palavra é mudo. O acento no fim faz parte da palavra: «e» é a ligação «e»; «è» é o verbo «é».
+[e]|ê|e (ligação)
+[è]|é|é (verbo essere)
+[ho]|ó (h mudo)|eu tenho
+[hai]|ai (h mudo)|você tem
+[ha]|a (h mudo)|ele tem, ela tem
+pi[ù]|piu|mais
+gi[à]|djá|já|djia
+gi[ù]|dju|embaixo|djiu
+@en
+= ee, ea, e|ii|O som «ii» (um «i» longo) muitas vezes se escreve com «e»: «ee», «ea» ou só «e» em palavras curtas.
+m[e]|mii|me, mim
+h[e]|hii (h soprado)|ele|ri
+s[ee]|sii|ver
+t[ea]|tii|chá
+s[ea]|sii|mar
+[ea]t|iit|comer
+tr[ee]|trii|árvore
+k[ey]|quii|chave|ki
+= y, igh, i|ai|«Y» no fim de palavras curtas soa «ai». Em «igh», o «gh» fica mudo.
+[I]|ai|eu
+m[y]|mai|meu, minha
+wh[y]|uai|por que
+[eye]|ai|olho
+h[igh]|hai (h soprado)|alto|rai
+n[igh]t|nait|noite
+l[igh]t|lait|luz
+t[ime]|taim|tempo; hora
+= a_e, ai, ay, eigh|êi|Quando a palavra termina em «e» mudo, o «a» costuma soar «êi», como o nome da letra em inglês. «Ai», «ay» e «ey» também soam «êi».
+d[ay]|dêi|dia
+s[ay]|sêi|dizer
+w[ay]|uêi|caminho; jeito
+th[ey]|dhêi (th com vibração)|eles, elas|dei/zei/thei
+r[ai]n|rêin|chuva
+[eigh]t|êit|oito
+n[ame]|nêim|nome
+c[ake]|quêik|bolo|keik
+= o, ow, oa, o_e|ôu|O «o» no fim de palavras curtas soa «ôu». «Oa» e muitas vezes «ow» têm o mesmo som.
+n[o]|nôu|não
+g[o]|gôu|ir
+kn[ow]|nôu (k mudo)|saber, conhecer
+sn[ow]|snôu|neve
+b[oa]t|bôut|barco
+c[oa]t|côut|casaco|kout
+h[ome]|hôum (h soprado)|casa, lar|roum
+n[ose]|nôuz|nariz
+= oo, o, ue, ui|uu|O som «uu» tem várias escritas. Compare «two» e «too»: escrita diferente, som igual.
+t[wo]|tuu (w mudo)|dois
+t[oo]|tuu|também; demais
+wh[o]|huu (w mudo, h soprado)|quem|ru
+sh[oe]|chuu|sapato
+bl[ue]|bluu|azul
+f[oo]d|fuud|comida
+m[oo]n|muun|lua
+fr[ui]t|fruut|fruta
+= letras mudas|a letra some|Muitas palavras do inglês guardam letras que ninguém diz: «k» antes de «n», «w» antes de «r», «b» depois de «m».
+[k]nee|nii (k mudo)|joelho
+[k]nife|naif (k mudo)|faca
+[w]rite|rait (w mudo)|escrever
+[w]rong|róng (w mudo)|errado
+lam[b]|lém (b mudo)|cordeiro|lam
+[h]our|áu-a (h mudo)|hora|auar/auer
+wa[l]k|uóók (l mudo)|andar|uolk
+lis[t]en|LI-sen (t mudo)|escutar, ouvir|lissen
+= th|língua entre os dentes|«Th» não existe em português. Ponha a língua entre os dentes e sopre. Em «the», «this» e «they», a garganta vibra: aqui, «dh».
+[th]is|dhis|este, esta, isto|dis/zis/this
+[th]at|dhét|aquele, aquela, aquilo|det/dat/that/thet
+[th]en|dhén|então, depois|den/then
+[th]ank|thénk|agradecer|tenk/senk/fenk/tank/thank
+[th]in|thin|fino, magro|tin/sin/fin
+too[th]|tuuth|dente|tuf/tus/tut
+mou[th]|máuth|boca|mauf/maus/maut
+bro[th]er|BRÂ-dha|irmão|brada/bradher/brader/brother/broder
+= ough, augh|vários sons|«Gh» no meio ou no fim é mudo ou soa «f». Não há regra segura: aprenda cada palavra com o som dela.
+th[ough]|dhôu (gh mudo)|embora|dou/thou
+thr[ough]|thruu (gh mudo)|através de|tru/fru/sru
+b[ough]t|bóót (gh mudo)|comprou, comprado
+th[ough]t|thóót (gh mudo)|pensamento, pensou|tot/fot/sot
+d[augh]ter|DÓÓ-ta (gh mudo)|filha|doter/dotar
+l[augh]|laaf (gh = «f»)|rir
+c[ough]|cóf (gh = «f»)|tosse|kof
+en[ough]|i-NÂF (gh = «f»)|suficiente|inof/enaf/enof
+@de
+= ei|ai|Em alemão, «ei» soa «ai».
+[Ei]|ai|ovo
+[ei]n|ain|um
+m[ei]n|main|meu
+n[ei]n|nain|não
+dr[ei]|drai|três
+w[ei]ß|vais (w = «v»; ß = «ss»)|branco
+h[ei]ß|hais (h soprado)|quente|rais
+kl[ei]n|klain|pequeno
+= ie|ii|«Ie» soa «i» longo. O «e» não é dito: ele só alonga o «i».
+s[ie]|zii (s = «z»)|ela; eles
+w[ie]|vii (w = «v»)|como
+d[ie]|dii|a (artigo feminino)
+v[ie]r|fíia (v = «f»)|quatro|fir/fiir
+h[ie]r|híia (h soprado)|aqui|hir/ria/rir
+v[ie]l|fiil (v = «f»)|muito
+T[ie]r|tíia|animal|tir
+L[ie]be|LII-be|amor
+= eu, äu|ói|«Eu» e «äu» têm o mesmo som: «ói».
+n[eu]|nói|novo
+n[eu]n|nóin|nove
+[eu]ch|óihj (hj: sopro)|vocês (a vocês)|oich/oirr/oish/oi
+h[eu]te|HÓI-te (h soprado)|hoje|roite
+L[eu]te|LÓI-te|pessoas
+[Eu]ro|ÓI-ro|euro
+H[äu]ser|HÓI-za (h soprado)|casas|hoizer/roiza/roizer
+B[äu]me|BÓI-me|árvores
+= w, v|v e f|A letra «w» soa «v». A letra «v», nas palavras alemãs mais comuns, soa «f».
+[w]o|vôô|onde
+[w]as|vas|o que
+[w]ir|víia|nós|vir
+[w]er|vêêa|quem|ver
+[W]asser|VA-ssa|água|vasser
+[v]on|fón|de
+[V]ater|FAA-ta|pai|fater
+[V]ogel|FÔÔ-guel|pássaro|fogl/fogol/fogel
+= z, s|ts e z|«Z» soa «ts», como em «pizza». «S» antes de vogal soa como o nosso «z».
+[z]u|tsuu|para; fechado
+[z]ehn|tsêên|dez
+[Z]eit|tsait|tempo
+[Z]ug|tsuuk (o g final soa «k»)|trem|tsug
+[s]o|zôô|assim, tão
+[s]ehr|zêêa|muito|zer
+[S]alz|zalts|sal
+[S]onne|ZÓ-ne|sol
+= sch, sp, st|ch|«Sch» soa como o «ch» de «chave». No começo da palavra, «sp» soa «chp» e «st» soa «cht».
+[sch]on|choon|já
+[Sch]ule|CHUU-le|escola
+Fi[sch]|fich|peixe
+Ti[sch]|tich|mesa
+[Sp]iel|chpiil|jogo
+[sp]ät|chpéét|tarde
+[St]adt|chtat|cidade
+[St]ein|chtain|pedra
+= ch|hj ou rr|Depois de «a», «o» e «u», «ch» soa na garganta («rr»). Depois das outras letras, é um sopro («hj»), com a língua na posição do «i».
+i[ch]|ihj|eu|ich/irr/ish
+mi[ch]|mihj|me, a mim|mich/mirr/mish
+ni[ch]t|nihjt|não (negação)|nicht/nirrt/nisht
+Mil[ch]|milhj|leite|milch/milrr/milsh
+a[ch]t|arrt|oito|aht/acht
+au[ch]|aurr|também|auch
+Bu[ch]|buurr|livro|buch
+Na[ch]t|narrt|noite|naht/nacht
+= ä, ö, ü|é, ö, ü|Os dois pontos (trema) mudam o som. «Ö» é «ê» com lábios de «ô». «Ü» é «i» com lábios de «u». Sem trema no teclado, use «oe» e «ue».
+f[ü]r|füüa|para|für/fuer
+[ü]ber|ÜÜ-ba|sobre, acima de|über
+T[ü]r|tüüa|porta|tür
+m[ü]de|MÜÜ-de|cansado
+gr[ü]n|grüün|verde
+[Ö]l|ööl|óleo
+sch[ö]n|chöön|bonito
+K[ä]se|KÉÉ-ze|queijo
+= b, d, g no fim|p, t, k|No fim da palavra, «b» soa «p», «d» soa «t» e «g» soa «k». A escrita não muda.
+un[d]|unt|e (ligação)|und
+Hun[d]|hunt (h soprado)|cachorro|runt
+Kin[d]|kint|criança
+Gel[d]|guélt|dinheiro|gelt
+a[b]|ap|a partir de
+hal[b]|halp (h soprado)|meio, metade|ralp
+Ta[g]|taak|dia
+We[g]|vêêk|caminho
