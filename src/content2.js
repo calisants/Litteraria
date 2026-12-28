@@ -5,13 +5,14 @@
    FALA:  palavra|IPA|como fala|tradução
    "Como fala" é uma aproximação para quem fala português (ver LEGENDA). ö = ê com lábios de ô; ü = u francês. */
 const V2LABELS=["Ordem das palavras","Concordância e artigos","Passado e futuro","Perguntas","Pronomes e possessivos","Lugar e tempo"];
-const VOLUME2={id:2,title:"Volume 1 · Pronúncia",types:[["alfabeto","Alfabeto","Alfabeto"],["sons","Pares de sons","Sons"],["fala","Sons difíceis","Sons difíceis"],["tema","Palavras por tema: ouça e entenda","Tema"],["ditado","Ditado: como se escreve","Ditado"],["frases","Construção de frases","Frases"]],pages:[]};
+const VOLUME2={id:2,title:"Volume 1 · Pronúncia",types:[["alfabeto","Alfabeto","Alfabeto"],["sons","Pares de sons","Sons"],["fala","Sons difíceis","Sons difíceis"],["tema","Palavras por tema: ouça e entenda","Tema"],["ditpal","Ditado: como se escreve","Ditado"],["frases","Construção de frases","Frases"]],pages:[]};
 (function(){
   const pg=VOLUME2.pages;
   pg.push({id:"alfabeto-1",type:"alfabeto",n:1,meta:"Primeira metade das letras",themes:[]},{id:"alfabeto-2",type:"alfabeto",n:2,meta:"Segunda metade das letras",themes:[]});
   for(let i=1;i<=6;i++)pg.push({id:"sons-"+i,type:"sons",n:i,meta:"Pares mínimos "+["I","II","III","IV","V","VI"][i-1],themes:[]});
   pg.push({id:"fala-1",type:"fala",n:1,meta:"Dia a dia",themes:[]},{id:"fala-2",type:"fala",n:2,meta:"Sons difíceis",themes:[]});
-  ["tema","ditado"].forEach(t=>CATS.forEach((c,i)=>pg.push({id:t+"-"+c[0],type:t,n:i+1,cat:c[0],meta:c[1],themes:[c[0]]})));
+  /* «ditpal» = ditado de palavras por tema. O tipo tem nome próprio desde a v1.105: o jogo «Ditado de frases» (jogos2.js) usa «ditado», e as duas páginas se atropelavam. O id da página não mudou. */
+  ["tema","ditpal"].forEach(t=>CATS.forEach((c,i)=>pg.push({id:(t==="ditpal"?"ditado":t)+"-"+c[0],type:t,n:i+1,cat:c[0],meta:c[1],themes:[c[0]]})));
   V2LABELS.forEach((m,i)=>pg.push({id:"frases-"+(i+1),type:"frases",n:i+1,meta:m,themes:[]}));
 })();
 

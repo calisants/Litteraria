@@ -1,6 +1,7 @@
-/* ===== Alemão: piloto do 4º idioma (v1.101) =====
-   Aprovado por ela em 27/12/2026 como teste, marcado «em construção»: 3 Cenas (cenas.js), a página «artigos-1», um conto dos Grimm (books/grimmde.js).
-   O alemão NÃO tem os temas antigos (CATS): as palavras vêm só das Cenas e do conto. pageInLang (livros.js) esconde as páginas que ainda não existem.
+/* ===== Alemão: 4º idioma =====
+   Começou como piloto (v1.101, 27/12/2026: 3 Cenas, a página «artigos-1» e um conto dos Grimm). Ela aprovou a construção completa em 28/12/2026.
+   v1.105 (etapa 1): 23 temas, frases, diálogos (alemao_voc.js, gerado por tools/de/mk_de.py) e gramática com verbos (alemao_gram.js, gerado por tools/de/gram_de.py).
+   Este arquivo traz a 1ª página de «Artigos» e os objetos do idioma. Faltam: mais Cenas (etapa 2) e mais contos (etapa 3).
    Fontes abertas em 27/12/2026: Wikipédia em inglês «German articles» e «Grammatical gender in German». */
 VOCAB.de={};
 /* letras que preenchem o caça-palavras (só letras sem trema, como nos outros idiomas) */

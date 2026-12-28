@@ -20,7 +20,7 @@
   Object.keys(EXTRA).forEach(id=>{if(has[id])EXTRA[id].forEach(p=>{imgOf[p]=id;});});
   const SKIP={cores:1,verbos:1,descricoes:1,saudacoes:1,perguntas:1,numeros:1,dias:1,direcoes:1,pessoas:1,familia:1};
   const BAD={"compras|caixa":1};
-  const NO={fr:{bourse:1,banc:1,langue:1,arrestation:1,quart:1,vapeur:1,chair:1,mouton:1,rayon:1},it:{raggio:1,figura:1,rimedio:1,vapore:1,saetta:1,stanza:1},en:{bench:1,goose:1,present:1,figure:1,dressing:1,examination:1,account:1,country:1,note:1,way:1,room:1,quarter:1,lounge:1,steam:1,flesh:1,breast:1,bosom:1}};
+  const NO={fr:{bourse:1,banc:1,langue:1,arrestation:1,quart:1,vapeur:1,chair:1,mouton:1,rayon:1},it:{raggio:1,figura:1,rimedio:1,vapore:1,saetta:1,stanza:1},en:{bench:1,goose:1,present:1,figure:1,dressing:1,examination:1,account:1,country:1,note:1,way:1,room:1,quarter:1,lounge:1,steam:1,flesh:1,breast:1,bosom:1},de:{bluse:1}};
   const IMG=window.DRAWIMG={fr:{},it:{},en:{},de:{}};
   ["fr","it","en","de"].forEach(l=>{
     const d=DRAW[l]||(DRAW[l]={});

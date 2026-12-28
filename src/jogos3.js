@@ -6,7 +6,8 @@
   const SRC={
     en:"Conferido: Infoescola, «Falsos cognatos» (infoescola.com/ingles/falsos-cognatos), página aberta em 27/10/2026.",
     fr:"Conferido: Cours et Fiches, «Faux amis» francês-português (cours-et-fiches.com), página aberta em 27/10/2026; só entraram os pares que fazem sentido para quem estuda francês.",
-    it:"Conferido: Quero Bolsa, «35 falsos cognatos em italiano» (querobolsa.com.br), página aberta em 27/10/2026; só entraram os pares que conferem com o sentido usual."
+    it:"Conferido: Quero Bolsa, «35 falsos cognatos em italiano» (querobolsa.com.br), página aberta em 27/10/2026; só entraram os pares que conferem com o sentido usual.",
+    de:"Conferido: Infopédia, «10 falsos amigos em alemão» (infopedia.pt), página aberta em 28/12/2026: de lá vem a escolha de Auge, bald, brav, Bürger, Dom, Gymnasium, leer, Lokal, Rat e Rente. As outras palavras e todos os significados: escritos por Claude, sem fonte conferida."
   };
   /* [palavra, sentido real, parece com (falso amigo)] */
   const FA={
@@ -17,12 +18,15 @@
     fr:[["exquis","delicado, refinado","esquisito"],["pâtes","massa (macarrão)","pasta"],["procurer","proporcionar, fornecer","procurar"],["expert","especialista","esperto"],["prétendre","afirmar, alegar","pretender"],
       ["balcon","sacada","balcão"],["net","limpo","neto"],["taxe","imposto","taxa"],["accorder","conceder","acordar"]],
     it:[["cane","cão","cano"],["coppia","casal, par","cópia"],["birra","cerveja","birra (manha)"],["baffo","bigode","bafo"],["burro","manteiga","burro (o animal)"],["pregiudizio","preconceito","prejuízo"],
-      ["squisito","delicioso","esquisito"],["appena","mal, assim que","apenas"],["cigno","cisne","signo"],["ragno","aranha","ranho"],["palestra","academia de ginástica","palestra (conferência)"],["feriale","dia útil","férias"]]
+      ["squisito","delicioso","esquisito"],["appena","mal, assim que","apenas"],["cigno","cisne","signo"],["ragno","aranha","ranho"],["palestra","academia de ginástica","palestra (conferência)"],["feriale","dia útil","férias"]],
+    de:[["der Rat","conselho","rato"],["leer","vazio","ler"],["bald","em breve","balde"],["das Gymnasium","escola de ensino médio","ginásio de esportes"],["das Auge","olho","auge"],["der Dom","catedral","dom, talento"],
+      ["brav","bem-comportado","bravo, zangado"],["die Rente","aposentadoria","rente, bem perto"],["das Lokal","bar ou restaurante","local, lugar"],["der Bürger","cidadão","hambúrguer"],["also","então, portanto","also (também, em inglês)"],["bekommen","receber","become (tornar-se, em inglês)"],
+      ["das Gift","veneno","gift (presente, em inglês)"],["der Brief","carta","breve"],["die Wand","parede","wand (varinha, em inglês)"],["der Chef","patrão, chefe","chef de cozinha"],["fast","quase","fast (rápido, em inglês)"],["der See","lago","sea (mar, em inglês)"]]
   };
   const cntV=t=>VOLUME.pages.filter(p=>p.type===t).length;
   VOLUME.types=VOLUME.types.concat([["parece","Parece, mas não é: falsos amigos","Parece, mas não é"]]);
   GAMENAME.parece="Parece, mas não é";STAGES.parece="#gstage";DOCKS.parece="none";GAMEFN.parece=startParece;
-  ["fr","it","en"].forEach(lang=>{
+  ["fr","it","en","de"].forEach(lang=>{
     const L=FA[lang],n=Math.ceil(L.length/6);
     for(let i=0;i<n;i++){
       const part=L.slice(Math.round(i*L.length/n),Math.round((i+1)*L.length/n));
@@ -121,11 +125,28 @@
         {n:"Great. Your passport, please.",pt:"Ótimo. Seu passaporte, por favor.",o:[O("Here's my passport.","Aqui está meu passaporte.",2,3),O("Here.","Aqui.",1,3,"Serve, mas é curto; «Here's my passport» é mais completo."),O("No.","Não.",0,3,"Ele pediu o passaporte; «no» soa como recusa.")]},
         {n:"No problem. A single or a double room?",pt:"Sem problema. Um quarto de solteiro ou de casal?",o:[O("A double, please.","De casal, por favor.",2,3),O("A single, please.","De solteiro, por favor.",2,3),O("Yes.","Sim.",0,3,"Pergunta com «or» (ou): escolha uma das duas.")]},
         {n:"Perfect. Here's your key: room twelve, second floor.",pt:"Perfeito. Aqui está a chave: quarto doze, segundo andar."}]}
+    ],
+    de:[
+      {t:"Im Café",intro:"Você entra num café em Berlim e a atendente vem até a sua mesa.",nodes:[
+        {n:"Guten Tag! Was darf es sein?",pt:"Bom dia! O que vai ser?",o:[O("Ich hätte gern einen Kaffee, bitte.","Eu queria um café, por favor.",2,1),O("Einen Kaffee und ein Stück Kuchen, bitte.","Um café e uma fatia de bolo, por favor.",2,2),O("Kaffee!","Café!",0,1,"Seco demais: faltou «bitte».")]},
+        {n:"Gern. Möchten Sie auch etwas essen?",pt:"Claro. Deseja comer alguma coisa também?",o:[O("Nein, danke, das ist alles.","Não, obrigado(a), é só isso.",2,2),O("Ja, ein Stück Apfelkuchen, bitte.","Sim, uma fatia de torta de maçã, por favor.",2,2),O("Ich heiße Ana.","Eu me chamo Ana.",0,2,"Não responde à pergunta: ela quer saber se você vai comer algo.")]},
+        {n:"Alles klar. Zahlen Sie bar oder mit Karte?",pt:"Certo. Vai pagar em dinheiro ou com cartão?",o:[O("Mit Karte, bitte.","Com cartão, por favor.",2,3),O("Bar.","Em dinheiro.",1,3,"Serve, mas com «bitte» fica mais gentil."),O("Ja.","Sim.",0,3,"A pergunta tem «oder» (ou): «ja» não escolhe nenhuma das duas.")]},
+        {n:"Vielen Dank! Das macht sechs Euro fünfzig.",pt:"Muito obrigada! São 6,50 €."}]},
+      {t:"Nach dem Weg fragen",intro:"Você está na rua e procura a estação de trem.",nodes:[
+        {n:"Ja? Kann ich Ihnen helfen?",pt:"Sim? Posso ajudar?",o:[O("Entschuldigung, wo ist der Bahnhof?","Com licença, onde fica a estação?",2,1),O("Bahnhof?","Estação?",0,2,"Só a palavra soa seco; comece com «Entschuldigung»."),O("Entschuldigung, wie komme ich zum Bahnhof?","Com licença, como chego à estação?",2,1)]},
+        {n:"Gehen Sie geradeaus und dann links. Es sind fünf Minuten zu Fuß.",pt:"Siga em frente e depois à esquerda. São cinco minutos a pé.",o:[O("Vielen Dank, schönen Tag noch!","Muito obrigado(a), tenha um bom dia!",2,3),O("Geradeaus und dann links? Alles klar, danke.","Em frente e depois à esquerda? Certo, obrigado(a).",2,3),O("Was?","O quê?",0,3,"«Was?» soa brusco. Para pedir que repitam, use «Wie bitte?».")]},
+        {n:"Wie bitte? Suchen Sie den Bahnhof?",pt:"Como? O senhor, a senhora procura a estação?",o:[O("Ja, genau. Wo ist er?","Sim, isso mesmo. Onde fica?",2,1),O("Ja.","Sim.",1,1,"Serve, mas é curto; «Ja, genau» é mais simpático.")]},
+        {n:"Gern geschehen! Gute Reise!",pt:"De nada! Boa viagem!"}]},
+      {t:"Im Hotel",intro:"Você chega ao hotel à noite.",nodes:[
+        {n:"Guten Abend, haben Sie reserviert?",pt:"Boa noite, tem reserva?",o:[O("Ja, auf den Namen Silva.","Sim, em nome de Silva.",2,1),O("Nein, aber ich möchte ein Zimmer für zwei Nächte.","Não, mas gostaria de um quarto por duas noites.",2,2),O("Ich bin müde.","Estou cansado(a).",0,2,"É verdade, mas não responde: a pergunta é sobre a reserva.")]},
+        {n:"Sehr gut. Ihren Ausweis, bitte.",pt:"Muito bem. Seu documento, por favor.",o:[O("Hier ist mein Reisepass.","Aqui está meu passaporte.",2,3),O("Hier, bitte.","Aqui está.",2,3),O("Nein.","Não.",0,3,"Pediram o documento; «nein» soa como recusa.")]},
+        {n:"Kein Problem. Ein Einzelzimmer oder ein Doppelzimmer?",pt:"Sem problema. Quarto individual ou duplo?",o:[O("Ein Doppelzimmer, bitte.","Um quarto duplo, por favor.",2,3),O("Ein Einzelzimmer, bitte.","Um quarto individual, por favor.",2,3),O("Ja, bitte.","Sim, por favor.",0,3,"Pergunta com «oder»: escolha uma das duas.")]},
+        {n:"Danke. Hier ist Ihr Schlüssel: Zimmer zwölf, im zweiten Stock.",pt:"Obrigado. Aqui está sua chave: quarto doze, no segundo andar."}]}
     ]
   };
   VOLUME3.types=VOLUME3.types.concat([["conversa","Conversas com escolhas","Conversa"]]);
   GAMENAME.conversa="Conversas com escolhas";STAGES.conversa="#gstage";DOCKS.conversa="none";GAMEFN.conversa=startConversa;
-  ["fr","it","en"].forEach((lang,li)=>{
+  ["fr","it","en","de"].forEach((lang,li)=>{
     DL[lang].forEach((d,k)=>VOLUME3.pages.push({id:"conversa-"+lang+"-"+(k+1),type:"conversa",n:VOLUME3.pages.filter(p=>p.type==="conversa").length+1,langs:[lang],themes:[],sub:d.t,meta:"Conversa · "+d.t,dl:k}));
   });
   let cv=null;

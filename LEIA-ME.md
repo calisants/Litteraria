@@ -4,7 +4,7 @@ Esta pasta é o app completo. Ele precisa ficar em um endereço https para o cel
 
 ## Arquivos
 
-- `index.html`: o app inteiro (francês, italiano, inglês e, em construção, alemão). É **gerado** a partir de `src/` (`cd src && python3 build.py`); não edite à mão. Os 5 volumes, na ordem de aprendizado: 1 Pronúncia, 2 Vocabulário, 3 Jogos, 4 Gramática, 5 Conversação, mais Livros (frases, leitura e capítulos completos de livros de domínio público), Treino, Dicionário, Estatísticas, Perfil e Amigos. Versão e data: `src/VERSION` (aparece em Ajustes → Sobre e ajuda).
+- `index.html`: o app inteiro (francês, italiano, inglês e alemão, que ainda recebe Cenas e contos). É **gerado** a partir de `src/` (`cd src && python3 build.py`); não edite à mão. Os 5 volumes, na ordem de aprendizado: 1 Pronúncia, 2 Vocabulário, 3 Jogos, 4 Gramática, 5 Conversação, mais Livros (frases, leitura e capítulos completos de livros de domínio público), Treino, Dicionário, Estatísticas, Perfil e Amigos. Versão e data: `src/VERSION` (aparece em Ajustes → Sobre e ajuda).
 - `manifest.webmanifest`: nome, cores e ícones do app.
 - `sw.js`: guarda o app no aparelho para funcionar sem internet.
 - `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: ícones.

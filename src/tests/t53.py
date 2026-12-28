@@ -1,4 +1,4 @@
-"""Testa o piloto de alemão (v1.101): escolher o idioma, aviso «em construção», Hoje, gramática dos artigos, der/die/das, conto com tradução,
+"""Testa o alemão (v1.101, completado na v1.105): escolher o idioma, aviso «em construção», Hoje, gramática dos artigos, der/die/das, conto com tradução,
 dicionário, treino, jardim, voz, e que nada disso muda os outros idiomas. Uso (na pasta src/):  python3 -I tests/t53.py"""
 import subprocess,time,os,sys
 from playwright.sync_api import sync_playwright
@@ -21,11 +21,11 @@ try:
     assert any('Pronúncia' in v for v in vis) and any('Cenas' in v for v in vis) and any('Gramática' in v for v in vis)
     shot(pg,'1-licoes')
     # todos os volumes: nenhuma página de outro idioma aparece; todas as páginas do alemão abrem sem erro
-    ids=pg.evaluate("()=>VOLUMES.flatMap(v=>v.pages.filter(pageInLang).map(p=>[v.id,p.id]))");print('páginas do alemão:',len(ids),[i for _,i in ids])
-    assert ['artigos-1'] == [i for v,i in ids if v==4]
+    ids=pg.evaluate("()=>VOLUMES.flatMap(v=>v.pages.filter(pageInLang).map(p=>[v.id,p.id]))");print('páginas do alemão:',len(ids))
+    g4=[i for v,i in ids if v==4];assert len(g4)==36 and 'artigos-1' in g4 and not any(i.startswith(('prep2','confusas')) for i in g4),g4
     gp=pg.evaluate("()=>VOLUME.pages.filter(p=>p.id.indexOf('genero-de-')===0).flatMap(p=>p.words)");print('der/die/das:',len(gp));assert 'kaffee' in gp and 'brötchen' in gp and 'topf' in gp
     for v,i in ids:
-        pg.evaluate("([v,i])=>{closeSheet();S.vol=v;save();startPage(i)}",[v,i]);pg.wait_for_timeout(120)
+        pg.evaluate("([v,i])=>{closeSheet();S.vol=v;save();startPage(i)}",[v,i]);pg.wait_for_timeout(25)
         assert not errs,(i,errs)
     # a trilha começa pelas 3 Cenas, com uma página de pronúncia entre elas
     pg.evaluate("()=>{closeSheet();S.done={};S.rvv={};save();go('home')}")
@@ -52,7 +52,7 @@ try:
     pg.click('#rdr-pars .rd-tr');assert 'Era uma vez uma pobre piedosa menina' in pg.inner_text('.rd-pt')
     pg.click('#rdr-mode');pg.wait_for_timeout(100);pg.click('#rdr-all');assert 'Era uma vez uma menina pobre' in pg.inner_text('#rdr-pars')
     pg.click('#rdr-pars .rw');assert '=' in pg.inner_text('#rdr-def')
-    und=pg.locator('#rdr-pars .rw').all_inner_texts();assert 'Mädchen' in und and 'Wald' in und and 'Straße' in und,und
+    und=pg.locator('#rdr-pars .rw').all_inner_texts();assert 'Töpfchen' in und and 'Rand' in und,und
     # toda palavra do conto tem tradução ao toque (vocabulário ou glossário)
     miss=pg.evaluate("()=>[...document.querySelectorAll('#rdr-pars .tw')].map(w=>w.textContent.toLowerCase()).filter(w=>!vIdx().de[w]&&!GLOS.de[w])")
     assert not miss,miss
@@ -64,7 +64,7 @@ try:
         pg.fill('#dict-q',q);assert w in pg.inner_text('#dict-list'),q
     # treino, 5 minutos, escrita com ß e trema opcionais
     pg.evaluate("()=>{go('home');openTrainMenu()}");pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)")
-    assert 'undefined' not in pg.inner_text('#sheet-in') and not pg.locator('.trverbs').count()
+    assert 'undefined' not in pg.inner_text('#sheet-in') and pg.locator('.trverbs').count()==1
     pg.click('#train-five');pg.wait_for_timeout(200);assert 'undefined' not in pg.inner_text('#f5')
     assert pg.evaluate("()=>__dictPlain('Straße')===__dictPlain('strasse')&&norm('Straße')==='STRASSE'")
     pg.evaluate("()=>{const c=document.querySelector('#f5-close');if(c)c.click();closeSheet()}")

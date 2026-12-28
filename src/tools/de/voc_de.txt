@@ -1,0 +1,508 @@
+# Vocabulário geral do alemão (23 temas de CATS). Linha: palavra|artigo|tradução|frase com a palavra igual, uma vez|tradução da frase
+# Gênero e existência dos substantivos: conferidos em german-nouns (Wikcionário em alemão) por chk_voc_de.py. Traduções e frases: Claude, sem fonte conferida.
+# saudacoes
+hallo||oi, olá|Hallo, wie geht es dir?|Oi, como você está?
+guten Morgen||bom dia (de manhã)|Guten Morgen, haben Sie gut geschlafen?|Bom dia, o senhor dormiu bem?
+guten Tag||boa tarde, olá (de dia)|Guten Tag, ich suche ein Buch.|Boa tarde, estou procurando um livro.
+guten Abend||boa noite (ao chegar)|Guten Abend, wir haben einen Tisch reserviert.|Boa noite, nós reservamos uma mesa.
+gute Nacht||boa noite (ao dormir)|Gute Nacht, schlaf gut!|Boa noite, durma bem!
+tschüss||tchau|Tschüss, bis morgen!|Tchau, até amanhã!
+auf Wiedersehen||até logo (formal)|Auf Wiedersehen, Frau Weber.|Até logo, senhora Weber.
+bis bald||até breve|Ich muss gehen. Bis bald!|Preciso ir. Até breve!
+danke||obrigado(a)|Danke für deine Hilfe.|Obrigado pela sua ajuda.
+bitte||por favor / de nada|Einen Kaffee, bitte.|Um café, por favor.
+gern geschehen||de nada, foi um prazer|Danke! – Gern geschehen.|Obrigado! – De nada, foi um prazer.
+Entschuldigung||desculpa / com licença|Entschuldigung, wo ist der Bahnhof?|Com licença, onde fica a estação?
+willkommen||bem-vindo|Willkommen in Berlin!|Bem-vindo a Berlim!
+sehr erfreut||prazer em conhecer (formal)|Sehr erfreut, ich bin Paul Klein.|Prazer em conhecer, eu sou Paul Klein.
+ja||sim|Ja, ich komme aus Brasilien.|Sim, eu venho do Brasil.
+nein||não|Nein, ich habe keine Zeit.|Não, eu não tenho tempo.
+Prost||saúde! (no brinde)|Prost! Auf deinen Geburtstag!|Saúde! Ao seu aniversário!
+Gesundheit||saúde! (depois do espirro)|Hatschi! – Gesundheit!|Atchim! – Saúde!
+Glückwunsch||parabéns|Herzlichen Glückwunsch zum Geburtstag!|Parabéns pelo aniversário!
+viel Glück||boa sorte|Viel Glück bei der Prüfung!|Boa sorte na prova!
+leider||infelizmente|Leider kann ich heute nicht kommen.|Infelizmente não posso ir hoje.
+natürlich||claro, naturalmente|Natürlich helfe ich dir.|Claro que eu ajudo você.
+genau||exatamente|Genau, das ist richtig.|Exatamente, isso está certo.
+# perguntas
+wo||onde|Wo wohnst du?|Onde você mora?
+wohin||para onde|Wohin fährt dieser Bus?|Para onde vai este ônibus?
+woher||de onde|Woher kommst du?|De onde você vem?
+wann||quando|Wann beginnt der Film?|Quando começa o filme?
+warum||por que|Warum bist du traurig?|Por que você está triste?
+wie||como|Wie heißt du?|Como você se chama?
+wie viel||quanto|Wie viel kostet das?|Quanto custa isso?
+wer||quem|Wer ist diese Frau?|Quem é essa mulher?
+was||o quê|Was möchtest du trinken?|O que você quer beber?
+welcher||qual (masculino)|Welcher Zug fährt nach München?|Qual trem vai para Munique?
+weil||porque|Ich bleibe hier, weil es regnet.|Fico aqui porque está chovendo.
+viel||muito|Er arbeitet viel.|Ele trabalha muito.
+wenig||pouco|Sie schläft wenig.|Ela dorme pouco.
+auch||também|Ich komme auch.|Eu também vou.
+immer||sempre|Er ist immer pünktlich.|Ele é sempre pontual.
+nie||nunca|Ich trinke nie Kaffee.|Eu nunca tomo café.
+oft||frequentemente|Wir gehen oft ins Kino.|Vamos ao cinema com frequência.
+manchmal||às vezes|Manchmal koche ich abends.|Às vezes eu cozinho à noite.
+vielleicht||talvez|Vielleicht regnet es heute.|Talvez chova hoje.
+schon||já|Das Essen ist schon fertig.|A comida já está pronta.
+noch||ainda|Bist du noch müde?|Você ainda está cansado?
+jetzt||agora|Ich muss jetzt gehen.|Preciso ir agora.
+dann||depois, então|Erst essen wir, dann gehen wir.|Primeiro comemos, depois vamos.
+zu viel||demais|Das ist zu viel Zucker.|Isso é açúcar demais.
+# pessoas
+Mann|der|homem|Der Mann liest eine Zeitung.|O homem lê um jornal.
+Frau|die|mulher|Die Frau trinkt einen Tee.|A mulher toma um chá.
+Kind|das|criança|Das Kind spielt im Garten.|A criança brinca no jardim.
+Junge|der|menino|Der Junge ist zehn Jahre alt.|O menino tem dez anos.
+Mädchen|das|menina|Das Mädchen hat einen Hund.|A menina tem um cachorro.
+Baby|das|bebê|Das Baby schläft.|O bebê está dormindo.
+Freund|der|amigo|Mein Freund wohnt in Köln.|Meu amigo mora em Colônia.
+Freundin|die|amiga|Meine Freundin spricht Deutsch.|Minha amiga fala alemão.
+Nachbar|der|vizinho|Der Nachbar hat eine Katze.|O vizinho tem um gato.
+Lehrer|der|professor|Der Lehrer erklärt das Wort.|O professor explica a palavra.
+Lehrerin|die|professora|Die Lehrerin schreibt an die Tafel.|A professora escreve no quadro.
+Student|der|estudante|Der Student lernt in der Bibliothek.|O estudante estuda na biblioteca.
+Mensch|der|pessoa, ser humano|Er ist ein guter Mensch.|Ele é uma boa pessoa.
+Leute|die|pessoas|Viele Leute warten hier.|Muitas pessoas esperam aqui.
+Herr|der|senhor|Der Herr möchte bezahlen.|O senhor gostaria de pagar.
+Dame|die|senhora|Die Dame sucht ihren Schlüssel.|A senhora procura a chave dela.
+Schüler|der|aluno|Der Schüler macht seine Hausaufgaben.|O aluno faz o dever de casa dele.
+Kunde|der|cliente|Der Kunde hat eine Frage.|O cliente tem uma pergunta.
+Tourist|der|turista|Der Tourist macht ein Foto.|O turista tira uma foto.
+Chefin|die|chefe (mulher)|Die Chefin kommt um neun Uhr.|A chefe chega às nove horas.
+# familia
+Mutter|die|mãe|Meine Mutter heißt Anna.|Minha mãe se chama Anna.
+Vater|der|pai|Mein Vater arbeitet im Krankenhaus.|Meu pai trabalha no hospital.
+Bruder|der|irmão|Ich habe einen Bruder.|Eu tenho um irmão.
+Schwester|die|irmã|Meine Schwester ist älter als ich.|Minha irmã é mais velha que eu.
+Sohn|der|filho|Ihr Sohn geht in die Schule.|O filho dela vai à escola.
+Tochter|die|filha|Unsere Tochter lernt Klavier.|Nossa filha aprende piano.
+Onkel|der|tio|Mein Onkel hat ein Restaurant.|Meu tio tem um restaurante.
+Tante|die|tia|Die Tante kommt am Sonntag.|A tia vem no domingo.
+Cousin|der|primo|Mein Cousin wohnt in Wien.|Meu primo mora em Viena.
+Cousine|die|prima|Meine Cousine ist sehr lustig.|Minha prima é muito engraçada.
+Großvater|der|avô|Mein Großvater erzählt gern Geschichten.|Meu avô gosta de contar histórias.
+Großmutter|die|avó|Die Großmutter backt einen Kuchen.|A avó faz um bolo.
+Eltern|die|pais|Meine Eltern sind im Urlaub.|Meus pais estão de férias.
+Ehemann|der|marido|Ihr Ehemann kocht sehr gut.|O marido dela cozinha muito bem.
+Ehefrau|die|esposa|Seine Ehefrau ist Ärztin.|A esposa dele é médica.
+Neffe|der|sobrinho|Mein Neffe ist fünf Jahre alt.|Meu sobrinho tem cinco anos.
+Nichte|die|sobrinha|Meine Nichte malt gern.|Minha sobrinha gosta de pintar.
+Enkel|der|neto|Der Enkel besucht seinen Opa.|O neto visita o avô dele.
+Enkelin|die|neta|Die Enkelin hilft ihrer Oma.|A neta ajuda a avó dela.
+Familie|die|família|Die Familie isst zusammen.|A família come junta.
+# descricoes
+glücklich||feliz|Heute bin ich sehr glücklich.|Hoje estou muito feliz.
+traurig||triste|Das Lied ist traurig.|A música é triste.
+müde||cansado|Nach der Arbeit bin ich müde.|Depois do trabalho estou cansado.
+groß||grande|Das Haus ist groß.|A casa é grande.
+klein||pequeno|Mein Zimmer ist klein.|Meu quarto é pequeno.
+schön||bonito|Der Park ist schön.|O parque é bonito.
+hässlich||feio|Dieses Bild ist hässlich.|Este quadro é feio.
+gut||bom|Das Essen ist gut.|A comida é boa.
+schlecht||ruim|Das Wetter ist schlecht.|O tempo está ruim.
+leicht||fácil / leve|Diese Aufgabe ist leicht.|Esta tarefa é fácil.
+schwierig||difícil|Die Frage ist schwierig.|A pergunta é difícil.
+schnell||rápido|Der Zug ist schnell.|O trem é rápido.
+langsam||lento|Der Bus ist langsam.|O ônibus é lento.
+stark||forte|Der Wind ist heute stark.|O vento está forte hoje.
+schwach||fraco|Der Kaffee ist zu schwach.|O café está fraco demais.
+reich||rico|Der alte Mann ist reich.|O velho é rico.
+sauber||limpo|Die Küche ist sauber.|A cozinha está limpa.
+schmutzig||sujo|Meine Schuhe sind schmutzig.|Meus sapatos estão sujos.
+alt||velho|Das Schloss ist sehr alt.|O castelo é muito velho.
+neu||novo|Mein Fahrrad ist neu.|Minha bicicleta é nova.
+# comida
+Apfel|der|maçã|Der Apfel ist rot.|A maçã é vermelha.
+Brot|das|pão|Ich kaufe ein Brot.|Eu compro um pão.
+Käse|der|queijo|Der Käse kommt aus der Schweiz.|O queijo vem da Suíça.
+Milch|die|leite|Die Milch steht im Kühlschrank.|O leite está na geladeira.
+Fisch|der|peixe|Am Freitag essen wir Fisch.|Na sexta-feira comemos peixe.
+Reis|der|arroz|Ich koche Reis mit Gemüse.|Eu cozinho arroz com legumes.
+Kuchen|der|bolo|Der Kuchen schmeckt gut.|O bolo está gostoso.
+Erdbeere|die|morango|Die Erdbeere ist süß.|O morango é doce.
+Hähnchen|das|frango|Wir essen heute Hähnchen.|Hoje comemos frango.
+Zucker|der|açúcar|Ich trinke Tee ohne Zucker.|Tomo chá sem açúcar.
+Fleisch|das|carne|Sie isst kein Fleisch.|Ela não come carne.
+Gemüse|das|legumes, verduras|Das Gemüse ist frisch.|Os legumes estão frescos.
+Obst|das|frutas|Obst ist gesund.|Frutas são saudáveis.
+Ei|das|ovo|Zum Frühstück esse ich ein Ei.|No café da manhã eu como um ovo.
+Butter|die|manteiga|Die Butter ist zu hart.|A manteiga está dura demais.
+Suppe|die|sopa|Die Suppe ist heiß.|A sopa está quente.
+Salat|der|salada|Der Salat ist mit Tomaten.|A salada é com tomate.
+Nudeln|die|massa (macarrão)|Die Kinder lieben Nudeln.|As crianças adoram macarrão.
+Schinken|der|presunto|Ich möchte ein Brötchen mit Schinken.|Eu queria um pãozinho com presunto.
+Kartoffel|die|batata|Die Kartoffel wächst unter der Erde.|A batata cresce embaixo da terra.
+# restaurante
+Speisekarte|die|cardápio|Die Speisekarte, bitte!|O cardápio, por favor!
+Rechnung|die|conta|Können wir die Rechnung haben?|Pode trazer a conta?
+Kellner|der|garçom|Der Kellner bringt das Wasser.|O garçom traz a água.
+Wasser|das|água|Ein Wasser ohne Kohlensäure, bitte.|Uma água sem gás, por favor.
+Wein|der|vinho|Der Wein kommt von der Mosel.|O vinho vem da região do Mosela.
+Kaffee|der|café|Der Kaffee ist noch heiß.|O café ainda está quente.
+Bier|das|cerveja|Er bestellt ein Bier.|Ele pede uma cerveja.
+Teller|der|prato|Der Teller ist leer.|O prato está vazio.
+Glas|das|copo|Das Glas steht auf dem Tisch.|O copo está na mesa.
+Gabel|die|garfo|Die Gabel liegt links.|O garfo fica à esquerda.
+Messer|das|faca|Das Messer ist scharf.|A faca é afiada.
+Löffel|der|colher|Ich brauche einen Löffel für die Suppe.|Preciso de uma colher para a sopa.
+Getränk|das|bebida|Ein Getränk ist im Preis enthalten.|Uma bebida está incluída no preço.
+Nachtisch|der|sobremesa|Zum Nachtisch gibt es Eis.|De sobremesa tem sorvete.
+Frühstück|das|café da manhã|Das Frühstück ist um acht Uhr.|O café da manhã é às oito horas.
+Mittagessen|das|almoço|Das Mittagessen ist fertig.|O almoço está pronto.
+Abendessen|das|jantar|Nach dem Abendessen lese ich.|Depois do jantar eu leio.
+Serviette|die|guardanapo|Die Serviette ist aus Papier.|O guardanapo é de papel.
+Reservierung|die|reserva|Haben Sie eine Reservierung?|O senhor tem uma reserva?
+Trinkgeld|das|gorjeta|Wir geben zwei Euro Trinkgeld.|Damos dois euros de gorjeta.
+# compras
+Geld|das|dinheiro|Ich habe kein Geld dabei.|Não tenho dinheiro comigo.
+Preis|der|preço|Der Preis ist zu hoch.|O preço é alto demais.
+Geschäft|das|loja|Das Geschäft öffnet um zehn Uhr.|A loja abre às dez horas.
+teuer||caro|Diese Tasche ist teuer.|Esta bolsa é cara.
+billig||barato|Die Karten sind billig.|Os ingressos são baratos.
+kostenlos||grátis|Der Eintritt ist kostenlos.|A entrada é grátis.
+Kleingeld|das|dinheiro trocado|Haben Sie Kleingeld?|O senhor tem dinheiro trocado?
+Korb|der|cesta|Der Korb ist voll.|A cesta está cheia.
+Größe|die|tamanho|Welche Größe haben Sie?|Qual é o seu tamanho?
+Kassenbon|der|recibo|Brauchen Sie den Kassenbon?|A senhora precisa do recibo?
+Kasse|die|caixa|Bitte zahlen Sie an der Kasse.|Por favor, pague no caixa.
+Verkäufer|der|vendedor|Der Verkäufer ist freundlich.|O vendedor é simpático.
+Verkäuferin|die|vendedora|Die Verkäuferin zeigt mir ein Kleid.|A vendedora me mostra um vestido.
+Rabatt|der|desconto|Heute gibt es zehn Prozent Rabatt.|Hoje tem dez por cento de desconto.
+Bargeld|das|dinheiro vivo|Hier brauchen Sie Bargeld.|Aqui o senhor precisa de dinheiro vivo.
+Euro|der|euro|Das kostet einen Euro.|Isso custa um euro.
+Geschenk|das|presente|Ich suche ein Geschenk für meine Mutter.|Procuro um presente para minha mãe.
+Bestellung|die|pedido|Ihre Bestellung ist da.|Seu pedido chegou.
+Münze|die|moeda|Die Münze liegt auf dem Boden.|A moeda está no chão.
+Tüte|die|sacola|Möchten Sie eine Tüte?|Quer uma sacola?
+# casa
+Tür|die|porta|Die Tür ist offen.|A porta está aberta.
+Fenster|das|janela|Bitte öffne das Fenster.|Por favor, abra a janela.
+Tisch|der|mesa|Der Tisch ist aus Holz.|A mesa é de madeira.
+Stuhl|der|cadeira|Der Stuhl ist bequem.|A cadeira é confortável.
+Bett|das|cama|Das Bett ist zu weich.|A cama é macia demais.
+Küche|die|cozinha|Wir essen in der Küche.|Comemos na cozinha.
+Wohnzimmer|das|sala de estar|Das Wohnzimmer ist hell.|A sala de estar é clara.
+Schlafzimmer|das|quarto|Das Schlafzimmer ist oben.|O quarto fica em cima.
+Badezimmer|das|banheiro|Wo ist das Badezimmer?|Onde fica o banheiro?
+Garten|der|jardim|Der Garten ist voller Blumen.|O jardim está cheio de flores.
+Dach|das|telhado|Eine Katze sitzt auf dem Dach.|Um gato está sentado no telhado.
+Wand|die|parede|Das Bild hängt an der Wand.|O quadro está pendurado na parede.
+Treppe|die|escada|Die Treppe hat zwanzig Stufen.|A escada tem vinte degraus.
+Sofa|das|sofá|Der Hund schläft auf dem Sofa.|O cachorro dorme no sofá.
+Schrank|der|armário|Der Mantel hängt im Schrank.|O casaco está no armário.
+Spiegel|der|espelho|Der Spiegel ist kaputt.|O espelho está quebrado.
+Schlüssel|der|chave|Ich finde den Schlüssel nicht.|Não encontro a chave.
+Lampe|die|luminária|Die Lampe steht neben dem Bett.|A luminária fica ao lado da cama.
+Teppich|der|tapete|Der Teppich ist sehr alt.|O tapete é muito velho.
+Vorhang|der|cortina|Der Vorhang ist blau.|A cortina é azul.
+# roupas
+Hemd|das|camisa|Das Hemd ist weiß.|A camisa é branca.
+Hose|die|calça|Die Hose ist zu lang.|A calça está comprida demais.
+Kleid|das|vestido|Sie trägt ein rotes Kleid.|Ela usa um vestido vermelho.
+Rock|der|saia|Der Rock ist kurz.|A saia é curta.
+Mantel|der|casaco|Im Winter trage ich einen Mantel.|No inverno eu uso um casaco.
+Hut|der|chapéu|Mein Opa trägt einen Hut.|Meu avô usa um chapéu.
+Schuh|der|sapato|Der linke Schuh ist nass.|O sapato esquerdo está molhado.
+Socke|die|meia|Mir fehlt eine Socke.|Está faltando uma meia minha.
+Jacke|die|jaqueta|Nimm deine Jacke mit!|Leve sua jaqueta!
+Tasche|die|bolsa|In der Tasche ist mein Handy.|Meu celular está na bolsa.
+Pullover|der|suéter|Der Pullover ist warm.|O suéter é quente.
+Krawatte|die|gravata|Er trägt heute eine Krawatte.|Hoje ele usa uma gravata.
+Handschuh|der|luva|Ich habe einen Handschuh verloren.|Perdi uma luva.
+Schal|der|cachecol|Der Schal ist aus Wolle.|O cachecol é de lã.
+Mütze|die|gorro|Setz deine Mütze auf!|Ponha seu gorro!
+Gürtel|der|cinto|Der Gürtel ist aus Leder.|O cinto é de couro.
+Brille|die|óculos|Ohne Brille sehe ich nichts.|Sem óculos eu não vejo nada.
+Stiefel|der|bota|Der Stiefel ist zu eng.|A bota está apertada demais.
+Badeanzug|der|maiô|Der Badeanzug ist noch nass.|O maiô ainda está molhado.
+Bluse|die|blusa|Die Bluse gefällt mir.|Eu gosto da blusa.
+# corpo
+Kopf|der|cabeça|Mein Kopf tut weh.|Minha cabeça dói.
+Hand|die|mão|Gib mir deine Hand.|Me dê sua mão.
+Fuß|der|pé|Mein linker Fuß tut weh.|Meu pé esquerdo dói.
+Bein|das|perna|Er hat sich das Bein gebrochen.|Ele quebrou a perna.
+Mund|der|boca|Öffnen Sie bitte den Mund.|Abra a boca, por favor.
+Nase|die|nariz|Die Nase ist rot vor Kälte.|O nariz está vermelho de frio.
+Rücken|der|costas|Der Rücken tut mir weh.|Minhas costas doem.
+Herz|das|coração|Das Herz schlägt schnell.|O coração bate rápido.
+Ohr|das|orelha|Das Ohr ist ganz kalt.|A orelha está gelada.
+Gesicht|das|rosto|Wasch dir das Gesicht!|Lave o rosto!
+Haar|das|cabelo|Ihr Haar ist lang.|O cabelo dela é comprido.
+Auge|das|olho|Das linke Auge ist rot.|O olho esquerdo está vermelho.
+Zahn|der|dente|Der Zahn muss raus.|O dente precisa sair.
+Finger|der|dedo|Der Ring passt auf diesen Finger.|O anel serve neste dedo.
+Knie|das|joelho|Mein Knie ist dick.|Meu joelho está inchado.
+Schulter|die|ombro|Die Tasche hängt über der Schulter.|A bolsa está pendurada no ombro.
+Bauch|der|barriga|Mein Bauch ist voll.|Minha barriga está cheia.
+Haut|die|pele|Die Haut ist trocken.|A pele está seca.
+Zunge|die|língua|Zeigen Sie mir bitte die Zunge.|Mostre a língua, por favor.
+Hals|der|pescoço / garganta|Mein Hals tut weh.|Minha garganta dói.
+# saude
+Arzt|der|médico|Der Arzt kommt gleich.|O médico já vem.
+Ärztin|die|médica|Die Ärztin ist sehr nett.|A médica é muito simpática.
+Krankenhaus|das|hospital|Das Krankenhaus ist nicht weit.|O hospital não fica longe.
+Apotheke|die|farmácia|Die Apotheke ist geschlossen.|A farmácia está fechada.
+Schmerz|der|dor|Der Schmerz ist weg.|A dor passou.
+Fieber|das|febre|Das Kind hat Fieber.|A criança está com febre.
+Medikament|das|remédio|Nehmen Sie dieses Medikament nach dem Essen.|Tome este remédio depois da refeição.
+krank||doente|Ich bin seit gestern krank.|Estou doente desde ontem.
+gesund||saudável|Schwimmen ist gesund.|Nadar é saudável.
+Erkältung|die|resfriado|Ich habe eine Erkältung.|Estou com um resfriado.
+Husten|der|tosse|Der Husten ist schlimm.|A tosse está forte.
+Zahnarzt|der|dentista|Ich muss zum Zahnarzt.|Preciso ir ao dentista.
+Krankenwagen|der|ambulância|Rufen Sie einen Krankenwagen!|Chame uma ambulância!
+Wunde|die|ferimento|Die Wunde ist klein.|O ferimento é pequeno.
+Allergie|die|alergia|Sie hat eine Allergie gegen Nüsse.|Ela tem alergia a nozes.
+Tablette|die|comprimido|Nehmen Sie morgens eine Tablette.|Tome um comprimido de manhã.
+Blut|das|sangue|Er kann kein Blut sehen.|Ele não pode ver sangue.
+Rezept|das|receita médica / receita de cozinha|Für dieses Mittel brauchen Sie ein Rezept.|Para este remédio a senhora precisa de uma receita.
+Impfung|die|vacina|Die Impfung tut nicht weh.|A vacina não dói.
+Pflaster|das|curativo|Haben Sie ein Pflaster?|O senhor tem um curativo?
+# trabalho
+Arbeit|die|trabalho|Die Arbeit macht mir Spaß.|Eu gosto do meu trabalho.
+Büro|das|escritório|Das Büro ist im dritten Stock.|O escritório fica no terceiro andar.
+Computer|der|computador|Der Computer ist langsam.|O computador está lento.
+Telefon|das|telefone|Das Telefon klingelt.|O telefone está tocando.
+Besprechung|die|reunião|Die Besprechung dauert eine Stunde.|A reunião dura uma hora.
+Chef|der|chefe|Der Chef ist heute nicht da.|O chefe não está hoje.
+Kollege|der|colega|Mein Kollege hilft mir.|Meu colega me ajuda.
+Gehalt|das|salário|Das Gehalt kommt am Monatsende.|O salário cai no fim do mês.
+Buch|das|livro|Das Buch ist spannend.|O livro é emocionante.
+Kugelschreiber|der|caneta|Der Kugelschreiber schreibt nicht mehr.|A caneta não escreve mais.
+Firma|die|empresa|Die Firma hat hundert Mitarbeiter.|A empresa tem cem funcionários.
+Beruf|der|profissão|Was ist Ihr Beruf?|Qual é a sua profissão?
+Vertrag|der|contrato|Bitte lesen Sie den Vertrag.|Por favor, leia o contrato.
+E-Mail|die|e-mail|Ich schreibe eine E-Mail.|Estou escrevendo um e-mail.
+Prüfung|die|exame|Morgen habe ich eine Prüfung.|Amanhã tenho um exame.
+Schule|die|escola|Die Schule beginnt um acht Uhr.|A escola começa às oito horas.
+Universität|die|universidade|Die Universität ist im Zentrum.|A universidade fica no centro.
+Klasse|die|turma|In der Klasse sind zwanzig Schüler.|Na turma há vinte alunos.
+Hausaufgabe|die|dever de casa|Die Hausaufgabe ist leicht.|O dever de casa é fácil.
+Bleistift|der|lápis|Der Bleistift ist zu kurz.|O lápis está curto demais.
+# cidade
+Straße|die|rua|Die Straße ist lang.|A rua é comprida.
+Bahnhof|der|estação de trem|Der Bahnhof ist im Zentrum.|A estação de trem fica no centro.
+Flugzeug|das|avião|Das Flugzeug landet um sechs Uhr.|O avião pousa às seis horas.
+Zug|der|trem|Der Zug hat Verspätung.|O trem está atrasado.
+Auto|das|carro|Das Auto steht vor dem Haus.|O carro está na frente da casa.
+Hotel|das|hotel|Das Hotel ist ruhig.|O hotel é tranquilo.
+Strand|der|praia|Im Sommer gehen wir an den Strand.|No verão vamos à praia.
+Stadt|die|cidade|Die Stadt ist sehr alt.|A cidade é muito antiga.
+Brücke|die|ponte|Die Brücke geht über den Fluss.|A ponte passa por cima do rio.
+Markt|der|mercado|Am Samstag ist hier Markt.|No sábado tem feira aqui.
+Flughafen|der|aeroporto|Wie komme ich zum Flughafen?|Como chego ao aeroporto?
+Fahrkarte|die|bilhete / passagem|Ich brauche eine Fahrkarte nach Hamburg.|Preciso de uma passagem para Hamburgo.
+Koffer|der|mala|Der Koffer ist zu schwer.|A mala está pesada demais.
+Reisepass|der|passaporte|Ihren Reisepass, bitte.|Seu passaporte, por favor.
+U-Bahn|die|metrô|Wir fahren mit der U-Bahn.|Vamos de metrô.
+Taxi|das|táxi|Das Taxi wartet draußen.|O táxi está esperando lá fora.
+Kirche|die|igreja|Die Kirche ist am Markt.|A igreja fica na praça do mercado.
+Bank|die|banco|Die Bank schließt um vier Uhr.|O banco fecha às quatro horas.
+Park|der|parque|Der Park ist voller Leute.|O parque está cheio de gente.
+Museum|das|museu|Das Museum ist montags geschlossen.|O museu fecha às segundas-feiras.
+Bus|der|ônibus|Der Bus kommt in fünf Minuten.|O ônibus chega em cinco minutos.
+Fahrrad|das|bicicleta|Ich fahre mit dem Fahrrad zur Arbeit.|Vou de bicicleta para o trabalho.
+Stadtplan|der|mapa da cidade|Haben Sie einen Stadtplan?|A senhora tem um mapa da cidade?
+Viertel|das|bairro|Das Viertel ist sehr beliebt.|O bairro é muito procurado.
+Zentrum|das|centro|Das Zentrum ist zehn Minuten entfernt.|O centro fica a dez minutos.
+Platz|der|praça|Auf dem Platz steht ein Brunnen.|Na praça há uma fonte.
+# direcoes
+links||à esquerda|Gehen Sie hier links.|Vire à esquerda aqui.
+rechts||à direita|Die Toilette ist rechts.|O banheiro fica à direita.
+geradeaus||em frente|Gehen Sie immer geradeaus.|Siga sempre em frente.
+weit||longe|Ist es weit bis zum Museum?|O museu fica longe?
+nah||perto|Der See ist ganz nah.|O lago fica bem perto.
+hier||aqui|Ich warte hier auf dich.|Espero você aqui.
+dort||lá|Dort ist die Haltestelle.|O ponto fica lá.
+vorn||na frente|Der Lehrer steht vorn.|O professor está na frente.
+hinten||atrás|Wir sitzen ganz hinten.|Estamos sentados bem atrás.
+oben||em cima|Mein Büro ist oben.|Meu escritório fica em cima.
+unten||embaixo|Die Küche ist unten.|A cozinha fica embaixo.
+Ecke|die|esquina|Das Café ist an der Ecke.|O café fica na esquina.
+Norden|der|norte|Hamburg liegt im Norden.|Hamburgo fica no norte.
+Süden|der|sul|München liegt im Süden.|Munique fica no sul.
+Osten|der|leste|Die Sonne geht im Osten auf.|O sol nasce no leste.
+Westen|der|oeste|Köln liegt im Westen.|Colônia fica no oeste.
+Mitte|die|meio|Der Tisch steht in der Mitte.|A mesa está no meio.
+zwischen||entre|Die Bank ist zwischen zwei Cafés.|O banco fica entre dois cafés.
+neben||ao lado de|Sie sitzt neben mir.|Ela está sentada ao meu lado.
+draußen||fora|Die Kinder spielen draußen.|As crianças brincam lá fora.
+# clima
+Sonne|die|sol|Die Sonne scheint.|O sol está brilhando.
+Regen|der|chuva|Der Regen hört nicht auf.|A chuva não para.
+Wind|der|vento|Der Wind ist kalt.|O vento está frio.
+Schnee|der|neve|Der Schnee liegt auf den Bergen.|A neve está nas montanhas.
+Wolke|die|nuvem|Am Himmel ist keine Wolke.|Não há nenhuma nuvem no céu.
+Gewitter|das|tempestade|Heute Abend kommt ein Gewitter.|Hoje à noite vem uma tempestade.
+warm||quente, agradável|Heute ist es warm.|Hoje está quente.
+heiß||muito quente|Im Juli ist es sehr heiß.|Em julho faz muito calor.
+kalt||frio|Das Wasser ist kalt.|A água está fria.
+Himmel|der|céu|Der Himmel ist blau.|O céu está azul.
+Mond|der|lua|Der Mond ist heute voll.|A lua está cheia hoje.
+Nebel|der|neblina|Der Nebel ist dicht.|A neblina está densa.
+Donner|der|trovão|Der Hund hat Angst vor Donner.|O cachorro tem medo de trovão.
+Blitz|der|relâmpago|Ein Blitz erhellt die Nacht.|Um relâmpago ilumina a noite.
+Temperatur|die|temperatura|Die Temperatur sinkt.|A temperatura está caindo.
+Jahreszeit|die|estação do ano|Welche Jahreszeit magst du am liebsten?|De qual estação do ano você mais gosta?
+Sommer|der|verão|Im Sommer schwimmen wir im See.|No verão nadamos no lago.
+Winter|der|inverno|Der Winter ist lang.|O inverno é longo.
+Frühling|der|primavera|Im Frühling blühen die Bäume.|Na primavera as árvores florescem.
+Herbst|der|outono|Im Herbst fallen die Blätter.|No outono as folhas caem.
+# natureza
+Baum|der|árvore|Der Baum ist hundert Jahre alt.|A árvore tem cem anos.
+Blume|die|flor|Die Blume riecht gut.|A flor cheira bem.
+Wald|der|floresta|Wir gehen im Wald spazieren.|Passeamos na floresta.
+Berg|der|montanha|Der Berg ist hoch.|A montanha é alta.
+Fluss|der|rio|Der Fluss fließt durch die Stadt.|O rio passa pela cidade.
+Meer|das|mar|Das Meer ist ruhig.|O mar está calmo.
+Gras|das|grama|Das Gras ist noch nass.|A grama ainda está molhada.
+Blatt|das|folha|Das Blatt fällt vom Baum.|A folha cai da árvore.
+Stein|der|pedra|Der Stein ist schwer.|A pedra é pesada.
+Insel|die|ilha|Die Insel hat drei Strände.|A ilha tem três praias.
+See|der|lago|Der See ist tief.|O lago é fundo.
+Wüste|die|deserto|In der Wüste regnet es selten.|No deserto raramente chove.
+Hügel|der|colina|Das Dorf liegt auf einem Hügel.|A aldeia fica numa colina.
+Sand|der|areia|Der Sand ist warm.|A areia está quente.
+Erde|die|terra|Die Erde ist rund.|A Terra é redonda.
+Tal|das|vale|Das Tal ist grün.|O vale é verde.
+Wasserfall|der|cachoeira|Der Wasserfall ist sehr laut.|A cachoeira faz muito barulho.
+Feld|das|campo|Auf dem Feld wächst Mais.|No campo cresce milho.
+Welle|die|onda|Die Welle ist zwei Meter hoch.|A onda tem dois metros de altura.
+Pflanze|die|planta|Die Pflanze braucht Licht.|A planta precisa de luz.
+# animais
+Katze|die|gato|Die Katze schläft auf dem Stuhl.|O gato dorme na cadeira.
+Hund|der|cachorro|Der Hund läuft im Park.|O cachorro corre no parque.
+Pferd|das|cavalo|Das Pferd frisst Gras.|O cavalo come grama.
+Vogel|der|pássaro|Der Vogel singt am Morgen.|O pássaro canta de manhã.
+Kuh|die|vaca|Die Kuh gibt Milch.|A vaca dá leite.
+Kaninchen|das|coelho|Das Kaninchen hat lange Ohren.|O coelho tem orelhas compridas.
+Maus|die|rato|Die Maus frisst Käse.|O rato come queijo.
+Löwe|der|leão|Der Löwe ist stark.|O leão é forte.
+Bär|der|urso|Der Bär schläft im Winter.|O urso dorme no inverno.
+Wolf|der|lobo|Der Wolf lebt im Wald.|O lobo vive na floresta.
+Ente|die|pato|Die Ente schwimmt auf dem See.|O pato nada no lago.
+Schwein|das|porco|Das Schwein ist sehr klug.|O porco é muito inteligente.
+Schaf|das|carneiro|Das Schaf gibt Wolle.|O carneiro dá lã.
+Ziege|die|cabra|Die Ziege klettert gern.|A cabra gosta de escalar.
+Esel|der|burro|Der Esel trägt die Säcke.|O burro carrega os sacos.
+Fuchs|der|raposa|Der Fuchs ist schlau.|A raposa é esperta.
+Tiger|der|tigre|Der Tiger hat Streifen.|O tigre tem listras.
+Affe|der|macaco|Der Affe isst eine Banane.|O macaco come uma banana.
+Schlange|die|serpente|Die Schlange ist nicht giftig.|A serpente não é venenosa.
+Biene|die|abelha|Die Biene macht Honig.|A abelha faz mel.
+# laboratorio
+Chemie|die|química|Chemie ist mein Lieblingsfach.|Química é minha matéria favorita.
+Biologie|die|biologia|Sie studiert Biologie.|Ela estuda biologia.
+Alge|die|alga|Die Alge lebt im Wasser.|A alga vive na água.
+Zelle|die|célula|Die Zelle hat einen Kern.|A célula tem um núcleo.
+Molekül|das|molécula|Ein Molekül besteht aus Atomen.|Uma molécula é formada por átomos.
+Atom|das|átomo|Das Atom ist sehr klein.|O átomo é muito pequeno.
+Ergebnis|das|resultado|Das Ergebnis ist klar.|O resultado é claro.
+Lösung|die|solução|Die Lösung ist blau.|A solução é azul.
+Mischung|die|mistura|Die Mischung wird warm.|A mistura esquenta.
+Säure|die|ácido|Die Säure ist gefährlich.|O ácido é perigoso.
+Versuch|der|experimento / tentativa|Der Versuch dauert zwei Stunden.|O experimento dura duas horas.
+Mikroskop|das|microscópio|Das Mikroskop steht im Labor.|O microscópio fica no laboratório.
+Energie|die|energia|Die Sonne gibt uns Energie.|O sol nos dá energia.
+Sauerstoff|der|oxigênio|Wir atmen Sauerstoff.|Nós respiramos oxigênio.
+Wasserstoff|der|hidrogênio|Wasserstoff ist sehr leicht.|O hidrogênio é muito leve.
+Labor|das|laboratório|Im Labor tragen wir Handschuhe.|No laboratório usamos luvas.
+Probe|die|amostra|Die Probe ist im Kühlschrank.|A amostra está na geladeira.
+Messung|die|medida, medição|Die Messung ist genau.|A medição é precisa.
+Formel|die|fórmula|Die Formel ist lang.|A fórmula é longa.
+Forschung|die|pesquisa científica|Die Forschung braucht Zeit.|A pesquisa precisa de tempo.
+# numeros
+null||zero|Es sind null Grad.|Está fazendo zero grau.
+eins||um|Es ist halb eins.|É meio-dia e meia.
+zwei||dois|Ich habe zwei Brüder.|Tenho dois irmãos.
+drei||três|Drei Kaffee, bitte.|Três cafés, por favor.
+vier||quatro|Der Tisch hat vier Beine.|A mesa tem quatro pernas.
+fünf||cinco|In fünf Minuten bin ich da.|Em cinco minutos eu chego.
+sechs||seis|Der Laden schließt um sechs Uhr.|A loja fecha às seis horas.
+sieben||sete|Eine Woche hat sieben Tage.|Uma semana tem sete dias.
+acht||oito|Ich stehe um acht Uhr auf.|Eu me levanto às oito horas.
+neun||nove|Das Buch kostet neun Euro.|O livro custa nove euros.
+zehn||dez|Ich zähle bis zehn.|Eu conto até dez.
+elf||onze|Eine Fußballmannschaft hat elf Spieler.|Um time de futebol tem onze jogadores.
+zwölf||doze|Das Jahr hat zwölf Monate.|O ano tem doze meses.
+fünfzehn||quinze|Der Bus kommt in fünfzehn Minuten.|O ônibus chega em quinze minutos.
+zwanzig||vinte|Sie ist zwanzig Jahre alt.|Ela tem vinte anos.
+dreißig||trinta|Der Juni hat dreißig Tage.|Junho tem trinta dias.
+vierzig||quarenta|Mein Bruder ist vierzig.|Meu irmão tem quarenta anos.
+fünfzig||cinquenta|Das Zimmer kostet fünfzig Euro.|O quarto custa cinquenta euros.
+hundert||cem|Der Baum ist hundert Jahre alt.|A árvore tem cem anos.
+tausend||mil|Das Dorf hat tausend Einwohner.|A aldeia tem mil habitantes.
+# dias
+Montag|der|segunda-feira|Am Montag arbeite ich.|Na segunda-feira eu trabalho.
+Dienstag|der|terça-feira|Am Dienstag habe ich Deutschkurs.|Na terça-feira eu tenho aula de alemão.
+Mittwoch|der|quarta-feira|Am Mittwoch gehen wir schwimmen.|Na quarta-feira vamos nadar.
+Donnerstag|der|quinta-feira|Am Donnerstag ist das Museum länger offen.|Na quinta-feira o museu fica aberto até mais tarde.
+Freitag|der|sexta-feira|Am Freitag kommt meine Schwester.|Na sexta-feira minha irmã vem.
+Samstag|der|sábado|Am Samstag schlafe ich lange.|No sábado eu durmo até tarde.
+Sonntag|der|domingo|Am Sonntag sind die Geschäfte geschlossen.|No domingo as lojas ficam fechadas.
+gestern||ontem|Gestern war ich im Kino.|Ontem eu fui ao cinema.
+heute||hoje|Was machst du heute?|O que você vai fazer hoje?
+morgen||amanhã|Wir sehen uns morgen.|Nós nos vemos amanhã.
+Woche|die|semana|Die Woche war lang.|A semana foi longa.
+Monat|der|mês|Der Monat hat einunddreißig Tage.|O mês tem trinta e um dias.
+Jahr|das|ano|Das Jahr beginnt im Januar.|O ano começa em janeiro.
+Tag|der|dia|Der Tag ist kurz im Winter.|O dia é curto no inverno.
+Nacht|die|noite|Die Nacht ist dunkel.|A noite é escura.
+Abend|der|noite (início)|Am Abend lese ich ein Buch.|À noite eu leio um livro.
+Nachmittag|der|tarde|Am Nachmittag trinken wir Kaffee.|À tarde tomamos café.
+Vormittag|der|manhã (até o meio-dia)|Am Vormittag habe ich einen Termin.|De manhã eu tenho um compromisso.
+Wochenende|das|fim de semana|Schönes Wochenende!|Bom fim de semana!
+Stunde|die|hora (60 minutos)|Eine Stunde hat sechzig Minuten.|Uma hora tem sessenta minutos.
+# cores
+rot||vermelho|Die Tomate ist rot.|O tomate é vermelho.
+blau||azul|Das Meer ist blau.|O mar é azul.
+grün||verde|Die Ampel ist grün.|O semáforo está verde.
+gelb||amarelo|Die Zitrone ist gelb.|O limão-siciliano é amarelo.
+schwarz||preto|Ich trinke den Kaffee schwarz.|Eu tomo café preto.
+weiß||branco|Der Schnee ist weiß.|A neve é branca.
+grau||cinza|Der Himmel ist heute grau.|O céu está cinza hoje.
+rosa||rosa|Die Blumen sind rosa.|As flores são cor-de-rosa.
+orange||laranja|Die Tasche ist orange.|A bolsa é laranja.
+lila||roxo|Ihr Schal ist lila.|O cachecol dela é roxo.
+braun||marrom|Der Tisch ist braun.|A mesa é marrom.
+golden||dourado|Die Uhr ist golden.|O relógio é dourado.
+silbern||prateado|Das Auto ist silbern.|O carro é prateado.
+hell||claro|Das Zimmer ist hell.|O quarto é claro.
+dunkel||escuro|Im Wald ist es dunkel.|Na floresta está escuro.
+bunt||colorido|Der Teppich ist bunt.|O tapete é colorido.
+beige||bege|Der Mantel ist beige.|O casaco é bege.
+türkis||turquesa|Das Wasser ist türkis.|A água é turquesa.
+Farbe|die|cor|Welche Farbe hat dein Auto?|De que cor é o seu carro?
+Regenbogen|der|arco-íris|Nach dem Regen sehen wir einen Regenbogen.|Depois da chuva vemos um arco-íris.
+# verbos
+sein||ser / estar|Ich will pünktlich sein.|Quero ser pontual.
+haben||ter|Kinder haben viel Energie.|Crianças têm muita energia.
+machen||fazer|Was können wir heute machen?|O que podemos fazer hoje?
+gehen||ir (a pé)|Ich möchte nach Hause gehen.|Eu quero ir para casa.
+fahren||ir (de carro, trem, bicicleta)|Wir fahren mit dem Zug.|Nós vamos de trem.
+kommen||vir|Kannst du morgen kommen?|Você pode vir amanhã?
+essen||comer|Ich möchte einen Apfel essen.|Quero comer uma maçã.
+trinken||beber|Möchtest du etwas trinken?|Quer beber alguma coisa?
+schlafen||dormir|Das Baby muss schlafen.|O bebê precisa dormir.
+sprechen||falar|Wir sprechen Deutsch.|Nós falamos alemão.
+lieben||amar|Sie lieben ihre Kinder.|Eles amam os filhos deles.
+sehen||ver|Von hier kannst du den Fluss sehen.|Daqui você pode ver o rio.
+hören||ouvir|Ich kann dich nicht hören.|Não consigo ouvir você.
+lesen||ler|Abends lesen wir ein Märchen.|À noite nós lemos um conto de fadas.
+schreiben||escrever|Kannst du das bitte schreiben?|Você pode escrever isso, por favor?
+laufen||correr / andar|Die Kinder laufen durch den Park.|As crianças correm pelo parque.
+können||poder, saber fazer|Wir können gut kochen.|Nós sabemos cozinhar bem.
+wollen||querer|Die Kinder wollen ein Eis.|As crianças querem um sorvete.
+müssen||precisar, ter que|Wir müssen jetzt los.|Precisamos ir agora.
+nehmen||pegar|Sie können den Bus nehmen.|O senhor pode pegar o ônibus.
+geben||dar|Können Sie mir das Salz geben?|O senhor pode me dar o sal?
+kaufen||comprar|Ich muss noch Milch kaufen.|Ainda preciso comprar leite.
+bezahlen||pagar|Kann ich mit Karte bezahlen?|Posso pagar com cartão?
+verstehen||entender|Ich kann Sie gut verstehen.|Entendo bem o senhor.
+arbeiten||trabalhar|Sie arbeiten in einem Büro.|Eles trabalham num escritório.
+wohnen||morar|Meine Eltern wohnen auf dem Land.|Meus pais moram no interior.
+helfen||ajudar|Können Sie mir helfen?|O senhor pode me ajudar?
+suchen||procurar|Wir suchen eine Wohnung.|Estamos procurando um apartamento.
+warten||esperar|Bitte warten Sie hier.|Por favor, espere aqui.
+öffnen||abrir|Kannst du die Tür öffnen?|Você pode abrir a porta?
