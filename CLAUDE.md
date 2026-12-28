@@ -596,3 +596,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Telas: `#gam-chip` no Início (aparece também com os pontos desligados, se há progresso no idioma), `#cefr-box` em Estatísticas, painel de pontos. O toque em `#cefr-box` não redesenha a tela.
 - Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
 - Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
+
+## v1.110.0 (28/12/2026): 4 séries novas e exercícios de mensagem, tom e escuta
+- Aprovado por ela em 27/12/2026 («pode seguir»); as séries saíram da lista dela no Drive. `src/series3.js`: it `guida` («Guida astrologica per cuori infranti»), en `abbott` («Abbott Elementary»), fr `plancoeur` («Plan Cœur»), de `biohackers` («Biohackers»). Total: 17 séries (5 em italiano, 4 em cada outro idioma). Mesmas regras de direitos autorais da v1.103.0.
+- `src/series_extra.js` (depois das séries e antes de `cenas.js` no build) completa as 17: `niv` (nível estimado por nós, com aviso na tela), `reg` (lugar da história) e 3 exercícios: `recado` (montar uma mensagem curta com palavras; `x` = as que sobram), `tom` (formal ou informal) e `lacouvir` (ouvir a frase na voz do aparelho e completar; só frases nossas, nunca trecho da série; funciona sem áudio). **Série nova precisa de entrada nesse arquivo.**
+- `recado`: a pontuação final fica presa à última palavra, e as palavras que sobram não podem formar outra frase certa.
+- Ilustrações do Canva com a referência `MAHdAktF6e0`: `MAHe_clX54Y`, `MAHe_WEMpI4`, `MAHe_d0cngs`, `MAHe_XGCf9Y`; sem escrita falsa nem selo. Idade indicada: Papo de Cinema e JustWatch Brasil. Gênero do italiano, sem fonte conferida (rótulo na tela).
+- Teste: `t55.py`. Cache `mots-parole-v167`.
