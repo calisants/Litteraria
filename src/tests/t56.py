@@ -6,7 +6,7 @@ root=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'));OUT=sys.
 srv=subprocess.Popen(['python3','-m','http.server','8796','-d',root],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 def shot(pg,n):
     if OUT: pg.wait_for_timeout(250);pg.screenshot(path=os.path.join(OUT,n+'.png'))
-IDS=['alfabeto-1','alfabeto-2']+['sons-%d'%i for i in range(1,7)]+['fala-1','fala-2']
+IDS=['alfabeto-1','alfabeto-2']+['sons-%d'%i for i in range(1,7)]+['fala-1','fala-2']  # as páginas «som» têm teste próprio (t58)
 try:
   with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2 if OUT else 1).new_page();errs=[]
@@ -15,7 +15,7 @@ try:
     # nos 4 idiomas: as mesmas 10 páginas; metade do alfabeto em cada página
     for L,h in (('fr',[13,13]),('it',[13,13]),('en',[13,13]),('de',[15,15])):
         pg.evaluate("(l)=>{S.lang=l;save();go('vol')}",L)
-        assert pg.evaluate("()=>VOLUME2.pages.filter(pageInLang).map(p=>p.id)")==IDS,L
+        assert pg.evaluate("()=>VOLUME2.pages.filter(p=>pageInLang(p)&&p.type!=='som').map(p=>p.id)")==IDS,L
         for k in (1,2):
             pg.evaluate("(k)=>{closeSheet();S.vol=2;save();startPage('alfabeto-'+k)}",k);pg.wait_for_timeout(80)
             assert pg.evaluate("()=>ls.items.length")==h[k-1],(L,k)

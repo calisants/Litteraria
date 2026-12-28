@@ -366,6 +366,13 @@ svg{display:block}
 .pcell b{font-family:var(--font-title);font-size:1.2rem;color:var(--accent)}
 .ipa{font-family:"Noto Sans","DejaVu Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:.95rem}
 .how{color:var(--ok);font-weight:700;font-size:.95rem}
+/* «Do som à escrita» (som.js) */
+.sm-top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;text-align:center}
+.sm-eq{font-family:var(--font-title);font-size:1.5rem;font-weight:600}.sm-is{color:var(--muted);font-size:1.3rem}
+.prow .sm-w{color:var(--ink)}.sm-l{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sm-q{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.sm-q small{color:var(--muted);font-size:1rem}.sm-q .how{font-size:1.25rem}
+.sm-b{font-family:var(--font-title);font-size:2.2rem;font-weight:600;line-height:1.2}.sm-gap i{display:inline-block;width:.55em;margin:0 2px;border-bottom:3px solid var(--accent)}
+.sm-in{width:100%;min-height:52px;padding:10px 14px;font-size:1.25rem;text-align:center}
 .lopts{display:grid;gap:10px}
 .lopt{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 14px;border:var(--bw) solid var(--grid);border-radius:var(--radius);background:var(--surface);font-weight:700;font-size:1.1rem;cursor:pointer;text-align:center}
 .lopt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -3450,7 +3457,7 @@ function renderStats(){
   const all=Object.keys(S.plays).reduce((n,l)=>n+Object.values(S.plays[l]).reduce((a,b)=>a+b,0),0);
   $("#st-line").textContent=doneN+" páginas · "+mastered+" palavras dominadas";
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
-  const more=["odd","sentence","resposta","tema","ditpal","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0])).filter(t=>pl[t]).map(t=>GAMENAME[t]+" "+pl[t]).join(" · ");
+  const more=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0])).filter(t=>pl[t]).map(t=>GAMENAME[t]+" "+pl[t]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
   const pct=n=>Math.round(100*n/Math.max(1,pages));
   $("#st-body").innerHTML=
@@ -4820,7 +4827,7 @@ function lessonPath(){
   if(cenas.length){
     const byL={};cenas.forEach(p=>{const l=(p.langs||[""])[0];(byL[l]=byL[l]||[]).push(p);});
     const mx=Math.max(...Object.values(byL).map(a=>a.length));
-    for(let i=0;i<mx;i++){Object.values(byL).forEach(a=>{if(a[i])out.push({vol:3,page:a[i],cena:true});});if(i<3&&pron.length)out.push({vol:2,page:pron.shift(),audio:true});}
+    for(let i=0;i<mx;i++){Object.values(byL).forEach(a=>{if(a[i])out.push({vol:3,page:a[i],cena:true});});if(i<8&&pron.length)out.push({vol:2,page:pron.shift(),audio:true});}
   }
   pron.splice(0,cenas.length?0:3).forEach(p=>out.push({vol:2,page:p,audio:true}));
   const gids=GROUPS.map(g=>g[0]).filter(g=>CATS.some(c=>c[2]===g));
@@ -4937,7 +4944,7 @@ function sceneCats(){
   return _scS;
 }
 const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!==_themeOK&&sceneCats().has(refCat(r));
-const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
+const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const up=lessonPath().find(eligible)||null;
@@ -6189,6 +6196,158 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     }
   });
   window.__cvState=()=>cv;window.__cvData=DL;
+})();
+
+/* Gerado por tools/som/mk_som.py (não edite à mão). [palavra com as letras do som entre colchetes, IPA, como fala, tradução, outras respostas aceitas] */
+const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» formam um som só: «ô». No fim da palavra, «o» e «ô» também soam «ô», e a consoante final fica muda.","w":[["[eau]","o","ô","água"],["[au]","o","ô","ao (à + le)"],["h[au]t","o","ô (h e t mudos)","alto"],["b[eau]","bo","bô","bonito"],["p[eau]","po","pô","pele"],["ch[au]d","ʃo","chô (d mudo)","quente"],["m[o]t","mo","mô (t mudo)","palavra"],["tr[o]p","tʁo","trô (p mudo)","demais"]]},{"t":"et, est, es, ez, ai","s":"ê ou é","r":"Palavras curtas com «et», «es» e «ez» soam «ê», de boca mais fechada. «Est» e «ai» costumam soar «é». As consoantes do fim ficam mudas.","w":[["[et]","e","ê","e (ligação)"],["[est]","ɛ","é","é, está (verbo être)"],["l[es]","le","lê","os, as"],["m[es]","me","mê","meus, minhas"],["n[ez]","ne","nê","nariz"],["ch[ez]","ʃe","chê","na casa de"],["l[ai]t","lɛ","lé (t mudo)","leite"],["vr[ai]","vʁɛ","vré","verdadeiro"]]},{"t":"ou","s":"u","r":"Em francês, o nosso «u» se escreve com duas letras: «ou».","w":[["[où]","u","u","onde"],["[ou]","u","u","ou (escolha)"],["v[ou]s","vu","vu (s mudo)","vocês; o senhor, a senhora"],["n[ou]s","nu","nu (s mudo)","nós"],["t[ou]t","tu","tu (t mudo)","tudo"],["s[ou]s","su","su (s mudo)","sob, embaixo de"],["j[ou]r","ʒuʁ","jur","dia"],["r[ou]ge","ʁuʒ","ruj","vermelho"]]},{"t":"oi","s":"uá","r":"As letras «oi» não soam «ói». O som é «uá».","w":[["m[oi]","mwa","muá","mim, eu"],["t[oi]","twa","tuá","ti, você"],["tr[oi]s","tʁwa","truá (s mudo)","três"],["r[oi]","ʁwa","ruá","rei"],["v[oi]x","vwa","vuá (x mudo)","voz"],["d[oi]gt","dwa","duá (g e t mudos)","dedo"],["n[oi]r","nwaʁ","nuár","preto"],["s[oi]r","swaʁ","suár","noite (começo da noite)"]]},{"t":"u","s":"ü","r":"O «u» francês não é o nosso «u». Faça a boca de «u» e tente dizer «i». Aqui escrevemos esse som com «ü».","w":[["t[u]","ty","tü","você (tu)"],["d[u]","dy","dü","do (de + le)"],["r[u]e","ʁy","rü (e mudo)","rua"],["v[u]","vy","vü","visto (de «ver»)"],["j[u]s","ʒy","jü (s mudo)","suco"],["s[u]r","syʁ","sür","sobre, em cima de"],["[u]ne","yn","ün (e mudo)","uma"],["l[u]ne","lyn","lün (e mudo)","lua"]]},{"t":"eu, œu","s":"ö","r":"Para o som «ö», diga «ê» com os lábios em posição de «ô». Escreve-se «eu» ou «œu».","w":[["p[eu]","pø","pö","pouco"],["d[eu]x","dø","dö (x mudo)","dois"],["f[eu]","fø","fö","fogo"],["j[eu]","ʒø","jö","jogo"],["bl[eu]","blø","blö","azul"],["s[œu]r","sœʁ","sör (ö aberto)","irmã"],["c[œu]r","kœʁ","cör (ö aberto)","coração","kör"],["[œu]f","œf","öf (ö aberto)","ovo"]]},{"t":"in, ain, aim, ein","s":"ẽ","r":"«In», «ain», «aim» e «ein» têm o mesmo som: «ẽ», com ar pelo nariz. O «n» e o «m» não são ditos: a boca não fecha.","w":[["v[in]","vɛ̃","vẽ","vinho"],["p[ain]","pɛ̃","pẽ","pão"],["m[ain]","mɛ̃","mẽ","mão"],["f[aim]","fɛ̃","fẽ","fome"],["f[in]","fɛ̃","fẽ","fim"],["tr[ain]","tʁɛ̃","trẽ","trem"],["pl[ein]","plɛ̃","plẽ","cheio"],["c[in]q","sɛ̃k","sẽk","cinco"]]},{"t":"an, en, em, on, om","s":"ã e õ","r":"Nestas palavras, «an», «en» e «em» soam «ã». Exceção comum: em «ien», como em «chien», o som é «ẽ». «On» e «om» soam «õ».","w":[["[en]","ɑ̃","ã","em"],["[an]","ɑ̃","ã","ano"],["d[an]s","dɑ̃","dã (s mudo)","dentro de"],["t[em]ps","tɑ̃","tã (p e s mudos)","tempo"],["bl[an]c","blɑ̃","blã (c mudo)","branco"],["[on]","ɔ̃","õ","a gente"],["n[om]","nɔ̃","nõ","nome"],["b[on]","bɔ̃","bõ","bom"]]},{"t":"ill, il","s":"i rápido","r":"Depois de uma vogal, «il» e «ill» soam como o «i» de «pai». Em «fille», o «l» também some. Exceções comuns: «ville» e «mille», em que o «l» é dito.","w":[["f[ill]e","fij","fii","filha, menina","fi"],["fam[ill]e","famij","fa-mii","família","fami"],["trava[il]","tʁavaj","tra-vái","trabalho"],["sole[il]","sɔlɛj","so-léi","sol"],["b[ill]et","bijɛ","bi-ié","bilhete, passagem","bie/biie"],["orei[ll]e","ɔʁɛj","o-réi","orelha"],["œ[il]","œj","öi","olho"],["boute[ill]e","butɛj","bu-téi","garrafa"]]},{"t":"ch, gn, qu","s":"ch, nh, c","r":"«Ch» soa como em «chave». «Gn» soa «nh». «Qu» soa «c» de «casa»: o «u» fica mudo.","w":[["[ch]at","ʃa","chá (t mudo)","gato"],["[ch]ien","ʃjɛ̃","chiẽ","cachorro"],["[qu]i","ki","qui","quem","ki"],["[qu]e","kə","quö (ö fraco)","que","kö/que/ke/ko"],["[qu]and","kɑ̃","cã (d mudo)","quando","kã"],["li[gn]e","liɲ","linh","linha","linhe/lin"],["a[gn]eau","aɲo","a-nhô","cordeiro"],["monta[gn]e","mɔ̃taɲ","mõ-tanh","montanha","montanhe/montan"]]}],"it":[{"t":"che, chi","s":"quê, qui","r":"Em italiano, «ch» tem som de «c» de «casa». O «h» só está ali para manter esse som antes de «e» e «i».","w":[["[ch]e","ke","quê","que"],["[ch]i","ki","qui","quem"],["an[ch]e","ˈanke","AN-quê","também"],["per[ch]é","perˈke","per-QUÊ","por que, porque"],["[ch]iave","ˈkjave","QUIÁ-ve","chave"],["[ch]iesa","ˈkjɛza","QUIÉ-za","igreja"],["oc[ch]io","ˈɔkkjo","ÓC-quio","olho"],["po[ch]i","pɔki","PÓ-qui","poucos"]]},{"t":"ce, ci","s":"tchê, tchi","r":"Antes de «e» e «i», a letra «c» soa «tch», como em «tchau». Em «cia» e «cio», o «i» quase não é dito.","w":[["[c]i","tʃi","tchi","nos (a nós); lá"],["[c]iao","ˈtʃao","tcháo","oi, tchau","tchau"],["[c]ena","ˈtʃena","TCHÊ-na","jantar"],["[c]ibo","tʃibo","TCHI-bo","comida"],["vo[c]e","votʃe","VÔ-tche","voz"],["lu[c]e","lutʃe","LU-tche","luz"],["dol[c]e","ˈdoltʃe","DÔL-tche","doce"],["ba[ci]o","batʃo","BA-tcho","beijo","batchio"]]},{"t":"ge, gi, ghi","s":"dj ou gui","r":"«G» antes de «e» e «i» soa «dj». Com «h» no meio («ghe», «ghi»), volta a ser o «g» de «gato».","w":[["[g]ente","ˈdʒɛnte","DJÉN-te","gente"],["[g]elato","dʒelato","dje-LA-to","sorvete"],["[gi]orno","ˈdʒorno","DJÔR-no","dia","djiorno"],["[gi]allo","ˈdʒallo","DJAL-lo (ll longo)","amarelo","djialo"],["o[gg]i","ˈɔddʒi","ÓD-dji (dj longo)","hoje","odji"],["fun[gh]i","funɡi","FUN-gui","cogumelos","fungi"],["[gh]iaccio","ˈɡjattʃo","GUIÁT-tcho","gelo","guiatcho/guiatchio"],["la[gh]i","laɡi","LA-gui","lagos","lagi"]]},{"t":"gli","s":"lhi","r":"«Gli» soa como o nosso «lh». Entre vogais, o som é mais longo.","w":[["[gli]","ʎi","lhi","os (artigo)"],["fi[gli]o","ˈfiʎʎo","FI-lho","filho"],["a[gli]o","aʎʎo","A-lho","alho"],["fo[gli]o","fɔʎʎo","FÓ-lho","folha de papel"],["mo[gli]e","ˈmoʎʎe","MÔ-lhe","esposa"],["me[gli]o","mɛʎʎo","MÉ-lho","melhor"],["vo[gli]o","vɔʎʎo","VÓ-lho","quero"],["fami[gli]a","faˈmiʎʎa","fa-MI-lha","família"]]},{"t":"gn","s":"nh","r":"«Gn» soa como o nosso «nh».","w":[["o[gn]i","oɲɲi","Ô-nhi","cada, todo"],["ba[gn]o","baɲɲo","BA-nho","banheiro; banho"],["le[gn]o","leɲɲo","LÊ-nho","madeira"],["so[gn]o","soɲɲo","SÔ-nho","sonho"],["[gn]occhi","ɲɔkki","NHÓC-qui","nhoque"],["si[gn]ora","siɲˈɲora","si-NHÔ-ra","senhora"],["co[gn]ome","koɲɲome","co-NHÔ-me","sobrenome"],["monta[gn]a","monˈtaɲɲa","mon-TA-nha","montanha"]]},{"t":"sce, sci","s":"ch","r":"«Sc» antes de «e» e «i» soa como o «ch» de «chave». Com «h» («sche», «schi»), o som muda para «sk».","w":[["[sc]i","ʃi","chi","esqui"],["pe[sc]e","ˈpeʃʃe","PÊ-che","peixe"],["[sc]ena","ˈʃɛna","CHÉ-na","cena (de teatro)"],["u[sc]ita","uʃʃita","u-CHI-ta","saída"],["[sci]arpa","ˈʃarpa","CHÁR-pa","cachecol","chiarpa"],["la[sci]are","laʃʃare","la-CHA-re","deixar","lachiare"],["[sc]elta","ʃelta","CHÊL-ta","escolha"],["[sch]iena","ˈskjɛna","SQUIÉ-na","costas"]]},{"t":"letras dobradas","s":"som longo","r":"A consoante dobrada dura mais. Segure o som um instante antes de soltar. Ela muda o sentido: «sete» é sede, «sette» é sete.","w":[["se[tt]e","ˈsɛtte","SÉT-te (tt longo)","sete (número)"],["no[tt]e","ˈnɔtte","NÓT-te (tt longo)","noite"],["le[tt]o","ˈlɛtto","LÉT-to (tt longo)","cama"],["ga[tt]o","ˈɡatto","GAT-to (tt longo)","gato"],["no[nn]o","ˈnɔnno","NÓN-no (nn longo)","avô"],["pa[ll]a","ˈpalla","PAL-la (ll longo)","bola"],["ma[mm]a","mamma","MAM-ma (mm longo)","mamãe"],["bi[rr]a","ˈbirra","BIR-ra (rr longo)","cerveja"]]},{"t":"h mudo e acentos","s":"o acento muda a palavra","r":"O «h» no começo da palavra é mudo. O acento no fim faz parte da palavra: «e» é a ligação «e»; «è» é o verbo «é».","w":[["[e]","e","ê","e (ligação)"],["[è]","ɛ","é","é (verbo essere)"],["[ho]","ɔ","ó (h mudo)","eu tenho"],["[hai]","aj","ai (h mudo)","você tem"],["[ha]","a","a (h mudo)","ele tem, ela tem"],["pi[ù]","pju","piu","mais"],["gi[à]","dʒa","djá","já","djia"],["gi[ù]","dʒu","dju","embaixo","djiu"]]}],"en":[{"t":"ee, ea, e","s":"ii","r":"O som «ii» (um «i» longo) muitas vezes se escreve com «e»: «ee», «ea» ou só «e» em palavras curtas.","w":[["m[e]","miː","mii","me, mim"],["h[e]","heɪ","hii (h soprado)","ele","ri"],["s[ee]","siː","sii","ver"],["t[ea]","tiː","tii","chá"],["s[ea]","siː","sii","mar"],["[ea]t","iːt","iit","comer"],["tr[ee]","triː","trii","árvore"],["k[ey]","kiː","quii","chave","ki"]]},{"t":"y, igh, i","s":"ai","r":"«Y» no fim de palavras curtas soa «ai». Em «igh», o «gh» fica mudo.","w":[["[I]","aɪ","ai","eu"],["m[y]","maɪ","mai","meu, minha"],["wh[y]","waɪ","uai","por que"],["[eye]","aɪ","ai","olho"],["h[igh]","haɪ","hai (h soprado)","alto","rai"],["n[igh]t","naɪt","nait","noite"],["l[igh]t","laɪt","lait","luz"],["t[ime]","taɪm","taim","tempo; hora"]]},{"t":"a_e, ai, ay, eigh","s":"êi","r":"Quando a palavra termina em «e» mudo, o «a» costuma soar «êi», como o nome da letra em inglês. «Ai», «ay» e «ey» também soam «êi».","w":[["d[ay]","deɪ","dêi","dia"],["s[ay]","seɪ","sêi","dizer"],["w[ay]","weɪ","uêi","caminho; jeito"],["th[ey]","ðeɪ","dhêi (th com vibração)","eles, elas","dei/zei/thei"],["r[ai]n","reɪn","rêin","chuva"],["[eigh]t","eɪt","êit","oito"],["n[ame]","neɪm","nêim","nome"],["c[ake]","keɪk","quêik","bolo","keik"]]},{"t":"o, ow, oa, o_e","s":"ôu","r":"O «o» no fim de palavras curtas soa «ôu». «Oa» e muitas vezes «ow» têm o mesmo som.","w":[["n[o]","nəʊ","nôu","não"],["g[o]","ɡəʊ","gôu","ir"],["kn[ow]","nəʊ","nôu (k mudo)","saber, conhecer"],["sn[ow]","snəʊ","snôu","neve"],["b[oa]t","bəʊt","bôut","barco"],["c[oa]t","kəʊt","côut","casaco","kout"],["h[ome]","həʊm","hôum (h soprado)","casa, lar","roum"],["n[ose]","nəʊz","nôuz","nariz"]]},{"t":"oo, o, ue, ui","s":"uu","r":"O som «uu» tem várias escritas. Compare «two» e «too»: escrita diferente, som igual.","w":[["t[wo]","tuː","tuu (w mudo)","dois"],["t[oo]","tuː","tuu","também; demais"],["wh[o]","huː","huu (w mudo, h soprado)","quem","ru"],["sh[oe]","ʃuː","chuu","sapato"],["bl[ue]","bluː","bluu","azul"],["f[oo]d","fuːd","fuud","comida"],["m[oo]n","muːn","muun","lua"],["fr[ui]t","fruːt","fruut","fruta"]]},{"t":"letras mudas","s":"a letra some","r":"Muitas palavras do inglês guardam letras que ninguém diz: «k» antes de «n», «w» antes de «r», «b» depois de «m».","w":[["[k]nee","niː","nii (k mudo)","joelho"],["[k]nife","naɪf","naif (k mudo)","faca"],["[w]rite","raɪt","rait (w mudo)","escrever"],["[w]rong","rɒŋ","róng (w mudo)","errado"],["lam[b]","læm","lém (b mudo)","cordeiro","lam"],["[h]our","aʊə","áu-a (h mudo)","hora","auar/auer"],["wa[l]k","wɔːk","uóók (l mudo)","andar","uolk"],["lis[t]en","lɪsən","LI-sen (t mudo)","escutar, ouvir","lissen"]]},{"t":"th","s":"língua entre os dentes","r":"«Th» não existe em português. Ponha a língua entre os dentes e sopre. Em «the», «this» e «they», a garganta vibra: aqui, «dh».","w":[["[th]is","ðɪs","dhis","este, esta, isto","dis/zis/this"],["[th]at","ðæt","dhét","aquele, aquela, aquilo","det/dat/that/thet"],["[th]en","ðɛn","dhén","então, depois","den/then"],["[th]ank","θæŋk","thénk","agradecer","tenk/senk/fenk/tank/thank"],["[th]in","θɪn","thin","fino, magro","tin/sin/fin"],["too[th]","tuːθ","tuuth","dente","tuf/tus/tut"],["mou[th]","maʊθ","máuth","boca","mauf/maus/maut"],["bro[th]er","ˈbrʌðə","BRÂ-dha","irmão","brada/bradher/brader/brother/broder"]]},{"t":"ough, augh","s":"vários sons","r":"«Gh» no meio ou no fim é mudo ou soa «f». Não há regra segura: aprenda cada palavra com o som dela.","w":[["th[ough]","ðəʊ","dhôu (gh mudo)","embora","dou/thou"],["thr[ough]","θruː","thruu (gh mudo)","através de","tru/fru/sru"],["b[ough]t","bɔːt","bóót (gh mudo)","comprou, comprado"],["th[ough]t","θɔːt","thóót (gh mudo)","pensamento, pensou","tot/fot/sot"],["d[augh]ter","ˈdɔːtə","DÓÓ-ta (gh mudo)","filha","doter/dotar"],["l[augh]","lɑːf","laaf (gh = «f»)","rir"],["c[ough]","kɒf","cóf (gh = «f»)","tosse","kof"],["en[ough]","ɪˈnʌf","i-NÂF (gh = «f»)","suficiente","inof/enaf/enof"]]}],"de":[{"t":"ei","s":"ai","r":"Em alemão, «ei» soa «ai».","w":[["[Ei]","aɪ̯","ai","ovo"],["[ei]n","aɪ̯n","ain","um"],["m[ei]n","maɪ̯n","main","meu"],["n[ei]n","naɪ̯n","nain","não"],["dr[ei]","dʁaɪ̯","drai","três"],["w[ei]ß","vaɪ̯s","vais (w = «v»; ß = «ss»)","branco"],["h[ei]ß","haɪ̯s","hais (h soprado)","quente","rais"],["kl[ei]n","klaɪ̯n","klain","pequeno"]]},{"t":"ie","s":"ii","r":"«Ie» soa «i» longo. O «e» não é dito: ele só alonga o «i».","w":[["s[ie]","ziː","zii (s = «z»)","ela; eles"],["w[ie]","viː","vii (w = «v»)","como"],["d[ie]","diː","dii","a (artigo feminino)"],["v[ie]r","fiːɐ̯","fíia (v = «f»)","quatro","fir/fiir"],["h[ie]r","hiːɐ̯","híia (h soprado)","aqui","hir/ria/rir"],["v[ie]l","fiːl","fiil (v = «f»)","muito"],["T[ie]r","tiːɐ̯","tíia","animal","tir"],["L[ie]be","ˈliːbə","LII-be","amor"]]},{"t":"eu, äu","s":"ói","r":"«Eu» e «äu» têm o mesmo som: «ói».","w":[["n[eu]","nɔɪ̯","nói","novo"],["n[eu]n","nɔɪ̯n","nóin","nove"],["[eu]ch","ɔɪ̯ç","óihj (hj: sopro)","vocês (a vocês)","oich/oirr/oish/oi"],["h[eu]te","ˈhɔɪ̯tə","HÓI-te (h soprado)","hoje","roite"],["L[eu]te","ˈlɔɪ̯tə","LÓI-te","pessoas"],["[Eu]ro","ˈɔɪ̯ʁo","ÓI-ro","euro"],["H[äu]ser","ˈhɔɪ̯zɐ","HÓI-za (h soprado)","casas","hoizer/roiza/roizer"],["B[äu]me","ˈbɔɪ̯mə","BÓI-me","árvores"]]},{"t":"w, v","s":"v e f","r":"A letra «w» soa «v». A letra «v», nas palavras alemãs mais comuns, soa «f».","w":[["[w]o","voː","vôô","onde"],["[w]as","vas","vas","o que"],["[w]ir","viːɐ̯","víia","nós","vir"],["[w]er","veːɐ̯","vêêa","quem","ver"],["[W]asser","ˈvasɐ","VA-ssa","água","vasser"],["[v]on","fɔn","fón","de"],["[V]ater","ˈfaːtɐ","FAA-ta","pai","fater"],["[V]ogel","ˈfoːɡl̩","FÔÔ-guel","pássaro","fogl/fogol/fogel"]]},{"t":"z, s","s":"ts e z","r":"«Z» soa «ts», como em «pizza». «S» antes de vogal soa como o nosso «z».","w":[["[z]u","t͡suː","tsuu","para; fechado"],["[z]ehn","t͡seːn","tsêên","dez"],["[Z]eit","t͡saɪ̯t","tsait","tempo"],["[Z]ug","t͡suːk","tsuuk (o g final soa «k»)","trem","tsug"],["[s]o","zoː","zôô","assim, tão"],["[s]ehr","zeːɐ̯","zêêa","muito","zer"],["[S]alz","zalt͡s","zalts","sal"],["[S]onne","ˈzɔnə","ZÓ-ne","sol"]]},{"t":"sch, sp, st","s":"ch","r":"«Sch» soa como o «ch» de «chave». No começo da palavra, «sp» soa «chp» e «st» soa «cht».","w":[["[sch]on","ʃoːn","choon","já"],["[Sch]ule","ˈʃuːlə","CHUU-le","escola"],["Fi[sch]","fɪʃ","fich","peixe"],["Ti[sch]","tɪʃ","tich","mesa"],["[Sp]iel","ʃpiːl","chpiil","jogo"],["[sp]ät","ʃpɛːt","chpéét","tarde"],["[St]adt","ʃtat","chtat","cidade"],["[St]ein","ʃtaɪ̯n","chtain","pedra"]]},{"t":"ch","s":"hj ou rr","r":"Depois de «a», «o» e «u», «ch» soa na garganta («rr»). Depois das outras letras, é um sopro («hj»), com a língua na posição do «i».","w":[["i[ch]","ɪç","ihj","eu","ich/irr/ish"],["mi[ch]","mɪç","mihj","me, a mim","mich/mirr/mish"],["ni[ch]t","nɪçt","nihjt","não (negação)","nicht/nirrt/nisht"],["Mil[ch]","mɪlç","milhj","leite","milch/milrr/milsh"],["a[ch]t","axt","arrt","oito","aht/acht"],["au[ch]","aʊ̯x","aurr","também","auch"],["Bu[ch]","buːx","buurr","livro","buch"],["Na[ch]t","naxt","narrt","noite","naht/nacht"]]},{"t":"ä, ö, ü","s":"é, ö, ü","r":"Os dois pontos (trema) mudam o som. «Ö» é «ê» com lábios de «ô». «Ü» é «i» com lábios de «u». Sem trema no teclado, use «oe» e «ue».","w":[["f[ü]r","fyːɐ̯","füüa","para","für/fuer"],["[ü]ber","ˈyːbɐ","ÜÜ-ba","sobre, acima de","über"],["T[ü]r","tyːɐ̯","tüüa","porta","tür"],["m[ü]de","ˈmyːdə","MÜÜ-de","cansado"],["gr[ü]n","ɡʁyːn","grüün","verde"],["[Ö]l","øːl","ööl","óleo"],["sch[ö]n","ʃøːn","chöön","bonito"],["K[ä]se","ˈkeːzə","KÉÉ-ze","queijo"]]},{"t":"b, d, g no fim","s":"p, t, k","r":"No fim da palavra, «b» soa «p», «d» soa «t» e «g» soa «k». A escrita não muda.","w":[["un[d]","ʊnt","unt","e (ligação)","und"],["Hun[d]","hʊnt","hunt (h soprado)","cachorro","runt"],["Kin[d]","kɪnt","kint","criança"],["Gel[d]","ɡɛlt","guélt","dinheiro","gelt"],["a[b]","ap","ap","a partir de"],["hal[b]","halp","halp (h soprado)","meio, metade","ralp"],["Ta[g]","taːk","taak","dia"],["We[g]","veːk","vêêk","caminho"]]}]};
+
+/* ===== «Do som à escrita» (v1.106, ideia dela em 28/12/2026): aprender a pronúncia escrevendo =====
+   Volume 1 · Pronúncia, tipo «som» (ids som-1, som-2…; dados em som_data.js, gerado por tools/som/mk_som.py).
+   Cada página traz um grupo de letras e o som dele (ex.: «eau» = «ô») em 8 palavras curtas. Passos:
+   0 Estudo → 1 escrever o SOM com letras do português (3) → 2 completar as letras que faltam (3) → 3 escrever a palavra inteira (4).
+   Errou: a resposta aparece e a palavra volta uma vez no fim. Só a primeira tentativa conta. Tudo funciona sem áudio.
+   Só palavras que já existem no vocabulário do app entram em S.sk (como nas Cenas), para não inflar knownWords(). */
+(function(){
+  const NM="Do som à escrita",PER=8;
+  VOLUME2.types.splice(1,0,["som",NM+": escreva o que você ouve",NM]);
+  GAMENAME.som=NM;STAGES.som="#gstage";DOCKS.som="none";GAMEFN.som=startSom;
+  const ofLang=(l,n)=>(SOM[l]||[])[n-1];
+  /* páginas: as mesmas (som-N) para todos os idiomas; o assunto muda com o idioma. Entram intercaladas com os Pares de sons. */
+  {
+    const max=Math.max(...Object.values(SOM).map(a=>a.length)),mine=[];
+    for(let i=1;i<=max;i++){
+      const p={id:"som-"+i,type:"som",n:i,langs:Object.keys(SOM).filter(l=>ofLang(l,i)),themes:[]};
+      Object.defineProperty(p,"meta",{enumerable:true,get(){const g=ofLang(S.lang,i);return g?g.t+" = "+g.s:"";}});
+      mine.push(p);
+    }
+    const alf=VOLUME2.pages.filter(p=>p.type==="alfabeto"),rest=VOLUME2.pages.filter(p=>p.type!=="alfabeto"),mix=[];
+    while(mine.length||rest.length){if(mine.length)mix.push(mine.shift());if(rest.length)mix.push(rest.shift());}
+    VOLUME2.pages=alf.concat(mix);
+  }
+
+  /* ---- comparação de respostas ---- */
+  /* canon: reduz uma escrita «como fala» ao essencial, para aceitar quem escreve «bo», «bô» ou «boh» */
+  const canon=s=>{
+    let t=String(s).trim().toLowerCase().replace(/\(.*?\)/g,"").normalize("NFC").replace(/([aeiouáéíóúâêô])h$/,"$1")
+      .replace(/ã/g,"an").replace(/õ/g,"on").replace(/ẽ/g,"en").replace(/ñ/g,"nh")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]/g,"");
+    t=t.replace(/tch/g,"tX").replace(/ch|sh|hj/g,"X").replace(/lh/g,"li").replace(/nh/g,"ni").replace(/th/g,"T").replace(/dh/g,"D")
+      .replace(/ss/g,"S").replace(/x/g,"X").replace(/([aeiou])s(?=[aeiou])/g,"$1z").replace(/S/g,"s")
+      .replace(/c(?=[ei])/g,"s").replace(/qu|c/g,"k").replace(/g(?=[ei])/g,"j").replace(/gu(?=[ei])/g,"g")
+      .replace(/y/g,"i").replace(/w/g,"u").replace(/h/g,"r").replace(/m(?![aeiou])/g,"n").replace(/(.)\1+/g,"$1").replace(/z$/,"s");
+    return t;
+  };
+  const hears=how=>{const b=how.replace(/\(.*?\)/g,"").toLowerCase(),o=[b];
+    if(b.includes("ö"))["e","eu","oe"].forEach(x=>o.push(b.replace(/ö+/g,x)));
+    if(b.includes("ü"))o.push(b.replace(/ü+/g,"ue"));
+    if(b.includes("uá"))o.push(b.replace("uá","oa"));
+    return o;};
+  const okSound=(w,v)=>{const c=canon(v);return !!c&&hears(w.how).concat(w.alt).some(x=>canon(x)===c);};
+  const same=(a,b)=>a.trim().toLowerCase().normalize("NFC")===b.toLowerCase().normalize("NFC");
+  const plain=s=>s.trim().toLowerCase().replace(/ß/g,"ss").replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const ue=s=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue");
+  /* "ok" | "acc" (só faltou acento ou trema) | "bad" */
+  const okWrite=(a,v)=>same(v,a)?"ok":(plain(v)===plain(a)||(S.lang==="de"&&plain(v)===plain(ue(a))))?"acc":"bad";
+  window.__som={canon:canon,okSound:okSound,okWrite:okWrite,word:r=>parse(r),voc:w=>voc(w),st:()=>so};
+
+  const parse=r=>{const m=r[0].match(/^(.*)\[(.+)\](.*)$/);return {w:m[1]+m[2]+m[3],a:m[1],l:m[2],z:m[3],ipa:r[1],how:r[2],pt:r[3],alt:(r[4]||"").split("/").filter(Boolean)};};
+  /* a mesma palavra no vocabulário do app, só se o sentido for o mesmo (ex.: «est» = «é» aqui, mas «leste» no vocabulário) */
+  const voc=w=>{const e=(vIdx()[S.lang]||{})[w.w.toLowerCase()];if(!e)return null;const t=x=>plain(x.replace(/\(.*?\)/g,"")).split(/[^a-z]+/).filter(y=>y.length>1),a=t(e.pt);return t(w.pt).some(y=>a.indexOf(y)>=0)?e:null;};
+  let so=null;
+  function startSom(){
+    seedNow();fitFn=null;
+    const g=ofLang(S.lang,P.n),ws=g.w.map(parse),ix=ws.map((w,i)=>i);
+    const a=shuffle(ix.slice()),part=shuffle(ix.filter(i=>ws[i].a||ws[i].z));
+    const s1=a.slice(0,3),s2=part.filter(i=>s1.indexOf(i)<0).concat(part.filter(i=>s1.indexOf(i)>=0)).slice(0,3);
+    const left=ix.filter(i=>s1.indexOf(i)<0&&s2.indexOf(i)<0),s3=shuffle(left).concat(shuffle(s1.concat(s2).filter((x,i,r)=>r.indexOf(x)===i))).slice(0,4);
+    so={g:g,ws:ws,i:-1,score:0,n:s1.length+s2.length+s3.length,res:null,typed:"",tip:"",hint:0,
+      q:s1.map(i=>["s",i]).concat(s2.map(i=>["c",i]),s3.map(i=>["w",i]))};
+    render();
+  }
+  const marked=w=>esc(w.a)+'<span class="sm-l">'+esc(w.l)+"</span>"+esc(w.z);
+  const line=w=>'<span class="ipa">/'+esc(w.ipa)+'/</span> <span class="how">'+esc(w.how)+"</span>";
+  function study(){
+    const g=so.g,lg=LEGENDA[S.lang],
+      rows=so.ws.map(w=>'<div class="prow"><span class="big sm-w">'+marked(w)+'</span><span class="pc">'+line(w)+"<br><small>"+esc(w.pt)+"</small></span>"+speakBtn(w.w)+"</div>").join("");
+    return '<div class="sm-top"><span class="sm-eq">'+esc(g.t)+'</span><span class="sm-is" aria-label="soa">→</span><span class="how sm-eq">'+esc(g.s)+'</span></div>'
+      +'<p class="note">'+hl(esc(g.r))+"</p>"+rows
+      +'<details class="srcbox"><summary>Como ler o verde</summary><p>'+(Array.isArray(lg)?lg.map(esc).join("<br>"):esc(lg))+"</p></details>"
+      +'<details class="srcbox"><summary>Fontes</summary><p>'+esc(SRC(S.lang))+"</p></details>"
+      +'<div class="row"><button type="button" class="btn primary" id="sm-go">Começar a escrever</button></div>';
+  }
+  const SRC=l=>"Conferido: a pronúncia entre barras (IPA) vem do Wikcionário, pelos dados do "+(l==="it"?"WikiPron":"ipa-dict e do WikiPron")+". Os sons das letras foram comparados com a Wikipédia em inglês, «"+{fr:"French",it:"Italian",en:"English",de:"German"}[l]+" orthography», consultada em 28/12/2026. O «como fala», em verde, é uma aproximação para quem fala português. Ele, as dicas de boca e as traduções foram escritos por Claude, sem fonte conferida.";
+  const ASK={s:"Como soa? Escreva com letras do português",c:"Complete as letras que faltam",w:"Escreva a palavra inteira"};
+  function render(){
+    let h;
+    if(so.i<0)h=study();
+    else{
+      const [k,x]=so.q[so.i],w=so.ws[x],r=so.res,rep=so.i>=so.n,L=LNAME[S.lang].toLowerCase();
+      h='<p class="ocount">'+(rep?"De novo, para fixar":(so.i+1)+" de "+so.n)+" · acertos: "+so.score+"</p>";
+      h+='<p class="prompt">'+ASK[k]+(k==="s"?"<small>Como você explicaria o som a um amigo.</small>":k==="w"?"<small>Em "+L+". O verde mostra o som.</small>":"<small>O verde mostra o som da palavra.</small>")+"</p>";
+      h+='<div class="sm-q">'+(k==="s"?'<span class="sm-b">'+marked(w)+"</span>":k==="c"&&!r?'<span class="sm-b">'+esc(w.a)+'<span class="sm-gap" aria-label="faltam '+w.l.length+' letras">'+"<i></i>".repeat(w.l.length)+"</span>"+esc(w.z)+"</span>":r?'<span class="sm-b">'+marked(w)+"</span>":"")
+        +(k!=="s"||r?"<span>"+(r?line(w):'<span class="how">'+esc(w.how)+"</span>")+"</span><small>"+esc(w.pt)+"</small>":"")+speakBtn(w.w)+"</div>";
+      if(!r){
+        h+='<input id="sm-in" aria-label="'+ASK[k]+'" class="sm-in" type="text" maxlength="30" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+(k==="s"?"o som":k==="c"?"as letras":"a palavra")+'">';
+        if(so.tip)h+='<p class="note">'+hl(esc(so.tip))+"</p>";
+        h+='<div class="row">'+(k==="s"?"":'<button type="button" class="btn" id="sm-hint"'+(so.hint>=2?" disabled":"")+">Dica</button>")+'<button type="button" class="btn primary" id="sm-ok">Conferir</button></div>';
+      }else{
+        const msg=r==="ok"?(so.hint?"Certo, com dica.":"Certo!"):r==="acc"?"Certo, mas faltou o acento ou o sinal da letra.":"Ainda não. Veja a resposta acima.";
+        h+='<p class="note" role="status"><b>'+msg+"</b><br>Você escreveu: "+esc(so.typed)+(r==="bad"&&!rep?"<br>Esta palavra volta no fim.":"")+"</p>";
+        h+='<div class="row"><button type="button" class="btn primary" id="sm-next">'+(so.i===so.q.length-1?"Terminar":"Próxima")+"</button></div>";
+      }
+    }
+    $("#gstage").innerHTML=h;
+    const n=$("#sm-next"),inp=$("#sm-in");
+    if(n)n.focus({preventScroll:true});else if(inp&&so.i>0)inp.focus({preventScroll:true});
+  }
+  function check(){
+    const inp=$("#sm-in");if(!inp||so.res)return;
+    const v=inp.value;if(!v.trim()){inp.focus();return;}
+    const [k,x]=so.q[so.i],w=so.ws[x],rep=so.i>=so.n;
+    let r;
+    if(k==="s"){
+      r=okSound(w,v)?"ok":"bad";
+      /* repetiu a escrita do idioma: explica e deixa tentar de novo, sem contar erro */
+      if(r==="bad"&&okWrite(w.w,v)!=="bad"&&!so.tip){so.tip="Assim se escreve em "+LNAME[S.lang].toLowerCase()+". Agora escreva só o som, do jeito que você fala.";render();return;}
+    }else r=k==="c"?(okWrite(w.w,v)!=="bad"?okWrite(w.w,v):okWrite(w.l,v)):okWrite(w.w,v);
+    so.typed=v.trim();so.res=r;
+    const good=r!=="bad"&&!so.hint;
+    if(!rep){
+      if(good)so.score++;
+      if(k!=="s"){const e=voc(w);if(e){window.GDFORM=2;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;}}}
+      bump();if(typeof gamAns==="function")gamAns(good);
+      if(r==="bad")so.q.push([k,x]);
+    }
+    sfx(r==="bad"?"bad":"ok");render();speak(w.w);
+  }
+  function step(){
+    if(so.i<so.q.length-1){
+      so.i++;so.res=null;so.typed="";so.tip="";so.hint=0;render();$("#gstage").scrollTop=0;
+      return;
+    }
+    markDone();sfx("done");
+    openSheet("Página concluída: "+so.score+" de "+so.n+" certas",so.ws.map(w=>'<div class="srow"><span class="w">'+esc(w.w)+'</span><span class="pt"><span class="how">'+esc(w.how)+"</span> "+esc(w.pt)+"</span>"+speakBtn(w.w)+"</div>").join(""),true);
+  }
+  $("#gstage").addEventListener("click",ev=>{
+    if(!P||P.type!=="som"||!so)return;
+    if(ev.target.closest("#sm-go")||ev.target.closest("#sm-next")){step();return;}
+    if(ev.target.closest("#sm-ok")){check();return;}
+    if(ev.target.closest("#sm-hint")){
+      const [k,x]=so.q[so.i],w=so.ws[x],v=$("#sm-in").value;so.hint++;
+      const a=k==="c"?w.l:w.w;
+      so.tip=so.hint===1?"Letras deste som na página: "+so.g.t+".":a.length>1?"Começa com «"+a[0]+"» e tem "+a.length+" letras.":"É uma letra só.";
+      render();$("#sm-in").value=v;$("#sm-in").focus();
+    }
+  });
+  $("#gstage").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.target.id==="sm-in"){ev.preventDefault();check();}});
+  RESUME.reg("som",{
+    get(){return so&&so.i>=0?{i:so.i,score:so.score,q:so.q,n:so.n,done:!!so.res,sig:S.lang+so.g.t}:null;},
+    set(st){
+      if(!so||st.sig!==S.lang+so.g.t||!Array.isArray(st.q)||!st.q.every(q=>ASK[q[0]]&&so.ws[q[1]]))return;
+      so.q=st.q;so.n=Math.min(+st.n||so.n,st.q.length);so.score=Math.max(0,+st.score||0);
+      so.i=Math.max(0,Math.min((+st.i||0)+(st.done?1:0),so.q.length-1));so.res=null;render();
+    }
+  });
 })();
 
 /* v1.102: Séries feitas originalmente em alemão (pedido dela, 27/12/2026). Usa o motor das Cenas (cenas.js), com página própria (tipo "serie"), fora da trilha «Hoje».
@@ -13451,6 +13610,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
 {"v": "1.107.0", "d": "2026-12-28", "t": ["Alemão: 14 Cenas novas, com ilustração própria. Agora são 17, os mesmos assuntos do francês e do italiano. Para abrir: Lições → Deutsch → Cenas", "No restaurante, na feira, na estação, na loja de roupas, no metrô, no hotel, na rua, na farmácia, no aeroporto, a manhã em casa, a sala de aula, o laboratório, o aniversário da avó e um encontro no mercado de Natal", "Exemplo do que você aprende: «halb neun» é 8h30, e não 9h30", "Curiosidades com fonte: por que o aspargo é branco, por que não se dá parabéns antes do dia e como funciona o depósito da caneca no mercado de Natal"]},
+{"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]},
 {"v": "1.105.0", "d": "2026-12-28", "t": ["Alemão bem maior. Para abrir: Lições → Deutsch", "Vocabulário: 23 temas, com 483 palavras. Cada uma tem der, die ou das, áudio, pronúncia e uma frase de exemplo", "Gramática: os 17 assuntos que os outros idiomas já tinham. Exemplo: por que se diz «Heute gehe ich ins Kino», com o verbo em segundo lugar", "Treino: conjugar 24 verbos em 5 tempos, como «ich bin», «ich war» e «ich bin gewesen»", "Jogos e conversas em alemão: ligar palavras, intruso, ditado, falsos amigos («Rat» é conselho, não rato), 18 diálogos e 3 conversas com escolhas", "Consertado em todos os idiomas: o «Ditado: como se escreve», do Vocabulário, não abria", "Em alemão ainda há só 3 Cenas e 1 conto. As próximas Cenas vêm depois"]},
 {"v": "1.104.0", "d": "2026-12-27", "t": ["Alemão: o Volume 1 · Pronúncia chegou, com 10 páginas. Para abrir: Lições → Deutsch → Pronúncia", "Alfabeto completo, com Ä, Ö, Ü e ß", "24 pares de palavras parecidas, para treinar o ouvido. Exemplo: «schon» (já) e «schön» (bonito)", "24 palavras para falar, das mais usadas às mais difíceis, como «Eichhörnchen» (esquilo)", "Em Hoje, as páginas de som aparecem entre as Cenas do alemão"]},
 {"v": "1.103.0", "d": "2026-12-27", "t": ["Séries nos 4 idiomas: uma parte nova em Lições, com 3 séries feitas em cada língua", "Francês: «Lupin», «Dix pour cent» e «Les Revenants». Italiano: «L'amica geniale», «Il commissario Montalbano» e «La legge di Lidia Poët». Inglês: «Stranger Things», «Sherlock» e «Downton Abbey». Alemão: «Dark», «Die Kaiserin» e «Deutschland 83»", "Cada série tem ficha com fonte, 14 palavras com áudio, frases para falar da série, uma leitura curta, uma conversa e exercícios. Sem spoiler do final", "Os textos, as frases e as ilustrações são nossos: nada foi copiado das séries"]},
