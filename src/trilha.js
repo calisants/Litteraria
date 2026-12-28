@@ -65,7 +65,7 @@ function trlWater(p){
 }
 {const _sk=skRec;skRec=function(w,label,ok){
   const r=_sk.apply(this,arguments);
-  if(label==="ciclo"&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
+  if(window.__cicRec&&w)trlScenes().forEach(p=>{if((trlBits(p)&19)===3&&trlRec(p)&&trlData(p).words.some(x=>x.w.toLowerCase()===String(w).toLowerCase())&&!trlWater(p).due)trlMark(p,16);});
   return r;
 };}
 /* ----- o que estudar agora: a Cena vem primeiro; a revisão fica numa linha menor (renderToday, p10.js) ----- */

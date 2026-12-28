@@ -64,7 +64,7 @@
   }
   function feedback(good,said){
     const e=cur.e,w=e._c?e.w:full(e);
-    grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;}}
+    grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f;window.__cicRec=true;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;window.__cicRec=false;}}
     good?ok++:bad++;
     const dr=drawSvg(S.lang,e.w,e.pt);
     openSheet("Ciclo da palavra",head()+'<p><b>'+(good?"Certo!":"Ainda não.")+"</b></p>"+(dr?'<div class="wdraw">'+dr+"</div>":"")+
