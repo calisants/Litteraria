@@ -1,12 +1,11 @@
 /* ===== Pontos, sequências e conquistas (opcional, v1.39) =====
    Desligado por padrão: Ajustes → Estudo → «Pontos e sequências». Os dias estudados são anotados sempre (para a sequência já existir quando ela ligar),
-   mas pontos, nível e conquistas só contam e aparecem com a opção ligada.
+   mas pontos e conquistas só contam e aparecem com a opção ligada.
    Um dia «conta» quando a pessoa conclui uma lição ou cumpre a meta diária. Sem punição: se um dia passa em branco a sequência recomeça e o recorde fica guardado. */
 (function(){
   const pad=n=>String(n).padStart(2,"0");
   const dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-  const lvStart=n=>50*n*(n-1);               /* nível 2 = 100, 3 = 300, 4 = 600, 5 = 1000 ... */
-  const levelOf=p=>{let n=1;while(p>=lvStart(n+1))n++;return n;};
+  /* v1.108: o nível numérico (por pontos) saiu; o nível é a estimativa A1 a C2 de cefr.js */
   let combo=0,pend=null;
   const on=()=>S.gam.on&&!window.__night;
 
@@ -27,7 +26,6 @@
   }
   window.studiedToday=()=>S.gam.days.indexOf(ymd())>=0||dayN()>0;
   window.gamStreak=streak;
-  window.gamLevel=()=>S.gam.on?levelOf(S.gam.pts):null;
   function markDay(){
     const t=ymd(),d=S.gam.days;
     if(d.indexOf(t)>=0)return false;
@@ -113,8 +111,7 @@
   /* recompensa no começo da folha «Página concluída» */
   function rewardHtml(){
     if(!pend)return "";
-    const l=levelOf(S.gam.pts);
-    let h='<div class="gam-r"><b>+'+pend.pts+" pontos</b>"+(pend.streak>=2?" · sequência de "+pend.streak+" dias":"")+" · nível "+l;
+    let h='<div class="gam-r"><b>+'+pend.pts+" pontos</b>"+(pend.streak>=2?" · sequência de "+pend.streak+" dias":"");
     if(pend.badges.length)h+='<br><span class="gam-b">Conquista: '+pend.badges.map(esc).join(", ")+"</span>";
     return h+"</div>";
   }
@@ -129,13 +126,14 @@
   const STAR='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/></svg>';
   function renderGam(){
     const el=$("#gam-chip");if(!el)return;
-    if(!on()){el.hidden=true;return;}
-    const s=streak(),l=levelOf(S.gam.pts);
+    const cf=window.cefrOf?cefrOf(S.lang):null,o=on(),cl=cf&&cf.any?cefrLabel(cf):"";
+    if(!o&&!cl){el.hidden=true;return;}
+    const s=streak();
     el.hidden=false;
-    el.classList.toggle("idle",!s.today);
-    el.classList.toggle("idle",!s.today&&!S.gam.hide);
-    el.innerHTML=(S.gam.hide?"":"<span>"+FLAME+" "+s.n+"</span>")+"<span>"+STAR+" Nív. "+l+"</span>";
-    el.setAttribute("aria-label","Sequência de "+s.n+" dias, nível "+l+". Toque para ver detalhes.");
+    el.classList.toggle("idle",o&&!s.today&&!S.gam.hide);
+    const sq=o&&!S.gam.hide;
+    el.innerHTML=(sq?"<span>"+FLAME+" "+s.n+"</span>":"")+(cl?'<span class="cefr-c">'+LNAME[S.lang]+' <i>·</i> <b>'+cl+"</b></span>":sq?"":"<span>"+STAR+" "+S.gam.pts+"</span>");
+    el.setAttribute("aria-label",(sq?"Sequência de "+s.n+" dias. ":"")+(cl?"Nível estimado em "+LNAME[S.lang]+": "+cl.replace("~","cerca de ")+". ":sq?"":S.gam.pts+" pontos. ")+"Toque para ver detalhes.");
   }
   window.renderGam=renderGam;
   const _rm2=renderMe;renderMe=function(){_rm2();renderGam();};
@@ -174,7 +172,7 @@
   }
 
   function openGam(){
-    const s=streak(),l=levelOf(S.gam.pts),a=lvStart(l),b=lvStart(l+1),pc=Math.round(100*(S.gam.pts-a)/(b-a));
+    const s=streak();
     const set=new Set(S.gam.days),now=new Date();now.setHours(12,0,0,0);
     let dots="";
     for(let i=6;i>=0;i--){
@@ -185,20 +183,19 @@
     let h='<div class="gam-top"><b class="gam-n">'+s.n+"</b><span>"+(s.n===1?"dia seguido":"dias seguidos")+(s.today?"":" · hoje ainda não contou")+"</span></div>"+
       '<div class="gdots" role="img" aria-label="Últimos 7 dias">'+dots+"</div>"+
       '<p class="help">Recorde: '+S.gam.best+" dias · lições concluídas: "+S.gam.les+" · maior série de acertos: "+S.gam.bc+"</p>"+
-      '<p class="gam-lv"><b>Nível '+l+"</b> · "+S.gam.pts+" pontos</p><span class=\"gbar\" aria-hidden=\"true\"><i style=\"width:"+pc+"%\"></i></span>"+
-      '<p class="help">Faltam '+(b-S.gam.pts)+" pontos para o nível "+(l+1)+'.</p>'+
+      '<p class="gam-lv"><b>'+S.gam.pts+"</b> pontos</p>"+(window.cefrShort?cefrShort(S.lang):"")+
       skillsHtml()+
       '<h3 class="sub">Conquistas · '+earned+" de "+BADGES.length+"</h3><div class=\"gbadges\">"+
       BADGES.map(x=>{const got=S.gam.seen.indexOf(x[0])>=0;return '<div class="gb'+(got?" got":"")+'"><b>'+esc(x[1])+"</b><small>"+esc(x[2])+"</small></div>";}).join("")+"</div>"+
       '<h3 class="sub">Como os pontos funcionam</h3><p class="help">+10 por resposta certa de primeira; +5 a cada 5 acertos seguidos; +50 ao concluir uma página nova (+10 ao repetir); bônus ao começar um novo dia de sequência. Se passar mais de um dia em branco (ou qualquer dia, com «dia de descanso» desligado), a sequência recomeça e o recorde fica guardado. Nada é tirado de você.</p>'+
       '<h3 class="sub">Sem culpa pela sequência</h3><div class="row"><button type="button" class="btn" id="gam-rest" aria-pressed="'+(S.gam.rest!==false)+'">Dia de descanso: '+(S.gam.rest!==false?"sim":"não")+'</button> <button type="button" class="btn" id="gam-hide" aria-pressed="'+(!!S.gam.hide)+'">Esconder a sequência: '+(S.gam.hide?"sim":"não")+'</button></div>'+
-      '<p class="help">Com «dia de descanso» ligado, um dia em branco no meio não quebra a sequência'+(s.rest?" (a sua tem "+s.rest+(s.rest===1?" dia":" dias")+" de descanso)":"")+'. Esconder tira o número do início; os pontos e o nível continuam.</p>'+
+      '<p class="help">Com «dia de descanso» ligado, um dia em branco no meio não quebra a sequência'+(s.rest?" (a sua tem "+s.rest+(s.rest===1?" dia":" dias")+" de descanso)":"")+'. Esconder tira o número do início; os pontos continuam.</p>'+
       '<div class="row"><button type="button" class="btn" id="gam-off">Desligar pontos e sequências</button></div>';
     openSheet("Pontos e sequência",h,false);
   }
   window.openGam=openGam;
   document.addEventListener("click",e=>{
-    if(e.target.closest&&e.target.closest("#gam-chip")){openGam();return;}
+    if(e.target.closest&&e.target.closest("#gam-chip")){if(on())openGam();else if(window.openCefr)openCefr();return;}
     if(e.target.closest&&e.target.closest("#gam-train")){closeSheet();if(typeof openTrainMenu==="function")openTrainMenu();return;}
     if(e.target.closest&&e.target.closest("#gam-rest")){S.gam.rest=S.gam.rest===false;save();renderGam();openGam();return;}
     if(e.target.closest&&e.target.closest("#gam-hide")){S.gam.hide=!S.gam.hide;save();renderGam();openGam();return;}

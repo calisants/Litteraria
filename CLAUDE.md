@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` e `t62` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -589,9 +589,17 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
 - Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
 
-## v1.106.3 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
+## v1.108.0 (28/12/2026): nível estimado A1 a C2 por idioma
+- Pedido dela: sai o nível numérico por pontos, entra uma estimativa por idioma. `src/cefr.js` (antes de `gamif.js` no build), só conta sobre `S.sk`, `S.gd`, `S.done` e `S.cap`: **nada novo é gravado**. `cefrOf(idioma)` devolve `{code, i, max, have, top, need, next, any}`; `cefrLabel`, `cefrShort`, `openCefr`, `cefrCodes`.
+- Regra (`REQ`): todos os 4 critérios têm de ser cumpridos. Palavras 650 / 1.250 / 2.400 / 3.250 (Goethe-Institut A1, Fit in Deutsch 2 e B1; Milton e Alexiou para o B2 em inglês; páginas abertas em 28/12/2026). Cenas, gramática, leitura, o peso ¾ da palavra só de jogo e os 70% da faixa dupla (~A1/A2): julgamento de Claude, rotulado na tela. C1 e C2 nunca são dados. Sempre «~» ou «rumo ao», nunca como certificado.
+- O teto depende do conteúdo do idioma (`max`): hoje fr e it param em A2 (~A2/B1), en em B1 (~B1/B2) e de ainda não chega ao A1 (557 palavras). Sobe sozinho quando entram palavras, Cenas e livros.
+- Telas: `#gam-chip` no Início (aparece também com os pontos desligados, se há progresso no idioma), `#cefr-box` em Estatísticas, painel de pontos. O toque em `#cefr-box` não redesenha a tela.
+- Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
+- Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
+
+## v1.108.1 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
 - «stipendio = ciclo»: `skRec(palavra, rótulo, acerto)` guarda o rótulo em `S.sk[idioma][palavra][2]`, e Ciclo, Lição do Jardim e Cenas passavam o nome do exercício. **O rótulo é sempre a tradução.** `skPt` (`p3.js`) corrige na tela o que já estava salvo.
-- Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos. O limite de palavras em `S.sk` por idioma subiu de 1500 para 4000, porque o vocabulário já passa de 1500 e as mais antigas seriam apagadas.
+- Estatísticas: `doneN` conta só páginas que existem hoje; as de jogos retirados aparecem como «Mais N…». A lista de partidas mostra todos os tipos.
 - Contagens conferidas (v1.106.2): páginas fr 1618, it 1462, en 1927, de 874; palavras 2072, 1683, 2748, 557. «Do som à escrita»: 10 + 8 + 8 + 9 = 35.
 - Avisos: `REVIS` e `revNote` (`p3.js`) guardam o estado da revisão humana do alemão, das Séries e de «Do som à escrita» (0 nenhuma, 1 em parte, 2 completa). Quando alguém revisar, mude só ali.
-- Teste: `t64.py`. Cache `mots-parole-v167 (v165 e v166, t62 e t63 são de outras PRs)`.
+- Teste: `t64.py`. Cache `mots-parole-v167`.
