@@ -3225,6 +3225,16 @@
       if(arr.length){VOCAB[l][cat]=arr;SCENECAT[cat]={name:(c.serie?"Série «":"Cena «")+c.pt+"»",lang:l,cena:c.id};}
     });
   });
+  /* v1.106.1: a série «L'amica geniale» saiu. As palavras que só ela ensinava ficam no vocabulário, para não sumirem da revisão nem do jardim de quem já fez a lição. */
+  {
+    const ix={};Object.values(VOCAB.it).flat().forEach(e=>{ix[e.w.toLowerCase()]=1;});
+    const kept=[["la","bambola","boneca"],["la","maestra","professora (de crianças)"],["il","dialetto","dialeto"],["l'","infanzia","infância"],["il","vulcano","vulcão","volcano"]].filter(x=>!ix[x[1]]);
+    if(kept.length){
+      VOCAB.it.cena_it_amica=kept.map(x=>({w:x[1],a:x[0],pt:x[2],s:norm(x[1]),cat:"cena_it_amica"}));
+      SCENECAT.cena_it_amica={name:"Outras palavras",lang:"it"};
+      kept.forEach(x=>{if(x[3]&&window.DRAWIMG&&DRAWIMG.it){DRAWIMG.it[x[1]]=x[3];if(!DRAW.it[x[1]])DRAW.it[x[1]]="<!--img:"+x[3]+"-->";}});
+    }
+  }
   if(typeof _vi!=="undefined")_vi=null;
   /* alemão: parte do vocabulário vem das Cenas, então os jogos «der, die, das» e memória só são montados agora */
   __mkGen("de");__mkMem("de");
@@ -3235,7 +3245,8 @@
     "fr:lupin":["negacao-1","«Personne ne le reconnaît», «ne me raconte pas la fin»: a negação francesa tem duas partes. O «ne» fica antes do verbo e a segunda parte muda: pas (não), rien (nada), personne (ninguém)."],
     "fr:dixpourcent":["possessivos-1","«Il joue son propre rôle»: «son» combina com a coisa (le rôle, masculino), não com a pessoa. Com «agence», feminino que começa com vogal, também é «son»: son agence."],
     "fr:revenants":["reflexivos-1","«Elle ne se souvient de rien», «qu'est-ce qui s'est passé ?»: se souvenir (lembrar-se) e se passer (acontecer) levam o pronome «se», que fica antes do verbo."],
-    "it:amica":["passado-1","«Ho letto il libro» usa avere (ho); «mi è piaciuta la serie» usa essere (è), e aí o particípio combina com a coisa: piaciuta la serie, piaciuto il libro."],
+    "it:baby":["reflexivos-1","«Mi fido di te», «si chiamano Chiara e Ludovica»: fidarsi e chiamarsi levam o pronome que acompanha a pessoa: mi fido, ti fidi, si fida."],
+    "it:curon":["passado-1","«La madre è scomparsa» usa essere (è), e o particípio combina com a pessoa: la madre è scomparsa, il figlio è scomparso, i gemelli sono scomparsi."],
     "it:montalbano":["prep-1","A preposição se junta ao artigo: su + la = sulla (sulla spiaggia), di + la = della (della Sicilia), a + il = al (al mare)."],
     "it:lidia":["prep-1","«Nello studio del fratello»: in + lo = nello, di + il = del. «Lo» aparece antes de s + consoante: lo studio, nello studio."],
     "en:stranger":["presente-1","«His friends look for him», «she has strange powers»: com he, she e it, o verbo ganha -s no presente (goes, finds). «Have» vira «has»."],

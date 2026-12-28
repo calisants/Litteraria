@@ -110,7 +110,7 @@
     const lg=ls.includes(lang)?lang:ls[0],c=g[lg].map(n=>Math.max(0,Math.min(99999,n|0)));
     const tile=lv=>'<div class="gd-tile gd'+lv+'">'+window.gdPlantSvg(lv,330,false)+"<b>"+c[lv]+"</b><span>"+GN[lv][c[lv]===1?0:1]+"</span></div>";
     return '<div class="row">'+back+"</div>"+'<h3 class="lab" style="margin-top:10px">Jardim de '+nn+"</h3>"+
-      (ls.length>1?'<div class="row">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
+      (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
       '<div class="gd-sky">'+window.gdSceneSvg(c)+"</div>"+
       '<div class="gd-sum">'+tile(3)+tile(2)+tile(1)+tile(0)+"</div>"+
       '<button type="button" class="btn primary wide" data-fr="water" data-u="'+u+'"'+(f.wby?" disabled":"")+">"+(f.wby?"💧 Você já regou hoje":"💧 Regar o jardim de "+nn)+"</button>"+
