@@ -592,10 +592,17 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 ## v1.108.0 (28/12/2026): nível estimado A1 a C2 por idioma
 - Pedido dela: sai o nível numérico por pontos, entra uma estimativa por idioma. `src/cefr.js` (antes de `gamif.js` no build), só conta sobre `S.sk`, `S.gd`, `S.done` e `S.cap`: **nada novo é gravado**. `cefrOf(idioma)` devolve `{code, i, max, have, top, need, next, any}`; `cefrLabel`, `cefrShort`, `openCefr`, `cefrCodes`.
 - Regra (`REQ`): todos os 4 critérios têm de ser cumpridos. Palavras 650 / 1.250 / 2.400 / 3.250 (Goethe-Institut A1, Fit in Deutsch 2 e B1; Milton e Alexiou para o B2 em inglês; páginas abertas em 28/12/2026). Cenas, gramática, leitura, o peso ¾ da palavra só de jogo e os 70% da faixa dupla (~A1/A2): julgamento de Claude, rotulado na tela. C1 e C2 nunca são dados. Sempre «~» ou «rumo ao», nunca como certificado.
-- O teto depende do conteúdo do idioma (`max`): hoje fr e it param em A2 (~A2/B1), en em B1 (~B1/B2) e de ainda não chega ao A1 (557 palavras). Sobe sozinho quando entram palavras, Cenas e livros.
+- O teto depende do conteúdo do idioma (`max`): hoje fr e it param em A2 (~A2/B1), en em B1 (~B1/B2) e de em A1 desde a v1.110.0 (680 palavras, com as 17 Cenas). Sobe sozinho quando entram palavras, Cenas e livros.
 - Telas: `#gam-chip` no Início (aparece também com os pontos desligados, se há progresso no idioma), `#cefr-box` em Estatísticas, painel de pontos. O toque em `#cefr-box` não redesenha a tela.
 - Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
 - Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.
+
+## v1.110.0 (28/12/2026): alemão completo, etapa 2 (Cenas)
+- As 14 Cenas que faltavam, em arquivo próprio: `src/cenas_de.js` (`window.CENAS_DE`, carregado antes de `cenas.js`, que o junta a `CENAS.de`). Ids: gasthaus, wochenmarkt, bahnhof, kleidung, ubahn, hotel, weg, apotheke, flughafen, morgens, deutschkurs, labor, geburtstag, weihnachtsmarkt (ordem em `ORD`, temas em `TEMAS`, gramática em `ESTR`, tudo em `cenas.js`).
+- Exercícios escritos com atalhos (`V`, `L`, `S`, `O`, `C`); a primeira opção é sempre a certa. Numa `S` com opções em português, o 5º argumento é a frase em alemão a ouvir.
+- Ilustração: tabela `IMG` no fim do arquivo (`id:[descrição, pinos, legenda]`, imagem em `img/cenas/de-<id>.webp`). Cena sem entrada em `IMG` fica escondida (`off`).
+- Fatos só de páginas abertas em 27/12/2026 (fonte em cada item). Gênero: german-nouns 1.2.5. Frases e explicações de língua: Claude, sem fonte conferida. Imagens: Canva, referência `MAHe5OF5Mg0`.
+- Teste: `t49.py` e `t53.py` (17 Cenas em alemão); `t62.py` confere que o alemão alcança o A1. Cache `mots-parole-v169`. Falta a etapa 3: mais contos dos Grimm em alemão.
 
 ## v1.108.1 (28/12/2026): traduções e contagens em Estatísticas, avisos por revisão humana
 - «stipendio = ciclo»: `skRec(palavra, rótulo, acerto)` guarda o rótulo em `S.sk[idioma][palavra][2]`, e Ciclo, Lição do Jardim e Cenas passavam o nome do exercício. **O rótulo é sempre a tradução.** `skPt` (`p3.js`) corrige na tela o que já estava salvo.
