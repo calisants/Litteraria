@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58` e `t61` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
