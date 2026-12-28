@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` e `t62` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -588,3 +588,11 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Voz (`p3.js`): sem internet (`navigator.onLine===false`), `pickVoice` prefere a voz instalada (`localService`); com internet a escolha é a mesma de antes. `mkUtt` escuta o erro da fala e `voiceFail` avisa (máx. 1 vez por minuto; ignora canceled, interrupted e not-allowed). **Mudança na reprodução do áudio só com o ok dela.**
 - Navegador sem fala: «Começar o teste de ouvido» (`#ls-go`, `p7.js`) abre uma explicação com «Voltar à lista».
 - Teste: `t61.py` (vozes simuladas; o som não foi ouvido). Cache `mots-parole-v164`.
+
+## v1.108.0 (28/12/2026): nível estimado A1 a C2 por idioma
+- Pedido dela: sai o nível numérico por pontos, entra uma estimativa por idioma. `src/cefr.js` (antes de `gamif.js` no build), só conta sobre `S.sk`, `S.gd`, `S.done` e `S.cap`: **nada novo é gravado**. `cefrOf(idioma)` devolve `{code, i, max, have, top, need, next, any}`; `cefrLabel`, `cefrShort`, `openCefr`, `cefrCodes`.
+- Regra (`REQ`): todos os 4 critérios têm de ser cumpridos. Palavras 650 / 1.250 / 2.400 / 3.250 (Goethe-Institut A1, Fit in Deutsch 2 e B1; Milton e Alexiou para o B2 em inglês; páginas abertas em 28/12/2026). Cenas, gramática, leitura, o peso ¾ da palavra só de jogo e os 70% da faixa dupla (~A1/A2): julgamento de Claude, rotulado na tela. C1 e C2 nunca são dados. Sempre «~» ou «rumo ao», nunca como certificado.
+- O teto depende do conteúdo do idioma (`max`): hoje fr e it param em A2 (~A2/B1), en em B1 (~B1/B2) e de ainda não chega ao A1 (557 palavras). Sobe sozinho quando entram palavras, Cenas e livros.
+- Telas: `#gam-chip` no Início (aparece também com os pontos desligados, se há progresso no idioma), `#cefr-box` em Estatísticas, painel de pontos. O toque em `#cefr-box` não redesenha a tela.
+- Limites aumentados: `S.sk` guarda 4.000 palavras por idioma (eram 1.500, e as mais antigas eram apagadas) e `S.gd` 8.000 no total (eram 2.000). `contexto` e `escreva` agora registram a forma certa no jardim (3 e 2).
+- Amigos: `nuvem/nivel.sql` (depois de jardim.sql; opção `share_cefr`, desligada por padrão; apaga o nível antigo). Sem o SQL no servidor, a opção não aparece. `PRIV_VER` 2026-12-28a. Teste: `t62.py`. Cache `mots-parole-v165`.

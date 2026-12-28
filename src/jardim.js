@@ -31,7 +31,7 @@
   }
   const _sr=skRec;
   skRec=function(w,label,ok){
-    try{rec(S.lang,w,ok,typeof window.GDFORM==="number"?window.GDFORM:4);}catch(e){}
+    try{rec(S.lang,w,ok,typeof window.GDFORM==="number"?window.GDFORM:P&&P.type==="contexto"?3:P&&P.type==="escreva"?2:4);}catch(e){}
     return _sr.apply(this,arguments);
   };
   /* degraus que a fila de revisão perde ao errar: 1 se a palavra é Flor/Fruto, 2 nos demais */
@@ -65,7 +65,7 @@
       }
     });
     S.gdt=t; /* sem save próprio: gravar aqui criaria o progresso numa instalação nova */
-    const ks=Object.keys(S.gd);if(ks.length>2000){ks.sort((a,b)=>S.gd[a][5]-S.gd[b][5]).slice(0,ks.length-2000).forEach(k=>delete S.gd[k]);ch=true;}
+    const ks=Object.keys(S.gd);if(ks.length>8000){ks.sort((a,b)=>S.gd[a][5]-S.gd[b][5]).slice(0,ks.length-8000).forEach(k=>delete S.gd[k]);ch=true;}
     if(ch)save();
   }
   window.gdTick=tick;

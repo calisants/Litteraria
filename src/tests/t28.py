@@ -38,7 +38,7 @@ def handler(route):
             if body['p_code'].upper()=='ZZZZZZZZ': return J(200,'nao_encontrado')
             st['out'].append({'uid':'f2','nick':'Bia'});return J(200,'enviado')
         if n=='friends_respond':
-            if body['p_accept']: st['fr'].append({'uid':'f1','nick':'Ana','streak':5,'words':None,'week':None,'avatar':'book','motto':'Um dia de cada vez','level':3,'langs':{'fr':12,'en':4},'at':__import__('datetime').datetime.utcnow().isoformat()+'Z'})
+            if body['p_accept']: st['fr'].append({'uid':'f1','nick':'Ana','streak':5,'words':None,'week':None,'avatar':'book','motto':'Um dia de cada vez','level':3,'cefr':{'it':'A1/A2','de':'<A1','fr':'C9'},'langs':{'fr':12,'en':4},'at':__import__('datetime').datetime.utcnow().isoformat()+'Z'})
             st['inc']=[];return J(204,None)
         if n=='friends_block':
             st['fr']=[];st['blk'].append({'uid':body['p_uid'],'nick':'Ana'});return J(204,None)
@@ -102,7 +102,7 @@ try:
     # aceita convite recebido; lista mostra só o que o amigo compartilha
     pg.click('[data-fr=acc]');pg.wait_for_timeout(300);assert ('NOTIFY','accepted') in st['calls'],'aviso de aceite';t=pg.inner_text('#fr-box').lower();assert 'amigos (1)' in t and '5 dias seguidos' in t and 'palavras acertadas' not in t.split('amigos (1)')[1].split('convites enviados')[0]
     # cartão do amigo: ícone, frase, nível, idiomas
-    card=pg.inner_text('.frcard');assert 'Um dia de cada vez' in card and 'Nív. 3' in card and 'Francês' in card and '12 páginas' in card and 'ativo hoje' in card,card
+    card=pg.inner_text('.frcard');assert 'Um dia de cada vez' in card and 'Nív.' not in card and 'Italiano ~A1/A2' in card and 'Alemão rumo ao A1' in card and 'Francês' in card and '12 páginas' in card and 'ativo hoje' in card,card
     assert pg.locator('.frcard .avatar svg').count()==1,'ícone do amigo'
     # cutucar: 1ª envia, 2ª no mesmo dia avisa; preferência de receber
     pg.click('[data-fr=poke]');pg.wait_for_timeout(300);assert 'Cutucada enviada' in pg.inner_text('#fr-box')

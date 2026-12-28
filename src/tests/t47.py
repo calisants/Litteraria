@@ -22,8 +22,8 @@ try:
     assert r[2]['n']==1,r   # dois dias em branco quebram
     # esconder a sequência
     pg.evaluate("()=>{S.gam.on=true;S.gam.hide=true;save();go('home');renderGam()}")
-    assert 'Nív.' in pg.inner_text('#gam-chip') and pg.locator('#gam-chip svg').count()==1
-    pg.evaluate("()=>{S.gam.hide=false;renderGam()}");assert pg.locator('#gam-chip svg').count()==2
+    assert 'Nív' not in pg.inner_text('#gam-chip') and pg.locator('#gam-chip svg').count()==1   # sem dados de nível: só os pontos
+    pg.evaluate("()=>{S.gam.hide=false;renderGam()}");assert pg.locator('#gam-chip svg').count()==1 and pg.inner_text('#gam-chip').strip()=='1'
     pg.evaluate("()=>openGam()");assert pg.locator('#gam-rest').count()==1 and pg.locator('#gam-hide').count()==1
     pg.click('#gam-hide');assert pg.evaluate("()=>S.gam.hide")==True
     pg.evaluate("()=>closeSheet()")
