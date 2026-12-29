@@ -65,8 +65,8 @@ function renderToday(){
     $("#go-today").classList.toggle("pic",!!cp);
     $("#today-t").textContent=cp?p.scene.sub:it?it.t:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
     const nw=etNow(),sc=cp&&nw&&nw.p===p.scene?etScenes(nw.i):null;
-    el.textContent=p.kind==="revisit"?"Cena para rever":sc?"Cena "+(sc.indexOf(p.scene)+1)+" de "+sc.length:it?"Palavras e frases desta etapa":"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
-    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"?"Continuar":p.kind==="done"?"Ver mais":"Começar";
+    el.textContent=p.kind==="revisit"?"Cena para rever":sc?"Cena "+(sc.indexOf(p.scene)+1)+" de "+sc.length:it?"O que você viu nesta etapa":"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
+    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"||(it&&it.on)?"Continuar":p.kind==="done"?"Ver mais":"Começar";
     const due=dueCount(),bd=$("#tr-n");bd.hidden=!due;bd.textContent=due>99?"99+":due;
     $("#go-train").setAttribute("aria-label",due?"Treino, "+due+" para revisar":"Treino");
     renderPath(p);

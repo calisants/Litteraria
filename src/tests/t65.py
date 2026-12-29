@@ -72,7 +72,7 @@ try:
         assert 'Certo!' in pg.inner_text('#sheet'),c
         pg.click('#cic-next')
     assert fs==[0]*5+[4]*4+[5]*3,fs
-    assert '12 de 12' in pg.inner_text('#sheet') and ev("()=>JSON.stringify(S.rvv)===__a&&S.trl['it:etapa-1'][0]===1")
+    assert '12 de 12' in pg.inner_text('#sheet') and ev("()=>JSON.stringify(S.rvv)===__a&&S.trl['it:etapa-1'][0]===2")
     # fechar no meio não marca; a revisão comum continua com as formas de sempre
     ev("()=>{closeSheet();etReview(1);closeSheet()}");assert ev("()=>!S.trl['it:etapa-2']")
     # Treino: só revisão, e frases das Cenas já feitas

@@ -3340,7 +3340,7 @@
   /* v1.111, pedido dela (29/12/2026): os três exercícios que mais ajudaram no aprendizado abrem e fecham toda Cena, sempre nesta ordem:
      "p:<n>" (par) = ligar cada palavra à tradução, 5 por vez; "s:<palavra>" (som) = ouvir, repetir em voz alta e escrever;
      "t:<k>" (traduz) = ler a frase útil k em português e escrevê-la no idioma (passo 3 da trilha, revisita, revisão da etapa e Treino). */
-  const GRP={par:1,som:11,traduz:2,ver:1,escrever:1,lacuna:2,ordenar:2,ouvir:2,recado:2,lacouvir:2,situacao:3,tom:3,cultura:4};
+  const GRP={par:1,base:12,som:11,traduz:2,ver:1,escrever:1,lacuna:2,ordenar:2,ouvir:2,recado:2,lacouvir:2,situacao:3,tom:3,cultura:4};
   /* "recado" (v1.108, séries) monta a frase como "ordenar", com palavras a mais (e.x) */
   const typed=e=>e.t==="escrever"||e.t==="som"||e.t==="traduz"; /* resposta digitada */
   const tiles=e=>e.t==="ordenar"||e.t==="recado",need=e=>e.s.split(" ").length;
@@ -3357,6 +3357,8 @@
     if(id.indexOf("s:")===0){const w=c.words.find(x=>x.w===id.slice(2));if(!w)return null;r.e={t:"som",w:w};r.inp="";return r;}
     if(id.indexOf("t:")===0){const ph=c.phrases[+id.slice(2)];if(!ph)return null;r.e={t:"traduz",s:ph[0],pt:ph[1]};r.inp="";return r;}
     if(id.indexOf("p:")===0){const l=c.words.slice(+id.slice(2)*5,+id.slice(2)*5+5);if(!l.length)return null;r.e={t:"par",l:l};r.pr=shuffle(l.map((_,i)=>i));r.hit=[];r.miss=[];r.cur=null;return r;}
+    /* "b:<grupo>:<n>" = par com as palavras básicas (BASE, etapas.js) */
+    if(id.indexOf("b:")===0){const a=id.split(":"),g=+a[1],q=BASE[g]?BASE[g][2]:0,l=baseWords(g).slice(+a[2]*q,+a[2]*q+q);if(!l.length)return null;r.g=g;r.e={t:"par",base:1,l:l};r.pr=shuffle(l.map((_,i)=>i));r.hit=[];r.miss=[];r.cur=null;return r;}
     if(id.indexOf("o:")===0){
       const k=+id.slice(2),ph=c.phrases[k];if(!ph)return null;
       const others=shuffle(c.phrases.filter((_,j)=>j!==k&&c.phrases[j][1]!==ph[1]).map(p=>p[1])).slice(0,3);
@@ -3382,12 +3384,12 @@
   }
   /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
   function buildSteps(ex,rv,c,part){
-    const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
+    const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>(x[0].e.base?12:GRP[x[0].e.t])===n);
     const push=(k,n)=>st.push({k:k,n:n});
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
     if(part==="ouvir"){push("ow","Da tradução à escrita");ex.forEach((r,i)=>st.push({k:"ex",i:i}));}
     else if(rv){push("rv","Revisitar");[1,11,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
-    else if(part==="palavras"){push("cena","A cena");push("palavras","Palavras");exs(1);exs(11);}
+    else if(part==="palavras"){push("cena","A cena");push("palavras","Palavras");exs(1);exs(11);if(g(12).length)push("base","Mais palavras");exs(12);}
     else{if(part!=="frases"){push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);exs(11);}push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
     ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
@@ -3398,6 +3400,7 @@
     return [1,11,2,3,4,9].flatMap(k=>shuffle(by[k]||[]));
   }
   /* passo 3 da trilha: 3 palavras para ouvir e escrever e 4 frases para escrever a partir do português */
+  const baseIds=()=>{const g=baseGroup(P),n=g<0?0:Math.ceil(baseWords(g).length/BASE[g][2]);return Array.from({length:n},(_,k)=>"b:"+g+":"+k);};
   const owIds=c=>somIds(c,3).concat(tradIds(c,4));
   function startCena(){
     seedNow();fitFn=null;
@@ -3407,6 +3410,7 @@
     const part=rv||c.serie?null:window.__cnPart||null;
     let ids=part==="ouvir"?owIds(c):orderIds(c,pickIds(c,rv));
     if(part==="frases"||part==="palavras")ids=ids.filter(id=>([1,11].indexOf(GRP[mkEx(c,id).e.t])<0)===(part==="frases"));
+    if(part==="palavras")ids=ids.concat(baseIds());
     const ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
     cn={c:c,part:part,st:buildSteps(ex,rv,c,part),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
@@ -3439,6 +3443,8 @@
     h+="</div>";
     return h+'<div class="row"><button type="button" class="btn" id="cn-allpt">Ver toda a tradução</button></div>';
   }
+  /* v1.112: título de cada grupo de palavras básicas */
+  const BASET={perguntas:["Perguntas e palavrinhas","Servem em qualquer conversa."],numeros:["Números","Para preços, horas e quantidades."],cores:["Cores","Para descrever o que você vê."],clima:["Tempo e estações","Para falar do dia lá fora."],verbos:["Verbos do dia a dia","A forma do dicionário, sem conjugar."],descricoes:["Descrições","Para falar de pessoas e coisas."]};
   const NM=c=>c.serie?"série":"cena";
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
@@ -3461,6 +3467,9 @@
     }else if(s.k==="palavras"){
       h+='<div class="cn-list">'+c.words.map(w=>'<div class="cn-wr">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>").join("")+"</div>";
       h+='<p class="help">'+esc(c.srcW)+(c.serie||S.lang==="de"?" "+esc(revNote(c.serie?"series":"de")):"")+"</p>";
+    }else if(s.k==="base"){
+      const l=cn.ex.filter(r=>r.e.base),t=BASE[l[0].g][0];
+      h+='<h3 class="cn-t">'+esc(BASET[t][0])+'</h3><p class="help">'+esc(BASET[t][1])+'</p><div class="cn-list">'+l.flatMap(r=>r.e.l).map(w=>{const d=t==="clima"&&DRAWIMG[S.lang][w.w.toLowerCase()]?drawSvg(S.lang,w.w,""):"";return '<div class="cn-wr">'+(d?'<span class="cn-dr">'+d+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>";}).join("")+"</div>";
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       const es=estrOf(c);
@@ -3568,6 +3577,12 @@
       const a=sk[k];S.rvv[key]=a&&a[0]>=1?[rvDue(2),1,0]:[rvDue(1),0,0];});
     save();
   }
+  /* as palavras básicas treinadas entram na mesma fila */
+  function scheduleBase(){
+    cn.ex.filter(r=>r.e.base&&r.ok!==null).forEach(r=>r.e.l.forEach((w,i)=>{const key=S.lang+":v|"+w.w.toLowerCase();
+      if(S.rvv[key]||Object.keys(S.rvv).length>=400)return;S.rvv[key]=r.miss.indexOf(i)<0?[rvDue(2),1,0]:[rvDue(1),0,0];}));
+    save();
+  }
   /* v1.91: agenda a próxima revisita (4, 10 e 30 dias; depois da 3ª, sai da fila) */
   function sceneRevisit(){
     if(!S.crv)S.crv={};
@@ -3636,7 +3651,7 @@
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
       /* v1.111: dentro do caminho, o fim de uma parte abre direto o assunto seguinte da Cena */
-      if(cn.part==="palavras"&&cn.i===cn.st.length-2){trlMark(P,1);sfx("done");startLesson(trlRef(P,trlStep(P)));return;}
+      if(cn.part==="palavras"&&cn.i===cn.st.length-2){scheduleBase();trlMark(P,1);sfx("done");startLesson(trlRef(P,trlStep(P)));return;}
       if(s.k==="fim"&&cn.part==="ouvir"){
         trlMark(P,4);sfx("done");
         {const r=trlAfter(P);if(r){startLesson(r);return;}}

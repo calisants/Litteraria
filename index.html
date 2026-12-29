@@ -1325,7 +1325,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.111.0",d:"2026-12-29"};
+const APP_REL={v:"1.112.0",d:"2026-12-29"};
 
 
 const RAW={
@@ -4386,7 +4386,9 @@ function startGram(){
   seedNow();fitFn=null;
   gm.items=GRAM.items[S.lang][P.type][P.n-1].map(shufItem);gm.ids=gm.items.map((_,k)=>P.type+"|"+P.n+"|"+k);gm.types=null;gm.review=false;gm.drill=false;
   gm.i=0;gm.miss=0;gm.open=true;
-  gm.intro=!isVocP()&&!!segScene(); /* v1.111: dentro da Cena, a regra vem sozinha antes das perguntas */
+  {const rv=rvStage(P)>=0,nova=P.type==="prep2"||P.type==="confusas";
+  gm.intro=!isVocP()&&(!!segScene()||(rv&&nova)); /* v1.111: dentro da Cena, a regra vem sozinha antes das perguntas */
+  if(rv&&!nova)gm.open=false;} /* v1.112: na revisão a regra já foi vista na Cena: fica recolhida */
   loadGram();
 }
 function loadGram(){
@@ -4559,8 +4561,8 @@ function renderToday(){
     $("#go-today").classList.toggle("pic",!!cp);
     $("#today-t").textContent=cp?p.scene.sub:it?it.t:p.kind==="review"?"Revisar "+p.n+" "+n1:p.kind==="weak"?"Reforçar "+p.n+" palavras":lt?lt[2]+(p.ref.page.sub?": "+p.ref.page.sub.charAt(0).toLowerCase()+p.ref.page.sub.slice(1):""):cap(planText());
     const nw=etNow(),sc=cp&&nw&&nw.p===p.scene?etScenes(nw.i):null;
-    el.textContent=p.kind==="revisit"?"Cena para rever":sc?"Cena "+(sc.indexOf(p.scene)+1)+" de "+sc.length:it?"Palavras e frases desta etapa":"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
-    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"?"Continuar":p.kind==="done"?"Ver mais":"Começar";
+    el.textContent=p.kind==="revisit"?"Cena para rever":sc?"Cena "+(sc.indexOf(p.scene)+1)+" de "+sc.length:it?"O que você viu nesta etapa":"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
+    $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"||(it&&it.on)?"Continuar":p.kind==="done"?"Ver mais":"Começar";
     const due=dueCount(),bd=$("#tr-n");bd.hidden=!due;bd.textContent=due>99?"99+":due;
     $("#go-train").setAttribute("aria-label",due?"Treino, "+due+" para revisar":"Treino");
     renderPath(p);
@@ -5067,8 +5069,9 @@ function nextNewPage(){
 /* «Próximo» (folha de página concluída): segue a trilha a partir da página que acabou de terminar, sem voltar ao início.
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
+  const rv=rvAfter(p);if(rv)return rv; /* v1.112: revisão da etapa */
   const tr=trlAfter(p);if(tr)return tr;
-  if(inEtapas(p)){const n=etNow();if(n)return etRef(n);}
+  if(inEtapas(p)||ETAPAS.some((_,i)=>rvPages(i).some(r=>r.page===p)&&(etBits(i)&3)===3)){const n=etNow();if(n)return etRef(n);}
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
   _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{
@@ -11707,7 +11710,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   /* v1.111, pedido dela (29/12/2026): os três exercícios que mais ajudaram no aprendizado abrem e fecham toda Cena, sempre nesta ordem:
      "p:<n>" (par) = ligar cada palavra à tradução, 5 por vez; "s:<palavra>" (som) = ouvir, repetir em voz alta e escrever;
      "t:<k>" (traduz) = ler a frase útil k em português e escrevê-la no idioma (passo 3 da trilha, revisita, revisão da etapa e Treino). */
-  const GRP={par:1,som:11,traduz:2,ver:1,escrever:1,lacuna:2,ordenar:2,ouvir:2,recado:2,lacouvir:2,situacao:3,tom:3,cultura:4};
+  const GRP={par:1,base:12,som:11,traduz:2,ver:1,escrever:1,lacuna:2,ordenar:2,ouvir:2,recado:2,lacouvir:2,situacao:3,tom:3,cultura:4};
   /* "recado" (v1.108, séries) monta a frase como "ordenar", com palavras a mais (e.x) */
   const typed=e=>e.t==="escrever"||e.t==="som"||e.t==="traduz"; /* resposta digitada */
   const tiles=e=>e.t==="ordenar"||e.t==="recado",need=e=>e.s.split(" ").length;
@@ -11724,6 +11727,8 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     if(id.indexOf("s:")===0){const w=c.words.find(x=>x.w===id.slice(2));if(!w)return null;r.e={t:"som",w:w};r.inp="";return r;}
     if(id.indexOf("t:")===0){const ph=c.phrases[+id.slice(2)];if(!ph)return null;r.e={t:"traduz",s:ph[0],pt:ph[1]};r.inp="";return r;}
     if(id.indexOf("p:")===0){const l=c.words.slice(+id.slice(2)*5,+id.slice(2)*5+5);if(!l.length)return null;r.e={t:"par",l:l};r.pr=shuffle(l.map((_,i)=>i));r.hit=[];r.miss=[];r.cur=null;return r;}
+    /* "b:<grupo>:<n>" = par com as palavras básicas (BASE, etapas.js) */
+    if(id.indexOf("b:")===0){const a=id.split(":"),g=+a[1],q=BASE[g]?BASE[g][2]:0,l=baseWords(g).slice(+a[2]*q,+a[2]*q+q);if(!l.length)return null;r.g=g;r.e={t:"par",base:1,l:l};r.pr=shuffle(l.map((_,i)=>i));r.hit=[];r.miss=[];r.cur=null;return r;}
     if(id.indexOf("o:")===0){
       const k=+id.slice(2),ph=c.phrases[k];if(!ph)return null;
       const others=shuffle(c.phrases.filter((_,j)=>j!==k&&c.phrases[j][1]!==ph[1]).map(p=>p[1])).slice(0,3);
@@ -11749,12 +11754,12 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   }
   /* passos: cena → palavras → [ver, escrever] → frases → [lacuna, ordenar, ouvir] → diálogo → [situação] → cuidado → [cultura] → fim */
   function buildSteps(ex,rv,c,part){
-    const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>GRP[x[0].e.t]===n);
+    const st=[],g=n=>ex.map((r,i)=>[r,i]).filter(x=>(x[0].e.base?12:GRP[x[0].e.t])===n);
     const push=(k,n)=>st.push({k:k,n:n});
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
     if(part==="ouvir"){push("ow","Da tradução à escrita");ex.forEach((r,i)=>st.push({k:"ex",i:i}));}
     else if(rv){push("rv","Revisitar");[1,11,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
-    else if(part==="palavras"){push("cena","A cena");push("palavras","Palavras");exs(1);exs(11);}
+    else if(part==="palavras"){push("cena","A cena");push("palavras","Palavras");exs(1);exs(11);if(g(12).length)push("base","Mais palavras");exs(12);}
     else{if(part!=="frases"){push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);exs(11);}push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
     ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
@@ -11765,6 +11770,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     return [1,11,2,3,4,9].flatMap(k=>shuffle(by[k]||[]));
   }
   /* passo 3 da trilha: 3 palavras para ouvir e escrever e 4 frases para escrever a partir do português */
+  const baseIds=()=>{const g=baseGroup(P),n=g<0?0:Math.ceil(baseWords(g).length/BASE[g][2]);return Array.from({length:n},(_,k)=>"b:"+g+":"+k);};
   const owIds=c=>somIds(c,3).concat(tradIds(c,4));
   function startCena(){
     seedNow();fitFn=null;
@@ -11774,6 +11780,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     const part=rv||c.serie?null:window.__cnPart||null;
     let ids=part==="ouvir"?owIds(c):orderIds(c,pickIds(c,rv));
     if(part==="frases"||part==="palavras")ids=ids.filter(id=>([1,11].indexOf(GRP[mkEx(c,id).e.t])<0)===(part==="frases"));
+    if(part==="palavras")ids=ids.concat(baseIds());
     const ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
     cn={c:c,part:part,st:buildSteps(ex,rv,c,part),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
@@ -11806,6 +11813,8 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     h+="</div>";
     return h+'<div class="row"><button type="button" class="btn" id="cn-allpt">Ver toda a tradução</button></div>';
   }
+  /* v1.112: título de cada grupo de palavras básicas */
+  const BASET={perguntas:["Perguntas e palavrinhas","Servem em qualquer conversa."],numeros:["Números","Para preços, horas e quantidades."],cores:["Cores","Para descrever o que você vê."],clima:["Tempo e estações","Para falar do dia lá fora."],verbos:["Verbos do dia a dia","A forma do dicionário, sem conjugar."],descricoes:["Descrições","Para falar de pessoas e coisas."]};
   const NM=c=>c.serie?"série":"cena";
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
@@ -11828,6 +11837,9 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     }else if(s.k==="palavras"){
       h+='<div class="cn-list">'+c.words.map(w=>'<div class="cn-wr">'+(w.d?'<span class="cn-dr">'+dsvg(w.d)+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>").join("")+"</div>";
       h+='<p class="help">'+esc(c.srcW)+(c.serie||S.lang==="de"?" "+esc(revNote(c.serie?"series":"de")):"")+"</p>";
+    }else if(s.k==="base"){
+      const l=cn.ex.filter(r=>r.e.base),t=BASE[l[0].g][0];
+      h+='<h3 class="cn-t">'+esc(BASET[t][0])+'</h3><p class="help">'+esc(BASET[t][1])+'</p><div class="cn-list">'+l.flatMap(r=>r.e.l).map(w=>{const d=t==="clima"&&DRAWIMG[S.lang][w.w.toLowerCase()]?drawSvg(S.lang,w.w,""):"";return '<div class="cn-wr">'+(d?'<span class="cn-dr">'+d+"</span>":"")+'<span class="cn-wt"><b>'+esc(fw(w))+"</b><small>"+esc(w.pt)+"</small></span>"+speakBtn(fw(w))+"</div>";}).join("")+"</div>";
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       const es=estrOf(c);
@@ -11935,6 +11947,12 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       const a=sk[k];S.rvv[key]=a&&a[0]>=1?[rvDue(2),1,0]:[rvDue(1),0,0];});
     save();
   }
+  /* as palavras básicas treinadas entram na mesma fila */
+  function scheduleBase(){
+    cn.ex.filter(r=>r.e.base&&r.ok!==null).forEach(r=>r.e.l.forEach((w,i)=>{const key=S.lang+":v|"+w.w.toLowerCase();
+      if(S.rvv[key]||Object.keys(S.rvv).length>=400)return;S.rvv[key]=r.miss.indexOf(i)<0?[rvDue(2),1,0]:[rvDue(1),0,0];}));
+    save();
+  }
   /* v1.91: agenda a próxima revisita (4, 10 e 30 dias; depois da 3ª, sai da fila) */
   function sceneRevisit(){
     if(!S.crv)S.crv={};
@@ -12003,7 +12021,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
       /* v1.111: dentro do caminho, o fim de uma parte abre direto o assunto seguinte da Cena */
-      if(cn.part==="palavras"&&cn.i===cn.st.length-2){trlMark(P,1);sfx("done");startLesson(trlRef(P,trlStep(P)));return;}
+      if(cn.part==="palavras"&&cn.i===cn.st.length-2){scheduleBase();trlMark(P,1);sfx("done");startLesson(trlRef(P,trlStep(P)));return;}
       if(s.k==="fim"&&cn.part==="ouvir"){
         trlMark(P,4);sfx("done");
         {const r=trlAfter(P);if(r){startLesson(r);return;}}
@@ -13743,7 +13761,7 @@ const ETAPAS=[
   {t:"Planos e estudo",n:3,lv:"B1"},
   {t:"Com outras pessoas",n:2,lv:{it:"B2",fr:"B1",en:"B1",de:"B1"}}];
 const etLv=i=>{const v=ETAPAS[i].lv;return typeof v==="string"?v:v[S.lang];};
-/* a gramática de cada uma das 17 Cenas (a 1ª página do assunto; as outras ficam na Biblioteca), da mais simples à mais difícil */
+/* a gramática de cada uma das 17 Cenas (a 1ª página do assunto; as outras ficam na revisão da etapa), da mais simples à mais difícil */
 const GRAMCENA=["classes","artigos","plural","presente","negacao","possessivos","prep","ordem","conjuncoes","reflexivos","passado","adverbios","futuro","falsos","sinonimos","condicional","subjuntivo"];
 /* o som de cada Cena: o alfabeto na 1ª; depois «Do som à escrita», com Pares de sons intercalados; os Sons difíceis nas duas últimas */
 const _som={};
@@ -13758,6 +13776,42 @@ function somList(){
 }
 const somOf=p=>(somList()[p.n-1]||[]).filter(x=>x.type==="som"||canHear());
 const gramOf=p=>VOLUME4.pages.filter(x=>x.id===GRAMCENA[p.n-1]+"-1"&&pageInLang(x));
+/* v1.112 (pedido dela, 29/12/2026): o que estava solto entra no caminho, sem linha nova na tela.
+   1. Palavras básicas (perguntas, números, cores, clima, verbos, descrições) quase não apareciam nas Cenas: cada Cena traz um grupo, no fim de «Palavra e tradução» (cenas.js).
+      BASE[Cena-1] = [tema, posições no tema, de quantas em quantas formar pares]. Animais, natureza e o resto das cores ficam na Biblioteca. A divisão é julgamento de Claude. */
+const _r=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),_n10=()=>S.lang==="de"?_r(1,11):[11].concat(_r(0,9));
+const BASE=[["perguntas",()=>_r(0,8),4],["perguntas",()=>_r(8,16),4],["perguntas",()=>[16,17,20,21,18,19,22,23],4],
+  ["numeros",_n10,5],["numeros",()=>{const a=_n10();return _r(0,20).filter(i=>a.indexOf(i)<0);},5],["cores",()=>_r(0,10),5],
+  ["clima",()=>_r(0,7),4],["clima",()=>_r(7,14),4],["clima",()=>_r(14,20),3],
+  ["verbos",()=>_r(0,8),4],["verbos",()=>_r(8,16),4],["verbos",()=>_r(16,24),4],["verbos",()=>_r(24,30),3],null,null,
+  ["descricoes",()=>_r(0,10),5],["descricoes",()=>_r(10,20),5]];
+const baseWords=g=>{const x=BASE[g];if(!x)return [];const v=VOCAB[S.lang][x[0]]||[];return x[1]().map(i=>v[i]).filter(Boolean);};
+/* grupo visto = mais da metade das palavras já praticadas (as que ela errou voltam no Treino) */
+const baseSeen=g=>{const sk=S.sk[S.lang]||{},l=baseWords(g);return l.filter(w=>sk[w.w.toLowerCase()]).length*2>l.length;};
+/* o grupo da Cena; quem fez Cenas antes da v1.112 recebe primeiro o grupo mais antigo que ficou para trás */
+function baseGroup(p){for(let g=0;g<p.n&&g<BASE.length;g++)if(BASE[g]&&!baseSeen(g))return g;return BASE[p.n-1]?p.n-1:-1;}
+/* 2. e 3. Revisão da etapa: palavras e frases → a 2ª parte da gramática das Cenas dela (e as páginas de sons que sobraram) → uma conversa com escolhas.
+   Um assunto por tela, com a mesma barra da Cena. S.trl["idioma:etapa-N"]: 2 = palavras e frases feitas; 1 = revisão feita. As páginas valem se já estão concluídas. */
+const RVGRAM=[["classes-2","classes-3","artigos-2","plural-2"],["presente-2","presente-3","negacao-2","possessivos-2"],["prep-2","ordem-2","conjuncoes-2"],["reflexivos-2","passado-2","adverbios-2"],["futuro-2","falsos-2","sinonimos-2","confusas-1","confusas-2"],["condicional-2","subjuntivo-2","prep2-1","prep2-2"]];
+const RVCONV={0:1,2:2,3:3}; /* etapa → conversa: café, pedir o caminho, hotel */
+function rvPages(i){
+  const used=new Set(trlScenes().flatMap(p=>somList()[p.n-1]||[])),left=canHear()?VOLUME2.pages.filter(p=>p.type==="sons"&&pageInLang(p)&&!used.has(p)):[];
+  return RVGRAM[i].map(id=>VOLUME4.pages.find(p=>p.id===id)).filter(p=>p&&pageInLang(p)).map(p=>({vol:4,page:p}))
+    .concat(left[i-4]?[{vol:2,page:left[i-4]}]:[])
+    .concat(VOLUME3.pages.filter(p=>RVCONV[i]&&p.id==="conversa-"+S.lang+"-"+RVCONV[i]).map(p=>({vol:3,page:p})));
+}
+const rvOn=i=>(etBits(i)&3)===2;
+const rvStage=p=>ETAPAS.findIndex((_,i)=>rvOn(i)&&rvPages(i).some(r=>r.page===p));
+const rvNext=i=>rvPages(i).find(r=>!isDone(r.page))||null;
+const rvType=p=>p.type==="conversa"?"Conversa":p.type==="sons"?"Sons parecidos":"Gramática";
+const rvSub=p=>{if(p.type==="conversa")return p.sub;if(p.type==="sons")return "Ouvir a diferença";const t=VOLUME4.types.find(y=>y[0]===p.type);return (t?t[2]:"")+" · parte "+p.id.split("-").pop();};
+/* «Próximo» no fim de uma página da revisão */
+function rvAfter(p){const i=rvStage(p);return i<0?null:rvNext(i);}
+{const _md=markDone;markDone=function(){
+  const p=P,i=p?rvStage(p):-1,r=_md.apply(this,arguments);
+  if(i>=0&&!rvNext(i))etMark(i,1);
+  return r;
+};}
 const etSom=p=>{const x=somOf(p)[0];return !x?"":x.type==="alfabeto"?"O alfabeto":x.type==="som"?x.meta:x.type==="sons"?"Sons parecidos":"Sons difíceis";};
 const etGram=p=>{const x=gramOf(p)[0],t=x&&VOLUME4.types.find(y=>y[0]===x.type);return t?t[2]:"";};
 const etBits=i=>((S.trl||{})[S.lang+":etapa-"+(i+1)]||[0])[0];
@@ -13779,27 +13833,30 @@ function etRef(x){
   if(x.k==="cena")return trlRef(x.p,Math.min(TRL_STEPS.length-2,trlStep(x.p)))||{vol:3,page:x.p,cena:true};
   return {etapa:x.i,page:{id:"etapa-"+(x.i+1),type:"etapa",n:x.i+1,sub:""}};
 }
-const etOn=x=>x.k==="cena"&&!x.done&&!!trlRec(x.p);
-function etText(x){return x.k==="cena"?{img:"cenas/"+cenaPic(x.p).img,t:x.p.sub,on:etOn(x)}:{img:"d/garden",t:"Revisão da etapa",on:false};}
+const etOn=x=>x.k==="cena"?!x.done&&!!trlRec(x.p):!x.done&&rvOn(x.i);
+function etText(x){return x.k==="cena"?{img:"cenas/"+cenaPic(x.p).img,t:x.p.sub,on:etOn(x)}:{img:"d/garden",t:"Revisão da etapa",on:etOn(x)};}
 /* lições que fazem parte do caminho: o «Próximo» delas segue a etapa */
 const inEtapas=p=>p.type==="cena"||p.type==="serie"||!!p.tema||trlScenes().some(c=>somOf(c).indexOf(p)>=0||gramOf(c).indexOf(p)>=0);
 /* ----- revisão da etapa: 9 palavras das Cenas dela (as mais difíceis primeiro) e 3 frases, na ordem que ela pediu:
    ligar a palavra à tradução (5) → ouvir e escrever a palavra (4) → ler a frase em português e escrevê-la no idioma (3) ----- */
 function etWords(i){
   const sk=S.sk[S.lang]||{},hard=k=>{const a=sk[k]||[0,0];return a[1]-a[0];};
-  const by=etScenes(i).map(p=>trlData(p).words.map(w=>w.w.toLowerCase()).filter(k=>rvVocab(S.lang+":v|"+k)).sort((a,b)=>hard(b)-hard(a)));
+  const by=etScenes(i).map(p=>trlData(p).words.concat(baseWords(p.n-1)).map(w=>w.w.toLowerCase()).filter(k=>rvVocab(S.lang+":v|"+k)).sort((a,b)=>hard(b)-hard(a)));
   const out=[];for(let k=0;out.length<9&&by.some(l=>k<l.length);k++)by.forEach(l=>{if(l[k]&&out.length<9&&out.indexOf(l[k])<0)out.push(l[k]);});
   return out.map(k=>S.lang+":v|"+k);
 }
 function etReview(i){
   startCiclo({title:"Revisão da etapa "+(i+1),keys:etWords(i),forms:[0,0,0,0,0,4,4,4,4],phrases:phrasePick(etScenes(i),3),end:(ok,bad)=>{
+    etMark(i,2);const nx=rvNext(i);
+    if(nx){closeSheet();startLesson(nx);return;}
     etMark(i,1);const n=etNow(),left=!etDone(i);
     openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam no Treino.":"")+"</p>"+
       (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando no Treino, e há mais lições na Biblioteca.</p>")+
       '<button type="button" class="btn wide" data-et-map>Ver as etapas</button>',false);
   }});
 }
-{const _sl=startLesson;startLesson=function(r){return r&&r.etapa!==undefined?etReview(r.etapa):_sl(r);};}
+{const _sl=startLesson;startLesson=function(r){if(!r||r.etapa===undefined)return _sl(r);
+  const nx=rvOn(r.etapa)&&rvNext(r.etapa);return nx?_sl(nx):etReview(r.etapa);};}
 /* ----- Lições: só as 6 etapas, com o nível, e um botão ----- */
 let ETV=null; /* etapa aberta na tela dela */
 function renderEtapas(){
@@ -13808,7 +13865,7 @@ function renderEtapas(){
   el.innerHTML=ETAPAS.map((E,i)=>{
     const ok=etDone(i),on=!!now&&now.i===i;
     const row='<button type="button" class="et-r'+(ok?" ok":"")+'" data-etapa="'+i+'"'+(on?' aria-current="step"':"")+'><span class="et-n">'+(ok?'✓<span class="vh">feita</span>':i+1)+"</span><b>"+E.t+'</b><span class="et-lv">'+etLv(i)+"</span></button>";
-    return (i===0?'<h3 class="et-h">Básico</h3>':i===4?'<h3 class="et-h">Intermediário</h3>':"")+(on?'<div class="et-now">'+row+'<button type="button" class="btn primary wide" data-et-now>'+(now.k==="rev"?"Fazer a revisão":etItems(i).some(x=>x.done||etOn(x))?"Continuar":"Começar")+"</button></div>":row);
+    return (i===0?'<h3 class="et-h">Básico</h3>':i===4?'<h3 class="et-h">Intermediário</h3>':"")+(on?'<div class="et-now">'+row+'<button type="button" class="btn primary wide" data-et-now>'+(now.k==="rev"?(etOn(now)?"Continuar a revisão":"Fazer a revisão"):etItems(i).some(x=>x.done||etOn(x))?"Continuar":"Começar")+"</button></div>":row);
   }).join("");
 }
 /* ----- tela da etapa: a Cena da vez em destaque, as outras e a revisão ----- */
@@ -13822,14 +13879,22 @@ function renderEtapa(){
 }
 /* os passos de uma Cena já começada, numa folha */
 function openScene(p){openSheet(p.sub,trailHtml(p),false);}
+/* os passos da revisão já começada (ou feita) */
+function openRev(i){
+  const st=[{t:"Palavras e frases",d:"O que você viu nas Cenas",ok:(etBits(i)&3)>0}].concat(rvPages(i).map(r=>({t:rvType(r.page),d:rvSub(r.page),ok:isDone(r.page)}))),cur=st.findIndex(x=>!x.ok);
+  openSheet("Revisão da etapa",'<ol class="trl-l">'+st.map((x,j)=>'<li class="'+(x.ok?"ok":"")+(j===cur?" on":"")+'"><button type="button" class="trl-s" data-rv="'+i+"."+j+'"><span class="trl-n" aria-hidden="true">'+(x.ok?"✓":j+1)+'</span><span class="trl-t"><b>'+x.t+"</b><small>"+esc(x.d)+"</small></span>"+(j===cur?'<span class="trl-go">Continuar</span>':x.ok?'<span class="vh">feito</span>':"")+"</button></li>").join("")+"</ol>"+
+    (rvOn(i)?'<button type="button" class="trl-x" data-rv="'+i+'.x">Pular o resto da revisão</button>':""),false);
+}
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest&&e.target.closest(s);
   if(q("[data-et-map]")){closeSheet();go("vol");return;}
   if(q("[data-et-now]")){closeSheet();const n=etNow();if(n)startLesson(etRef(n));else go("home");return;}
-  let b=q("[data-etapa]");if(b){ETV=+b.dataset.etapa;go("etapa");return;}
+  let b=q("[data-rv]");
+  if(b){const a=b.dataset.rv.split("."),i=+a[0];closeSheet();if(a[1]==="x"){etMark(i,1);go("vol");}else if(a[1]==="0")etReview(i);else startLesson(rvPages(i)[+a[1]-1]);return;}
+  b=q("[data-etapa]");if(b){ETV=+b.dataset.etapa;go("etapa");return;}
   b=q("[data-et]");if(!b)return;
   const a=b.dataset.et.split("."),x=etItems(+a[0])[+a[1]];if(!x)return;
-  if(!a[2]&&x.k==="cena"&&(x.done||trlRec(x.p)))openScene(x.p);else startLesson(etRef(x));
+  if(!a[2]&&x.k==="cena"&&(x.done||trlRec(x.p)))openScene(x.p);else if(x.k==="rev"&&(etBits(x.i)&3))openRev(x.i);else startLesson(etRef(x));
 });
 /* ----- Início: só em que etapa a pessoa está ----- */
 function renderPath(){
@@ -13844,7 +13909,15 @@ function segScene(){
 }
 const segStep=a=>P===a?TRL_STEPS.findIndex(s=>s[0]==={palavras:1,frases:2,ouvir:4}[window.__cnPart]):TRL_STEPS.findIndex(s=>typeof s[0]==="string"?trlLes(a,s[0]).indexOf(P)>=0:s[0]===8&&P.type==="jardim");
 function renderSeg(){
-  const el=$("#cn-seg"),a=segScene();el.hidden=!a;$("#s-game").classList.toggle("seg-on",!!a);
+  const el=$("#cn-seg"),a=segScene(),ri=!a&&P?rvStage(P):-1;
+  if(ri>=0){
+    const l=rvPages(ri),c=l.findIndex(r=>r.page===P);el.hidden=false;$("#s-game").classList.add("seg-on");
+    el.innerHTML='<i class="ok"></i>'+l.map((r,j)=>'<i class="'+(j===c?"on":isDone(r.page)?"ok":"")+'"></i>').join("");
+    el.setAttribute("aria-label","Assunto "+(c+2)+" de "+(l.length+1)+" da revisão");
+    $("#g-title").textContent=rvType(P);$("#g-sub").textContent="Revisão · "+rvSub(P);$("#g-new").hidden=true;
+    $("#s-game [data-back]").dataset.back="etapa";ETV=ri;return;
+  }
+  el.hidden=!a;$("#s-game").classList.toggle("seg-on",!!a);
   if(!a){$("#s-game [data-back]").dataset.back="index";return;}
   const c=segStep(a),st=TRL_STEPS.map((_,i)=>i).filter(i=>TRL_STEPS[i][0]!==16&&trlHas(a,i));
   el.innerHTML=st.map(i=>'<i class="'+(i===c?"on":trlOk(a,i)?"ok":"")+'"></i>').join("");
@@ -14752,6 +14825,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.112.0", "d": "2026-12-29", "t": ["Palavras básicas dentro das Cenas, de 6 a 10 por vez: perguntas, números, cores, clima, verbos e descrições. Exemplo: na feira você treina «zero», «undici», «venti»", "A revisão da etapa ficou completa: palavras e frases, a 2ª parte da gramática e, em três etapas, uma conversa com escolhas. Um assunto por tela", "Dá para parar no meio da revisão e continuar depois, ou pular o resto", "Se você já fez Cenas antes, as palavras básicas que faltaram entram nas próximas. O seu progresso continua o mesmo"]},
 {"v": "1.111.0", "d": "2026-12-29", "t": ["Lições agora é um caminho de 6 etapas, do básico ao intermediário, com o nível ao lado de cada uma (A1 a B2). Toque numa etapa para ver as Cenas dela. Nada fica trancado", "Cada Cena traz, um assunto por tela: palavra e tradução, «Do som à escrita», frases, gramática, escrita e leitura. Exemplo: na estação de trem você estuda também as preposições", "Exercícios novos: ligar cada palavra à tradução, ouvir e escrever a palavra, e ler a frase em português para escrever no idioma. Este último também está no Treino", "No fim de cada etapa há uma revisão curta, com palavras e frases das Cenas dela", "Biblioteca, no fim de Lições: toda a gramática, os sons, o vocabulário, os jogos e as conversas, por assunto. As séries foram para Livros", "Início mais limpo: só a lição de agora. O seu progresso continua o mesmo", "O aviso «Alemão em construção» saiu. O aviso sobre as traduções continua"]},
 {"v": "1.110.0", "d": "2026-12-28", "t": ["Alemão: mais 5 contos dos Grimm no texto original, com tradução literal e natural. Chapeuzinho Vermelho, Os músicos de Bremen, O Príncipe Sapo, Rumpelstiltskin e As moedas de estrelas. Para abrir: Livros", "Toque em qualquer palavra dos contos em alemão para ver o significado", "Jogos com frases dos livros agora também em alemão: Citação, Ordene o trecho, Qual o sentido? e Ouça e escolha", "43 palavras novas dos contos, 10 frases para montar e 2 trechos de leitura em alemão. As traduções foram escritas por Claude, sem fonte conferida"]},
 {"v": "1.109.0", "d": "2026-12-28", "t": ["Trilha da Cena: cada Cena agora tem 5 passos. Palavras e gênero, frase na situação, ouvir e escrever, leitura do tema e regar no Jardim. Para abrir: Lições", "Início: o cartão grande é a Cena de hoje. A revisão ficou numa linha menor, logo abaixo. As Cenas que você já fez continuam feitas", "Lições: a trilha fica em cima, e «Ver catálogo completo» abre as Cenas, as séries e os 5 volumes. Cada volume diz para que serve", "Filtros: «Jogo» agora se chama «Atividade», e a caixa fica fechada quando não há filtro em uso", "Treino e Estatísticas mostram um objetivo curto. Exemplo: rever «stipendio» e fechar a Cena «No restaurante»", "Alemão: 14 Cenas novas, com ilustração própria. Agora são 17, os mesmos assuntos do francês e do italiano. Exemplo: «halb neun» é 8h30, e não 9h30", "4 séries novas: «Plan Cœur» (francês), «Guida astrologica per cuori infranti» (italiano), «Abbott Elementary» (inglês) e «Biohackers» (alemão). Para abrir: Lições → Ver catálogo completo → Séries", "As 17 séries mostram o lugar da história e o nível estimado por nós, por exemplo B1-B2", "3 exercícios novos nas séries: montar uma mensagem curta, escolher entre a frase formal e a informal, e ouvir e completar (dá para fazer sem áudio)", "As frases novas foram escritas por Claude, sem fonte conferida. Nada foi copiado das séries"]},
