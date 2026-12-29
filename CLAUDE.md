@@ -11,11 +11,11 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t64` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t65` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
-- Navegação: Início → Lições abre direto os volumes (com seletor de idioma); Ajustes agrupados (Aparência, Som e vibração, Estudo, Dados, Sobre e ajuda); «Apagar estatísticas» fica em Estatísticas.
+- Navegação (v1.111): Lições = 6 etapas → tela da etapa → Cena; tudo o mais fica na Biblioteca, por assunto; Ajustes agrupados (Aparência, Som e vibração, Estudo, Dados, Sobre e ajuda); «Apagar estatísticas» fica em Estatísticas.
 - Volumes: 1 Pronúncia, 2 Vocabulário, 3 Jogos, 4 Gramática, 5 Conversação (`src/content6.js`). Cada jogo/exercício precisa funcionar sem áudio; os com áudio levam «(com áudio)» no nome.
 - Sugestões e erros: tela própria em Ajustes → Google Forms (`FB_FORM` em `p10.js`; formulário e planilha na pasta «litteraria» do Drive dela (antes «motseparole», renomeada em 22/10/2026; os arquivos dentro também levam «Litteraria» no nome)), com «Copiar o texto» como alternativa.
 - Vocabulário: toda página de exercício abre com o cartão «Palavras desta página» (as palavras antes das perguntas); a 1ª página de cada tema é «Conheça as palavras».
@@ -634,3 +634,13 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Glossário `tools/glos_de.txt`: todas as palavras dos 6 contos têm significado (1.123 entradas, forma exata do texto, com a grafia de hoje entre parênteses). Vocabulário novo em `livro_grimmde_2.txt` (43 palavras, gênero conferido no german-nouns).
 - `citacao`, `trecho`, `regra`, `ouvir` e `leitura` agora existem em alemão (`BOOKFRASES.grimmde`, `BOOKREAD.grimmde`, `STOP.de` em `livros2.js`). Idioma novo com frases de livro precisa de uma lista em `STOP`, senão a Citação dá erro.
 - `chk_frases.py` confere também `grimmde.txt` (junte os parágrafos de `livros_txt/grimmde/orig.json`). Cache `mots-parole-v169`.
+
+## v1.111.0 (29/12/2026): caminho em 6 etapas
+- Pedido dela: «tô sentindo falta de uma lógica de progressão», nível à mostra, gramática e «Do som à escrita» no meio do caminho. A 1ª prévia foi recusada («tão poluída a tela»). **Regra dela: uma coisa por vez.** Lições não leva lista de regras, segundo indicador de progresso nem segundo botão.
+- `src/etapas.js`: `ETAPAS` (3, 3, 3, 3, 3 e 2 Cenas; nível `lv`, que no fim varia por idioma), `GRAMCENA` (o assunto de gramática de cada uma das 17 Cenas), `somList()` (o som de cada Cena), telas `#s-vol` (`renderEtapas`) e `#s-etapa` (`renderEtapa`), barra `#cn-seg` (`renderSeg`) e revisão da etapa (`etReview`). Cena nova: ajuste `ORD` (`cenas.js`), `ETAPAS`, `GRAMCENA` e `somList`; o `t65` confere que nada se repete.
+- Níveis: estimativa pela gramática da etapa; fontes no topo de `etapas.js` e na Biblioteca. O alemão ficou sem lista lida. A ordem e as ligações são julgamento de Claude.
+- `src/trilha.js`: 7 passos em `TRL_STEPS` (palavras, som, frases, gramática, escrita, leitura, jardim). Som e gramática não gravam nada em `S.trl`: valem se a página já está em `S.done`. `S.trl["it:etapa-N"]=[1, data]` = revisão da etapa feita. Cena feita em versão antiga continua feita.
+- A Cena abre em partes pelo caminho (`__cnPart`: palavras, frases, ouvir), e uma parte leva à seguinte sem folha no meio. Pela Biblioteca, ela abre inteira.
+- Exercícios novos das Cenas: `par` (ligar à tradução), `som` (ouvir, repetir e escrever; o app não grava voz) e `traduz` (`phraseCheck` ignora acento, maiúscula e pontuação). As séries não mudaram.
+- Os volumes perderam o número na tela; os ids internos são os mesmos. As séries abrem em Livros. O aviso «Alemão em construção» saiu com o ok dela; o das traduções fica em `#vol-pilot`, no pé de Lições.
+- Teste: `t65.py`. Cache `mots-parole-v170`.

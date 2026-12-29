@@ -28,7 +28,7 @@ try:
       SONS.de.flat().forEach(r=>{const h=r.split('||').map(x=>x.split('|'));if(h.length!==2||h.some(x=>x.length!==4||x.some(y=>!y))||h[0][1]===h[1][1]||h[0][2]===h[1][2])bad.push(r);});
       FALA.de.forEach(g=>{if(g.length!==12||new Set(g.map(r=>r.split('|')[2])).size!==12)bad.push('fala');g.forEach(r=>{if(r.split('|').length!==4)bad.push(r);});});
       return bad}""")==[]
-    pg.evaluate("()=>{closeSheet();S.cat=true;go('vol')}");assert pg.is_visible('#s-vol [data-pick-vol="2"]:not([data-game])')
+    pg.evaluate("()=>{closeSheet();go('lib')}");assert pg.is_visible('#s-lib [data-pick-vol="2"]:not([data-game])')
     # cada página: estudo, teste de ouvido, concluir
     for i in IDS:
         pg.evaluate("(i)=>{closeSheet();S.vol=2;save();startPage(i)}",i);pg.wait_for_timeout(120)

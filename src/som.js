@@ -57,7 +57,7 @@
     const a=shuffle(ix.slice()),part=shuffle(ix.filter(i=>ws[i].a||ws[i].z));
     const s1=a.slice(0,3),s2=part.filter(i=>s1.indexOf(i)<0).concat(part.filter(i=>s1.indexOf(i)>=0)).slice(0,3);
     const left=ix.filter(i=>s1.indexOf(i)<0&&s2.indexOf(i)<0),s3=shuffle(left).concat(shuffle(s1.concat(s2).filter((x,i,r)=>r.indexOf(x)===i))).slice(0,4);
-    so={g:g,ws:ws,i:-1,score:0,n:s1.length+s2.length+s3.length,res:null,typed:"",tip:"",hint:0,
+    so={g:g,ws:ws,cover:true,i:-1,score:0,n:s1.length+s2.length+s3.length,res:null,typed:"",tip:"",hint:0,
       q:s1.map(i=>["s",i]).concat(s2.map(i=>["c",i]),s3.map(i=>["w",i]))};
     render();
   }
@@ -73,11 +73,16 @@
       +'<p class="help">'+esc("Dicas e traduções: Claude. "+revNote("som"))+"</p>"
       +'<div class="row"><button type="button" class="btn primary" id="sm-go">Começar a escrever</button></div>';
   }
+  /* v1.111 (prévia aprovada por ela em 29/12/2026): primeiro só o som, com uma palavra; as outras vêm depois */
+  function cover(){
+    const g=so.g,w=so.ws.find(x=>x.a&&x.z)||so.ws[0];
+    return '<div class="sm-cv"><span class="eq'+(g.t.length>5?" lg":"")+'">'+esc(g.t)+'</span><span class="is">'+(g.s.length<9?"soa como «"+esc(g.s)+"»":esc(g.s))+'</span><span class="wd sm-w">'+marked(w)+"</span><small>"+esc(w.pt)+"</small>"+speakBtn(w.w)+'</div><div class="row"><button type="button" class="btn primary" id="sm-cv">Continuar</button></div>';
+  }
   const SRC=l=>"Conferido: a pronúncia entre barras (IPA) vem do Wikcionário, pelos dados do "+(l==="it"?"WikiPron":"ipa-dict e do WikiPron")+". Os sons das letras foram comparados com a Wikipédia em inglês, «"+{fr:"French",it:"Italian",en:"English",de:"German"}[l]+" orthography», consultada em 28/12/2026. O «como fala», em verde, é uma aproximação para quem fala português. Ele, as dicas de boca e as traduções foram escritos por Claude, sem fonte conferida.";
   const ASK={s:"Como soa? Escreva com letras do português",c:"Complete as letras que faltam",w:"Escreva a palavra inteira"};
   function render(){
     let h;
-    if(so.i<0)h=study();
+    if(so.i<0)h=so.cover?cover():study();
     else{
       const [k,x]=so.q[so.i],w=so.ws[x],r=so.res,rep=so.i>=so.n,L=LNAME[S.lang].toLowerCase();
       h='<p class="ocount">'+(rep?"De novo, para fixar":(so.i+1)+" de "+so.n)+" · acertos: "+so.score+"</p>";
@@ -128,6 +133,7 @@
   }
   $("#gstage").addEventListener("click",ev=>{
     if(!P||P.type!=="som"||!so)return;
+    if(ev.target.closest("#sm-cv")){so.cover=false;render();$("#gstage").scrollTop=0;return;}
     if(ev.target.closest("#sm-go")||ev.target.closest("#sm-next")){step();return;}
     if(ev.target.closest("#sm-ok")){check();return;}
     if(ev.target.closest("#sm-hint")){

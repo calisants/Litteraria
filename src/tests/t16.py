@@ -15,7 +15,7 @@ try:
     pg.evaluate("()=>{S.lang='fr';S.done={};S.rv={};S.rvv={};S.sk={};S.rfd=ymd();save()}")
     # v1.82: as Cenas abrem a trilha; depois delas, pronúncia
     s=pg.evaluate("()=>planText()");print(s);assert 'cena «' in s,s
-    pg.evaluate("()=>{lessonPath().filter(r=>r.page.type==='cena').forEach(r=>S.done['fr:'+r.page.id]=1)}")
+    pg.evaluate("()=>{lessonPath().filter(r=>r.page.type==='cena').forEach(r=>S.done['fr:'+r.page.id]=1);ETAPAS.forEach((_,i)=>S.trl['fr:etapa-'+(i+1)]=[1,1])}")  # v1.111: Cenas e revisão das etapas
     s=pg.evaluate("()=>planText()");print(s);assert 'Pronúncia' in s
     pg.evaluate("()=>{lessonPath().filter(r=>r.vol===2).forEach(r=>S.done['fr:'+r.page.id]=1)}")
     s=pg.evaluate("()=>planText()");print(s);assert 'Vocabulário · Conheça #' in s and 'Cumprimentos' not in s,s  # v1.89: temas cobertos pelas Cenas saem de «Hoje»

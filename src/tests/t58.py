@@ -34,7 +34,7 @@ try:
     # todas as páginas até o fim, com um erro de propósito em cada uma
     for l in N:
         for i in range(1,N[l]+1):
-            pg.evaluate("([l,i])=>{closeSheet();S.lang=l;S.vol=2;save();startPage('som-'+i)}",[l,i])
+            pg.evaluate("([l,i])=>{closeSheet();S.lang=l;S.vol=2;save();startPage('som-'+i)}",[l,i]);assert pg.locator('.sm-cv').count()==1;pg.click('#sm-cv')
             t=pg.inner_text('#gstage');assert 'undefined' not in t and pg.locator('#gstage .prow').count()==8
             assert pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('#gstage .prow')].every(e=>e.scrollWidth<=e.clientWidth+1)"),(l,i)
             if l=='fr' and i in(1,4): shot(pg,'1-estudo-fr-%d'%i)
@@ -61,7 +61,7 @@ try:
     # palavra do vocabulário entra em S.sk; palavra só daqui, não
     assert pg.evaluate("()=>Object.keys(S.sk.fr||{}).every(k=>vIdx().fr[k])&&!(S.sk.fr||{}).est")
     # escreveu na língua em vez do som: aviso, sem contar erro; dica
-    pg.evaluate("()=>{closeSheet();S.lang='fr';S.vol=2;save();startPage('som-4')}");pg.click('#sm-go');c=pg.evaluate(CUR)
+    pg.evaluate("()=>{closeSheet();S.lang='fr';S.vol=2;save();startPage('som-4')}");pg.click('#sm-cv');pg.click('#sm-go');c=pg.evaluate(CUR)
     pg.fill('#sm-in',c['w']['w']);pg.click('#sm-ok');assert pg.evaluate(CUR)['res'] is None and 'Assim se escreve em francês' in pg.inner_text('#gstage')
     for _ in range(3):
         c=pg.evaluate(CUR);pg.fill('#sm-in',c['w']['how'].split('(')[0]);pg.click('#sm-ok');pg.click('#sm-next')

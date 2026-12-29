@@ -151,6 +151,7 @@ const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.pag
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const tr=trlPendRef();if(tr)return tr; /* v1.109: primeiro fecha a Cena começada (trilha.js) */
+  const et=etNow();if(et)return etRef(et); /* v1.111: depois, a ordem das 6 etapas (etapas.js) */
   const up=lessonPath().find(eligible)||null;
   if(S.sq>=2&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
   return up;
@@ -159,6 +160,7 @@ function nextNewPage(){
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
   const tr=trlAfter(p);if(tr)return tr;
+  if(inEtapas(p)){const n=etNow();if(n)return etRef(n);}
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
   _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{
@@ -205,6 +207,7 @@ function todayPlan(){
   const r=nextNewPage();return r?{kind:"lesson",ref:r}:{kind:"done",gated:gatedLeft()};
 }
 function lessonName(r){
+  if(r.etapa!==undefined)return "revisão da etapa «"+ETAPAS[r.etapa].t+"»";
   if(r.page.type==="cena")return "cena «"+(r.page.sub||"")+"»";
   const V=VOLUMES.find(v=>v.id===r.vol),t=V.types.find(x=>x[0]===r.page.type);
   return V.title.replace(/^Volume \d · /,"")+" · "+(t?t[2]:"")+" #"+r.page.n+(r.page.sub?" · "+r.page.sub:"");

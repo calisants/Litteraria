@@ -16,7 +16,7 @@ try:
     LN={'fr':'francês','it':'italiano','en':'inglês','de':'alemão'};todos=[]
     # o botão e a lista de séries em cada idioma
     for L in IDS:
-        pg.evaluate("(l)=>{S.lang=l;S.cat=true;save();go('vol')}",L);assert pg.locator('[data-game="serie"]').is_visible()
+        pg.evaluate("(l)=>{S.lang=l;save();go('books')}",L);assert pg.locator('[data-game="serie"]').is_visible()
         assert pg.inner_text('#serie-t')=='Séries em '+LN[L]
         if L=='fr': shot(pg,'1-licoes')
         pg.click('[data-game="serie"]');pg.wait_for_timeout(200)
@@ -86,10 +86,10 @@ try:
     while pg.locator('.toc-more:visible').count(): pg.locator('.toc-more:visible').first.click()
     n=pg.evaluate("()=>[...document.querySelectorAll('#toc [data-id^=\"serie-\"]')].filter(b=>b.offsetParent).length");assert n==5,n
     # reabrir o app em alemão e ir direto a Lições: sem volumes vazios
-    pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('vol')")
+    pg.evaluate("()=>{closeSheet();S.lang='de';save();go('home')}");pg.reload();pg.wait_for_timeout(1000);pg.evaluate("()=>go('books')")
     assert pg.locator('[data-game="serie"]').is_visible()
     # cada botão só aparece se houver página no idioma (desde a v1.104 a Pronúncia existe em alemão)
-    assert pg.evaluate("""()=>[...document.querySelectorAll('#s-vol [data-pick-vol]')].every(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);return b.hidden===!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game))})""")
+    assert pg.evaluate("""()=>[...document.querySelectorAll('[data-pick-vol]')].every(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);return b.hidden===!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game))})""")
     # o piloto continua com as Cenas na trilha
     assert pg.evaluate("()=>lessonPath().filter(r=>pageInLang(r.page))[0].page.id")=='cena-de-hallo'
     assert not errs,errs;print('t55 ok');b.close()

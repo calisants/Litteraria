@@ -18,7 +18,7 @@ try:
     pg.click('[data-trainlang=it]');assert pg.inner_text('#sheet-title')=='Treino de Italiano' and pg.evaluate("()=>S.lang")=='it'
     assert 'Italiano' in pg.inner_text('#sheet-in')
     pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");pg.click('[data-train=w]');pg.wait_for_timeout(200);assert 'Italiano' in pg.inner_text('#g-sub');print('sub:',pg.inner_text('#g-sub'))
-    pg.evaluate("()=>go('home')");assert 'Italiano' in pg.inner_text('#today-sub')
+    pg.evaluate("()=>go('home')");assert 'Italiano' in pg.inner_text('#et-line')
     # sugestões: tela própria, sem GitHub; envio por formulário quando configurado
     pg.evaluate("()=>{go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");pg.click('#s-settings [data-feedback]');assert pg.is_visible('#s-feedback') and pg.is_visible('#fb-text')
     pg.evaluate("()=>{window.__real=FB_FORM.action;FB_FORM.action='';openFeedback()}");assert pg.is_disabled('#fb-send') and 'ainda não foi ativado' in pg.inner_text('#fb-note')
@@ -34,7 +34,7 @@ try:
     pg.click('#fb-back');assert pg.is_visible('#s-home') or pg.is_visible('#s-settings')
     # volumes
     v=pg.evaluate("()=>VOLUMES.map(v=>v.title+' :: '+v.types.map(t=>t[0]).join(','))");print(*v,sep='\n')
-    assert [x.split(' ·')[0] for x in v]==['Volume 1','Volume 2','Volume 3','Volume 4','Volume 5']
+    assert [x.split(' ::')[0] for x in v]==['Pronúncia','Vocabulário','Jogos de palavras','Gramática','Conversação']
     assert v[2].endswith('odd,connect,search,cross,memoria,citacao,trecho,regra,ouvir,genero,ditado,parece')
     # seeds de páginas movidas continuam com o volume de origem
     s=pg.evaluate("()=>{S.lang='fr';S.vol=5;const r=[];for(const id of ['tema-comida','ditado-comida']){P=VOLUME5.pages.find(p=>p.id===id);r.push([P.vid,P.id])}return r}");print(s);assert all(x[0]==2 for x in s)

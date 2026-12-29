@@ -6,7 +6,7 @@ with sync_playwright() as p:
     print('today sub:',pg.inner_text('#today-sub'))
     pg.screenshot(path='t-home.png')
     # abrir presente #1 fr pelo indice
-    pg.click('#go-games');pg.click('#s-vol [data-k=lang][data-v=fr]');pg.evaluate("()=>{document.querySelector('#vol-cat').open=true}");pg.click('[data-pick-vol="4"]')
+    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');pg.click('#go-lib');pg.click('[data-pick-vol="4"]')
     pg.click('.toc-row[data-id="presente-1"]');pg.wait_for_timeout(100)
     # errar primeiro item, acertar o resto
     for i in range(6):
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.click('#sheet-close');pg.click('#s-game [data-back]');pg.click('#s-index [data-back]');pg.click('#go-home')
     pg.evaluate("()=>{Object.keys(S.rv).forEach(k=>S.rv[k][0]=Date.now()-1000);save();renderMe();}")
     print('today sub:',pg.inner_text('#today-sub'))
-    pg.click('#go-review');pg.wait_for_timeout(100)
+    pg.evaluate('()=>startReview()');pg.wait_for_timeout(100)
     print('title:',pg.inner_text('#g-title'),'| n items',pg.evaluate("()=>gm.items.length"))
     # modo digitar
     pg.click('#typed-toggle');pg.wait_for_timeout(50)

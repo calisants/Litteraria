@@ -30,6 +30,7 @@ try:
     for l,i in (('it','som-1'),('it','serie-it-baby'),('de','cena-de-hallo')):
         pg.evaluate("([l,i])=>{S.lang=l;S.vol=VOLUMES.find(v=>v.pages.some(p=>p.id===i)).id;startPage(i)}",[l,i]);pg.wait_for_timeout(300)
         if i!='som-1': pg.evaluate("()=>__cnGo(1)")
+        else: pg.click('#sm-cv')
         assert 'Ainda sem revisão humana.' in pg.inner_text('#gstage'),i
     pg.evaluate("()=>{S.lang='fr';const i='cena-fr-cafe';S.vol=VOLUMES.find(v=>v.pages.some(p=>p.id===i)).id;startPage(i);__cnGo(1)}")
     assert 'revisão humana' not in pg.inner_text('#gstage')

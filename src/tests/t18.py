@@ -55,8 +55,8 @@ try:
     pg.evaluate("()=>{S.lang='fr';startPage('conheca-pp1-1')}");pg.wait_for_timeout(250)
     t=pg.inner_text('#s-game');print(t[:260].replace(chr(10),' | '));assert 'O Pequeno Príncipe' in t
     # organização: Lições abre direto os volumes (com idioma); apagar estatísticas fica em Estatísticas; Ajustes em grupos
-    pg.evaluate("()=>{S.lang='fr';S.style='padrao';save();go('home')}");pg.click('#go-games');assert pg.is_visible('#s-vol') and pg.is_visible('#s-vol [data-k=lang]')
-    pg.click('#s-vol [data-k=lang][data-v=it]');assert pg.evaluate("()=>S.lang")=='it' and 'Italiano' in pg.inner_text('#vol-lang')
+    pg.evaluate("()=>{S.lang='fr';S.style='padrao';save();go('home')}");pg.click('#go-games');assert pg.is_visible('#s-vol') and pg.is_visible('#go-lang')
+    pg.click('#go-lang');pg.click('[data-pick-lang=it]');assert pg.evaluate("()=>S.lang")=='it' and 'Italiano' in pg.inner_text('#vol-lang')
     pg.click('#go-home');assert pg.is_visible('#s-home')
     pg.evaluate("()=>go('stats')");assert pg.is_visible('#clear-stats')
     pg.evaluate("()=>go('profile')");assert not pg.is_visible('#clear-stats')

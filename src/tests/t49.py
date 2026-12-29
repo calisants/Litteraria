@@ -7,7 +7,7 @@ srv=subprocess.Popen(['python3','-m','http.server','8789','-d',root],stdout=subp
 import sys
 def solve(pg,wrong=False):
     """responde o exercício da tela (certo, ou errado de propósito)"""
-    e=pg.evaluate("()=>{const c=__cnState(),r=c.ex[c.st[c.i].i];return {t:r.e.t,ans:r.ans,s:r.e.s||'',pt:r.e.pt||'',w:r.e.w?(r.e.w.a?(r.e.w.a==\"l'\"?\"l'\"+r.e.w.w:r.e.w.a+' '+r.e.w.w):r.e.w.w):''}}")
+    e=pg.evaluate("()=>{const c=__cnState(),r=c.ex[c.st[c.i].i];return {t:r.e.t,ans:r.ans,s:r.e.s||'',pt:r.e.pt||'',n:r.e.t==='par'?r.e.l.length:0,w:r.e.w?(r.e.w.a?(r.e.w.a==\"l'\"?\"l'\"+r.e.w.w:r.e.w.a+' '+r.e.w.w):r.e.w.w):''}}")
     if e['t']=='ordenar':
         ws=e['s'].split(' ')
         if wrong: ws=ws[::-1]
@@ -15,7 +15,13 @@ def solve(pg,wrong=False):
             idx=pg.evaluate("([w])=>{const c=__cnState(),r=c.ex[c.st[c.i].i];for(let k=0;k<r.tk.length;k++){if(r.tk[k]===w&&r.pick.indexOf(k)<0)return k}return -1}",[w])
             assert idx>=0;pg.click('[data-ct="%d"]'%idx)
         pg.click('#cn-check')
-    elif e['t']=='escrever':
+    elif e['t']=='par':
+        if wrong:
+            pg.click('[data-cp="l0"]');pg.click('[data-cp="r1"]')
+        for i in range(e['n']): pg.click('[data-cp="l%d"]'%i);pg.click('[data-cp="r%d"]'%i)
+    elif e['t']=='traduz':
+        pg.fill('#cn-win','xyz' if wrong else e['s']);pg.click('#cn-wok')
+    elif e['t'] in ('escrever','som'):
         pg.fill('#cn-win','xyz' if wrong else e['w']);pg.click('#cn-wok')
     else:
         pg.click('[data-cn="%d"]'%(((e['ans']+1)%len(pg.locator('[data-cn]').all())) if wrong else e['ans']))
@@ -25,11 +31,11 @@ def run(pg,K,CID,LG='fr'):
     pg.evaluate("()=>{S.vol=3;S.lang='%s';S.done={};S.rvv={};S.sk=S.sk||{};save();closeSheet();startPage('cena-%s-%s')}"%(LG,LG,CID));pg.wait_for_timeout(300)
     txt=pg.inner_text('#gstage');assert d0['t'] in txt
     st=pg.evaluate("()=>__cnState().st.map(s=>s.k)")
-    assert st[0]=='cena' and st[1]=='palavras' and st[-1]=='fim' and st.count('ex')==10,(CID,st)
+    assert st[0]=='cena' and st[1]=='palavras' and st[-1]=='fim' and st.count('ex')==7+d0['ex'].__len__()-sum(x['t']=='ver' for x in d0['ex']),(CID,st)
     # exercícios intercalados: há exercício entre «palavras» e «frases» e entre «frases» e «dlg»
     assert st.index('ex')<st.index('frases')<max(i for i,k in enumerate(st) if k=='ex'),st
     types=pg.evaluate("()=>__cnState().ex.map(r=>r.e.t)")
-    assert 'escrever' in types and 'ouvir' in types,types
+    assert types[:6]==['par']*3+['som']*3 and 'ouvir' in types and 'ver' not in types,types
     seen='';n_ex=0;pts=0;wrong_done=False
     while True:
         k=pg.evaluate("()=>{const c=__cnState();return c.st[c.i].k}")
@@ -66,6 +72,7 @@ def run(pg,K,CID,LG='fr'):
     voc=pg.evaluate("([l,k])=>__cenaData[l][k].words.map(w=>w.w.toLowerCase())",[LG,K])
     assert pg.evaluate("([l,v])=>v.every(w=>S.rvv[l+':v|'+w])",[LG,voc]),'palavras da cena na revisão'
     assert pg.evaluate("(id)=>lessonPath().some(x=>x.page.id===id)","cena-%s-%s"%(LG,CID))
+    pg.evaluate("()=>document.querySelectorAll('#sheet details').forEach(d=>d.open=true)")
     if pg.locator('[data-cngram]').count():
         pg.click('[data-cngram]');pg.wait_for_timeout(300)
         assert pg.evaluate("()=>P&&P.type!=='cena'&&GRAMTYPES.indexOf(P.type)>=0"),'Estrutura abre a gramática'
