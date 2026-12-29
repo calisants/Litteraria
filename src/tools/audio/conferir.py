@@ -17,4 +17,5 @@ for txt,v,k,key in o[l][i::n]:
     if time.time()>fim:break
     y,_=librosa.load(os.path.join(dest,l,key+'.mp3'),sr=16000);s,_=m.transcribe(y,language=l,beam_size=1,condition_on_previous_text=False,without_timestamps=True,max_new_tokens=100)
     h=''.join(x.text for x in s).strip();r[key]=[round(difflib.SequenceMatcher(None,ph(txt),ph(h) if h else '',autojunk=False).ratio(),2),txt,h]
+    if len(r)%200==0:json.dump(r,open(out,'w',encoding='utf8'),ensure_ascii=False)
 json.dump(r,open(out,'w',encoding='utf8'),ensure_ascii=False);print(l,i,len(r))

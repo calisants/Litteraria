@@ -21,6 +21,6 @@ if __name__=='__main__':
         f=os.path.join(dest,l,key+'.mp3')
         if (redo is not None and key not in redo) or (redo is None and os.path.exists(f)): continue
         if time.time()>fim: break
-        w,_=t.synthesize(txt,voice_style=st[v],lang=l,total_steps=12,speed=.95);d=mp3(w,t.sample_rate)
+        w,_=t.synthesize(txt.replace('„','«').replace('“','»'),voice_style=st[v],lang=l,total_steps=12,speed=.95);d=mp3(w,t.sample_rate)
         open(f+'.tmp','wb').write(d);os.replace(f+'.tmp',f);c+=1
     print(l,i,'feitos agora',c,flush=True)
