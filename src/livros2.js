@@ -115,8 +115,8 @@
   function openCad(){
     const L=S.lang,rows=S.cad.map((c,i)=>[c,i]).filter(x=>x[0].l===L);
     openSheet("Meu caderno · "+LNAME[L],
-      (rows.length?rows.map(([c,i])=>'<div class="cad-row"><span><b>'+esc(c.w)+"</b> "+speakBtn(c.w)+" "+(c.pt?esc(c.pt):"<i>sem tradução salva</i>")+(c.b&&BK[c.b]?" <small>· «"+esc(BK[c.b].name)+"»</small>":"")+'</span><button type="button" class="btn" data-cad-del="'+i+'" aria-label="Tirar '+esc(c.w)+' do caderno">Tirar</button></div>').join(""):'<p class="help">Seu caderno de '+esc(LNAME[L])+' está vazio. No leitor, toque numa palavra e use «Guardar no caderno».</p>')+
-      '<p class="help">As palavras guardadas voltam nos «Cartões de revisão» do Treino (só as que têm tradução salva).</p>',false);
+      (rows.length?rows.map(([c,i])=>'<div class="cad-row"><span><b>'+esc(c.w)+"</b> "+speakBtn(c.w)+" "+(c.pt?esc(c.pt):"<i>sem tradução salva</i>")+(c.b&&BK[c.b]?" <small>· «"+esc(BK[c.b].name)+"»</small>":"")+'</span><button type="button" class="btn" data-cad-del="'+i+'" aria-label="Tirar '+esc(c.w)+' do caderno">Tirar</button></div>').join(""):'<p class="help">Seu caderno de '+esc(LNAME[L])+' está vazio. No leitor, toque numa palavra e use «Guardar no caderno», ou escolha expressões ao terminar uma leitura.</p>')+
+      '<p class="help">O que você guarda volta em «Revisar agora», em Praticar (só o que tem tradução salva).</p>',false);
   }
   window.openCad=openCad;
   document.addEventListener("click",e=>{
@@ -302,8 +302,7 @@
     if(e.target.closest("#rd-done")){
       const items=Object.keys(rd.found).slice(0,15).map(k=>rd.found[k]);
       markDone();sfx("done");
-      if(items.length)doneSheet("Leitura concluída · palavras do trecho",items);
-      else openSheet("Leitura concluída","<p class=\"help\">Esse trecho não tem palavras do vocabulário do livro neste app, mas ler no original já conta.</p>",true);
+      {const m=/^leitura-(.+)-(\d+)$/.exec(P.id),x=m&&(BOOKEXP[m[1]]||[])[m[2]-1]||[];exprSheet("Leitura concluída",x,items,m?m[1]:"","Expressões tiradas do trecho. Tradução: escrita por Claude, sem fonte conferida.");}
     }
   });
 
@@ -481,8 +480,7 @@
     if(e.target.closest("#rdr-done")){
       const items=Object.keys(RK.found).slice(0,15).map(k=>RK.found[k]);
       S.cap[capKey(RK.id,RK.data.n)]=1;save();sfx("done");
-      if(items.length)doneSheet("Capítulo concluído · palavras do capítulo",items);
-      else openSheet("Capítulo concluído","<p class=\"help\">Esse capítulo não tem palavras do vocabulário do livro neste app, mas ler no original já conta.</p>",true);
+      exprSheet("Capítulo concluído",chapExpr(RK.data.p,S.trad==="nat"),items,RK.id,"Frases do capítulo, com a tradução do livro no app (Claude, sem fonte conferida).");
     }
   });
   $("#rdr-back").addEventListener("click",()=>{if(RK.ch!==null)renderChapterList();else go("books");});

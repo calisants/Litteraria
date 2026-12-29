@@ -12,7 +12,7 @@ try:
     # rótulos antigos: a tela mostra a tradução; «scena» continua «cena» de verdade
     pg.evaluate("""()=>{S.lang='it';S.sk.it={stipendio:[0,4,'ciclo'],scena:[0,3,'cena'],giardino:[0,2,'ciclo'],naoexiste:[0,2,'jardim']};
       S.done={'it:som-1':1,'it:qualivro-it-1':1};S.plays={it:{cross:2,cena:3,qualivro:4,genero:1}};go('stats')}""")
-    t=pg.inner_text('#st-body')
+    pg.evaluate("()=>document.querySelectorAll('#st-body details').forEach(d=>d.open=true)");t=pg.inner_text('#st-body')
     assert 'salário' in t and 'ciclo' not in t and 'jardim · errou 2x' in t,t
     assert pg.evaluate("()=>[skPt('it','scena'),skPt('it','naoexiste')]")==['cena','']
     n=pg.evaluate("()=>VOLUMES.reduce((n,v)=>n+v.pages.filter(pageInLang).length,0)")

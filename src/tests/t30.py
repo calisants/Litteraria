@@ -35,8 +35,8 @@ try:
     assert (st[1]+st[2])%4!=f0
     pg.click('#cic-next');assert 'Ciclo concluído' in pg.inner_text('#sheet')
     # Treino mostra o botão e Hoje usa o ciclo
-    pg.evaluate("(w)=>{S.rvv={};S.rvv['en:v|'+w]=[1,0,0];save();closeSheet();openTrainMenu();document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)}",w)
-    assert pg.is_visible('#train-cycle');pg.click('#train-cycle');assert 'Ciclo da palavra' in pg.inner_text('#sheet-title')
+    pg.evaluate("(w)=>{S.rvv={};S.rvv['en:v|'+w]=[1,0,0];save();closeSheet();openTrainMenu();}",w)
+    assert pg.is_visible('#train-now');pg.click('#train-now');assert 'Ciclo da palavra' in pg.inner_text('#sheet-title')
     pg.evaluate("(w)=>{closeSheet();startToday()}",w);assert 'Ciclo da palavra' in pg.inner_text('#sheet-title')
     assert not errs,errs
     print('ok t30 errs',errs)

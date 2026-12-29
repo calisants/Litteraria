@@ -29,14 +29,14 @@ try:
     p0=pg.evaluate("()=>{const p=lessonPath().find(eligible).page;wordsOf(p).forEach(e=>{S.sk.fr=S.sk.fr||{};S.sk.fr[e.w.toLowerCase()]=[3,0,'x']});return p.id}")
     s2=pg.evaluate("()=>planText()");print(s2);assert pg.evaluate("()=>lessonPath().find(eligible).page.id")!=p0
     # palavras erradas
-    pg.click('#go-train');pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert pg.is_disabled('[data-train=r]') or True
+    pg.click('#go-train');pg.click('#train-more');assert pg.is_disabled('[data-train=r]') or True
     pg.evaluate("()=>closeSheet()")
     pg.evaluate("()=>{S.sk={fr:{}};const ws=Object.values(VOCAB.fr).flat().slice(0,12);ws.forEach(e=>{S.sk.fr[e.w.toLowerCase()]=[0,2,e.pt]});save()}")
     assert pg.evaluate("()=>weakWords().length")==12
     assert pg.evaluate("()=>todayPlan().kind")=='weak' and 'reforçar 12' in pg.evaluate("()=>planText()")
     pg.evaluate("()=>{S.rvv['fr:v|bonjour']=[Date.now()-1,0,0]}");assert pg.evaluate("()=>todayPlan().kind")=='review','revisão vencida vem antes'
     pg.evaluate("()=>{S.rvv={}}")
-    pg.click('#go-train');pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert not pg.is_disabled('[data-train=r]') and 'Revisar palavras que errei (12)' in pg.inner_text('#sheet-in')
+    pg.click('#go-train');pg.click('#train-more');assert not pg.is_disabled('[data-train=r]') and 'Palavras que errei (12)' in pg.inner_text('#sheet-in')
     pg.click('[data-train=r]');pg.wait_for_timeout(300)
     n=pg.evaluate("()=>[gm.items.length,gm.drill,gm.items.every(i=>i._force)]");print(n);assert n==[10,True,True]
     wk=pg.evaluate("()=>weakWords().map(e=>e.w.toLowerCase())")
@@ -44,7 +44,7 @@ try:
     pg.fill('#gm-typed',ans);pg.click('#gm-submit');assert 'Certo' in pg.inner_text('#gm-status')
     h=pg.evaluate("(k)=>S.sk.fr[k]",k);print('após acerto',h);assert h[0]==1
     # sem palavras erradas: botão desligado
-    pg.evaluate("()=>{S.sk={};closeSheet();go('home')}");pg.click('#go-train');pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");assert pg.is_disabled('[data-train=r]') and '(0)' in pg.inner_text('#sheet-in')
+    pg.evaluate("()=>{S.sk={};closeSheet();go('home')}");pg.click('#go-train');pg.click('#train-more');assert pg.is_disabled('[data-train=r]') and '(0)' in pg.inner_text('#sheet-in')
     print('erros:',errs);assert not errs
     b.close()
 finally: srv.terminate()

@@ -57,7 +57,7 @@ function dueItems(max){
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
   {
-    /* v1.111: uma coisa por vez, a lição de agora. A revisão fica no Treino (número na barra) e o resto em Lições. */
+    /* v1.111: uma coisa por vez, a lição de agora. A revisão fica em Praticar (número na barra) e o resto em Lições. */
     const p=studyPlan(),cp=p.scene?cenaPic(p.scene):null,it=p.kind==="etapa"?etText(p.item):null,n1=p.n>1?"palavras":"palavra";
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
     const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp&&!it?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
@@ -68,7 +68,7 @@ function renderToday(){
     el.textContent=p.kind==="revisit"?"Cena para rever":sc?"Cena "+(sc.indexOf(p.scene)+1)+" de "+sc.length:it?"O que você viu nesta etapa":"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
     $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"||(it&&it.on)?"Continuar":p.kind==="done"?"Ver mais":"Começar";
     const due=dueCount(),bd=$("#tr-n");bd.hidden=!due;bd.textContent=due>99?"99+":due;
-    $("#go-train").setAttribute("aria-label",due?"Treino, "+due+" para revisar":"Treino");
+    $("#go-train").setAttribute("aria-label",due?"Praticar, "+due+" para revisar":"Praticar");
     renderPath(p);
     if(!$("#s-vol").hidden)renderEtapas();
   }
@@ -83,6 +83,7 @@ function showGame(title,sub){
   ["#stage","#cstage","#sstage","#ostage","#lstage","#rstage","#gstage"].forEach(s=>{$(s).hidden=s!=="#gstage";});
   ["cross","search","connect","sentence","odd","listen","resp","gram"].forEach(d=>{$("#dock-"+d).hidden=d!=="gram";});
   $("#g-list").hidden=true;$("#kb-toggle").hidden=true;$("#zoom-toggle").hidden=true;
+  $("#s-game [data-back]").dataset.back="praticar"; /* numa lição, renderSeg (etapas.js) troca logo depois */
   fitFn=null;seedOff();
 }
 function startReview(){
@@ -111,7 +112,7 @@ function drillWord(){
 function startDrill(kind,tid){
   lastDrill={kind:kind,tid:tid};
   P={id:"treino",type:"treino",n:0};
-  showGame("Treino",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
+  showGame("Praticar",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
   const items=[];
   if(kind==="f")focusWords().l.forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});
   else if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
@@ -121,36 +122,42 @@ function startDrill(kind,tid){
   loadGram();
 }
 STAGES.treino="#gstage";DOCKS.treino="gram";GAMEFN.treino=()=>lastDrill?startDrill(lastDrill.kind,lastDrill.tid):openTrainMenu();
-function openTrainMenu(){
-  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0,all=due||dueCount(),gl=focusGoal();
-  openSheet("Treino de "+LNAME[S.lang],
-    '<p class="help">Idioma do treino (é o mesmo idioma do app):</p>'+
-    '<div class="seg" role="group" aria-label="Idioma do treino" style="margin-bottom:12px">'+Object.keys(LNAME).map(l=>'<button type="button" data-trainlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("")+"</div>"+
-    '<p class="help">Sem regra na tela: é para testar o que você já sabe. Cada acerto tira a palavra da lista de revisão.</p>'+
-    /* v1.90 (auditoria): um botão principal escolhe sozinho (palavras vencidas → Ciclo da palavra; sem nada vencido → Só 5 minutos);
-       as outras formas ficam recolhidas. Antes, sessao5.js e noite.js enfiavam botões aqui embrulhando openTrainMenu. */
-    (gl.text?'<div class="note trgoal"><b>Objetivo de agora</b><br>'+esc(gl.text)+'<button type="button" class="btn wide primary" data-goal-go="words">Começar</button></div>':"")+
-    '<button type="button" class="btn wide'+(gl.text?"":" primary")+'" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":all?"Revisar agora ("+all+(all>1?" itens":" item")+")":"Treino rápido de 5 minutos")+"</button>"+
-    (phraseScenes().length?'<button type="button" class="btn wide" id="train-trad" style="margin-bottom:8px">Escrever frases a partir da tradução</button>':"")+
-    '<details class="trmore"><summary class="btn wide">Outras formas de treinar</summary><div style="margin-top:8px">'+
-    '<button type="button" class="btn wide" id="train-five" style="margin-bottom:8px">Só 5 minutos (6 passos rápidos)</button>'+
-    '<button type="button" class="btn wide" id="train-two" style="margin-bottom:8px">Só 2 minutos (3 passos)</button>'+
-    '<button type="button" class="btn wide" id="train-night" style="margin-bottom:8px">Cruzadas da noite (calma)</button>'+
-    '<button type="button" class="btn wide" id="train-cycle" style="margin-bottom:8px"'+(due?"":" disabled")+'>Ciclo da palavra ('+due+")</button>"+
-    '<button type="button" class="btn wide" id="train-cards" style="margin-bottom:8px"'+(due?"":" disabled")+'>Cartões: Fácil / Preciso rever ('+due+")</button>"+
-    '<button type="button" class="btn wide" id="train-mem" style="margin-bottom:8px">Memória das palavras em revisão</button>'+
-    '<button type="button" class="btn wide" data-train="r" style="margin-bottom:8px"'+(nw?"":" disabled")+'>Revisar palavras que errei ('+nw+")</button>"+
-    (due?"":'<p class="help">Nada vencido para revisar hoje: o Ciclo e os Cartões voltam quando houver.</p>')+
-    '<h3 class="lab trh">Digitar</h3>'+
-    '<button type="button" class="btn wide" data-train="w" style="margin-bottom:8px">Palavras: português → '+esc(LNAME[S.lang])+"</button>"+
-    (!Object.keys(L).length?"":'<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
-      Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details>")+"</div></details>",false);
+/* v1.113: Praticar é uma tela. O botão grande escolhe sozinho: palavras vencidas → Ciclo da palavra; sem nada vencido, as que
+   ela mais erra; senão, 5 minutos. As linhas abrem o resto: cada coisa aparece num lugar só. */
+function openTrainMenu(){closeSheet();go("praticar");}
+const prDue=()=>(typeof dueWords==="function"?dueWords().length:0)||dueCount();
+function renderPraticar(){
+  const due=prDue(),gl=focusGoal(),L=DRILL.labels[S.lang]||{};
+  const row=(at,ic,t,d)=>'<button type="button" class="tile plain" '+at+'><img class="mic" src="img/d/'+ic+'.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>'+t+"</b><small>"+d+"</small></span></button>";
+  $("#pr-body").innerHTML='<div class="pr-now"><button type="button" class="btn wide primary" id="train-now">'+(due?"Revisar agora":gl.text?"Reforçar agora":"Praticar 5 minutos")+"</button>"+
+    '<p class="help">'+(due?due+(due>1?" palavras ou frases voltaram para você rever.":" palavra ou frase voltou para você rever."):gl.text?esc(gl.text):"Nada para rever hoje. São 6 passos rápidos.")+"</p>"+
+    '<button type="button" class="nx-all" id="train-more">Revisar de outro jeito ›</button></div>'+
+    '<div class="tiles one vols">'+
+    (phraseScenes().length?row('id="train-trad"',"pen","Escrever frases","Leia em português e escreva em "+esc(LNAME[S.lang].toLowerCase())):"")+
+    row('id="train-short"',"clock","Tenho pouco tempo","2 minutos, 5 minutos ou cruzadas calmas")+
+    row('data-pick-vol="1"',"ball","Jogos","Cruzadas, memória e outros")+
+    row('id="go-lib"',"list","Por assunto","Gramática, pronúncia, vocabulário e conversas")+
+    (Object.keys(L).length?row('id="train-verbs"',"ink","Verbos","Escreva cada verbo na forma certa"):"")+"</div>";
 }
+/* v1.113: os 4 jogos feitos com frases dos livros abrem em Livros */
+$("#books-games").addEventListener("click",()=>{const V=VOLUMES.find(v=>v.id===1);openSheet("Jogos com os livros",V.types.filter(t=>BKGAME[t[0]]&&V.pages.some(p=>p.type===t[0]&&pageInLang(p))).map(t=>trBtn('data-bkgame="'+t[0]+'"',esc(t[2]))).join(""),false);});
+$("#sheet-in").addEventListener("click",e=>{const b=e.target.closest("[data-bkgame]");if(b){closeSheet();S.vol=1;S.fGame=b.dataset.bkgame;S.fTheme="all";save();go("index");}});
+/* aviso de mudança de lugar: só para quem já usava o app */
+{const K="mots-parole-libmv",el=$("#lib-moved");let seen=true;try{seen=!!localStorage.getItem(K);if(!seen&&!Object.keys(S.done).length){localStorage.setItem(K,"1");seen=true;}}catch(_){}
+  el.hidden=seen;$("#lib-ok").addEventListener("click",()=>{el.hidden=true;try{localStorage.setItem(K,"1");}catch(_){}});}
+const trBtn=(at,t,off)=>'<button type="button" class="btn wide" '+at+' style="margin-bottom:8px"'+(off?" disabled":"")+">"+t+"</button>";
 $("#go-train").addEventListener("click",openTrainMenu);
+$("#s-praticar").addEventListener("click",e=>{
+  if(e.target.closest("#go-lib"))return go("lib");
+  if(e.target.closest("#train-now")){if(prDue())startReview();else if(focusGoal().text)startDrill("f");else if(window.__f5Open)__f5Open();return;}
+  if(e.target.closest("#train-short"))return openSheet("Tenho pouco tempo",trBtn('id="train-two"',"2 minutos: 3 passos")+trBtn('id="train-five"',"5 minutos: 6 passos")+trBtn('id="train-night"',"Cruzadas da noite: sem tempo e sem som"),false);
+  if(e.target.closest("#train-more")){
+    const due=typeof dueWords==="function"?dueWords().length:0,nw=weakWords().length;
+    return openSheet("Revisar de outro jeito",trBtn('id="train-cards"',"Cartões: Fácil ou Preciso rever ("+due+")",!due)+trBtn('id="train-mem"',"Memória com as palavras em revisão")+trBtn('data-train="r"',"Palavras que errei ("+nw+")",!nw)+trBtn('data-train="w"',"Palavras sorteadas: português → "+esc(LNAME[S.lang]))+(due?"":'<p class="help">Os Cartões voltam quando houver palavras para rever.</p>'),false);
+  }
+  if(e.target.closest("#train-verbs")){const L=DRILL.labels[S.lang]||{};openSheet("Verbos em "+LNAME[S.lang].toLowerCase(),Object.keys(L).map(t=>trBtn('data-train="v|'+esc(t)+'"',esc(L[t]))).join(""),false);}
+});
 $("#sheet-in").addEventListener("click",e=>{
-  const tl=e.target.closest("[data-trainlang]");
-  if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();openTrainMenu();return;}
-  if(e.target.closest("#train-now")){closeSheet();if(dueCount()||(typeof dueWords==="function"&&dueWords().length))startReview();else if(window.__f5Open)__f5Open();return;}
   const t=e.target.closest("[data-train]");
   if(t){closeSheet();const v=t.dataset.train;if(v==="w")startDrill("w");else if(v==="r")startDrill("r");else startDrill("v",v.slice(2));return;}
   if(e.target.closest("#drill-more")){closeSheet();GAMEFN.treino();return;}
@@ -164,7 +171,7 @@ function startToday(){
   if(pl.kind==="refresh"){S.rfd=ymd();save();return startLesson(pl.ref);}
   if(pl.kind==="lesson")return startLesson(pl.ref);
   if(pl.gated)return openSheet("Mais palavras primeiro","<p class=\"help\">Por enquanto você fez todas as lições de palavras e jogos disponíveis em "+esc(LNAME[S.lang])+". Ainda restam "+pl.gated+" páginas de gramática e frases, que abrem aos poucos conforme você acerta mais palavras. Treine e revise as palavras (menu Treino) e elas vão aparecendo. Você pode abri-las quando quiser em Lições.</p>",false);
-  openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente o Treino, que gera itens novos a cada rodada.</p>",false);
+  openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente Praticar, que gera itens novos a cada rodada.</p>",false);
 }
 $("#go-today").addEventListener("click",startStudy);
 /* meta diária nos ajustes */

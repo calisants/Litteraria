@@ -56,7 +56,7 @@ try:
     shot(pg,'conversa')
     # diálogos ramificados: todo caminho chega ao fim
     # Treino: conjugar
-    pg.evaluate("()=>{closeSheet();go('home');openTrainMenu()}");pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");shot(pg,'treino')
+    pg.evaluate("()=>{closeSheet();go('home');openTrainMenu()}");pg.click('#train-verbs');shot(pg,'treino')
     assert 'Präteritum' in pg.inner_text('#sheet-in')
     for t in ('presente','Präteritum','Perfekt','futuro','Konjunktiv II'):
         pg.evaluate("(t)=>startDrill('v',t)",t);pg.wait_for_timeout(120);assert 'undefined' not in pg.inner_text('#gstage') and not errs,(t,errs)

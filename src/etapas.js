@@ -101,8 +101,8 @@ function etReview(i){
     etMark(i,2);const nx=rvNext(i);
     if(nx){closeSheet();startLesson(nx);return;}
     etMark(i,1);const n=etNow(),left=!etDone(i);
-    openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam no Treino.":"")+"</p>"+
-      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando no Treino, e há mais lições na Biblioteca.</p>")+
+    openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam em Praticar.":"")+"</p>"+
+      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando em Praticar, e há mais lições na Biblioteca.</p>")+
       '<button type="button" class="btn wide" data-et-map>Ver as etapas</button>',false);
   }});
 }

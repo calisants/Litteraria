@@ -115,7 +115,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(typeof sv.fGame==="string"&&/^[a-z]+$/.test(sv.fGame))S.fGame=sv.fGame;
   if(sv.trad==="nat"||sv.trad==="lit")S.trad=sv.trad;
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
-  if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<40&&typeof c.pt==="string"&&c.pt.length<120&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
+  if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<=100&&typeof c.pt==="string"&&c.pt.length<=140&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
   /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
   if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):(cena-(fr|it|en|de)-[a-z]+|etapa-[1-6])$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
   if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
@@ -374,13 +374,16 @@ function skRec(w,label,ok){
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
 
 let clearStatsArmed=false;
-const SCREENS=["home","lang","vol","etapa","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
+const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
 let clearArmed=false;
+/* v1.113: jogos feitos com frases dos livros ficam em Livros, fora da lista de Jogos */
+const BKGAME={citacao:1,trecho:1,regra:1,ouvir:1};
+let langBack="vol"; /* a tela de idioma volta para onde foi aberta: Lições ou Praticar */
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
   /* barra de baixo (v1.102): some onde a pessoa está concentrada (lição e leitura) */
   $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
-  {const on={index:S.fGame==="serie"?"books":"vol",lib:"vol",etapa:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+  {const on={index:S.fGame==="serie"||BKGAME[S.fGame]?"books":"praticar",lib:"praticar",etapa:"vol",album:"books",lang:langBack}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
   if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
@@ -389,6 +392,7 @@ function go(name){
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
   if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
+  if(name==="praticar"){syncPrefs();renderPraticar();}
   if(name==="lib"||name==="books")syncPrefs();
   if(name==="stats"&&typeof renderToday==="function")renderToday();
   if(name==="stats"){syncPrefs();renderStats();}
@@ -397,10 +401,11 @@ function go(name){
 }
 $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)));
 $("#go-games").addEventListener("click",()=>go("vol"));
-$("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
-["#s-lib","#s-books"].forEach(q=>$(q).addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");}));
-$("#go-lang").addEventListener("click",()=>go("lang"));
-$("#go-lib").addEventListener("click",()=>go("lib"));
+$("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;lastDrill=null;save();syncPrefs();go(langBack);});
+["#s-lib","#s-books","#s-praticar"].forEach(q=>$(q).addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");}));
+const openLang=from=>{langBack=from;$("#s-lang [data-back]").dataset.back=from;go("lang");};
+$("#go-lang").addEventListener("click",()=>openLang("vol"));
+$("#pr-lang").addEventListener("click",()=>openLang("praticar"));
 $("#go-home").addEventListener("click",()=>go("home"));
 /* menu lateral do computador: os itens extras usam os mesmos botões do Início */
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const t=b.dataset.side;if(t==="profile")go("profile");else $({dict:"#go-dict",friends:"#go-friends",stats:"#go-stats",settings:"#go-settings"}[t]).click();});
@@ -412,7 +417,7 @@ function pageShown(p){
   if(!pageInLang(p))return false;
   if(S.vol!==4&&S.fTheme!=="all"&&!(p.themes&&p.themes.indexOf(S.fTheme)>=0))return false;
   if(S.vol===1&&S.fLevel!=="all"&&p.level!==S.fLevel)return false;
-  if(S.fGame!=="all"&&p.type!==S.fGame)return false;
+  if(S.fGame!=="all"?p.type!==S.fGame:BKGAME[p.type])return false;
   return true;
 }
 function buildThemeSelect(){
@@ -420,17 +425,19 @@ function buildThemeSelect(){
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
 const fltOn=()=>S.fTheme!=="all"||S.fGame!=="all"||(S.vol===1&&S.fLevel!=="all");
+const VOCGR=[["Conhecer","Ver a palavra, ouvir e ligar ao significado.",["conheca","tema"]],["Reconhecer","Achar a palavra certa entre as opções e dentro da frase.",["reco","contexto","completar"]],["Escrever","Lembrar a palavra e escrever sozinho.",["embaralhar","escreva","ditpal"]]];
 const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
   $("#vol-title").textContent=LNAME[S.lang]+" · "+V.title;
-  $("#f-game").innerHTML='<option value="all">Todas</option>'+V.types.map(t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>").join("");
+  const op=t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>",bg=!!BKGAME[S.fGame];
+  $("#f-game").innerHTML='<option value="all">Todas</option>'+(V.id===5?VOCGR.map(g=>'<optgroup label="'+g[0]+'">'+V.types.filter(t=>g[2].indexOf(t[0])>=0).map(op).join("")+"</optgroup>").join(""):V.types.filter(t=>bg||!BKGAME[t[0]]).map(op).join(""));
   $("#f-game").value=S.fGame;
   const num={};V.pages.forEach((p,i)=>{num[p.id]=i+1;});
   $("#f-theme").value=S.fTheme;$("#f-level").value=S.fLevel;
   const act=fltOn();
-  $("#s-index [data-back]").dataset.back=S.fGame==="serie"?"books":"lib";
+  $("#s-index [data-back]").dataset.back=S.fGame==="serie"||bg?"books":S.vol===1?"praticar":"lib";
   {const nm=[];if(S.vol!==4&&S.fTheme!=="all")nm.push($("#f-theme").selectedOptions[0].textContent);if(S.fGame!=="all")nm.push($("#f-game").selectedOptions[0].textContent);if(S.vol===1&&S.fLevel!=="all")nm.push($("#f-level").selectedOptions[0].textContent);
   $("#flt-sum").textContent=nm.length?"Filtro: "+nm.join(" · "):"Filtrar a lista";$("#flt-clear").hidden=!act;}
   $("#f-level-w").hidden=S.vol!==1;
@@ -438,9 +445,10 @@ function renderIndex(){
   $("#f-game-w").classList.toggle("one",S.vol===4);
   /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
   const sr=S.fGame==="serie",cn=(sr||S.fGame==="cena")&&typeof cenaPic==="function";
-  $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):"Escolha a lição";
-  $("#fltw").hidden=cn&&S.fTheme==="all";
+  $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):bg?V.types.find(t=>t[0]===S.fGame)[2]:"Escolha a lição";
+  $("#fltw").hidden=bg||cn&&S.fTheme==="all";
   renderVolHead(!act&&!cn);
+  if(bg)$("#vol-title").textContent=LNAME[S.lang];
   if(cn&&S.fTheme==="all"){
     const cs=V.pages.filter(p=>p.type===S.fGame&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
     $("#vol-title").textContent=LNAME[S.lang];
@@ -449,8 +457,11 @@ function renderIndex(){
     syncPrefs();renderStats();return;
   }
   let shown=0;
-  const html=V.types.map(t=>{
-    const pages=V.pages.filter(p=>p.type===t[0]&&pageShown(p));
+  /* v1.113: o Vocabulário aparece em 3 grupos (Conhecer, Reconhecer, Escrever), tema por tema, no lugar de 8 listas */
+  const secs=V.id===5&&S.fGame==="all"?VOCGR.map(g=>[g[2].join(),g[0],"",g[2],g[1]]):V.types.map(t=>[t[0],t[1],t[2],[t[0]],""]);
+  const html=secs.map(t=>{
+    let pages=V.pages.filter(p=>t[3].indexOf(p.type)>=0&&pageShown(p));
+    if(t[3].length>1){const th=p=>{const i=CATS.findIndex(c=>c[0]===(p.themes||[])[0]);return i<0?999:i;};pages=pages.map((p,i)=>[p,th(p),t[3].indexOf(p.type),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(x=>x[0]);}
     if(!pages.length)return "";
     let last=null;
     /* listas longas: poucos itens a partir da próxima lição e «Ver todas» (v1.102) */
@@ -463,10 +474,10 @@ function renderIndex(){
       last=p.sub;
       return sub+'<button type="button" class="toc-row"'+hid+' data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
-    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
+    return '<section class="toc-sec"><h2 class="lab">'+t[1]+"</h2>"+(t[4]?'<p class="help">'+t[4]+"</p>":"")+'<div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
   $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema'+(S.vol===1?", o nível":"")+' ou a atividade.</p>';
-  $("#toc-help").textContent=act?shown+(shown===1?" lição":" lições")+" com este filtro.":V.pages.filter(p=>pageInLang(p)&&isDone(p)).length+" de "+shown+" lições feitas. Não é preciso fazer todas: siga a trilha e use a lista para reforçar.";
+  $("#toc-help").textContent=act?shown+(shown===1?" lição":" lições")+" com este filtro.":V.pages.filter(p=>pageInLang(p)&&pageShown(p)&&isDone(p)).length+" de "+shown+" lições feitas. Não é preciso fazer todas: siga a trilha e use a lista para reforçar.";
   syncPrefs();
   renderStats();
 }
@@ -540,7 +551,7 @@ function renderStats(){
   let mastered=0;Object.keys(sk).forEach(k=>{if(vs.has(k)&&sk[k][0]>=2&&sk[k][0]>sk[k][1])mastered++;});
   const total=Object.values(pl).reduce((a,b)=>a+b,0);
   const all=Object.keys(S.plays).reduce((n,l)=>n+Object.values(S.plays[l]).reduce((a,b)=>a+b,0),0);
-  $("#st-line").textContent=doneN+(doneN===1?" página · ":" páginas · ")+mastered+(mastered===1?" palavra dominada":" palavras dominadas");
+  $("#st-line").textContent=mastered+(mastered===1?" palavra dominada":" palavras dominadas")+" · "+doneN+(doneN===1?" página":" páginas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
   const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
   const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
@@ -549,11 +560,11 @@ function renderStats(){
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
   const pct=n=>Math.round(100*n/Math.max(1,pages));
   $("#st-body").innerHTML=
-    "<div><h3>Partidas concluídas em "+LNAME[L]+"</h3><div class=\"sgrid\">"+main+"</div>"+
-    '<p class="help">'+(more?esc(more)+". ":"")+"Total em "+LNAME[L]+": "+total+(all!==total?" · em todos os idiomas: "+all:"")+".</p></div>"+
-    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+"."+(gone?" Mais "+gone+(gone===1?" de um jogo que saiu do app.":" de jogos que saíram do app."):"")+"</p></div>"+
     "<div><h3>Palavras dominadas</h3><div class=\"bar2\"><i style=\"width:"+Math.round(100*mastered/Math.max(1,vocabN))+"%\"></i></div><p class=\"help\">"+mastered+" de "+vocabN+" palavras. Conta quando você acerta a palavra pelo menos 2 vezes e acerta mais do que erra.</p></div>"+
-    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(skPt(L,k))+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>";
+    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(skPt(L,k))+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>"+
+    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+"."+(gone?" Mais "+gone+(gone===1?" de um jogo que saiu do app.":" de jogos que saíram do app."):"")+"</p></div>"+
+    "<details class=\"stp\"><summary>Partidas concluídas em "+LNAME[L]+"</summary><div class=\"sgrid\">"+main+"</div>"+
+    '<p class="help">'+(more?esc(more)+". ":"")+"Total em "+LNAME[L]+": "+total+(all!==total?" · em todos os idiomas: "+all:"")+".</p></details>";
 }
 function buildSettings(){
   buildThemeSelect();
@@ -598,7 +609,7 @@ function syncPrefs(){
   if(document.activeElement!==$("#motto"))$("#motto").value=S.motto;
   $$("#avgrid button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.av===S.avatar)));
   renderMe();
-  $("#vol-lang").textContent=$("#lib-lang").textContent=LNAME[S.lang];
+  $("#vol-lang").textContent=$("#lib-lang").textContent=LNAME[S.lang];$("#pr-lang").textContent=LNAME[S.lang]+" ▾";
   /* alemão: só mostra o que já tem página no idioma; o aviso sobre as traduções fica no pé de Lições (o «em construção» saiu na v1.111, com o ok dela) */
   $$("[data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
   $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");

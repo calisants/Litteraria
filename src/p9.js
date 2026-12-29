@@ -69,7 +69,7 @@ function renderGram(){
   $("#dock-gram").hidden=intro;
   if(intro){$("#gstage").innerHTML=ruleCard()+'<div class="row" style="margin-top:14px"><button type="button" class="btn primary" id="gm-go">Continuar</button></div>';return;}
   const it=gm.items[gm.i],lines=it.q.split("\n"),typed=typedOn(it),canType=canTypeIt(it)&&!it._force;
-  let h='<p class="ocount">'+(gm.drill?"Treino · ":gm.review?"Revisão · ":"")+"Pergunta "+(gm.i+1)+" de "+gm.items.length+"</p>"+ruleCard();
+  let h='<p class="ocount">'+(gm.drill?"Prática · ":gm.review?"Revisão · ":"")+"Pergunta "+(gm.i+1)+" de "+gm.items.length+"</p>"+ruleCard();
   if(canType&&!gm.solved)h+='<button type="button" class="btn tgl" id="typed-toggle" aria-pressed="'+S.typed+'">Digitar a resposta: '+(S.typed?"sim":"não")+"</button>";
   const dr=it.draw||(gm.solved&&it.drawAfter)||"";
   if(dr)h+='<div class="wdraw">'+dr+"</div>";
@@ -137,8 +137,8 @@ $("#gm-next").addEventListener("click",()=>{
   const goalLine=typeof goalText==="function"?'<p class="help">'+esc(goalText())+"</p>":"";
   if(gm.drill){
     sfx("done");
-    openSheet("Treino concluído",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn'+(lastDrill&&lastDrill.kind==="f"?"":" primary")+' wide" id="drill-more" style="margin-bottom:10px">'+(lastDrill&&lastDrill.kind==="f"?"De novo":"Mais 10")+"</button>"+(lastDrill&&lastDrill.kind==="f"&&trlActive()?'<button type="button" class="btn primary wide" data-goal-go="scene" style="margin-bottom:10px">Continuar a Cena</button>':"")+list,true);
-    setStatus("#gm-status","Treino concluído.","ok");return;
+    openSheet("Prática concluída",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn'+(lastDrill&&lastDrill.kind==="f"?"":" primary")+' wide" id="drill-more" style="margin-bottom:10px">'+(lastDrill&&lastDrill.kind==="f"?"De novo":"Mais 10")+"</button>"+(lastDrill&&lastDrill.kind==="f"&&trlActive()?'<button type="button" class="btn primary wide" data-goal-go="scene" style="margin-bottom:10px">Continuar a Cena</button>':"")+list,true);
+    setStatus("#gm-status","Prática concluída.","ok");return;
   }
   if(gm.review){
     sfx("done");
