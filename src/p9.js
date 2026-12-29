@@ -43,6 +43,7 @@ function startGram(){
   seedNow();fitFn=null;
   gm.items=GRAM.items[S.lang][P.type][P.n-1].map(shufItem);gm.ids=gm.items.map((_,k)=>P.type+"|"+P.n+"|"+k);gm.types=null;gm.review=false;gm.drill=false;
   gm.i=0;gm.miss=0;gm.open=true;
+  gm.intro=!isVocP()&&!!segScene(); /* v1.111: dentro da Cena, a regra vem sozinha antes das perguntas */
   loadGram();
 }
 function loadGram(){
@@ -62,6 +63,9 @@ function ruleCard(){
     '<details class="srcbox"><summary>Fonte</summary><p class="src">'+esc(R.src)+"</p></details></div></details>";
 }
 function renderGram(){
+  const intro=!!gm.intro&&!gm.review&&!gm.drill&&!isVocP()&&gm.i===0&&!gm.solved&&!!ruleCard();
+  $("#dock-gram").hidden=intro;
+  if(intro){$("#gstage").innerHTML=ruleCard()+'<div class="row" style="margin-top:14px"><button type="button" class="btn primary" id="gm-go">Continuar</button></div>';return;}
   const it=gm.items[gm.i],lines=it.q.split("\n"),typed=typedOn(it),canType=canTypeIt(it)&&!it._force;
   let h='<p class="ocount">'+(gm.drill?"Treino · ":gm.review?"Revisão · ":"")+"Pergunta "+(gm.i+1)+" de "+gm.items.length+"</p>"+ruleCard();
   if(canType&&!gm.solved)h+='<button type="button" class="btn tgl" id="typed-toggle" aria-pressed="'+S.typed+'">Digitar a resposta: '+(S.typed?"sim":"não")+"</button>";
@@ -85,6 +89,7 @@ function syncGramBtns(){
 $("#gstage").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("rule"))gm.open=e.target.open;},true);
 $("#gstage").addEventListener("click",e=>{
   if(!isGramP())return;
+  if(e.target.closest("#gm-go")){gm.intro=false;gm.open=false;renderGram();return;}
   if(e.target.closest("#typed-toggle")){S.typed=!S.typed;save();renderGram();return;}
   if(gm.solved)return;
   const b=e.target.closest(".lopt");if(!b)return;

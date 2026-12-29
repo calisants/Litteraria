@@ -47,7 +47,7 @@ try:
     pg.reload();pg.wait_for_timeout(900)
     assert pg.evaluate("()=>P&&P.id")==pid,'a lição não voltou'
     # intercalação (depois das Cenas, que vêm seguidas de propósito desde a v1.82): nenhuma sequência de 3 lições seguidas sem jogo ao avançar o «Próximo»
-    run=pg.evaluate("""()=>{lessonPath().filter(r=>r.page.type==='cena').forEach(r=>S.done[S.lang+':'+r.page.id]=1);let max=0,cur=0;S.sq=0;S.lgt='';for(let i=0;i<14;i++){const r=nextNewPage();if(!r)break;
+    run=pg.evaluate("""()=>{lessonPath().filter(r=>r.page.type==='cena').forEach(r=>S.done[S.lang+':'+r.page.id]=1);ETAPAS.forEach((_,i)=>S.trl[S.lang+':etapa-'+(i+1)]=[1,1]);let max=0,cur=0;S.sq=0;S.lgt='';for(let i=0;i<14;i++){const r=nextNewPage();if(!r)break;
       const g=isGameRef(r);if(g){cur=0;S.sq=0;S.lgt=r.page.type;}else{cur++;S.sq++;}
       max=Math.max(max,cur);S.done[S.lang+':'+r.page.id]=1;}return max}""")
     assert run<=2,run

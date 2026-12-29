@@ -72,6 +72,7 @@ def run(pg,K,CID,LG='fr'):
     voc=pg.evaluate("([l,k])=>__cenaData[l][k].words.map(w=>w.w.toLowerCase())",[LG,K])
     assert pg.evaluate("([l,v])=>v.every(w=>S.rvv[l+':v|'+w])",[LG,voc]),'palavras da cena na revisão'
     assert pg.evaluate("(id)=>lessonPath().some(x=>x.page.id===id)","cena-%s-%s"%(LG,CID))
+    pg.evaluate("()=>document.querySelectorAll('#sheet details').forEach(d=>d.open=true)")
     if pg.locator('[data-cngram]').count():
         pg.click('[data-cngram]');pg.wait_for_timeout(300)
         assert pg.evaluate("()=>P&&P.type!=='cena'&&GRAMTYPES.indexOf(P.type)>=0"),'Estrutura abre a gramática'

@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8780/index.html');pg.wait_for_timeout(500)
     print('goal:',pg.inner_text('#goal-txt'),'|',pg.inner_text('#today-sub'))
     # dica de alternativa errada
-    pg.click('#go-games');pg.click('#s-vol [data-k=lang][data-v=fr]');pg.click('#go-lib');pg.click('[data-pick-vol="4"]');pg.click('.toc-row[data-id="presente-1"]')
+    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');pg.click('#go-lib');pg.click('[data-pick-vol="4"]');pg.click('.toc-row[data-id="presente-1"]')
     d=pg.evaluate("()=>gm.items[gm.i].d");bad=[k for k,o in enumerate(pg.evaluate("()=>gm.items[gm.i].o")) if pg.evaluate("(k)=>gm.items[gm.i].d&&gm.items[gm.i].d[gm.items[gm.i].o[k]]",k)][0]
     pg.click(f'#gstage .lopt[data-k="{bad}"]');pg.click('#gm-submit');print('hint:',pg.inner_text('#gm-status'))
     print('goal n apos 1 resposta:',pg.evaluate("()=>dayN()"))

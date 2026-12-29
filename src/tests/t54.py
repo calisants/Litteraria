@@ -12,7 +12,7 @@ try:
         pg.goto('http://localhost:8854/index.html');pg.wait_for_timeout(1000);return pg
     pg=nova(390,844)
     # Início: a Cena de hoje com ilustração e só os atalhos que não estão na barra
-    assert 'img/cenas/' in pg.get_attribute('#today-img','src') and pg.inner_text('#today-go')=='Começar' and pg.is_visible('#go-next')
+    assert 'img/cenas/' in pg.get_attribute('#today-img','src') and pg.inner_text('#today-go')=='Começar' and not pg.locator('#go-next').count()
     assert pg.locator('#tabs .tab:visible').count()==5 and pg.locator('#s-home .fold .mrow:visible').count()==3
     assert pg.evaluate("()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).length")==0,'imagem quebrada'
     # barra: marca a tela atual, some na lição e volta depois
@@ -30,7 +30,7 @@ try:
     # nada passa da largura da tela
     for w in (320,390,768):
         pg.set_viewport_size({'width':w,'height':800})
-        for s in ('home','vol','lib','index','books','garden','stats','settings','profile'):
+        for s in ('home','vol','etapa','lib','index','books','garden','stats','settings','profile'):
             pg.evaluate("s=>go(s)",s);pg.wait_for_timeout(60)
             r=pg.evaluate("s=>{const e=document.querySelector('#s-'+s+' .scroll');return e.scrollWidth-e.clientWidth}",s);assert r<=1,(w,s,r)
     # computador: menu lateral em grupos, sem repetir os atalhos no Início

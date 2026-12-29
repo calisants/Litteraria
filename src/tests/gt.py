@@ -5,7 +5,7 @@ with sync_playwright() as p:
     pg.goto('file://'+os.path.abspath('mots-parole-v4.html'));pg.wait_for_timeout(800)
     pg.click('#go-games')
     for lang in ('fr','it','en'):
-        pg.click(f'#s-vol [data-k=lang][data-v={lang}]')
+        pg.evaluate("()=>go('vol')");pg.click('#go-lang');pg.click(f'[data-pick-lang={lang}]')
         print(lang,pg.locator('#s-vol .tile b').all_inner_texts())
         pg.click('#go-lib') if pg.is_visible('#go-lib') else None;pg.click('[data-pick-vol="4"]');pg.wait_for_timeout(100)
         while pg.locator('.toc-more').count(): pg.locator('.toc-more').first.click()  # listas longas: «Ver todas»

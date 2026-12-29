@@ -1,11 +1,11 @@
-/* ===== Trilha da Cena (v1.109) =====
-   A Cena é a espinha dorsal do estudo. Cinco passos, sempre na mesma ordem:
-     1 palavra e tradução, som e escrita → 2 frase na situação → 3 da tradução à escrita → 4 leitura do tema (ou uma série que usa as mesmas palavras) → 5 regar no Jardim.
-   Os passos 1 e 2 são a própria Cena; o 3 repete a Cena só com escrita (palavras ouvidas e frases traduzidas); o 4 é a Lição do Jardim do tema (licao7.js) ou a série; o 5 é o Ciclo da palavra com as palavras dela.
-   S.trl["idioma:cena-…"]=[bits, quando mexeu]: 1, 2, 4, 8 e 16 = passos 1 a 5; 32 = a pessoa pediu para seguir para a próxima.
+/* ===== Trilha da Cena (v1.109; som e gramática dentro da Cena desde a v1.111) =====
+   A Cena é a espinha dorsal do estudo. Um assunto por vez, sempre na mesma ordem:
+     palavra e tradução → «Do som à escrita» → frase na situação → gramática → da tradução à escrita → leitura do tema (ou uma série que usa as mesmas palavras) → regar no Jardim.
+   Palavras e frases são as duas metades da própria Cena; o som e a gramática são páginas da Pronúncia e da Gramática (listas em etapas.js); a leitura é a Lição do Jardim do tema (licao7.js) ou a série; regar é o Ciclo da palavra.
+   S.trl["idioma:cena-…"]=[bits, quando mexeu]: 1 palavras, 2 frases, 4 escrita, 8 leitura, 16 jardim; 32 = a pessoa pediu para seguir para a próxima. Som e gramática não gravam nada novo: valem se a página já está concluída.
    Cena já concluída sem registro (feita antes desta versão) não vira pendência: fica só como sugestão quando não há Cena nova.
-   O passo 5 depende do dia (as palavras voltam em 1 ou 2 dias), por isso não segura a próxima Cena. A ordem dos passos é julgamento de Claude, sem fonte. */
-const TRL_STEPS=[[1,"Palavra e tradução","Ligue as palavras, ouça e escreva"],[2,"Frase na situação","Frases úteis e diálogo"],[4,"Da tradução à escrita","Leia em português e escreva no idioma"],[8,"Leitura do tema","Frases curtas para ler, com tradução"],[16,"Regar no Jardim","As palavras voltam para você lembrar"]];
+   O Jardim depende do dia (as palavras voltam em 1 ou 2 dias), por isso não segura a próxima Cena. A ordem dos passos é julgamento de Claude, sem fonte. */
+const TRL_STEPS=[[1,"Palavra e tradução","Ligue as palavras, ouça e escreva"],["s","Do som à escrita","Como se fala e como se escreve"],[2,"Frase na situação","Frases úteis e diálogo"],["g","Gramática","Uma regra e perguntas curtas"],[4,"Da tradução à escrita","Leia em português e escreva no idioma"],[8,"Leitura do tema","Frases curtas para ler, com tradução"],[16,"Regar no Jardim","As palavras voltam para você lembrar"]];
 const trlScenes=()=>VOLUME3.pages.filter(p=>p.type==="cena"&&pageInLang(p));
 const trlKey=p=>S.lang+":"+p.id;
 const trlData=p=>__cenaData[S.lang][p.cn];
@@ -27,19 +27,27 @@ const trlOpen=p=>{const b=trlBits(p);return !(b&32)&&((b&7)!==7||(!(b&8)&&!!trlR
 function trlPending(){return trlScenes().filter(p=>trlRec(p)&&trlOpen(p)).sort((a,b)=>trlRec(b)[1]-trlRec(a)[1])[0]||null;}
 /* Cena da vez: a começada; senão a próxima nova; senão uma já feita que ainda não passou pelos passos 3 e 4 */
 function trlActive(){const l=trlScenes();return trlPending()||l.find(p=>!isDone(p)&&!trlRec(p))||l.find(trlOpen)||null;}
-function trlStep(p){const b=trlBits(p);return !(b&1)?0:!(b&2)?1:!(b&4)?2:!(b&8)&&trlRead(p)?3:4;}
+/* páginas de som ou de gramática desta Cena (CAMINHO, etapas.js) */
+const trlLes=(p,k)=>k==="s"?somOf(p):k==="g"?gramOf(p):[];
+const trlOk=(p,i)=>{const k=TRL_STEPS[i][0];return typeof k==="string"?trlLes(p,k).every(isDone):!!(trlBits(p)&k);};
+const trlHas=(p,i)=>{const k=TRL_STEPS[i][0];return typeof k==="string"?trlLes(p,k).length>0:k!==8||!!trlRead(p);};
+function trlStep(p){for(let i=0;i<TRL_STEPS.length-1;i++)if(trlHas(p,i)&&!trlOk(p,i))return i;return TRL_STEPS.length-1;}
 function trlRef(p,i){
-  if(i===0)return {vol:3,page:p,cena:true};
-  if(i===1)return {vol:3,page:p,cena:true,part:trlBits(p)&1?"frases":null};
-  if(i===2)return {vol:3,page:p,cena:true,part:"ouvir"};
-  if(i===3){const r=trlRead(p);return r?{vol:3,page:r}:null;}
+  const k=TRL_STEPS[i][0];
+  if(k===1)return {vol:3,page:p,cena:true,part:isDone(p)?null:"palavras"};
+  if(k===2)return {vol:3,page:p,cena:true,part:trlBits(p)&1?"frases":null};
+  if(k===4)return {vol:3,page:p,cena:true,part:"ouvir"};
+  if(k===8){const r=trlRead(p);return r?{vol:3,page:r}:null;}
+  if(k==="s"||k==="g"){const l=trlLes(p,k);return l.length?{vol:k==="s"?2:4,page:l.find(x=>!isDone(x))||l[0]}:null;}
   return null;
 }
+/* a página faz parte da Cena? */
+const inTrail=(a,p)=>p.id===a.id||(p.type==="jardim"&&!!p.tema&&a.themes.indexOf(p.tema)>=0)||trlLes(a,"s").concat(trlLes(a,"g")).indexOf(p)>=0;
 function trlPendRef(){const p=trlPending();return p?trlRef(p,trlStep(p)):null;}
 /* «Próximo» no fim de uma página da trilha: o passo seguinte da mesma Cena */
 function trlAfter(p){
   const a=trlPending();if(!a)return null;
-  return p.id===a.id||(p.tema&&a.themes.indexOf(p.tema)>=0)||p.type==="serie"?trlRef(a,trlStep(a)):null;
+  return inTrail(a,p)||p.type==="serie"?trlRef(a,trlStep(a)):null;
 }
 function trlMark(p,bit){
   const k=trlKey(p),r=trlRec(p);
@@ -89,19 +97,22 @@ function focusWords(){
 const listPt=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
 function focusGoal(){const f=focusWords();return {words:f,text:f.l.length?"Rever "+listPt(f.l.map(e=>"«"+e.w+"»"))+".":""};}
 function trlGo(p,i){const r=trlRef(p,i);if(r)startLesson(r);}
-/* ----- os 5 passos de uma Cena: folha aberta em Lições (etapas.js) ----- */
+/* ----- os passos de uma Cena: folha aberta em Lições (etapas.js) ----- */
 function trailHtml(a){
   const b=trlBits(a),cur=trlStep(a),w=trlWater(a),se=trlSerie(a),read=trlRead(a);
+  let n=0;
   const rows=TRL_STEPS.map((s,i)=>{
-    if(i===3&&!read)return "";
-    const ok=!!(b&s[0]),on=i===cur&&(i<4||w.due>0);
-    let d=s[2],lab=i===0?"Começar":"Continuar",can=i<4;
-    if(i===3)d=catName(read.tema)+": frases curtas para ler, com tradução";
-    if(i===4){
+    if(!trlHas(a,i))return "";
+    const jd=s[0]===16,ok=trlOk(a,i),on=i===cur&&(!jd||w.due>0);n++;
+    let d=s[2],lab=i===0?"Começar":"Continuar",can=!jd;
+    if(s[0]==="s")d=etSom(a);
+    if(s[0]==="g")d=etGram(a);
+    if(s[0]===8)d=catName(read.tema)+": frases curtas para ler, com tradução";
+    if(jd){
       can=w.due>0;lab="Regar";
       d=w.due?w.due+(w.due>1?" palavras precisam":" palavra precisa")+" de água hoje":w.days&&(b&3)===3?"As palavras voltam "+(w.days===1?"amanhã":"em "+w.days+" dias"):"As palavras voltam 1 ou 2 dias depois da Cena";
     }
-    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":i+1)+'</span><span class="trl-t"><b>'+s[1]+"</b><small>"+esc(d)+"</small></span>";
+    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":n)+'</span><span class="trl-t"><b>'+s[1]+"</b><small>"+esc(d)+"</small></span>";
     return '<li class="'+(ok?"ok":"")+(on?" on":"")+'">'+(can?'<button type="button" class="trl-s" data-trl="'+i+'"'+(on?' aria-current="step"':"")+">"+body+(on?'<span class="trl-go">'+lab+"</span>":ok?'<span class="vh">feito</span>':"")+"</button>":'<div class="trl-s">'+body+"</div>")+"</li>";
   }).join("");
   return '<div id="trl" data-id="'+a.id+'"><ol class="trl-l">'+rows+"</ol>"+
@@ -115,7 +126,7 @@ document.addEventListener("click",e=>{
     closeSheet();
     if(v==="skip"){trlMark(a,32);go("vol");return;}
     if(v==="serie"){const s=trlSerie(a);if(s)startLesson({vol:3,page:s.page});return;}
-    if(v==="4"){startCiclo(new Set(trlData(a).words.map(w=>S.lang+":v|"+w.w.toLowerCase())));return;}
+    if(v===String(TRL_STEPS.length-1)){startCiclo(new Set(trlData(a).words.map(w=>S.lang+":v|"+w.w.toLowerCase())));return;}
     trlGo(a,+v);return;
   }
   const g=e.target.closest&&e.target.closest("[data-goal-go]");
@@ -126,7 +137,7 @@ const VOLROLE={2:["Ouvir e reconhecer os sons do idioma.","ouvir e escrever"],5:
 function volNext(vid){
   const a=trlActive(),V=VOLUMES.find(v=>v.id===vid),ok=p=>pageInLang(p)&&!isDone(p)&&p.type!=="cena"&&p.type!=="serie"&&!isBookPage(p);
   if(a){
-    if(vid===4){const n=etNow(),x=n&&etItems(n.i).find(y=>y.k==="regra"),p=x&&x.l.find(ok);if(p)return {page:p,etapa:n.i};}
+    if(vid===4){const p=gramOf(a).find(ok);if(p)return {page:p,scene:a};}
     else for(const t of a.themes||[]){const r=lessonPath().find(x=>x.vol===vid&&ok(x.page)&&(x.page.themes||[]).indexOf(t)>=0);if(r)return {page:r.page,scene:a};}
   }
   const r=lessonPath().find(x=>x.vol===vid&&ok(x.page));if(r)return {page:r.page};
@@ -136,7 +147,7 @@ function renderVolHead(show){
   const el=$("#vol-head");el.hidden=!show;if(!show)return;
   const r=VOLROLE[S.vol],n=volNext(S.vol);
   el.innerHTML="<p><b>Para que serve:</b> "+r[0]+" Dentro de cada Cena, ajuda no passo «"+r[1]+"».</p>"+
-    (n?'<p class="vh-n"><small>Próximo passo recomendado'+(n.etapa!==undefined?", da etapa «"+esc(ETAPAS[n.etapa].t)+"»":n.scene?", ligado à Cena «"+esc(n.scene.sub)+"»":"")+"</small><b>"+pageTitle(n.page)+"</b><span>"+esc(pageMeta(n.page))+'</span></p><button type="button" class="btn primary wide" data-id="'+n.page.id+'">Começar</button>':"<p>Você já fez todas as lições deste volume. Escolha uma para refazer.</p>");
+    (n?'<p class="vh-n"><small>Próximo passo recomendado'+(n.scene?", ligado à Cena «"+esc(n.scene.sub)+"»":"")+"</small><b>"+pageTitle(n.page)+"</b><span>"+esc(pageMeta(n.page))+'</span></p><button type="button" class="btn primary wide" data-id="'+n.page.id+'">Começar</button>':"<p>Você já fez todas as lições desta parte. Escolha uma para refazer.</p>");
 }
 $("#vol-head").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)startPage(b.dataset.id);});
 /* ----- Estatísticas: próximo passo e foco ----- */
@@ -144,7 +155,7 @@ $("#vol-head").addEventListener("click",e=>{const b=e.target.closest("[data-id]"
   _rs.apply(this,arguments);
   const g=focusGoal(),n=etNow(),x=n&&etText(n),f=g.words;
   $("#st-body").insertAdjacentHTML("afterbegin",'<div class="st-next" id="st-next">'+
-    (n?"<h3>Próximo passo recomendado</h3><p><b>"+esc(x.t)+"</b><br>Etapa "+(n.i+1)+" de 5, "+esc(ETAPAS[n.i].t)+(x.d==="Cena"?"":". "+esc(x.d))+'</p><button type="button" class="btn primary wide" data-goal-go="scene">'+(x.on?"Continuar":"Começar")+"</button>":"")+
+    (n?"<h3>Próximo passo recomendado</h3><p><b>"+esc(x.t)+"</b><br>Etapa "+(n.i+1)+" · "+esc(ETAPAS[n.i].t)+'</p><button type="button" class="btn primary wide" data-goal-go="scene">'+(x.on?"Continuar":"Começar")+"</button>":"")+
     "<h3>Foco sugerido</h3>"+(f.l.length?"<p>"+(f.weak?"Palavras que você mais erra: ":"Palavras para rever hoje: ")+listPt(f.l.map(e=>"<b>"+esc(full(e))+"</b> ("+esc(e.pt)+")"))+'.</p><button type="button" class="btn wide" data-goal-go="words">Rever agora</button>':'<p class="help">Nenhuma palavra crítica agora. Siga a etapa.</p>')+"</div>");
 };}
 

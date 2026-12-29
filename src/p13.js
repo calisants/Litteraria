@@ -151,7 +151,7 @@ const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.pag
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const tr=trlPendRef();if(tr)return tr; /* v1.109: primeiro fecha a Cena começada (trilha.js) */
-  const et=etNow();if(et)return etRef(et); /* v1.111: depois, a ordem das 5 etapas (etapas.js) */
+  const et=etNow();if(et)return etRef(et); /* v1.111: depois, a ordem das 6 etapas (etapas.js) */
   const up=lessonPath().find(eligible)||null;
   if(S.sq>=2&&!(up&&up.cena)){const g=pickGame(up);if(g)return g;}
   return up;

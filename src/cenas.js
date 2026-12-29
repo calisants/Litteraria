@@ -3194,7 +3194,7 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:7,stazione:7,station:7,vetements:6,negozio:6,shop:6,metro:8,tube:8,hotel:9,albergo:9,chemin:10,strada:10,directions:10,pharmacie:11,farmacia:11,pharmacy:11,aeroport:12,aeroporto:12,airport:12,routine:13,mattina:13,morning:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:16,famiglia:16,rendezvous:17,appuntamento:17,date:17,roast:16,gasthaus:4,wochenmarkt:5,bahnhof:7,kleidung:6,ubahn:8,weg:10,apotheke:11,flughafen:12,morgens:13,deutschkurs:14,labor:15,geburtstag:16,weihnachtsmarkt:17};
+  const ORD={bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:7,stazione:7,station:7,vetements:6,negozio:6,shop:6,metro:8,tube:8,chemin:9,strada:9,directions:9,routine:10,mattina:10,morning:10,hotel:11,albergo:11,pharmacie:12,farmacia:12,pharmacy:12,aeroport:13,aeroporto:13,airport:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:17,famiglia:17,rendezvous:16,appuntamento:16,date:16,roast:17,gasthaus:4,wochenmarkt:5,bahnhof:7,kleidung:6,ubahn:8,weg:9,morgens:10,apotheke:12,flughafen:13,deutschkurs:14,labor:15,geburtstag:17,weihnachtsmarkt:16};
   const TEMAS={hallo:["saudacoes"],imcafe:["restaurante","comida"],baeckerei:["comida","compras"],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"],gasthaus:["restaurante","comida"],wochenmarkt:["comida","compras"],bahnhof:["dias","cidade"],kleidung:["roupas","compras"],ubahn:["cidade","direcoes"],weg:["direcoes","cidade"],apotheke:["saude","corpo"],flughafen:["cidade","dias"],morgens:["casa","dias"],deutschkurs:["trabalho","pessoas"],labor:["laboratorio"],geburtstag:["familia","casa"],weihnachtsmarkt:["pessoas","comida"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off&&!x[0].serie).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
@@ -3387,6 +3387,7 @@
     const exs=n=>g(n).forEach(x=>st.push({k:"ex",i:x[1]}));
     if(part==="ouvir"){push("ow","Da tradução à escrita");ex.forEach((r,i)=>st.push({k:"ex",i:i}));}
     else if(rv){push("rv","Revisitar");[1,11,2,3,4].forEach(exs);ex.forEach((r,i)=>{if(!GRP[r.e.t])st.push({k:"ex",i:i});});}
+    else if(part==="palavras"){push("cena","A cena");push("palavras","Palavras");exs(1);exs(11);}
     else{if(part!=="frases"){push("cena",c.serie?"A série":"A cena");push("palavras","Palavras");exs(1);exs(11);}push("frases","Frases úteis");exs(2);if(c.txt)push("txt","Leia em "+LNAME[S.lang].toLowerCase());push("dlg","Diálogo");exs(3);push("care","Cuidado");exs(4);
     ex.forEach((r,i)=>{if(!GRP[r.e.t])st.splice(st.length,0,{k:"ex",i:i});});}
     let n=0;const tot=st.filter(x=>x.k==="ex").length;st.forEach(x=>{if(x.k==="ex")x.n="Exercício "+(++n)+" de "+tot;});
@@ -3405,7 +3406,7 @@
     /* v1.109, Trilha da Cena: «frases» = continua a Cena depois das palavras; «ouvir» = só ouvir e escrever (passo 3) */
     const part=rv||c.serie?null:window.__cnPart||null;
     let ids=part==="ouvir"?owIds(c):orderIds(c,pickIds(c,rv));
-    if(part==="frases")ids=ids.filter(id=>[1,11].indexOf(GRP[mkEx(c,id).e.t])<0);
+    if(part==="frases"||part==="palavras")ids=ids.filter(id=>([1,11].indexOf(GRP[mkEx(c,id).e.t])<0)===(part==="frases"));
     const ex=ids.map(id=>mkEx(c,id)).filter(Boolean);
     cn={c:c,part:part,st:buildSteps(ex,rv,c,part),i:0,ex:ex,pts:0,rev:{},recd:{},dl:{},dlo:{},dskip:false,revisit:rv};renderCena();
   }
@@ -3442,7 +3443,7 @@
   function renderCena(){
     const c=cn.c,s=cn.st[cn.i],N=cn.st.length;
     let h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+cn.i+'"><i style="width:'+Math.round(cn.i/(N-1)*100)+'%"></i></div>';
-    h+='<p class="help cn-step">Passo '+(cn.i+1)+" de "+N+" · "+esc(s.n)+"</p>";$("#g-new").hidden=s.k!=="fim";
+    h+='<p class="help cn-step">'+(cn.part?(cn.i+1)+" de "+(cn.part==="palavras"?N-1:N):"Passo "+(cn.i+1)+" de "+N+" · "+esc(s.n))+"</p>";$("#g-new").hidden=s.k!=="fim";
     let nav="",next="Continuar";
     if(s.k==="ow"){
       h+='<h3 class="cn-t">'+esc(c.t)+'</h3><p>Agora é a sua vez de escrever. Primeiro, 3 palavras: ouça, repita e escreva. Depois, 4 frases: leia em português e escreva em '+esc(NEWL[S.lang])+'.</p><div class="cn-scene">'+sceneHtml(c)+"</div>";
@@ -3463,7 +3464,7 @@
     }else if(s.k==="frases"){
       h+=c.phrases.map(p=>'<div class="cn-ph">'+frLine(p[0],p[1])+'<p class="cn-when">'+esc(p[2])+"</p></div>").join("");
       const es=estrOf(c);
-      if(es)h+='<div class="note cn-n cn-estr"><b>'+(c.serie?"Gramática que aparece aqui":"Estrutura desta cena")+'</b><br>'+esc(es.t)+"<br><small>Explicação escrita por Claude, sem fonte conferida. Para praticar: Gramática · "+esc(es.name)+" (no fim da página).</small></div>";
+      if(es)h+='<div class="note cn-n cn-estr"><b>'+(c.serie?"Gramática que aparece aqui":"Estrutura desta cena")+'</b><br>'+esc(es.t)+"<br><small>Explicação escrita por Claude, sem fonte conferida.</small></div>";
       h+='<p class="help">'+esc(c.srcP)+"</p>";
     }else if(s.k==="txt"){
       h+='<p class="help">Texto nosso sobre a série, com frases curtas. Leia, ouça e abra a tradução só se precisar.</p>'+c.txt.map((l,i)=>'<div class="cn-ph"><p class="cn-fr"><b>'+esc(l[0])+"</b> "+speakBtn(l[0])+"</p>"+(cn.rev["t"+i]?'<p class="help">'+esc(l[1])+"</p>":'<button type="button" class="btn small" data-cnr="t'+i+'">Ver tradução</button>')+"</div>").join("");
@@ -3479,12 +3480,12 @@
       h+=exHtml(cn.ex[s.i]);
       const r=cn.ex[s.i];
       if(r.ok===null){next=null;}
-      else next=cn.i===N-2?"Ver o resultado":"Continuar";
+      else next=cn.i===N-2&&cn.part!=="palavras"?"Ver o resultado":"Continuar";
     }else{
       const t=cn.ex.length,r=cn.pts/t;
-      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":cn.part==="ouvir"?"Da tradução à escrita: feito":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
+      h+='<h3 class="cn-t">'+(c.serie?"Série concluída":cn.part==="ouvir"?"Da tradução à escrita: feito":cn.part==="frases"?"Frases: feito":"Cena concluída")+'</h3><p class="note"><b>'+cn.pts+" de "+t+"</b> exercícios certos de primeira. "+(r>=.99?"Tudo certo!":r>=.6?"Boa! Releia as frases úteis para fixar o que escapou.":"Vale repetir: volte às frases úteis e ao diálogo e tente de novo.")+"</p>";
       h+='<p class="help">Fatos sobre '+esc(c.place||"a França")+': conferidos nas fontes que aparecem '+(c.serie?"na ficha e em":"em")+' «Cuidado». Frases, diálogo, exercícios e traduções: escritos por Claude, sem fonte conferida.</p>';
-      next="Concluir";
+      next=cn.part?"Continuar":"Concluir";
     }
     if(cn.i>0&&s.k!=="ex"&&s.k!=="fim")nav='<button type="button" class="btn" id="cn-back">Voltar</button>'+nav;
     if(next)nav+='<button type="button" class="btn primary" id="cn-next">'+esc(next)+"</button>";
@@ -3508,11 +3509,11 @@
       h+='<h3 class="cn-t">Som e escrita</h3><p class="help">Ouça, repita em voz alta e escreva. O app não grava a sua voz.</p><div class="cn-som">'+(e.w.d?'<span class="cn-dr">'+dsvg(e.w.d)+"</span>":"")+speakBtn(fw(e.w)).replace(/aria-label="[^"]*"/,'aria-label="Ouvir a palavra"')+'<b>'+esc(e.w.pt)+"</b></div>";
       h+=done?'<p class="cn-typed">Você escreveu: <b>'+esc(r.inp||"(nada)")+"</b></p>":'<input type="text" class="field" id="cn-win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva a palavra" placeholder="Escreva em '+esc(NEWL[S.lang])+'" style="width:100%;margin:6px 0">';
     }else if(e.t==="traduz"){
-      h+='<h3 class="cn-t">Da tradução à escrita</h3><p class="help">Escreva esta frase em '+esc(NEWL[S.lang])+'.</p><p class="qz-s">'+esc(e.pt)+"</p>";
+      h+='<h3 class="cn-t cn-exh">Da tradução à escrita</h3><p class="help">Escreva esta frase em '+esc(NEWL[S.lang])+'.</p><p class="qz-s">'+esc(e.pt)+"</p>";
       if(done)h+='<p class="cn-typed">Você escreveu: <b>'+esc(r.inp)+"</b></p>";
       else h+='<textarea class="field" id="cn-win" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escreva a frase" style="width:100%;margin:6px 0"></textarea>'+(r.show?'<p class="cn-dica">'+esc(phraseHint(e.s))+'</p><p class="help">Com dica, não conta como certa de primeira.</p>':'<button type="button" class="btn small" id="cn-oshow">Dica: primeira letra de cada palavra</button>');
     }else if(e.t==="par"){
-      h+='<h3 class="cn-t">Palavra e tradução</h3><p class="help">'+(done?"Leia os pares mais uma vez.":"Toque numa palavra e depois na tradução dela.")+'</p><div class="cn-par">';
+      h+='<h3 class="cn-t cn-exh">Palavra e tradução</h3><p class="help">'+(done?"Leia os pares mais uma vez.":"Toque numa palavra e depois na tradução dela.")+'</p><div class="cn-par">';
       if(done)h+=e.l.map((w,i)=>'<div class="srow"><span class="w">'+esc(fw(w))+'</span><span class="pt">'+esc(w.pt)+(r.miss.indexOf(i)>=0?" <small>(para rever)</small>":"")+"</span>"+speakBtn(fw(w))+"</div>").join("");
       else{const col=(l,k)=>'<div class="cn-pc" role="group" aria-label="'+(k==="l"?"Palavras":"Traduções")+'">'+l.map(i=>'<button type="button" class="lopt'+(r.hit.indexOf(i)>=0?" right":r.cur&&r.cur[0]===k&&r.cur[1]===i?" sel":r.bad&&r.bad[k]===i?" wrong":"")+'" data-cp="'+k+i+'"'+(r.hit.indexOf(i)>=0?" disabled":"")+(r.cur&&r.cur[0]===k&&r.cur[1]===i?' aria-pressed="true"':"")+">"+esc(k==="l"?fw(e.l[i]):e.l[i].pt)+"</button>").join("")+"</div>";
         h+=col(e.l.map((_,i)=>i),"l")+col(r.pr,"r");}
@@ -3634,19 +3635,23 @@
     if(ev.target.closest("#cn-allpt")){cn.c.dlg.forEach((_,i)=>{cn.rev[i]=1;});renderCena();return;}
     if(ev.target.closest("#cn-back")){cn.i=Math.max(0,cn.i-1);renderCena();window.scrollTo(0,0);return;}
     if(ev.target.closest("#cn-next")){
+      /* v1.111: dentro do caminho, o fim de uma parte abre direto o assunto seguinte da Cena */
+      if(cn.part==="palavras"&&cn.i===cn.st.length-2){trlMark(P,1);sfx("done");startLesson(trlRef(P,trlStep(P)));return;}
       if(s.k==="fim"&&cn.part==="ouvir"){
         trlMark(P,4);sfx("done");
-        openSheet("Da tradução à escrita: "+cn.pts+" de "+cn.ex.length,'<p class="help">Passo 3 de 5 desta Cena concluído.'+(cn.pts<cn.ex.length?" As palavras que escaparam voltam na revisão.":"")+"</p>",true);
+        {const r=trlAfter(P);if(r){startLesson(r);return;}}
+        openSheet("Da tradução à escrita: "+cn.pts+" de "+cn.ex.length,'<p class="help">Você escreveu as frases desta Cena.'+(cn.pts<cn.ex.length?" As palavras que escaparam voltam na revisão.":"")+"</p>",true);
         return;
       }
       if(s.k==="fim"){
         if(!cn.c.serie&&!cn.revisit)trlMark(P,3);
         scheduleScene();if(!cn.c.serie)sceneRevisit();markDone();sfx("done");
+        if(cn.part==="frases"){const r=trlAfter(P);if(r){startLesson(r);return;}}
         const more=(cn.c.cats||[]).filter(t=>moreRef(t)).map(t=>{const ct=CATS.find(x=>x[0]===t);return '<button type="button" class="btn" data-cnmore="'+t+'">Praticar mais: '+esc(ct?ct[1]:t)+"</button>";}).join("");
         const es=estrOf(cn.c);
-        openSheet((cn.revisit?"Cena revisitada: ":(cn.c.serie?"Série concluída: ":"Cena concluída: "))+cn.pts+" de "+cn.ex.length,(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
-          (es?'<div class="note"><b>'+(cn.c.serie?"Gramática que aparece aqui":"Estrutura desta cena")+'</b><br><small>'+esc(es.t)+'</small><div class="row cn-more"><button type="button" class="btn" data-cngram="'+es.pg.id+'">Gramática: '+esc(es.name)+"</button></div>"+etLater(es.pg)+"</div>":"")+
-          '<p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta "+NM(cn.c)+" voltam no Ciclo da palavra nos próximos dias.</p>",true);
+        openSheet((cn.revisit?"Cena revisitada: ":(cn.c.serie?"Série concluída: ":"Cena concluída: "))+cn.pts+" de "+cn.ex.length,'<details class="srcbox"><summary>Praticar mais este tema</summary>'+(more?'<div class="note"><b>Praticar mais este tema</b><br><small>Lições e jogos com mais palavras do mesmo assunto.</small><div class="row cn-more">'+more+"</div></div>":"")+
+          (es?'<div class="note"><b>'+(cn.c.serie?"Gramática que aparece aqui":"Estrutura desta cena")+'</b><br><small>'+esc(es.t)+'</small><div class="row cn-more"><button type="button" class="btn" data-cngram="'+es.pg.id+'">Gramática: '+esc(es.name)+"</button></div></div>":"")+
+          '</details><p class="help">'+(cn.pts/cn.ex.length>=.99?"Tudo certo de primeira.":"Releia as frases úteis quando quiser.")+" As palavras desta "+NM(cn.c)+" voltam no Ciclo da palavra nos próximos dias.</p>",true);
         return;
       }
       cn.i=Math.min(cn.st.length-1,cn.i+1);
@@ -3687,7 +3692,7 @@
       st.ex.forEach((x,k)=>{const r=ex[k];
         if(r.opts){r.opts=x.o;r.ans=r.opts.indexOf(r.e.o[0]);}else if(r.tk){r.tk=x.tk;r.pick=(x.pk||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<r.tk.length);}
         r.sel=Number.isInteger(x.sl)?x.sl:null;r.ok=x.ok===true||x.ok===false?x.ok:null;r.inp=String(x.inp||"").slice(0,200);if(r.pr){r.pr=x.pr;r.hit=x.hit;r.miss=x.miss;}if(r.e.t==="traduz"&&r.ok!==null)r.chk=phraseCheck(r.inp,r.e.s);r.acc=!!x.acc;if(x.sh)r.show=true;});
-      const part=["frases","ouvir"].indexOf(st.part)>=0?st.part:null,stp=buildSteps(ex,!!st.rv,c,part);cn.revisit=!!st.rv;cn.part=part;
+      const part=["palavras","frases","ouvir"].indexOf(st.part)>=0?st.part:null,stp=buildSteps(ex,!!st.rv,c,part);cn.revisit=!!st.rv;cn.part=part;
       const dlo={};if(st.dlo&&typeof st.dlo==="object")Object.keys(st.dlo).forEach(i=>{const a=st.dlo[i],l=c.dlg[+i];if(l&&Array.isArray(a)&&a.length&&a.length<=3&&a.indexOf(l[1])>=0&&a.every(x=>typeof x==="string"))dlo[+i]=a;});
       const dl={};if(st.dl&&typeof st.dl==="object")Object.keys(st.dl).forEach(i=>{const j=st.dl[i];if(dlo[+i]&&Number.isInteger(j)&&j>=0&&j<dlo[+i].length)dl[+i]=j;});
       cn.ex=ex;cn.st=stp;cn.dlo=dlo;cn.dl=dl;cn.dskip=!!st.dskip;

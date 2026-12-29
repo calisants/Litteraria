@@ -23,7 +23,7 @@ try:
       assert nx=='saudacoes',(LG,nx)
     # tela Lições: Cenas no topo, abre a lista só de cenas
     pg.evaluate("()=>{S.lang='fr';save();go('lib')}");pg.wait_for_timeout(200)
-    t=pg.inner_text('#s-vol');assert 'Cenas do dia a dia' in t and 'Siga a ordem' not in t
+    t=pg.inner_text('#s-lib');assert 'Cenas' in t and 'Siga a ordem' not in t
     pg.click('[data-game="cena"]');pg.wait_for_timeout(300)
     assert pg.evaluate("()=>S.vol===3&&S.fGame==='cena'")
     rows=pg.locator('.toc-row').all_inner_texts();assert rows and all('#' not in x.split('\n')[0] for x in rows),rows[:3]
