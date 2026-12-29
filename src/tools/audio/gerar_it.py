@@ -4,9 +4,9 @@ Gera várias frases ao mesmo tempo (bf16; o tempo por lote quase não muda com o
 Continua de onde parou. Nunca mudar a velocidade do áudio (ela achou esquisito).
 Uso:  python3 -I tools/audio/gerar_it.py textos.json <segundos> [arquivo com chaves a refazer] [semente]"""
 import json,sys,os,time,glob
-here=os.path.dirname(os.path.abspath(__file__));dest=os.path.join(here,'..','..','..','audio','it');sys.path.insert(0,here)
+here=os.path.dirname(os.path.abspath(__file__));dest=os.environ.get('DEST') or os.path.join(here,'..','..','..','audio','it');sys.path.insert(0,here)
 import torch,torch.nn.functional as F
-from gerar import mp3
+from gerar import mp3,limpa
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS as C,punc_norm
 from chatterbox.models.s3tokenizer import drop_invalid_tokens
 from chatterbox.models.t3.inference.alignment_stream_analyzer import AlignmentStreamAnalyzer as A,LLAMA_ALIGNED_HEADS as H
@@ -14,11 +14,13 @@ from transformers.generation.logits_process import TopPLogitsWarper,MinPLogitsWa
 BF=torch.bfloat16;SIL=4299;LOTE=int(os.environ.get('LOTE','16'));CFG=.35
 class Olho(A):   # o mesmo vigia de repetição e fim do Chatterbox, um por frase
     def _add_attention_spy(self,*a):pass
+    def step(self,l,next_token=None):
+        i,j=self.text_tokens_slice;return l if j-i<=6 else super().step(l,next_token)   # texto de 1 ou 2 letras: o vigia não funciona
 o=json.load(open(sys.argv[1],encoding='utf8'));fim=time.time()+float(sys.argv[2])
 redo=set(open(sys.argv[3]).read().split()) if len(sys.argv)>3 else None;torch.manual_seed(int(sys.argv[4]) if len(sys.argv)>4 else 2)
 os.makedirs(dest,exist_ok=True)
 m=C.from_local(glob.glob(os.path.expanduser('~/.cache/huggingface/hub/models--ResembleAI--chatterbox/snapshots/*/'))[0],'cpu')
-m.prepare_conditionals(os.path.join(here,'ref_it.wav'),exaggeration=.75);t3=m.t3;T=t3.tfmr.to(BF);T.config._attn_implementation='eager'
+m.prepare_conditionals(os.path.join(here,os.environ.get('REF','ref_it.wav')),exaggeration=.75);t3=m.t3;T=t3.tfmr.to(BF);T.config._attn_implementation='eager'
 olhos=[None]*len(H)
 for q,(cam,cab) in enumerate(H):T.layers[cam].self_attn.register_forward_hook(lambda mod,i,s,q=q,cab=cab:olhos.__setitem__(q,s[1][:,cab].float()))
 est=m.s3gen.flow.decoder.estimator;base=est.forward
@@ -35,7 +37,8 @@ def fala(textos):
     an=[Olho(None,None,(M-e.shape[1]+i,M-e.shape[1]+j),eos_idx=t3.hp.stop_speech_token) for e,(i,j) in zip(E,an)]
     pos=(mask.cumsum(-1)-1).clamp(min=0);ids=[[t3.hp.start_speech_token] for _ in E];pronto=[False]*n;past=None
     pen,minp,topp=RepetitionPenaltyLogitsProcessor(2.0),MinPLogitsWarper(min_p=.05),TopPLogitsWarper(top_p=1.0)
-    for s in range(500):
+    lim=60+8*max(len(t) for t in textos)//2   # ~4 vezes o tempo normal de fala
+    for s in range(min(lim,600)):
         r=T(inputs_embeds=x.to(BF),attention_mask=mask,position_ids=pos,past_key_values=past,use_cache=True,output_attentions=True);past=r.past_key_values
         L=t3.speech_head(r.last_hidden_state[:,-1].float());nx=[]
         for q in range(n):
@@ -52,11 +55,12 @@ def grava(fila):   # o decodificador também é caro por chamada: junta as frase
     w,_=m.s3gen.inference(speech_tokens=torch.cat(seq),ref_dict=m.conds.gen);w=w.squeeze().float().cpu().numpy()
     for (f,t),(a,b) in zip(fila,p):
         if len(t)<8:print('it curto demais',f,flush=True);continue
-        x=m.watermarker.apply_watermark(w[(a-3)*960:(b+3)*960].copy(),sample_rate=m.sr);open(f+'.tmp','wb').write(mp3(x,m.sr));os.replace(f+'.tmp',f)
+        x=m.watermarker.apply_watermark(w[(a-3)*960:(b+3)*960].copy(),sample_rate=m.sr);open(f+'.tmp','wb').write(mp3(limpa(x,m.sr),m.sr));os.replace(f+'.tmp',f)
+from gerar import curta
 lista=[]
 for txt,v,k,key in o['it']:
     f=os.path.join(dest,key+'.mp3')
-    if k!='frase' or (redo is not None and key not in redo) or (redo is None and os.path.exists(f)):continue
+    if k!='frase' or curta(txt) or (redo is not None and (key not in redo or (os.environ.get('DEST') and os.path.exists(f)))) or (redo is None and os.path.exists(f)):continue
     t=txt.replace('«','').replace('»','').replace('…','...').strip();t=t if t[-1] in '.!?' else t+'.';lista.append((t[0].upper()+t[1:],f))
 lista.sort(key=lambda x:len(x[0]));c=0
 with torch.inference_mode():
