@@ -117,8 +117,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
   if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<40&&typeof c.pt==="string"&&c.pt.length<120&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
   /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
-  if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
-  S.cat=sv.cat===true;
+  if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):(cena-(fr|it|en|de)-[a-z]+|etapa-[1-5])$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
   if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
   if(sv.qrv&&typeof sv.qrv==="object")Object.keys(sv.qrv).slice(0,200).forEach(k=>{const a=sv.qrv[k];if(/^[a-z]+:\d{1,2}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.qrv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0))];});
   if(sv.cap&&typeof sv.cap==="object")Object.keys(sv.cap).forEach(k=>{if(/^[a-z]+-\d{1,3}$/.test(k))S.cap[k]=1;});
@@ -375,13 +374,13 @@ function skRec(w,label,ok){
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
 
 let clearStatsArmed=false;
-const SCREENS=["home","lang","vol","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
+const SCREENS=["home","lang","vol","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
 let clearArmed=false;
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
   /* barra de baixo (v1.102): some onde a pessoa está concentrada (lição e leitura) */
   $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
-  {const on={index:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+  {const on={index:S.fGame==="serie"?"books":"vol",lib:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
   if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
@@ -389,7 +388,9 @@ function go(name){
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
-  if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
+  if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();const w=$("#etapas .et-i.now");if(w)w.scrollIntoView({block:"nearest"});}
+  if(name==="lib"||name==="books")syncPrefs();
+  if(name==="stats"&&typeof renderToday==="function")renderToday();
   if(name==="stats"){syncPrefs();renderStats();}
   if(name==="settings"){bkReset();clearArmed=false;$("#clear-note").textContent="";syncPrefs();}
   if(name==="profile"){clearStatsArmed=false;$("#clear-stats-note").textContent="";syncPrefs();}
@@ -397,7 +398,8 @@ function go(name){
 $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)));
 $("#go-games").addEventListener("click",()=>go("vol"));
 $("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
-$("#s-vol").addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");});
+["#s-lib","#s-books"].forEach(q=>$(q).addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");}));
+$("#go-lib").addEventListener("click",()=>go("lib"));
 $("#go-home").addEventListener("click",()=>go("home"));
 /* menu lateral do computador: os itens extras usam os mesmos botões do Início */
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const t=b.dataset.side;if(t==="profile")go("profile");else $({dict:"#go-dict",friends:"#go-friends",stats:"#go-stats",settings:"#go-settings"}[t]).click();});
@@ -427,6 +429,7 @@ function renderIndex(){
   const num={};V.pages.forEach((p,i)=>{num[p.id]=i+1;});
   $("#f-theme").value=S.fTheme;$("#f-level").value=S.fLevel;
   const act=fltOn();
+  $("#s-index [data-back]").dataset.back=S.fGame==="serie"?"books":"lib";
   {const nm=[];if(S.vol!==4&&S.fTheme!=="all")nm.push($("#f-theme").selectedOptions[0].textContent);if(S.fGame!=="all")nm.push($("#f-game").selectedOptions[0].textContent);if(S.vol===1&&S.fLevel!=="all")nm.push($("#f-level").selectedOptions[0].textContent);
   $("#flt-sum").textContent=nm.length?"Filtro: "+nm.join(" · "):"Filtrar a lista";$("#flt-clear").hidden=!act;}
   $("#f-level-w").hidden=S.vol!==1;
@@ -594,10 +597,10 @@ function syncPrefs(){
   if(document.activeElement!==$("#motto"))$("#motto").value=S.motto;
   $$("#avgrid button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.av===S.avatar)));
   renderMe();
-  $("#vol-lang").textContent=LNAME[S.lang];
+  $("#vol-lang").textContent=$("#lib-lang").textContent=LNAME[S.lang];
   /* alemão: só mostra os volumes que já têm página no idioma, com um aviso «em construção» */
-  $$("#s-vol [data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
-  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");$("#vol-cat").open=S.cat;
+  $$("[data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
+  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
   if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;

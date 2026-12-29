@@ -10,8 +10,8 @@ try:
     pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     pg.goto('http://localhost:8779/index.html');pg.wait_for_timeout(700)
     assert not pg.is_visible('#qod') and not pg.is_visible('#goal-txt'),'home deve estar sem meta/frase'
-    pg.click('#go-games');pg.wait_for_timeout(200)
-    assert pg.locator('#qod').count()==0 and 'Meta' in pg.inner_text('.goalbox'),'Lições tem meta e já não tem a Frase do dia'
+    pg.click('#go-stats');pg.wait_for_timeout(200)
+    assert pg.locator('#qod').count()==0 and 'Meta' in pg.inner_text('.goalbox'),'Estatísticas tem a meta; a Frase do dia não existe'
     # cartões: duas palavras vencidas
     keys=pg.evaluate("()=>{S.lang='en';S.rvv={};const ks=Object.keys(vIdx().en).slice(0,2);ks.forEach(k=>S.rvv['en:v|'+k]=[1,2,0]);save();return ks}")
     pg.evaluate("()=>startCards()");assert pg.is_visible('#card-show')

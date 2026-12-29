@@ -26,7 +26,7 @@ try:
     for l in ('fr','it','en','de'):
         ev("l=>{Object.assign(S,{lang:l,done:{},trl:{},rvv:{},rv:{},sk:{},crv:{},dtd:null,sq:0});save();go('home')}",l)
         # 1 e 2: a própria Cena
-        assert ev("()=>studyPlan().kind")=='scene' and not pg.is_visible('#go-review')
+        assert ev("()=>studyPlan().kind")=='scene'
         k=ev("()=>trlActive().id")
         pg.click('#go-today');ev("()=>{const c=__cnState();__cnGo(c.st.findIndex(x=>x.k==='frases')-1)}");
         ev("()=>{const c=__cnState();if(c.st[c.i].k==='ex')c.ex[c.st[c.i].i].ok=true;__cnGo(c.i)}");pg.click('#cn-next')
@@ -35,10 +35,10 @@ try:
         ev("()=>go('home')");assert 'passo 2 de 5' in pg.inner_text('#today-sub')
         pg.click('#go-today');assert ev("()=>__cnState().st[0].k")=='frases'
         faz(pg);assert ev("k=>S.trl[S.lang+':'+k][0]===3&&!!S.done[S.lang+':'+k]",k),l
-        # 3: «Próximo» leva a ouvir e escrever
+        # 3: «Próximo» leva a escrever: palavras ouvidas e frases traduzidas
         assert pg.is_visible('#sheet-next');n0=ev("()=>Object.keys(S.done).length");pg.click('#sheet-next')
         assert ev("()=>__cnState().part")=='ouvir'
-        ids=ev("()=>__cnState().ex.map(r=>r.id[0])");assert ids==sorted(ids) and set(ids)=={'o','w'},ids
+        ids=ev("()=>__cnState().ex.map(r=>r.id[0])");assert ids==sorted(ids) and set(ids)=={'s','t'},ids
         faz(pg);assert ev("k=>S.trl[S.lang+':'+k][0]",k)==7 and ev("()=>Object.keys(S.done).length")==n0
         # 4: leitura do tema da Cena
         pg.click('#sheet-next');assert ev("()=>P.type==='jardim'&&trlPending().themes.includes(P.tema)"),l
@@ -55,22 +55,21 @@ try:
     ev("()=>{Object.assign(S,{lang:'it',trl:{},rvv:{},crv:{}});trlScenes().slice(0,3).forEach(p=>S.done['it:'+p.id]=1);save();go('home')}")
     assert ev("()=>!trlPending()&&studyPlan().scene===trlScenes()[3]")
     ev("()=>trlMark(trlScenes()[0],3)");assert ev("()=>!trlPending()")
-    # Início: revisão em linha menor, 4 próximas cenas com legendas da mesma altura
+    # a revisão fica no Treino, com o número na barra
     ev("()=>{const w=Object.values(VOCAB.it).flat().slice(0,30);w.forEach(e=>S.rvv['it:v|'+e.w.toLowerCase()]=[1,0,1]);S.sk.it={stipendio:[1,4,'x']};save();go('home')}")
-    assert pg.inner_text('#rv-t').startswith('Revisão curta: 10 de ') and pg.is_visible('#go-review') and pg.locator('.nx').count()==4
-    assert len(set(ev("()=>[...document.querySelectorAll('.nx b')].map(x=>x.offsetHeight)")))==1
-    pg.click('#go-review');assert pg.inner_text('#sheet-title')=='Ciclo da palavra';pg.click('#sheet-close')
+    assert pg.inner_text('#tr-n')=='30'
+    pg.click('#go-train');pg.click('#train-now');assert pg.inner_text('#sheet-title')=='Ciclo da palavra';pg.click('#sheet-close')
     # Treino e Estatísticas: objetivo curto
-    pg.click('#go-train');assert 'stipendio' in pg.inner_text('.trgoal') and 'Cena' in pg.inner_text('.trgoal')
+    pg.click('#go-train');assert 'stipendio' in pg.inner_text('.trgoal')
     pg.click('#sheet [data-goal-go]');assert ev("()=>P.type==='treino'&&gm.items.length===1")
     ev("()=>go('stats')");assert 'Foco sugerido'.lower() in pg.inner_text('#st-next').lower() and 'stipendio' in pg.inner_text('#st-next')
     pg.click('#st-next [data-goal-go=scene]');assert ev("()=>P.type")=='cena'
     # pular: a Cena sai da vez
-    ev("()=>{trlMark(P,3);S.done['it:'+P.id]=1;save();window.__p=P;go('vol')}");assert pg.locator('.trl-l li').count()==5
+    ev("()=>{trlMark(P,3);S.done['it:'+P.id]=1;save();window.__p=P;go('vol');openScene(P)}");assert pg.locator('.trl-l li').count()==5
     pg.click('[data-trl=skip]');assert ev("()=>trlActive()!==__p")
     # catálogo recolhido e lembrado; volume com função e próximo passo; filtros
-    assert not pg.is_visible('[data-pick-vol="5"]');pg.click('#vol-cat summary');pg.wait_for_timeout(100);assert pg.locator('.vols .tile:visible').count()==5
-    pg.reload();pg.wait_for_timeout(1000);ev("()=>go('vol')");assert pg.is_visible('[data-pick-vol="5"]') and ev("()=>Object.keys(S.trl).length")>0
+    ev("()=>{closeSheet();go('vol')}");assert not pg.is_visible('[data-pick-vol="5"]');pg.click('#go-lib');assert pg.locator('.vols .tile:visible').count()==5
+    pg.reload();pg.wait_for_timeout(1000);assert ev("()=>Object.keys(S.trl).length")>0
     for v in (1,2,3,4,5):
         ev("v=>{S.fTheme=S.fGame=S.fLevel='all';S.vol=v;go('index')}",v)
         assert 'Para que serve' in pg.inner_text('#vol-head') and pg.is_visible('#vol-head [data-id]') and not ev("()=>document.querySelector('#fltw').open"),v

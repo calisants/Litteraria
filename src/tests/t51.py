@@ -22,7 +22,7 @@ try:
       nx=pg.evaluate("(l)=>{const p=VOLUME5.pages.find(x=>x.id==='conheca-saudacoes-1');S.done[l+':conheca-saudacoes-1']=1;const r=nextAfter(p);return r&&(r.page.cat||r.page.main)}",LG)
       assert nx=='saudacoes',(LG,nx)
     # tela Lições: Cenas no topo, abre a lista só de cenas
-    pg.evaluate("()=>{S.lang='fr';S.cat=true;save();go('vol')}");pg.wait_for_timeout(200)
+    pg.evaluate("()=>{S.lang='fr';save();go('lib')}");pg.wait_for_timeout(200)
     t=pg.inner_text('#s-vol');assert 'Cenas do dia a dia' in t and 'Siga a ordem' not in t
     pg.click('[data-game="cena"]');pg.wait_for_timeout(300)
     assert pg.evaluate("()=>S.vol===3&&S.fGame==='cena'")
