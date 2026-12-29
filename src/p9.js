@@ -43,7 +43,9 @@ function startGram(){
   seedNow();fitFn=null;
   gm.items=GRAM.items[S.lang][P.type][P.n-1].map(shufItem);gm.ids=gm.items.map((_,k)=>P.type+"|"+P.n+"|"+k);gm.types=null;gm.review=false;gm.drill=false;
   gm.i=0;gm.miss=0;gm.open=true;
-  gm.intro=!isVocP()&&!!segScene(); /* v1.111: dentro da Cena, a regra vem sozinha antes das perguntas */
+  {const rv=rvStage(P)>=0,nova=P.type==="prep2"||P.type==="confusas";
+  gm.intro=!isVocP()&&(!!segScene()||(rv&&nova)); /* v1.111: dentro da Cena, a regra vem sozinha antes das perguntas */
+  if(rv&&!nova)gm.open=false;} /* v1.112: na revisão a regra já foi vista na Cena: fica recolhida */
   loadGram();
 }
 function loadGram(){

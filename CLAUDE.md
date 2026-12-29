@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t65` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t66` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -644,3 +644,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Exercícios novos das Cenas: `par` (ligar à tradução), `som` (ouvir, repetir e escrever; o app não grava voz) e `traduz` (`phraseCheck` ignora acento, maiúscula e pontuação). As séries não mudaram.
 - Os volumes perderam o número na tela; os ids internos são os mesmos. As séries abrem em Livros. O aviso «Alemão em construção» saiu com o ok dela; o das traduções fica em `#vol-pilot`, no pé de Lições.
 - Teste: `t65.py`. Cache `mots-parole-v170`.
+
+## v1.112.0 (29/12/2026): o que estava solto entrou nas etapas
+- Pergunta dela («tem mais alguma coisa solta que pode ser adicionada às etapas?») e «Sim» para os 3 itens. Nenhuma linha nova em Lições: tudo entra em telas que já existem.
+- **Palavras básicas** (`BASE` em `etapas.js`): cada Cena traz um grupo de 6 a 10 no fim da parte «Palavra e tradução» (passo `base` e exercícios `b:<grupo>:<n>` em `cenas.js`). Perguntas nas Cenas 1 a 3; números 4 e 5; cores 6; clima 7 a 9; verbos 10 a 13; descrições 16 e 17. Ficam na Biblioteca: animais, natureza e metade das cores. `baseGroup` dá primeiro o grupo mais antigo ainda não praticado (para quem já tinha Cenas feitas). As posições são por idioma igual, menos os números do alemão: **mudou a ordem dos temas em `data.js`/`voc_de.txt`, confira `BASE`** (o `t66` confere).
+- **Revisão da etapa** = palavras e frases → 2ª parte da gramática (`RVGRAM`) → sons que sobraram (fr 2, de 1) → conversa com escolhas (`RVCONV`: etapas 1, 3 e 4). `S.trl["it:etapa-N"]`: 2 = palavras feitas, 1 = revisão feita; as páginas valem por `S.done`. Quem tinha a revisão feita na v1.111 continua com ela feita. `openRev` mostra os passos e deixa pular.
+- Na revisão a regra vem recolhida, menos em `prep2` e `confusas`, que não aparecem em nenhuma Cena.
+- A divisão é julgamento de Claude, sem fonte. Teste: `t66.py`. Cache `mots-parole-v171`.

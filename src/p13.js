@@ -159,8 +159,9 @@ function nextNewPage(){
 /* «Próximo» (folha de página concluída): segue a trilha a partir da página que acabou de terminar, sem voltar ao início.
    Se não há mais nada à frente, cai na primeira lição ainda não feita; sem nenhuma, o botão nem aparece. */
 function nextAfter(p){
+  const rv=rvAfter(p);if(rv)return rv; /* v1.112: revisão da etapa */
   const tr=trlAfter(p);if(tr)return tr;
-  if(inEtapas(p)){const n=etNow();if(n)return etRef(n);}
+  if(inEtapas(p)||ETAPAS.some((_,i)=>rvPages(i).some(r=>r.page===p)&&(etBits(i)&3)===3)){const n=etNow();if(n)return etRef(n);}
   const L=lessonPath(),i=L.findIndex(r=>r.page.id===p.id);
   _bookOK=isBookPage(p);_themeOK=p.cat||p.main||null;
   try{

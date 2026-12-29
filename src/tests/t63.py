@@ -52,7 +52,7 @@ try:
         ev("()=>go('home')");assert ev("()=>studyPlan().kind")=='scene' and ev("()=>trlActive().id")!=k
         ev("k=>{Object.keys(S.rvv).forEach(x=>S.rvv[x][0]=1);const p=VOLUME3.pages.find(x=>x.id===k);window.__p=p;}",k)
         assert ev("()=>trlWater(__p).due")>0
-        ev("()=>{Object.keys(S.rvv).forEach((x,i)=>{if(i)delete S.rvv[x]});startCiclo(new Set(trlData(__p).words.map(w=>S.lang+':v|'+w.w.toLowerCase())))}")
+        ev("()=>{const m=trlData(__p).words.map(w=>S.lang+':v|'+w.w.toLowerCase()).find(x=>S.rvv[x]);Object.keys(S.rvv).forEach(x=>{if(x!==m)delete S.rvv[x]});startCiclo(new Set(trlData(__p).words.map(w=>S.lang+':v|'+w.w.toLowerCase())))}")
         ev("()=>{const c=__ciclo().cur,o=document.querySelector('[data-cic-opt=\"'+c.a+'\"]');if(o)o.click();else{document.querySelector('#cic-in').value=c.e.w;document.querySelector('#cic-check').click()}}")
         assert ev("k=>S.trl[S.lang+':'+k][0]",k)==31,l
         ev("()=>closeSheet()")
