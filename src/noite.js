@@ -55,7 +55,7 @@
     if(t.closest("#train-night")){closeSheet();menu();return;}
     let b;
     if((b=t.closest("[data-nt]"))){closeSheet();start(b.dataset.nt);return;}
-    if(t.closest("#nt-stop")){closeSheet();go("index");return;}
+    if(t.closest("#nt-stop")){closeSheet();go("praticar");return;}
     if(t.closest("#nt-more")){closeSheet();newGame();return;}
   });
   window.__ntMenu=menu;

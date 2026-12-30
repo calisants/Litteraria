@@ -5,13 +5,18 @@
 (function(){
   const FORMS=["Ver","Ouvir","Escrever","Usar na frase","Ouvir e escrever","Frase traduzida"]; /* 4 e 5: só na revisão da etapa e no Treino de frases (v1.111) */
   let deck=[],ci=0,cur=null,ok=0,bad=0,heard=false,seen=[],et=null;
-  const formOf=cd=>cd.t==="c"?cd.o.s%4:((S.rvv[cd.k]||[0,0,0])[1]+((S.rvv[cd.k]||[0,0,0])[2]||0))%4;
+  /* expressão guardada na leitura (v1.113): ver, escrever a frase, ouvir */
+  const formOf=cd=>cd.t==="c"?(/\s/.test(cd.o.w)?[0,5,1][cd.o.s%3]:cd.o.s%4):((S.rvv[cd.k]||[0,0,0])[1]+((S.rvv[cd.k]||[0,0,0])[2]||0))%4;
   function entry(cd){
     if(cd.t==="p")return {w:cd.s,pt:cd.pt,_c:1};
     if(cd.t==="c")return {w:cd.o.w,pt:cd.o.pt,_c:1};
     const r=rvVocab(cd.k);return r?r.e:null;
   }
   function opts(e){
+    if(e._c&&/\s/.test(e.w)){
+      const p=[...new Set(S.cad.filter(c=>c.l===S.lang&&/\s/.test(c.w)).map(c=>c.pt).concat(BOOKS.filter(b=>b.lang===S.lang).flatMap(b=>(BOOKEXP[b.id]||[]).flat().map(x=>x[1]))))].filter(x=>x&&x!==e.pt);
+      const d=sh0(p).slice(0,3),q=R0(4);d.splice(q,0,e.pt);return {o:d,a:q};
+    }
     const all=[...new Set(Object.values(VOCAB[S.lang]).flat().map(x=>x.pt).filter(p=>p&&p!==e.pt))];
     const ds=sh0(all).slice(0,3),k=R0(4);ds.splice(k,0,e.pt);return {o:ds,a:k};
   }
@@ -72,7 +77,7 @@
     grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f===4?2:cur.f;window.__cicRec=true;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;window.__cicRec=false;}}
     good?ok++:bad++;
     if(ph){
-      openSheet(et.title,head()+'<p class="card-pt">'+esc(e.pt)+'</p><p class="help">Você escreveu: '+esc(said)+"</p>"+phraseBack(cur.chk,e.w,cur.tip)+'<button type="button" class="btn wide primary" id="cic-next">Continuar</button>',false);
+      openSheet(et?et.title:"Ciclo da palavra",head()+'<p class="card-pt">'+esc(e.pt)+'</p><p class="help">Você escreveu: '+esc(said)+"</p>"+phraseBack(cur.chk,e.w,cur.tip)+'<button type="button" class="btn wide primary" id="cic-next">Continuar</button>',false);
       const n=$("#cic-next");if(n)n.focus();return;
     }
     const dr=drawSvg(S.lang,e.w,e.pt);

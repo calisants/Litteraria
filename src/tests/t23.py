@@ -37,7 +37,7 @@ try:
     pg.click('#card-show');pg.click('#card-easy');
     assert pg.evaluate("()=>S.cad[0]?S.cad[0].s:-1")==1
     # salvamento inválido é descartado
-    pg.evaluate("()=>{const sv=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>/mots/i.test(k))));}")
+    pg.evaluate("()=>{const sv=JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>/^mots-parole-v\d+$/.test(k))));}")
     # contexto histórico e cultural
     pg.evaluate("()=>{closeSheet();S.lang='en';save();go('books')}")
     pg.click('[data-bk-read="alice"]');pg.wait_for_selector('.chb')
@@ -60,7 +60,7 @@ try:
     assert pg.evaluate("()=>JSON.stringify(S.rd)")=='{"fs":2,"bg":"escuro","lh":1}'
     pg.reload();pg.wait_for_timeout(600)
     assert pg.evaluate("()=>document.querySelector('#s-reader').dataset.rfs")=='2'
-    pg.evaluate("()=>{const k=Object.keys(localStorage).find(k=>/mots/i.test(k));const o=JSON.parse(localStorage.getItem(k));o.rd={fs:9,bg:'x',lh:5};localStorage.setItem(k,JSON.stringify(o))}")
+    pg.evaluate("()=>{const k=Object.keys(localStorage).find(k=>/^mots-parole-v\d+$/.test(k));const o=JSON.parse(localStorage.getItem(k));o.rd={fs:9,bg:'x',lh:5};localStorage.setItem(k,JSON.stringify(o))}")
     pg.reload();pg.wait_for_timeout(600)
     assert pg.evaluate("()=>JSON.stringify(S.rd)")=='{"fs":0,"bg":"pad","lh":0}'
     # cartão de citação em imagem

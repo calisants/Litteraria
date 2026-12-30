@@ -17,7 +17,7 @@ try:
     assert not pg.is_visible('#vol-pilot')
     pg.click('#go-lang');pg.click('[data-pick-lang=de]');pg.wait_for_timeout(200)
     assert pg.evaluate("()=>S.lang")=='de' and pg.is_visible('#vol-pilot') and 'sem fonte conferida' in pg.inner_text('#vol-pilot') and 'construção' not in pg.inner_text('#s-vol')
-    pg.click('#go-lib');vis=pg.locator('#s-lib [data-pick-vol]:visible').all_inner_texts();print('volumes:',[v.split('\n')[0] for v in vis])
+    pg.click('#go-train');pg.click('#go-lib');vis=pg.locator('#s-lib [data-pick-vol]:visible').all_inner_texts();print('volumes:',[v.split('\n')[0] for v in vis])
     assert any('Pronúncia' in v for v in vis) and any('Cenas' in v for v in vis) and any('Gramática' in v for v in vis)
     shot(pg,'1-licoes')
     # todos os volumes: nenhuma página de outro idioma aparece; todas as páginas do alemão abrem sem erro
@@ -63,8 +63,7 @@ try:
     for q,w in (('strasse','die Straße'),('brotchen','das Brötchen'),('tschuss','tschüss')):
         pg.fill('#dict-q',q);assert w in pg.inner_text('#dict-list'),q
     # treino, 5 minutos, escrita com ß e trema opcionais
-    pg.evaluate("()=>{go('home');openTrainMenu()}");pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)")
-    assert 'undefined' not in pg.inner_text('#sheet-in') and pg.locator('.trverbs').count()==1
+    pg.evaluate("()=>{go('home');openTrainMenu()}");assert 'undefined' not in pg.inner_text('#s-praticar') and pg.is_visible('#train-verbs');pg.click('#train-short')
     pg.click('#train-five');pg.wait_for_timeout(200);assert 'undefined' not in pg.inner_text('#f5')
     assert pg.evaluate("()=>__dictPlain('Straße')===__dictPlain('strasse')&&norm('Straße')==='STRASSE'")
     pg.evaluate("()=>{const c=document.querySelector('#f5-close');if(c)c.click();closeSheet()}")
@@ -81,7 +80,7 @@ try:
     for s in ('vol','lang','stats'):
         pg.evaluate("(s)=>go(s)",s);assert pg.evaluate("()=>document.documentElement.scrollWidth<=innerWidth"),s
     # volta ao francês: tudo como antes
-    pg.evaluate("()=>{go('vol')}");pg.click('#go-lang');pg.click('[data-pick-lang=fr]');assert not pg.is_visible('#vol-pilot');pg.click('#go-lib');assert pg.locator('#s-lib [data-pick-vol]:visible').count()==6
+    pg.evaluate("()=>{go('vol')}");pg.click('#go-lang');pg.click('[data-pick-lang=fr]');assert not pg.is_visible('#vol-pilot');pg.click('#go-train');pg.click('#go-lib');assert pg.locator('#s-lib [data-pick-vol]:visible').count()==5
     print('erros:',errs);assert not errs
     b.close();print('t53 ok')
 finally: srv.terminate()

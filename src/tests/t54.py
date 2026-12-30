@@ -16,10 +16,10 @@ try:
     assert pg.locator('#tabs .tab:visible').count()==5 and pg.locator('#s-home .fold .mrow:visible').count()==3
     assert pg.evaluate("()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).length")==0,'imagem quebrada'
     # barra: marca a tela atual, some na lição e volta depois
-    for i,s in (('#go-games','vol'),('#go-garden','garden'),('#go-books','books'),('#go-home','home')):
+    for i,s in (('#go-games','vol'),('#go-train','praticar'),('#go-garden','garden'),('#go-books','books'),('#go-home','home')):
         pg.click(i);assert pg.is_visible('#s-'+s) and pg.get_attribute(i,'aria-current')=='page' and pg.locator('#tabs [aria-current]').count()==1,s
     # galeria das Cenas
-    pg.click('#go-games');pg.click('#go-lib');pg.click('[data-game="cena"]');n=pg.evaluate("()=>VOLUME3.pages.filter(x=>x.type==='cena'&&pageInLang(x)).length")
+    pg.click('#go-games');pg.click('#go-train');pg.click('#go-lib');pg.click('[data-game="cena"]');n=pg.evaluate("()=>VOLUME3.pages.filter(x=>x.type==='cena'&&pageInLang(x)).length")
     assert pg.locator('.cn-gc').count()==n and pg.locator('.cn-gc.next').count()==1
     pg.locator('.cn-gc').nth(1).click();pg.wait_for_timeout(200);assert pg.is_visible('#s-game') and not pg.is_visible('#tabs')
     pg.click('#s-game [data-back]');assert pg.is_visible('.cn-gal') and pg.is_visible('#tabs')
@@ -40,7 +40,7 @@ try:
     for t in ('dict','stats','profile','settings'):
         pc.click('[data-side=%s]'%t);assert pc.is_visible('#s-'+t) and pc.get_attribute('[data-side=%s]'%t,'aria-current')=='page',t
     pc.click('[data-side=friends]');assert pc.is_visible('#sheet');pc.click('#sheet-close')
-    pc.click('#go-train');assert 'Treino de' in pc.inner_text('#sheet-title')
+    pc.click('#go-train');assert pc.is_visible('#s-praticar')
     print('erros:',errs);assert not errs
     print('OK t54')
 finally: srv.terminate()

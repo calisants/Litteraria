@@ -80,7 +80,7 @@
     </header>
     <div class="scroll">
       <div id="etapas"></div>
-      <button type="button" class="golib" id="go-lib">Biblioteca ›</button>
+      <p class="note mvnote" id="lib-moved" hidden>A <b>Biblioteca</b> mudou de lugar: agora fica em <b>Praticar</b>, na linha <b>Por assunto</b>. <button type="button" class="nx-all" id="lib-ok">Entendi</button></p>
       <p class="help" id="vol-pilot" hidden>Traduções do alemão: escritas por Claude, sem fonte conferida. <span id="rev-de"></span></p>
     </div>
   </section>
@@ -93,18 +93,25 @@
     <div class="scroll"><div id="et-list"></div></div>
   </section>
 
+  <section class="screen" id="s-praticar" hidden>
+    <header class="bar">
+      <div class="ttl"><h2>Praticar</h2></div>
+      <button type="button" class="lgpick" id="pr-lang" aria-label="Trocar o idioma"></button>
+    </header>
+    <div class="scroll"><div id="pr-body"></div></div>
+  </section>
+
   <section class="screen" id="s-lib" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="vol" aria-label="Voltar às etapas"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ttl"><h2>Biblioteca</h2><p class="vol" id="lib-lang"></p></div>
+      <button type="button" class="btn icon" data-back="praticar" aria-label="Voltar a Praticar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ttl"><h2>Por assunto</h2><p class="vol" id="lib-lang"></p></div>
     </header>
     <div class="scroll">
-      <p class="help">Aqui fica tudo, para rever ou praticar o que você quiser.</p>
+      <p class="help">Escolha um assunto e estude o que quiser, na ordem que quiser.</p>
       <div class="tiles one vols">
         <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Artigos, verbos, preposições e outras regras</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>«Do som à escrita», alfabeto e sons parecidos</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Mais palavras de cada tema</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos</b><small>Cruzadas, memória e outros</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Conhecer, reconhecer e escrever as palavras de cada tema</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas</b><small>Todas as situações do dia a dia</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Montar falas, conversas e leituras</small></span></button>
       </div>
@@ -206,10 +213,10 @@
               <button type="button" data-k="snd" data-v="high">Alto</button>
             </div>
           </section><section>
-            <h2 class="lab">Voz que fala as palavras</h2>
+            <h2 class="lab">Vozes</h2>
             <div id="voice-box" class="help">Carregando…</div>
             <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button></div>
-            <p class="help">A voz é a do seu aparelho (o app não traz áudio gravado). Se faltar a voz de um idioma, instale-a nas configurações do celular (texto para fala) e o som melhora.</p>
+            <p class="help">As palavras e as frases das lições têm áudio do próprio app, com vozes geradas por computador (Supertonic 3 e, nas frases do italiano, Chatterbox). Nos livros inteiros, e no que ainda não tem áudio, fala a voz do seu aparelho, que é a da lista acima. Sem internet, tocam os áudios que você já ouviu; nos outros entra a voz do aparelho.</p>
           </section><section>
             <h2 class="lab">Vibração ao errar</h2>
             <div class="seg" role="group" aria-label="Vibração ao errar">
@@ -307,6 +314,7 @@
             <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
       <div class="tiles one">
         <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
+        <button type="button" class="tile plain" id="books-games"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos com os livros</b><small>Citações, trechos e frases para ouvir</small></span></button>
       </div>
       <div id="books-list"></div>
     </div>
@@ -446,7 +454,7 @@
     <p class="side-h">Estudar</p>
     <button type="button" class="tab" id="go-home" data-tab="home"><img src="img/d/house.webp" alt="" aria-hidden="true" width="34" height="34"><span>Início</span></button>
     <button type="button" class="tab" id="go-games" data-tab="vol"><img src="img/d/map.webp" alt="" aria-hidden="true" width="34" height="34"><span>Lições</span></button>
-    <button type="button" class="tab" id="go-train" data-tab=""><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Treino</span><em class="tb-n" id="tr-n" aria-hidden="true" hidden></em></button>
+    <button type="button" class="tab" id="go-train" data-tab="praticar"><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Praticar</span><em class="tb-n" id="tr-n" aria-hidden="true" hidden></em></button>
     <p class="side-h">Explorar</p>
     <button type="button" class="tab" id="go-garden" data-tab="garden"><img src="img/d/garden.webp" alt="" aria-hidden="true" width="34" height="34"><span>Jardim</span></button>
     <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>

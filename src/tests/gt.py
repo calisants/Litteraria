@@ -7,7 +7,7 @@ with sync_playwright() as p:
     for lang in ('fr','it','en'):
         pg.evaluate("()=>go('vol')");pg.click('#go-lang');pg.click(f'[data-pick-lang={lang}]')
         print(lang,pg.locator('#s-vol .tile b').all_inner_texts())
-        pg.click('#go-lib') if pg.is_visible('#go-lib') else None;pg.click('[data-pick-vol="4"]');pg.wait_for_timeout(100)
+        pg.click('#go-train');pg.click('#go-lib');pg.click('[data-pick-vol="4"]');pg.wait_for_timeout(100)
         while pg.locator('.toc-more').count(): pg.locator('.toc-more').first.click()  # listas longas: «Ver todas»
         print(' jogos:',pg.locator('#f-game option').all_inner_texts(),'theme visible',pg.is_visible('#f-theme-w'),'level',pg.is_visible('#f-level-w'),'rows',pg.locator('#toc .toc-row').count())
         ids=pg.evaluate("()=>[...document.querySelectorAll('#toc .toc-row')].map(b=>b.dataset.id)")

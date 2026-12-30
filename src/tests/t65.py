@@ -39,12 +39,12 @@ try:
     ev("()=>{S.trl={};etScenes(1).forEach(p=>S.done['it:'+p.id]=1);save();go('home')}")
     assert pg.inner_text('#today-t')=='Revisão da etapa';ev("()=>{etMark(1,1);save()}")
     pg.reload();pg.wait_for_timeout(900);assert ev("()=>S.trl['it:etapa-2'][0]")==1,'validado no load'
-    # Biblioteca: 6 assuntos; a gramática na ordem do caminho; voltar leva às etapas
-    ev("()=>go('vol')");pg.click('#go-lib');assert pg.locator('#s-lib [data-pick-vol]:visible').count()==6 and 'Volume' not in pg.inner_text('#s-lib')
+    # Por assunto: 5 linhas; a gramática na ordem do caminho; voltar leva a Praticar
+    ev("()=>go('vol')");pg.click('#go-train');pg.click('#go-lib');assert pg.locator('#s-lib [data-pick-vol]:visible').count()==5 and 'Volume' not in pg.inner_text('#s-lib')
     pg.click('#s-lib [data-pick-vol="4"]');assert ev("()=>VOLUME4.types.slice(0,17).map(t=>t[0]).join()===GRAMCENA.join()") and 'Volume' not in pg.inner_text('#s-index')
-    pg.click('#s-index [data-back]');assert pg.is_visible('#s-lib');pg.click('#s-lib [data-back]');assert pg.is_visible('#s-vol')
+    pg.click('#s-index [data-back]');assert pg.is_visible('#s-lib');pg.click('#s-lib [data-back]');assert pg.is_visible('#s-praticar')
     # idioma
-    pg.click('#go-lang');pg.click('[data-pick-lang=fr]');assert pg.is_visible('#s-vol') and 'Français' in pg.inner_text('#go-lang') or 'Francês' in pg.inner_text('#go-lang')
+    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');assert pg.is_visible('#s-vol') and 'Français' in pg.inner_text('#go-lang') or 'Francês' in pg.inner_text('#go-lang')
     # os 3 exercícios, sempre nesta ordem, em toda Cena
     assert ev("""()=>['fr','it','en','de'].every(l=>{S.lang=l;return trlScenes().every(p=>{S.vol=3;startPage(p.id);const t=__cnState().ex.map(r=>r.e.t).join(' ');if(!t.startsWith('par par par som som som '))return false;
         startLesson({vol:3,page:p,cena:true,part:'ouvir'});return __cnState().ex.map(r=>r.e.t).join(' ')==='som som som traduz traduz traduz traduz'})})""")

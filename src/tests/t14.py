@@ -14,10 +14,10 @@ try:
     pg.evaluate("()=>{go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");v=pg.inner_text('#ver-set');print('versao:',v);assert 'Versão' in v and '/' in v
     pg.evaluate("()=>go('home')")
     # Treino: idioma explícito e troca
-    pg.click('#go-train');t=pg.inner_text('#sheet-title');print('treino:',t);assert t.startswith('Treino de ')
-    pg.click('[data-trainlang=it]');assert pg.inner_text('#sheet-title')=='Treino de Italiano' and pg.evaluate("()=>S.lang")=='it'
-    assert 'Italiano' in pg.inner_text('#sheet-in')
-    pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");pg.click('[data-train=w]');pg.wait_for_timeout(200);assert 'Italiano' in pg.inner_text('#g-sub');print('sub:',pg.inner_text('#g-sub'))
+    pg.click('#go-train');assert pg.is_visible('#s-praticar')
+    pg.click('#pr-lang');pg.click('[data-pick-lang=it]');assert pg.is_visible('#s-praticar') and pg.evaluate("()=>S.lang")=='it'
+    assert 'Italiano' in pg.inner_text('#s-praticar')
+    pg.click('#train-more');pg.click('[data-train=w]');pg.wait_for_timeout(200);assert 'Italiano' in pg.inner_text('#g-sub');print('sub:',pg.inner_text('#g-sub'))
     pg.evaluate("()=>go('home')");assert 'Italiano' in pg.inner_text('#et-line')
     # sugestões: tela própria, sem GitHub; envio por formulário quando configurado
     pg.evaluate("()=>{go('settings');document.querySelectorAll('#s-settings details').forEach(d=>d.open=true)}");pg.click('#s-settings [data-feedback]');assert pg.is_visible('#s-feedback') and pg.is_visible('#fb-text')

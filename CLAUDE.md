@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t66` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t68` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -651,3 +651,15 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - **Revisão da etapa** = palavras e frases → 2ª parte da gramática (`RVGRAM`) → sons que sobraram (fr 2, de 1) → conversa com escolhas (`RVCONV`: etapas 1, 3 e 4). `S.trl["it:etapa-N"]`: 2 = palavras feitas, 1 = revisão feita; as páginas valem por `S.done`. Quem tinha a revisão feita na v1.111 continua com ela feita. `openRev` mostra os passos e deixa pular.
 - Na revisão a regra vem recolhida, menos em `prep2` e `confusas`, que não aparecem em nenhuma Cena.
 - A divisão é julgamento de Claude, sem fonte. Teste: `t66.py`. Cache `mots-parole-v171`.
+
+## v1.113.0 (29/12/2026): Praticar, Por assunto e expressões da leitura
+- Pedido dela (ideias do Gemini filtradas; «pode aplicar tudo», 29/12/2026): uma função por botão da barra. Início = o que fazer agora; Lições = só as 6 etapas; **Praticar** (antes Treino) = rever e praticar; Jardim; Livros = livros, séries e os jogos feitos com eles. **Cada coisa aparece num lugar só**: não repita entradas.
+- Praticar é tela (`#s-praticar`, `renderPraticar` em `p10.js`; `openTrainMenu` só leva até ela). `#train-now`: palavras vencidas → Ciclo; senão as que ela mais erra; senão 5 minutos. As outras formas ficam nas folhas `#train-more`, `#train-short` e `#train-verbs`: nos testes, abra a folha antes de procurar o botão.
+- A Biblioteca (`#s-lib`) virou «Por assunto», dentro de Praticar, com 5 linhas. O aviso da mudança em Lições (`#lib-moved`, chave local `mots-parole-libmv`) só aparece para quem já usava o app.
+- `BKGAME` (`p3.js`): `citacao`, `trecho`, `regra` e `ouvir` não entram na lista nem no filtro de Jogos; abrem em Livros → «Jogos com os livros».
+- `VOCGR` (`p3.js`): o Vocabulário aparece em 3 grupos (Conhecer, Reconhecer, Escrever), por tema. **Tipo novo em `VOCTYPES` precisa entrar em um grupo** (o `t67` confere).
+- Expressões (`src/livros_expr.js`): `BOOKEXP` traz 5 por trecho de Leitura, copiadas do trecho; tradução de Claude, sem fonte conferida. Nos capítulos, `chapExpr` tira até 5 frases curtas do texto e da tradução que já existem. Vão para `S.cad` e voltam no dia seguinte; no Ciclo, item do caderno com espaço usa as formas Ver, Frase traduzida e Ouvir. **Trecho novo em `BOOKREAD` precisa de 5 expressões.**
+- Estatísticas: palavras dominadas antes das páginas; partidas recolhidas no fim.
+- Fora, por recomendação aceita: 4 áreas novas no lugar da barra, livro ou série obrigatório em cada Cena, nível por média de pesos.
+- **Vozes próprias** (`src/audio.js`, MP3 em `audio/`; pedido dela em 29/12/2026): `speak()` toca o MP3 do texto e, sem ele, usa a voz do aparelho (`deviceSpeak`). **Texto falado novo ou mudado fica com a voz do aparelho até gerar o áudio**: passo a passo, vozes escolhidas por ela e licenças em `src/tools/audio/LEIA-ME.md`. Mudança no áudio só com o ok dela. MP3 trocado depois de publicado: suba `AUDCACHE` em `sw.js`.
+- Testes: `t67.py` (telas) e `t68.py` (vozes). Cache `mots-parole-v172`.

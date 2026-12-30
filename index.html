@@ -567,7 +567,7 @@ svg{display:block}
 /* lições, índice, ajustes */
 .goalbox{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:0 0 8px;padding:8px 12px;border:var(--bw) solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .goalbox b{font-size:.85rem}.goalbox .gbar{margin:0}.goalbox small{color:var(--muted);font-size:.8rem;white-space:nowrap}
-#s-lib .tiles.one{gap:6px;margin-top:8px}#s-lib .tile.plain{min-height:0;padding:10px 14px;gap:0;justify-content:center;border-color:var(--box)}
+#s-lib .tiles.one{gap:6px;margin-top:8px}:is(#s-lib,#s-praticar) .tile.plain{min-height:0;padding:10px 14px;gap:0;justify-content:center;border-color:var(--box)}
 #s-lib .tile.cn-tile{border-color:var(--accent);border-width:2px;padding:14px}#s-lib .tile.cn-tile b{font-size:1.15rem}
 #s-lib .tile b,#s-lang .tile b{font-size:1.05rem}#s-lib .tile small{font-size:.82rem}
 #s-lang .tile.plain{min-height:0;padding:12px 14px;border-color:var(--box)}
@@ -777,7 +777,7 @@ svg{display:block}
 .fold b{font-size:1rem;line-height:1.2}.fold small{font-size:.82rem;white-space:normal}
 #s-home .foot{border:0;padding:18px 0 4px}#s-home .credit{margin:0}
 /* lições */
-#s-lib .tile.plain{border-color:transparent;box-shadow:var(--sh);border-radius:16px}
+:is(#s-lib,#s-praticar) .tile.plain{border-color:transparent;box-shadow:var(--sh);border-radius:16px}
 #s-lib .tile.cn-tile{display:block;padding:0;border:0;overflow:hidden}.cn-cov{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
 #s-lib .tile.cn-tile .tt{display:block;padding:12px 16px 14px}#s-lib .tile.cn-tile b{display:block;font-size:1.35rem}
 .goalbox{border:0;background:transparent;padding:4px 2px}
@@ -829,7 +829,10 @@ svg{display:block}
 .et-i{display:flex;align-items:center;gap:8px;padding-right:16px}.et-i.now{background:var(--soft)}.et-b{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 0 8px 16px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}.et-b img{flex:none;width:66px;height:46px;object-fit:cover;border-radius:10px}.et-b img.mic{width:46px;margin:0 10px}.et-ok{flex:none;color:var(--ok);font-weight:700}.et-i .trl-go{border:0;min-height:44px;cursor:pointer}
 .cn-t{font-family:var(--font-title)}.cn-som{display:flex;align-items:center;gap:14px;margin:10px 0}.cn-som b{font-size:1.2rem}.cn-dica{font-family:var(--font-title);font-size:1.15rem;letter-spacing:.06em;margin:8px 0}.ph-m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:var(--accent)}
 .cn-par:has(.cn-pc){display:grid;grid-template-columns:1fr 1fr;gap:10px}.cn-pc{display:grid;grid-auto-rows:minmax(56px,1fr);gap:8px}.cn-pc .lopt{width:100%;margin:0;overflow-wrap:anywhere;padding:6px 10px}.cn-pc .lopt.sel{border-color:var(--accent);background:var(--soft)}
-.golib{display:block;margin:18px auto 0;min-height:44px;padding:6px 18px;border:0;background:transparent;color:var(--accent);font-weight:600;font-size:1.05rem;cursor:pointer}#s-books .tiles.one{margin:14px 0 18px}#s-stats .goalbox{margin:10px 0 16px}#s-lib h2.lab{margin:20px 0 4px}
+.pr-now{padding:8px 0 14px;text-align:center}.pr-now .btn.primary{min-height:60px;font-size:1.12rem}.pr-now .help{margin:10px 0 0}.mvnote{margin:18px 0 0}
+.exl{display:grid;gap:2px;margin:8px 0 12px}.exp{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 2px;border-bottom:var(--bw) solid var(--line);cursor:pointer}.exp input{width:22px;height:22px;flex:none;accent-color:var(--accent)}.exp b{display:block}.exp small{color:var(--muted)}
+.stp{margin-top:12px}.stp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-weight:600}.stp summary::after{content:"▾";margin-left:8px}.stp[open] summary::after{content:"▴"}
+#s-books .tiles.one{margin:14px 0 18px}#s-stats .goalbox{margin:10px 0 16px}#s-lib h2.lab{margin:20px 0 4px}
 .tab{position:relative}.tb-n{position:absolute;top:2px;left:calc(50% + 10px);min-width:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-style:normal;font-size:.75rem;font-weight:700;line-height:20px;text-align:center}.tb-n[hidden]{display:none}@media(min-width:900px) and (min-height:480px){.tb-n{position:static;margin-left:auto}}
 .volh{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--sh)}.volh[hidden]{display:none}.volh p{margin:0 0 10px;font-size:.95rem}.vh-n small,.vh-n b,.vh-n span{display:block}.vh-n small,.vh-n span{color:var(--muted);font-size:.9rem}.vh-n b{font-family:var(--font-title);font-weight:600;font-size:1.2rem;line-height:1.25}
 .filters{margin-top:4px;gap:8px 10px}.filters .flt{min-width:0;letter-spacing:0;text-transform:none;font-size:.9rem}.filters select.field{width:100%;min-width:0}@media(min-width:640px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}#flt-clear{justify-self:start;padding:0;align-self:end}#flt-clear[hidden]{display:none}
@@ -932,7 +935,7 @@ svg{display:block}
     </header>
     <div class="scroll">
       <div id="etapas"></div>
-      <button type="button" class="golib" id="go-lib">Biblioteca ›</button>
+      <p class="note mvnote" id="lib-moved" hidden>A <b>Biblioteca</b> mudou de lugar: agora fica em <b>Praticar</b>, na linha <b>Por assunto</b>. <button type="button" class="nx-all" id="lib-ok">Entendi</button></p>
       <p class="help" id="vol-pilot" hidden>Traduções do alemão: escritas por Claude, sem fonte conferida. <span id="rev-de"></span></p>
     </div>
   </section>
@@ -945,18 +948,25 @@ svg{display:block}
     <div class="scroll"><div id="et-list"></div></div>
   </section>
 
+  <section class="screen" id="s-praticar" hidden>
+    <header class="bar">
+      <div class="ttl"><h2>Praticar</h2></div>
+      <button type="button" class="lgpick" id="pr-lang" aria-label="Trocar o idioma"></button>
+    </header>
+    <div class="scroll"><div id="pr-body"></div></div>
+  </section>
+
   <section class="screen" id="s-lib" hidden>
     <header class="bar">
-      <button type="button" class="btn icon" data-back="vol" aria-label="Voltar às etapas"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="ttl"><h2>Biblioteca</h2><p class="vol" id="lib-lang"></p></div>
+      <button type="button" class="btn icon" data-back="praticar" aria-label="Voltar a Praticar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ttl"><h2>Por assunto</h2><p class="vol" id="lib-lang"></p></div>
     </header>
     <div class="scroll">
-      <p class="help">Aqui fica tudo, para rever ou praticar o que você quiser.</p>
+      <p class="help">Escolha um assunto e estude o que quiser, na ordem que quiser.</p>
       <div class="tiles one vols">
         <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Artigos, verbos, preposições e outras regras</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>«Do som à escrita», alfabeto e sons parecidos</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Mais palavras de cada tema</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="1"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos</b><small>Cruzadas, memória e outros</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Conhecer, reconhecer e escrever as palavras de cada tema</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas</b><small>Todas as situações do dia a dia</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Montar falas, conversas e leituras</small></span></button>
       </div>
@@ -1058,10 +1068,10 @@ svg{display:block}
               <button type="button" data-k="snd" data-v="high">Alto</button>
             </div>
           </section><section>
-            <h2 class="lab">Voz que fala as palavras</h2>
+            <h2 class="lab">Vozes</h2>
             <div id="voice-box" class="help">Carregando…</div>
             <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button></div>
-            <p class="help">A voz é a do seu aparelho (o app não traz áudio gravado). Se faltar a voz de um idioma, instale-a nas configurações do celular (texto para fala) e o som melhora.</p>
+            <p class="help">As palavras e as frases das lições têm áudio do próprio app, com vozes geradas por computador (Supertonic 3 e, nas frases do italiano, Chatterbox). Nos livros inteiros, e no que ainda não tem áudio, fala a voz do seu aparelho, que é a da lista acima. Sem internet, tocam os áudios que você já ouviu; nos outros entra a voz do aparelho.</p>
           </section><section>
             <h2 class="lab">Vibração ao errar</h2>
             <div class="seg" role="group" aria-label="Vibração ao errar">
@@ -1159,6 +1169,7 @@ svg{display:block}
             <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
       <div class="tiles one">
         <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
+        <button type="button" class="tile plain" id="books-games"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos com os livros</b><small>Citações, trechos e frases para ouvir</small></span></button>
       </div>
       <div id="books-list"></div>
     </div>
@@ -1298,7 +1309,7 @@ svg{display:block}
     <p class="side-h">Estudar</p>
     <button type="button" class="tab" id="go-home" data-tab="home"><img src="img/d/house.webp" alt="" aria-hidden="true" width="34" height="34"><span>Início</span></button>
     <button type="button" class="tab" id="go-games" data-tab="vol"><img src="img/d/map.webp" alt="" aria-hidden="true" width="34" height="34"><span>Lições</span></button>
-    <button type="button" class="tab" id="go-train" data-tab=""><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Treino</span><em class="tb-n" id="tr-n" aria-hidden="true" hidden></em></button>
+    <button type="button" class="tab" id="go-train" data-tab="praticar"><img src="img/d/pencil.webp" alt="" aria-hidden="true" width="34" height="34"><span>Praticar</span><em class="tb-n" id="tr-n" aria-hidden="true" hidden></em></button>
     <p class="side-h">Explorar</p>
     <button type="button" class="tab" id="go-garden" data-tab="garden"><img src="img/d/garden.webp" alt="" aria-hidden="true" width="34" height="34"><span>Jardim</span></button>
     <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
@@ -1325,7 +1336,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.112.0",d:"2026-12-29"};
+const APP_REL={v:"1.113.0",d:"2026-12-29"};
 
 
 const RAW={
@@ -3125,7 +3136,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(typeof sv.fGame==="string"&&/^[a-z]+$/.test(sv.fGame))S.fGame=sv.fGame;
   if(sv.trad==="nat"||sv.trad==="lit")S.trad=sv.trad;
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
-  if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<40&&typeof c.pt==="string"&&c.pt.length<120&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
+  if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<=100&&typeof c.pt==="string"&&c.pt.length<=140&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
   /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
   if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):(cena-(fr|it|en|de)-[a-z]+|etapa-[1-6])$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
   if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
@@ -3282,15 +3293,17 @@ function voiceFail(err){
   voiceToast("O som não saiu agora."+(navigator.onLine===false?" Você está sem internet.":"")+" Para testar a voz: Ajustes → Som e vibração.");
 }
 let _noVoiceWarned={};
-function speak(t){
+/* a voz do aparelho: usada quando o app não tem o áudio do texto (audio.js, função speak) */
+function deviceSpeak(t,done,l){
   try{
-    if(!window.speechSynthesis)return;
-    const u=mkUtt(t);
+    if(!window.speechSynthesis){if(done)done();return;}
+    l=l||S.lang;const u=mkUtt(t,SPEECH[l]);
+    if(done){u.onend=done;u.onerror=done;}
     speechSynthesis.cancel();speechSynthesis.speak(u);
     const vs=speechSynthesis.getVoices();
-    if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[S.lang]){_noVoiceWarned[S.lang]=1;
-      voiceToast("Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
-  }catch(_){}
+    if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[l]){_noVoiceWarned[l]=1;
+      voiceToast("Este aparelho não tem uma voz em "+LNAME[l].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
+  }catch(_){if(done)done();}
 }
 if(!("speechSynthesis" in window))$("#app").classList.add("no-speech");
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".speak");if(b){e.stopPropagation();speak(b.dataset.say);}},true);
@@ -3384,13 +3397,16 @@ function skRec(w,label,ok){
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
 
 let clearStatsArmed=false;
-const SCREENS=["home","lang","vol","etapa","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
+const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
 let clearArmed=false;
+/* v1.113: jogos feitos com frases dos livros ficam em Livros, fora da lista de Jogos */
+const BKGAME={citacao:1,trecho:1,regra:1,ouvir:1};
+let langBack="vol"; /* a tela de idioma volta para onde foi aberta: Lições ou Praticar */
 function go(name){
   SCREENS.forEach(s=>{$("#s-"+s).hidden=s!==name;});
   /* barra de baixo (v1.102): some onde a pessoa está concentrada (lição e leitura) */
   $("#tabs").hidden=["game","reader","feedback"].indexOf(name)>=0;
-  {const on={index:S.fGame==="serie"?"books":"vol",lib:"vol",etapa:"vol",album:"books",lang:"vol"}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+  {const on={index:S.fGame==="serie"||BKGAME[S.fGame]?"books":"praticar",lib:"praticar",etapa:"vol",album:"books",lang:langBack}[name]||name;$$("#tabs [data-tab]").forEach(b=>{if(b.dataset.tab&&b.dataset.tab===on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
   $$(".scroll").forEach(n=>{n.scrollTop=0;});
   if(name!=="game")fitFn=null;
   if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
@@ -3399,6 +3415,7 @@ function go(name){
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
   if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
+  if(name==="praticar"){syncPrefs();renderPraticar();}
   if(name==="lib"||name==="books")syncPrefs();
   if(name==="stats"&&typeof renderToday==="function")renderToday();
   if(name==="stats"){syncPrefs();renderStats();}
@@ -3407,10 +3424,11 @@ function go(name){
 }
 $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)));
 $("#go-games").addEventListener("click",()=>go("vol"));
-$("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;save();syncPrefs();go("vol");});
-["#s-lib","#s-books"].forEach(q=>$(q).addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");}));
-$("#go-lang").addEventListener("click",()=>go("lang"));
-$("#go-lib").addEventListener("click",()=>go("lib"));
+$("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;lastDrill=null;save();syncPrefs();go(langBack);});
+["#s-lib","#s-books","#s-praticar"].forEach(q=>$(q).addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");}));
+const openLang=from=>{langBack=from;$("#s-lang [data-back]").dataset.back=from;go("lang");};
+$("#go-lang").addEventListener("click",()=>openLang("vol"));
+$("#pr-lang").addEventListener("click",()=>openLang("praticar"));
 $("#go-home").addEventListener("click",()=>go("home"));
 /* menu lateral do computador: os itens extras usam os mesmos botões do Início */
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const t=b.dataset.side;if(t==="profile")go("profile");else $({dict:"#go-dict",friends:"#go-friends",stats:"#go-stats",settings:"#go-settings"}[t]).click();});
@@ -3422,7 +3440,7 @@ function pageShown(p){
   if(!pageInLang(p))return false;
   if(S.vol!==4&&S.fTheme!=="all"&&!(p.themes&&p.themes.indexOf(S.fTheme)>=0))return false;
   if(S.vol===1&&S.fLevel!=="all"&&p.level!==S.fLevel)return false;
-  if(S.fGame!=="all"&&p.type!==S.fGame)return false;
+  if(S.fGame!=="all"?p.type!==S.fGame:BKGAME[p.type])return false;
   return true;
 }
 function buildThemeSelect(){
@@ -3430,17 +3448,19 @@ function buildThemeSelect(){
   sel.innerHTML='<option value="all">Todos os temas</option>'+GROUPS.filter(g=>CATS.some(c=>c[2]===g[0])).map(g=>'<optgroup label="'+esc(g[1])+'">'+CATS.filter(c=>c[2]===g[0]).map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>").join("")+[["Livros — romances e clássicos",c=>!/^livro-(perrault|grimm|racconti)$/.test(c[0])],["Livros — contos de fadas",c=>/^livro-(perrault|grimm|racconti)$/.test(c[0])]].map(g=>{const l=BOOKTHEMES.filter(g[1]);return l.length?'<optgroup label="'+g[0]+'">'+l.map(c=>'<option value="'+c[0]+'">'+esc(c[1])+"</option>").join("")+"</optgroup>":"";}).join("");
 }
 const fltOn=()=>S.fTheme!=="all"||S.fGame!=="all"||(S.vol===1&&S.fLevel!=="all");
+const VOCGR=[["Conhecer","Ver a palavra, ouvir e ligar ao significado.",["conheca","tema"]],["Reconhecer","Achar a palavra certa entre as opções e dentro da frase.",["reco","contexto","completar"]],["Escrever","Lembrar a palavra e escrever sozinho.",["embaralhar","escreva","ditpal"]]];
 const TOCX={}; // listas que a pessoa abriu com «Ver todas»
 function renderIndex(){
   const V=curVol();
   if(S.fGame!=="all"&&!V.types.some(t=>t[0]===S.fGame))S.fGame="all";
   $("#vol-title").textContent=LNAME[S.lang]+" · "+V.title;
-  $("#f-game").innerHTML='<option value="all">Todas</option>'+V.types.map(t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>").join("");
+  const op=t=>'<option value="'+t[0]+'">'+esc(t[2])+"</option>",bg=!!BKGAME[S.fGame];
+  $("#f-game").innerHTML='<option value="all">Todas</option>'+(V.id===5?VOCGR.map(g=>'<optgroup label="'+g[0]+'">'+V.types.filter(t=>g[2].indexOf(t[0])>=0).map(op).join("")+"</optgroup>").join(""):V.types.filter(t=>bg||!BKGAME[t[0]]).map(op).join(""));
   $("#f-game").value=S.fGame;
   const num={};V.pages.forEach((p,i)=>{num[p.id]=i+1;});
   $("#f-theme").value=S.fTheme;$("#f-level").value=S.fLevel;
   const act=fltOn();
-  $("#s-index [data-back]").dataset.back=S.fGame==="serie"?"books":"lib";
+  $("#s-index [data-back]").dataset.back=S.fGame==="serie"||bg?"books":S.vol===1?"praticar":"lib";
   {const nm=[];if(S.vol!==4&&S.fTheme!=="all")nm.push($("#f-theme").selectedOptions[0].textContent);if(S.fGame!=="all")nm.push($("#f-game").selectedOptions[0].textContent);if(S.vol===1&&S.fLevel!=="all")nm.push($("#f-level").selectedOptions[0].textContent);
   $("#flt-sum").textContent=nm.length?"Filtro: "+nm.join(" · "):"Filtrar a lista";$("#flt-clear").hidden=!act;}
   $("#f-level-w").hidden=S.vol!==1;
@@ -3448,9 +3468,10 @@ function renderIndex(){
   $("#f-game-w").classList.toggle("one",S.vol===4);
   /* Cenas: cartões com a ilustração em vez da lista (v1.102) */
   const sr=S.fGame==="serie",cn=(sr||S.fGame==="cena")&&typeof cenaPic==="function";
-  $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):"Escolha a lição";
-  $("#fltw").hidden=cn&&S.fTheme==="all";
+  $("#idx-h").textContent=cn?(sr?"Séries em "+LNAME[S.lang].toLowerCase():"Cenas do dia a dia"):bg?V.types.find(t=>t[0]===S.fGame)[2]:"Escolha a lição";
+  $("#fltw").hidden=bg||cn&&S.fTheme==="all";
   renderVolHead(!act&&!cn);
+  if(bg)$("#vol-title").textContent=LNAME[S.lang];
   if(cn&&S.fTheme==="all"){
     const cs=V.pages.filter(p=>p.type===S.fGame&&pageInLang(p)),nd=cs.filter(isDone).length,nx=cs.find(p=>!isDone(p));
     $("#vol-title").textContent=LNAME[S.lang];
@@ -3459,8 +3480,11 @@ function renderIndex(){
     syncPrefs();renderStats();return;
   }
   let shown=0;
-  const html=V.types.map(t=>{
-    const pages=V.pages.filter(p=>p.type===t[0]&&pageShown(p));
+  /* v1.113: o Vocabulário aparece em 3 grupos (Conhecer, Reconhecer, Escrever), tema por tema, no lugar de 8 listas */
+  const secs=V.id===5&&S.fGame==="all"?VOCGR.map(g=>[g[2].join(),g[0],"",g[2],g[1]]):V.types.map(t=>[t[0],t[1],t[2],[t[0]],""]);
+  const html=secs.map(t=>{
+    let pages=V.pages.filter(p=>t[3].indexOf(p.type)>=0&&pageShown(p));
+    if(t[3].length>1){const th=p=>{const i=CATS.findIndex(c=>c[0]===(p.themes||[])[0]);return i<0?999:i;};pages=pages.map((p,i)=>[p,th(p),t[3].indexOf(p.type),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||a[3]-b[3]).map(x=>x[0]);}
     if(!pages.length)return "";
     let last=null;
     /* listas longas: poucos itens a partir da próxima lição e «Ver todas» (v1.102) */
@@ -3473,10 +3497,10 @@ function renderIndex(){
       last=p.sub;
       return sub+'<button type="button" class="toc-row"'+hid+' data-id="'+p.id+'"><span class="l1"><b>'+pageTitle(p)+'</b><span class="dots"></span>'+(isDone(p)?'<span class="st">Concluído</span>':"")+'<span class="pg">p. '+num[p.id]+'</span></span><small>'+esc(pageMeta(p))+"</small></button>";
     }).join("");
-    return '<section class="toc-sec"><h2 class="lab">'+t[1]+'</h2><div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
+    return '<section class="toc-sec"><h2 class="lab">'+t[1]+"</h2>"+(t[4]?'<p class="help">'+t[4]+"</p>":"")+'<div class="toc">'+rows+"</div>"+(cut?'<button type="button" class="nx-all toc-more" data-more="'+esc(key)+'">Ver todas ('+pages.length+")</button>":"")+"</section>";
   }).join("");
   $("#toc").innerHTML=html||'<p class="empty">Nenhuma página com esses filtros. Troque o tema'+(S.vol===1?", o nível":"")+' ou a atividade.</p>';
-  $("#toc-help").textContent=act?shown+(shown===1?" lição":" lições")+" com este filtro.":V.pages.filter(p=>pageInLang(p)&&isDone(p)).length+" de "+shown+" lições feitas. Não é preciso fazer todas: siga a trilha e use a lista para reforçar.";
+  $("#toc-help").textContent=act?shown+(shown===1?" lição":" lições")+" com este filtro.":V.pages.filter(p=>pageInLang(p)&&pageShown(p)&&isDone(p)).length+" de "+shown+" lições feitas. Não é preciso fazer todas: siga a trilha e use a lista para reforçar.";
   syncPrefs();
   renderStats();
 }
@@ -3550,7 +3574,7 @@ function renderStats(){
   let mastered=0;Object.keys(sk).forEach(k=>{if(vs.has(k)&&sk[k][0]>=2&&sk[k][0]>sk[k][1])mastered++;});
   const total=Object.values(pl).reduce((a,b)=>a+b,0);
   const all=Object.keys(S.plays).reduce((n,l)=>n+Object.values(S.plays[l]).reduce((a,b)=>a+b,0),0);
-  $("#st-line").textContent=doneN+(doneN===1?" página · ":" páginas · ")+mastered+(mastered===1?" palavra dominada":" palavras dominadas");
+  $("#st-line").textContent=mastered+(mastered===1?" palavra dominada":" palavras dominadas")+" · "+doneN+(doneN===1?" página":" páginas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
   const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
   const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
@@ -3559,11 +3583,11 @@ function renderStats(){
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
   const pct=n=>Math.round(100*n/Math.max(1,pages));
   $("#st-body").innerHTML=
-    "<div><h3>Partidas concluídas em "+LNAME[L]+"</h3><div class=\"sgrid\">"+main+"</div>"+
-    '<p class="help">'+(more?esc(more)+". ":"")+"Total em "+LNAME[L]+": "+total+(all!==total?" · em todos os idiomas: "+all:"")+".</p></div>"+
-    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+"."+(gone?" Mais "+gone+(gone===1?" de um jogo que saiu do app.":" de jogos que saíram do app."):"")+"</p></div>"+
     "<div><h3>Palavras dominadas</h3><div class=\"bar2\"><i style=\"width:"+Math.round(100*mastered/Math.max(1,vocabN))+"%\"></i></div><p class=\"help\">"+mastered+" de "+vocabN+" palavras. Conta quando você acerta a palavra pelo menos 2 vezes e acerta mais do que erra.</p></div>"+
-    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(skPt(L,k))+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>";
+    "<div><h3>Para treinar</h3>"+(worst.length?'<div class="train">'+worst.map(k=>'<div class="tr"><span><b>'+esc(k)+"</b><br><small>"+esc(skPt(L,k))+" · errou "+sk[k][1]+"x, acertou "+sk[k][0]+"x</small></span>"+(k.length<=40?speakBtn(k):"")+"</div>").join("")+"</div>":'<p class="help">Ainda sem erros registrados. Eles aparecem aqui conforme você joga.</p>')+"</div>"+
+    "<div><h3>Páginas do caderno</h3><div class=\"bar2\"><i style=\"width:"+pct(doneN)+"%\"></i></div><p class=\"help\">"+doneN+" de "+pages+" páginas concluídas em "+LNAME[L]+"."+(gone?" Mais "+gone+(gone===1?" de um jogo que saiu do app.":" de jogos que saíram do app."):"")+"</p></div>"+
+    "<details class=\"stp\"><summary>Partidas concluídas em "+LNAME[L]+"</summary><div class=\"sgrid\">"+main+"</div>"+
+    '<p class="help">'+(more?esc(more)+". ":"")+"Total em "+LNAME[L]+": "+total+(all!==total?" · em todos os idiomas: "+all:"")+".</p></details>";
 }
 function buildSettings(){
   buildThemeSelect();
@@ -3608,7 +3632,7 @@ function syncPrefs(){
   if(document.activeElement!==$("#motto"))$("#motto").value=S.motto;
   $$("#avgrid button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.av===S.avatar)));
   renderMe();
-  $("#vol-lang").textContent=$("#lib-lang").textContent=LNAME[S.lang];
+  $("#vol-lang").textContent=$("#lib-lang").textContent=LNAME[S.lang];$("#pr-lang").textContent=LNAME[S.lang]+" ▾";
   /* alemão: só mostra o que já tem página no idioma; o aviso sobre as traduções fica no pé de Lições (o «em construção» saiu na v1.111, com o ok dela) */
   $$("[data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
   $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");
@@ -3677,6 +3701,54 @@ function applyKb(){
   $("#kb-toggle").textContent=S.kb?"Teclado: sim":"Teclado: não";
 }
 $("#kb-toggle").addEventListener("click",()=>{S.kb=!S.kb;save();applyKb();if(!S.kb&&typeof focusNative==="function")focusNative();});
+
+/* ===== Vozes do app (v1.113): áudios gerados antes (MP3 em ../audio/<idioma>/<chave>.mp3), por tools/audio/.
+   ../audio/<idioma>.txt = as chaves que existem, juntas (10 letras cada). Texto sem áudio, sem internet ou com erro: fala a voz do aparelho (deviceSpeak, p3.js). ===== */
+/* o que se fala: sem a explicação em português do fim («(aller)») nem o rótulo antes da frase */
+const spoken=t=>String(t).replace(/\u00a0/g," ").replace(/^Subjuntivo formal: /,"").replace(/ \([^()]*\)$/,"").trim();
+function audioKey(t){
+  let a=0x811c9dc5,b=0x1234567;
+  for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}
+  const f=n=>("0000000"+n.toString(36)).slice(-5);return f(a)+f(b);
+}
+const AUD={idx:{},el:null,n:0,url:null};
+function audioIndex(l){
+  if(!AUD.idx[l])AUD.idx[l]=fetch("audio/"+l+".txt").then(r=>r.ok?r.text():"").then(s=>new Set(s.trim().match(/.{10}/g)||[])).catch(()=>{delete AUD.idx[l];return new Set();});
+  return AUD.idx[l];
+}
+function audioStop(){AUD.n++;if(AUD.el){AUD.el.onended=AUD.el.onerror=null;try{AUD.el.pause();}catch(_){}}}
+const audioWait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("demorou")),ms))]);
+/* fala o texto; done (opcional) roda quando a fala termina */
+function speak(t,done,lang){
+  const l=lang||S.lang,s=spoken(t);audioStop();const me=AUD.n;
+  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(_){}
+  const dev=()=>{if(me===AUD.n)deviceSpeak(s,done,l);};
+  if(location.protocol==="file:"||!window.fetch||!window.Audio)return dev();
+  const k=audioKey(s);
+  audioWait(audioIndex(l),2500).then(ix=>{
+    if(me!==AUD.n)return;
+    if(!ix.has(k))return dev();
+    return audioWait(fetch("audio/"+l+"/"+k+".mp3").then(r=>{if(!r.ok)throw new Error("sem áudio");return r.blob();}),4000).then(b=>{
+      if(me!==AUD.n)return;
+      const el=AUD.el=AUD.el||new Audio();
+      if(AUD.url)URL.revokeObjectURL(AUD.url);AUD.url=URL.createObjectURL(b);
+      el.onended=()=>{if(me===AUD.n&&done)done();};el.src=AUD.url;
+      /* o navegador espera o 1º toque para deixar tocar: não é falha */
+      return el.play().catch(e=>{if(me!==AUD.n)return;if(e&&e.name==="NotAllowedError"){if(done)done();}else dev();});
+    });
+  }).catch(dev);
+}
+/* iPhone: o som só toca depois de um toque na tela; um silêncio curto no 1º toque libera os próximos */
+(function(){
+  const wav="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+  function free(){
+    document.removeEventListener("click",free,true);
+    if(AUD.el)return;
+    try{const el=AUD.el=new Audio(wav);const p=el.play();if(p)p.catch(()=>{});}catch(_){}
+  }
+  document.addEventListener("click",free,true);
+  if(location.protocol!=="file:"&&window.fetch)setTimeout(()=>audioIndex(S.lang),1500);
+})();
 
 /* ===== Palavras cruzadas ===== */
 const cw={cred:new Set(),missed:new Set(),clueEls:[],p:null,order:[],map:{},vals:{},given:{},wrong:{},rev:{},cells:{},ei:0,cur:null,dir:0,finished:false,cfg:null};
@@ -4412,7 +4484,7 @@ function renderGram(){
   $("#dock-gram").hidden=intro;
   if(intro){$("#gstage").innerHTML=ruleCard()+'<div class="row" style="margin-top:14px"><button type="button" class="btn primary" id="gm-go">Continuar</button></div>';return;}
   const it=gm.items[gm.i],lines=it.q.split("\n"),typed=typedOn(it),canType=canTypeIt(it)&&!it._force;
-  let h='<p class="ocount">'+(gm.drill?"Treino · ":gm.review?"Revisão · ":"")+"Pergunta "+(gm.i+1)+" de "+gm.items.length+"</p>"+ruleCard();
+  let h='<p class="ocount">'+(gm.drill?"Prática · ":gm.review?"Revisão · ":"")+"Pergunta "+(gm.i+1)+" de "+gm.items.length+"</p>"+ruleCard();
   if(canType&&!gm.solved)h+='<button type="button" class="btn tgl" id="typed-toggle" aria-pressed="'+S.typed+'">Digitar a resposta: '+(S.typed?"sim":"não")+"</button>";
   const dr=it.draw||(gm.solved&&it.drawAfter)||"";
   if(dr)h+='<div class="wdraw">'+dr+"</div>";
@@ -4480,8 +4552,8 @@ $("#gm-next").addEventListener("click",()=>{
   const goalLine=typeof goalText==="function"?'<p class="help">'+esc(goalText())+"</p>":"";
   if(gm.drill){
     sfx("done");
-    openSheet("Treino concluído",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn'+(lastDrill&&lastDrill.kind==="f"?"":" primary")+' wide" id="drill-more" style="margin-bottom:10px">'+(lastDrill&&lastDrill.kind==="f"?"De novo":"Mais 10")+"</button>"+(lastDrill&&lastDrill.kind==="f"&&trlActive()?'<button type="button" class="btn primary wide" data-goal-go="scene" style="margin-bottom:10px">Continuar a Cena</button>':"")+list,true);
-    setStatus("#gm-status","Treino concluído.","ok");return;
+    openSheet("Prática concluída",'<p class="help">'+(n-gm.miss)+" de "+n+" certas de primeira.</p>"+goalLine+'<button type="button" class="btn'+(lastDrill&&lastDrill.kind==="f"?"":" primary")+' wide" id="drill-more" style="margin-bottom:10px">'+(lastDrill&&lastDrill.kind==="f"?"De novo":"Mais 10")+"</button>"+(lastDrill&&lastDrill.kind==="f"&&trlActive()?'<button type="button" class="btn primary wide" data-goal-go="scene" style="margin-bottom:10px">Continuar a Cena</button>':"")+list,true);
+    setStatus("#gm-status","Prática concluída.","ok");return;
   }
   if(gm.review){
     sfx("done");
@@ -4553,7 +4625,7 @@ function dueItems(max){
 function renderToday(){
   const el=$("#today-sub");if(!el)return;
   {
-    /* v1.111: uma coisa por vez, a lição de agora. A revisão fica no Treino (número na barra) e o resto em Lições. */
+    /* v1.111: uma coisa por vez, a lição de agora. A revisão fica em Praticar (número na barra) e o resto em Lições. */
     const p=studyPlan(),cp=p.scene?cenaPic(p.scene):null,it=p.kind==="etapa"?etText(p.item):null,n1=p.n>1?"palavras":"palavra";
     const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
     const VI={1:"d/ball",2:"d/ear",3:"d/teacup",4:"d/ink",5:"d/paper"},lt=p.ref&&!cp&&!it?VOLUMES.find(v=>v.id===p.ref.vol).types.find(x=>x[0]===p.ref.page.type):null;
@@ -4564,7 +4636,7 @@ function renderToday(){
     el.textContent=p.kind==="revisit"?"Cena para rever":sc?"Cena "+(sc.indexOf(p.scene)+1)+" de "+sc.length:it?"O que você viu nesta etapa":"Hoje em "+LNAME[S.lang]+(p.kind==="refresh"?", para relembrar":p.kind==="review"&&gdWiltCount()?", "+gdWiltCount()+" com sede no jardim":"");
     $("#today-go").textContent=p.kind==="review"||p.kind==="refresh"||p.kind==="revisit"?"Rever agora":p.kind==="trail"||(it&&it.on)?"Continuar":p.kind==="done"?"Ver mais":"Começar";
     const due=dueCount(),bd=$("#tr-n");bd.hidden=!due;bd.textContent=due>99?"99+":due;
-    $("#go-train").setAttribute("aria-label",due?"Treino, "+due+" para revisar":"Treino");
+    $("#go-train").setAttribute("aria-label",due?"Praticar, "+due+" para revisar":"Praticar");
     renderPath(p);
     if(!$("#s-vol").hidden)renderEtapas();
   }
@@ -4579,6 +4651,7 @@ function showGame(title,sub){
   ["#stage","#cstage","#sstage","#ostage","#lstage","#rstage","#gstage"].forEach(s=>{$(s).hidden=s!=="#gstage";});
   ["cross","search","connect","sentence","odd","listen","resp","gram"].forEach(d=>{$("#dock-"+d).hidden=d!=="gram";});
   $("#g-list").hidden=true;$("#kb-toggle").hidden=true;$("#zoom-toggle").hidden=true;
+  $("#s-game [data-back]").dataset.back="praticar"; /* numa lição, renderSeg (etapas.js) troca logo depois */
   fitFn=null;seedOff();
 }
 function startReview(){
@@ -4607,7 +4680,7 @@ function drillWord(){
 function startDrill(kind,tid){
   lastDrill={kind:kind,tid:tid};
   P={id:"treino",type:"treino",n:0};
-  showGame("Treino",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
+  showGame("Praticar",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
   const items=[];
   if(kind==="f")focusWords().l.forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});
   else if(kind==="r"){sh0(weakWords().slice(0,15)).slice(0,10).forEach(e=>{const it=vocabItem(e);it._force=true;items.push(it);});}
@@ -4617,36 +4690,42 @@ function startDrill(kind,tid){
   loadGram();
 }
 STAGES.treino="#gstage";DOCKS.treino="gram";GAMEFN.treino=()=>lastDrill?startDrill(lastDrill.kind,lastDrill.tid):openTrainMenu();
-function openTrainMenu(){
-  const L=DRILL.labels[S.lang]||{},nw=weakWords().length,due=typeof dueWords==="function"?dueWords().length:0,all=due||dueCount(),gl=focusGoal();
-  openSheet("Treino de "+LNAME[S.lang],
-    '<p class="help">Idioma do treino (é o mesmo idioma do app):</p>'+
-    '<div class="seg" role="group" aria-label="Idioma do treino" style="margin-bottom:12px">'+Object.keys(LNAME).map(l=>'<button type="button" data-trainlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("")+"</div>"+
-    '<p class="help">Sem regra na tela: é para testar o que você já sabe. Cada acerto tira a palavra da lista de revisão.</p>'+
-    /* v1.90 (auditoria): um botão principal escolhe sozinho (palavras vencidas → Ciclo da palavra; sem nada vencido → Só 5 minutos);
-       as outras formas ficam recolhidas. Antes, sessao5.js e noite.js enfiavam botões aqui embrulhando openTrainMenu. */
-    (gl.text?'<div class="note trgoal"><b>Objetivo de agora</b><br>'+esc(gl.text)+'<button type="button" class="btn wide primary" data-goal-go="words">Começar</button></div>':"")+
-    '<button type="button" class="btn wide'+(gl.text?"":" primary")+'" id="train-now" style="margin-bottom:8px">'+(due?"Revisar agora ("+due+(due>1?" palavras":" palavra")+")":all?"Revisar agora ("+all+(all>1?" itens":" item")+")":"Treino rápido de 5 minutos")+"</button>"+
-    (phraseScenes().length?'<button type="button" class="btn wide" id="train-trad" style="margin-bottom:8px">Escrever frases a partir da tradução</button>':"")+
-    '<details class="trmore"><summary class="btn wide">Outras formas de treinar</summary><div style="margin-top:8px">'+
-    '<button type="button" class="btn wide" id="train-five" style="margin-bottom:8px">Só 5 minutos (6 passos rápidos)</button>'+
-    '<button type="button" class="btn wide" id="train-two" style="margin-bottom:8px">Só 2 minutos (3 passos)</button>'+
-    '<button type="button" class="btn wide" id="train-night" style="margin-bottom:8px">Cruzadas da noite (calma)</button>'+
-    '<button type="button" class="btn wide" id="train-cycle" style="margin-bottom:8px"'+(due?"":" disabled")+'>Ciclo da palavra ('+due+")</button>"+
-    '<button type="button" class="btn wide" id="train-cards" style="margin-bottom:8px"'+(due?"":" disabled")+'>Cartões: Fácil / Preciso rever ('+due+")</button>"+
-    '<button type="button" class="btn wide" id="train-mem" style="margin-bottom:8px">Memória das palavras em revisão</button>'+
-    '<button type="button" class="btn wide" data-train="r" style="margin-bottom:8px"'+(nw?"":" disabled")+'>Revisar palavras que errei ('+nw+")</button>"+
-    (due?"":'<p class="help">Nada vencido para revisar hoje: o Ciclo e os Cartões voltam quando houver.</p>')+
-    '<h3 class="lab trh">Digitar</h3>'+
-    '<button type="button" class="btn wide" data-train="w" style="margin-bottom:8px">Palavras: português → '+esc(LNAME[S.lang])+"</button>"+
-    (!Object.keys(L).length?"":'<details class="trverbs"><summary class="btn wide">Verbos em '+esc(LNAME[S.lang])+" ("+Object.keys(L).length+' tipos)</summary><div style="margin-top:8px">'+
-      Object.keys(L).map(t=>'<button type="button" class="btn wide" data-train="v|'+esc(t)+'" style="margin-bottom:8px">'+esc(L[t])+"</button>").join("")+"</div></details>")+"</div></details>",false);
+/* v1.113: Praticar é uma tela. O botão grande escolhe sozinho: palavras vencidas → Ciclo da palavra; sem nada vencido, as que
+   ela mais erra; senão, 5 minutos. As linhas abrem o resto: cada coisa aparece num lugar só. */
+function openTrainMenu(){closeSheet();go("praticar");}
+const prDue=()=>(typeof dueWords==="function"?dueWords().length:0)||dueCount();
+function renderPraticar(){
+  const due=prDue(),gl=focusGoal(),L=DRILL.labels[S.lang]||{};
+  const row=(at,ic,t,d)=>'<button type="button" class="tile plain" '+at+'><img class="mic" src="img/d/'+ic+'.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>'+t+"</b><small>"+d+"</small></span></button>";
+  $("#pr-body").innerHTML='<div class="pr-now"><button type="button" class="btn wide primary" id="train-now">'+(due?"Revisar agora":gl.text?"Reforçar agora":"Praticar 5 minutos")+"</button>"+
+    '<p class="help">'+(due?due+(due>1?" palavras ou frases voltaram para você rever.":" palavra ou frase voltou para você rever."):gl.text?esc(gl.text):"Nada para rever hoje. São 6 passos rápidos.")+"</p>"+
+    '<button type="button" class="nx-all" id="train-more">Revisar de outro jeito ›</button></div>'+
+    '<div class="tiles one vols">'+
+    (phraseScenes().length?row('id="train-trad"',"pen","Escrever frases","Leia em português e escreva em "+esc(LNAME[S.lang].toLowerCase())):"")+
+    row('id="train-short"',"clock","Tenho pouco tempo","2 minutos, 5 minutos ou cruzadas calmas")+
+    row('data-pick-vol="1"',"ball","Jogos","Cruzadas, memória e outros")+
+    row('id="go-lib"',"list","Por assunto","Gramática, pronúncia, vocabulário e conversas")+
+    (Object.keys(L).length?row('id="train-verbs"',"ink","Verbos","Escreva cada verbo na forma certa"):"")+"</div>";
 }
+/* v1.113: os 4 jogos feitos com frases dos livros abrem em Livros */
+$("#books-games").addEventListener("click",()=>{const V=VOLUMES.find(v=>v.id===1);openSheet("Jogos com os livros",V.types.filter(t=>BKGAME[t[0]]&&V.pages.some(p=>p.type===t[0]&&pageInLang(p))).map(t=>trBtn('data-bkgame="'+t[0]+'"',esc(t[2]))).join(""),false);});
+$("#sheet-in").addEventListener("click",e=>{const b=e.target.closest("[data-bkgame]");if(b){closeSheet();S.vol=1;S.fGame=b.dataset.bkgame;S.fTheme="all";save();go("index");}});
+/* aviso de mudança de lugar: só para quem já usava o app */
+{const K="mots-parole-libmv",el=$("#lib-moved");let seen=true;try{seen=!!localStorage.getItem(K);if(!seen&&!Object.keys(S.done).length){localStorage.setItem(K,"1");seen=true;}}catch(_){}
+  el.hidden=seen;$("#lib-ok").addEventListener("click",()=>{el.hidden=true;try{localStorage.setItem(K,"1");}catch(_){}});}
+const trBtn=(at,t,off)=>'<button type="button" class="btn wide" '+at+' style="margin-bottom:8px"'+(off?" disabled":"")+">"+t+"</button>";
 $("#go-train").addEventListener("click",openTrainMenu);
+$("#s-praticar").addEventListener("click",e=>{
+  if(e.target.closest("#go-lib"))return go("lib");
+  if(e.target.closest("#train-now")){if(prDue())startReview();else if(focusGoal().text)startDrill("f");else if(window.__f5Open)__f5Open();return;}
+  if(e.target.closest("#train-short"))return openSheet("Tenho pouco tempo",trBtn('id="train-two"',"2 minutos: 3 passos")+trBtn('id="train-five"',"5 minutos: 6 passos")+trBtn('id="train-night"',"Cruzadas da noite: sem tempo e sem som"),false);
+  if(e.target.closest("#train-more")){
+    const due=typeof dueWords==="function"?dueWords().length:0,nw=weakWords().length;
+    return openSheet("Revisar de outro jeito",trBtn('id="train-cards"',"Cartões: Fácil ou Preciso rever ("+due+")",!due)+trBtn('id="train-mem"',"Memória com as palavras em revisão")+trBtn('data-train="r"',"Palavras que errei ("+nw+")",!nw)+trBtn('data-train="w"',"Palavras sorteadas: português → "+esc(LNAME[S.lang]))+(due?"":'<p class="help">Os Cartões voltam quando houver palavras para rever.</p>'),false);
+  }
+  if(e.target.closest("#train-verbs")){const L=DRILL.labels[S.lang]||{};openSheet("Verbos em "+LNAME[S.lang].toLowerCase(),Object.keys(L).map(t=>trBtn('data-train="v|'+esc(t)+'"',esc(L[t]))).join(""),false);}
+});
 $("#sheet-in").addEventListener("click",e=>{
-  const tl=e.target.closest("[data-trainlang]");
-  if(tl){S.lang=tl.dataset.trainlang;lastDrill=null;save();syncPrefs();renderIndex();openTrainMenu();return;}
-  if(e.target.closest("#train-now")){closeSheet();if(dueCount()||(typeof dueWords==="function"&&dueWords().length))startReview();else if(window.__f5Open)__f5Open();return;}
   const t=e.target.closest("[data-train]");
   if(t){closeSheet();const v=t.dataset.train;if(v==="w")startDrill("w");else if(v==="r")startDrill("r");else startDrill("v",v.slice(2));return;}
   if(e.target.closest("#drill-more")){closeSheet();GAMEFN.treino();return;}
@@ -4660,7 +4739,7 @@ function startToday(){
   if(pl.kind==="refresh"){S.rfd=ymd();save();return startLesson(pl.ref);}
   if(pl.kind==="lesson")return startLesson(pl.ref);
   if(pl.gated)return openSheet("Mais palavras primeiro","<p class=\"help\">Por enquanto você fez todas as lições de palavras e jogos disponíveis em "+esc(LNAME[S.lang])+". Ainda restam "+pl.gated+" páginas de gramática e frases, que abrem aos poucos conforme você acerta mais palavras. Treine e revise as palavras (menu Treino) e elas vão aparecendo. Você pode abri-las quando quiser em Lições.</p>",false);
-  openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente o Treino, que gera itens novos a cada rodada.</p>",false);
+  openSheet("Tudo em dia","<p class=\"help\">Você concluiu todas as lições da trilha em "+esc(LNAME[S.lang])+" e não há nada para revisar. Experimente Praticar, que gera itens novos a cada rodada.</p>",false);
 }
 $("#go-today").addEventListener("click",startStudy);
 /* meta diária nos ajustes */
@@ -5340,6 +5419,74 @@ const BOOKREAD={
    {s:"Bisogna, adunque, essere golpe a conoscere e' lacci, e lione a sbigottire e' lupi.",pt:"É preciso, portanto, ser raposa para reconhecer as armadilhas e leão para assustar os lobos."}]}]
 };
 
+/* ===== Expressões para guardar ao terminar uma «Leitura» (v1.113) =====
+   Cada expressão está, palavra por palavra, no trecho de livros_leitura.js (o t67 confere). Tradução: Claude, sem fonte conferida. */
+const BOOKEXP={
+ grimmde:[
+  [["was hast du für große Ohren","que orelhas grandes você tem"],["Daß ich dich besser hören kann","para eu ouvir você melhor"],["was hast du für große Augen","que olhos grandes você tem"],["Daß ich dich besser sehen kann","para eu ver você melhor"],["was hast du für große Hände","que mãos grandes você tem"]],
+  [["schenk mir etwas","dê-me alguma coisa"],["es friert mich","sinto frio"],["noch eine Weile","mais um pouco (de tempo)"],["kam wieder ein Kind","veio outra criança"],["gab sie ihm","deu-o a ele"]]],
+ peter:[
+  [["Once upon a time","era uma vez"],["there were","havia"],["underneath the root","debaixo da raiz"],["one morning","certa manhã"],["had an accident","teve um acidente"]],
+  [["all over the garden","pelo jardim inteiro"],["the way back","o caminho de volta"],["one of his shoes","um dos sapatos dele"],["got caught","ficou preso"],["might have got away","poderia ter escapado"]]],
+ alice:[
+  [["get very tired of","ficar muito cansada de"],["having nothing to do","não ter nada para fazer"],["once or twice","uma ou duas vezes"],["what is the use of","para que serve"],["was reading","estava lendo"]],
+  [["come to an end","chegar ao fim"],["I wonder","eu me pergunto"],["how many miles","quantas milhas"],["by this time","até agora, a esta altura"],["she said aloud","disse ela em voz alta"]]],
+ wind:[
+  [["working very hard","trabalhando muito"],["all the morning","a manhã inteira"],["all over his black fur","por todo o pelo preto dele"],["an aching back","as costas doendo"],["weary arms","braços cansados"]],
+  [["It was small wonder","não era de admirar"],["flung down","jogou no chão, largou"],["bolted out of the house","saiu correndo de casa"],["without even waiting","sem nem esperar"],["put on his coat","vestir o casaco"]]],
+ sherlock:[
+  [["I have seldom heard","raramente ouvi"],["under any other name","por qualquer outro nome"],["In his eyes","aos olhos dele"],["the whole of","a totalidade de"],["akin to love","parecido com amor"]],
+  [["You see","você vê"],["you do not observe","você não observa"],["The distinction is clear","a diferença é clara"],["For example","por exemplo"],["you have frequently seen","você viu muitas vezes"]]],
+ frank:[
+  [["a dreary night","uma noite sombria"],["lay at my feet","estava aos meus pés"],["one in the morning","uma da manhã"],["against the panes","contra as vidraças"],["nearly burnt out","quase apagada"]],
+  [["You will rejoice to hear","você vai se alegrar ao saber"],["I arrived here yesterday","cheguei aqui ontem"],["far north of London","bem ao norte de Londres"],["as I walk in the streets","enquanto ando pelas ruas"],["fills me with delight","me enche de alegria"]]],
+ musq:[
+  [["Le premier lundi du mois","a primeira segunda-feira do mês"],["du côté de","para os lados de"],["sur le seuil des portes","na soleira das portas"],["En ce temps-là","naquele tempo"],["peu de jours","poucos dias"]],
+  [["Et maintenant","e agora"],["sans se donner la peine","sem se dar ao trabalho"],["tous pour un, un pour tous","todos por um, um por todos"],["tout bas","bem baixinho"],["d'une seule voix","a uma só voz"]]],
+ dante:[
+  [["Nel mezzo del cammin","no meio do caminho"],["mi ritrovai","eu me encontrei"],["per una selva oscura","por uma selva escura"],["la diritta via","o caminho reto"],["è cosa dura","é coisa difícil"]],
+  [["Per me si va","por mim se vai"],["ne la città dolente","à cidade das dores"],["la perduta gente","a gente perdida"],["io etterno duro","eu duro eternamente"],["Lasciate ogne speranza","deixai toda esperança"]]],
+ principe:[
+  [["Nasce da questo","disso nasce"],["essere amato che temuto","ser amado do que temido"],["l'uno e l'altro","um e outro"],["è molto più sicuro","é muito mais seguro"],["si può dire questo","pode-se dizer isto"]],
+  [["Sendo adunque","sendo, portanto"],["sapere bene usare","saber usar bem"],["non si defende da","não se defende de"],["perché il lione","porque o leão"],["conoscere e' lacci","conhecer as armadilhas"]]]
+};
+
+/* capítulos: frases curtas do próprio capítulo, com a tradução dele (só entra quando original e tradução têm o mesmo número de frases) */
+function chapExpr(ps,nat){
+  const AB=/\b(Mr|Mrs|St|Dr|Sra?|Mme|Mlle)\./g;
+  const cut=s=>(String(s).replace(AB,"$1\u2024").match(/[^.!?…]+[.!?…]+[»”’"'“]*|[^.!?…]+$/g)||[]).map(x=>x.replace(/^[\s«»“”„"'‘’—–\-:;,]+|[\s«»“”„"'‘’—–\-:;,]+$/g,"").replace(/\u2024/g,".")).filter(x=>/\p{L}/u.test(x));
+  const out=[],seen={};
+  ps.forEach(pr=>{
+    const a=cut(pr[0]),b=cut(!nat&&pr[2]||pr[1]);if(a.length!==b.length)return;
+    a.forEach((s,i)=>{const t=b[i],n=s.split(/\s+/).length,r=t.length/s.length,k=s.toLowerCase();
+      if(n<3||n>9||s.length>70||t.length>90||r<.6||r>1.7||seen[k]||!/^\p{Lu}/u.test(s)||/[\[\]()\d«»“”„"‘]|[’'][ ,]/.test(s+t)||/\b\p{Lu}\.$/u.test(s))return;
+      if((s.slice(-1)==="?")!==(t.slice(-1)==="?")||(s.slice(-1)==="!")!==(t.slice(-1)==="!"))return;
+      seen[k]=1;out.push([s,t]);});
+  });
+  const k=Math.min(5,out.length);return Array.from({length:k},(_,i)=>out[Math.floor(i*out.length/k)]);
+}
+/* folha do fim da leitura: marcar as que quiser; elas entram no caderno (S.cad) e voltam na revisão do dia seguinte */
+let EXPR=null;
+function exprSheet(title,list,items,book,src){
+  if(!list.length){if(items.length)doneSheet(title+" · palavras do texto",items);else openSheet(title,'<p class="help">Ler no original já conta.</p>',true);return;}
+  EXPR={list:list,book:book};
+  const has=w=>S.cad.some(c=>c.l===S.lang&&c.w===w);
+  openSheet(title,"<p>Escolha "+(list.length>3?"de 3 a "+list.length+" expressões":"as expressões")+' para guardar. Elas voltam amanhã em Praticar.</p><div class="exl">'+
+    list.map((x,i)=>'<label class="exp"><input type="checkbox" data-exp="'+i+'"'+(has(x[0])?" checked disabled":"")+'><span><b lang="'+S.lang+'">'+esc(x[0])+"</b><small>"+esc(x[1])+(has(x[0])?" · já guardada":"")+"</small></span></label>").join("")+
+    '</div><button type="button" class="btn wide primary" id="exp-save" disabled>Guardar</button><p class="help">'+esc(src)+"</p>"+
+    (items.length?'<details class="stp"><summary>Palavras do texto ('+items.length+")</summary>"+items.map(wordRow).join("")+"</details>":""),true);
+}
+document.addEventListener("change",e=>{
+  if(!e.target.matches||!e.target.matches("[data-exp]"))return;
+  const n=document.querySelectorAll("[data-exp]:checked:not(:disabled)").length,b=$("#exp-save");b.disabled=!n;b.textContent=n?"Guardar "+n:"Guardar";
+});
+document.addEventListener("click",e=>{
+  if(!e.target.closest||!e.target.closest("#exp-save")||!EXPR)return;
+  const L=[...document.querySelectorAll("[data-exp]:checked:not(:disabled)")].map(i=>EXPR.list[+i.dataset.exp]),n=Math.min(L.length,300-S.cad.length);
+  L.slice(0,n).forEach(x=>S.cad.push({l:S.lang,w:x[0],pt:x[1],b:EXPR.book,d:rvDue(1),s:0}));save();
+  openSheet("Guardado",'<p class="help">'+(n<L.length?"O caderno está cheio (300 itens). Tire alguns para guardar mais.":n+(n>1?" expressões guardadas. Elas voltam":" expressão guardada. Ela volta")+" amanhã em Praticar. Tudo fica também em Livros, no seu caderno.")+"</p>",true);
+});
+
 window.BOOKTXT_INFO={"peter":{"total":1,"chs":[{"n":1,"t":"The Tale of Peter Rabbit","tp":"O Conto de Peter Rabbit","w":948}]},"alice":{"total":12,"chs":[{"n":1,"t":"CHAPTER I. Down the Rabbit-Hole","tp":"Capítulo I. Pela Toca do Coelho","w":2180},{"n":2,"t":"CHAPTER II. The Pool of Tears","tp":"Capítulo II. O Lago de Lágrimas","w":2093},{"n":3,"t":"CHAPTER III. A Caucus-Race and a Long Tale","tp":"Capítulo III. Uma Corrida Eleitoral e uma Longa História","w":1694},{"n":4,"t":"CHAPTER IV. The Rabbit Sends in a Little Bill","tp":"Capítulo IV. O Coelho Manda Chamar o Pequeno Bill","w":2606},{"n":5,"t":"CHAPTER V. Advice from a Caterpillar","tp":"Capítulo V. Conselhos de uma Lagarta","w":2180},{"n":6,"t":"CHAPTER VI. Pig and Pepper","tp":"Capítulo VI. Porco e Pimenta","w":2588},{"n":7,"t":"CHAPTER VII. A Mad Tea-Party","tp":"Capítulo VII. Um Chá de Loucos","w":2282},{"n":8,"t":"CHAPTER VIII. The Queen's Croquet-Ground","tp":"Capítulo VIII. O Campo de Croquet da Rainha","w":2482},{"n":9,"t":"CHAPTER IX. The Mock Turtle's Story","tp":"Capítulo IX. A História da Falsa Tartaruga","w":2266},{"n":10,"t":"CHAPTER X. The Lobster Quadrille","tp":"Capítulo X. A Quadrilha da Lagosta","w":2024},{"n":11,"t":"CHAPTER XI. Who Stole the Tarts?","tp":"Capítulo XI. Quem Roubou as Tortas?","w":1872},{"n":12,"t":"CHAPTER XII. Alice's Evidence","tp":"Capítulo XII. O Depoimento de Alice","w":2098}]},"frank":{"total":28,"chs":[{"n":1,"t":"Letter 1","tp":"Carta 1","w":1198},{"n":2,"t":"Letter 2","tp":"Carta 2","w":1309},{"n":3,"t":"Letter 3","tp":"Carta 3","w":298},{"n":4,"t":"Letter 4","tp":"Carta 4","w":2728},{"n":5,"t":"Chapter 1","tp":"Capítulo 1","w":1764},{"n":6,"t":"Chapter 2","tp":"Capítulo 2","w":2204},{"n":7,"t":"Chapter 3","tp":"Capítulo 3","w":2673},{"n":8,"t":"Chapter 4","tp":"Capítulo 4","w":2533},{"n":9,"t":"Chapter 5","tp":"Capítulo 5","w":2355},{"n":10,"t":"Chapter 6","tp":"Capítulo 6","w":2716},{"n":11,"t":"Chapter 7","tp":"Capítulo 7","w":3558},{"n":12,"t":"Chapter 8","tp":"Capítulo 8","w":3091},{"n":13,"t":"Chapter 9","tp":"Capítulo 9","w":2210},{"n":14,"t":"Chapter 10","tp":"Capítulo 10","w":2357},{"n":15,"t":"Chapter 11","tp":"Capítulo 11","w":2905},{"n":16,"t":"Chapter 12","tp":"Capítulo 12","w":2068},{"n":17,"t":"Chapter 13","tp":"Capítulo 13","w":2030},{"n":18,"t":"Chapter 14","tp":"Capítulo 14","w":1852},{"n":19,"t":"Chapter 15","tp":"Capítulo 15","w":3011},{"n":20,"t":"Chapter 16","tp":"Capítulo 16","w":3197},{"n":21,"t":"Chapter 17","tp":"Capítulo 17","w":1915},{"n":22,"t":"Chapter 18","tp":"Capítulo 18","w":2842},{"n":23,"t":"Chapter 19","tp":"Capítulo 19","w":2609},{"n":24,"t":"Chapter 20","tp":"Capítulo 20","w":3519},{"n":25,"t":"Chapter 21","tp":"Capítulo 21","w":3736},{"n":26,"t":"Chapter 22","tp":"Capítulo 22","w":3412},{"n":27,"t":"Chapter 23","tp":"Capítulo 23","w":2592},{"n":28,"t":"Chapter 24","tp":"Capítulo 24","w":8237}]},"principe":{"total":27,"chs":[{"n":1,"t":"Dedica","tp":"Dedicatória","w":403},{"n":2,"t":"Cap. 1 · Quot sint genera principatuum et quibus modis acquirantur","tp":"Capítulo 1 · Quantos são os gêneros de principados e de que modos se adquirem","w":114},{"n":3,"t":"Cap. 2 · De principatibus hereditariis","tp":"Capítulo 2 · Dos principados hereditários","w":212},{"n":4,"t":"Cap. 3 · De principatibus mixtis","tp":"Capítulo 3 · Dos principados mistos","w":2561},{"n":5,"t":"Cap. 4 · Cur Darii regnum quod Alexander occupaverat a successoribus suis post Alexandri mortem non defecit","tp":"Capítulo 4 · Por que o reino de Dario, que Alexandre ocupara, não se rebelou contra os sucessores de Alexandre depois da morte dele","w":838},{"n":6,"t":"Cap. 5 · Quomodo administrandae sunt civitates vel principatus, qui, antequam occuparentur suis legibus vivebant","tp":"Capítulo 5 · De que modo se devem administrar as cidades ou principados que, antes de serem ocupados, viviam com suas próprias leis","w":386},{"n":7,"t":"Cap. 6 · De principatibus novis qui armis propriis et virtute acquiruntur","tp":"Capítulo 6 · Dos principados novos que se adquirem com armas próprias e com virtude","w":1045},{"n":8,"t":"Cap. 7 · De principatibus novis qui alienis armis et fortuna acquiruntur","tp":"Capítulo 7 · Dos principados novos que se adquirem com armas alheias e por fortuna","w":2247},{"n":9,"t":"Cap. 8 · De his qui per scelera ad principatum pervenere","tp":"Capítulo 8 · Dos que chegaram ao principado por meio de crimes","w":1355},{"n":10,"t":"Cap. 9 · De principatu civili","tp":"Capítulo 9 · Do principado civil","w":1110},{"n":11,"t":"Cap. 10 · Quomodo omnium principatuum vires perpendi debeant","tp":"Capítulo 10 · De que modo se devem avaliar as forças de todos os principados","w":623},{"n":12,"t":"Cap. 11 · De principatibus ecclesiasticis","tp":"Capítulo 11 · Dos principados eclesiásticos","w":772},{"n":13,"t":"Cap. 12 · Quot sint genera militiae et de mercennariis militibus","tp":"Capítulo 12 · Quantos são os gêneros de milícia e dos soldados mercenários","w":1498},{"n":14,"t":"Cap. 13 · De militibus auxiliariis, mixtis et propriis","tp":"Capítulo 13 · Dos soldados auxiliares, mistos e próprios","w":1107},{"n":15,"t":"Cap. 14 · Quod principem deceat circa militiam","tp":"Capítulo 14 · O que convém a um príncipe quanto à milícia","w":786},{"n":16,"t":"Cap. 15 · De his rebus quibus homines et praesertim principes laudantur aut vituperantur","tp":"Capítulo 15 · Das coisas pelas quais os homens, e sobretudo os príncipes, são louvados ou censurados","w":445},{"n":17,"t":"Cap. 16 · De liberalitate et parsimonia","tp":"Capítulo 16 · Da liberalidade e da parcimônia","w":719},{"n":18,"t":"Cap. 17 · De crudelitate et pietate; et an sit melius amari quam timeri, vel e contra","tp":"Capítulo 17 · Da crueldade e da piedade; e se é melhor ser amado que temido, ou o contrário","w":950},{"n":19,"t":"Cap. 18 · Quomodo fides a principibus sit servanda","tp":"Capítulo 18 · De que modo os príncipes devem guardar a palavra dada","w":839},{"n":20,"t":"Cap. 19 · De contemptu et odio fugiendo","tp":"Capítulo 19 · Como fugir ao desprezo e ao ódio","w":3145},{"n":21,"t":"Cap. 20 · An arces et multa alia quae cotidie a principibus fiunt utilia an inutilia sint","tp":"Capítulo 20 · Se as fortalezas e muitas outras coisas que os príncipes fazem todos os dias são úteis ou inúteis","w":1365},{"n":22,"t":"Cap. 21 · Quod principem deceat ut egregius habeatur","tp":"Capítulo 21 · O que convém a um príncipe para ser tido por egrégio","w":1130},{"n":23,"t":"Cap. 22 · De his quos a secretis principes habent","tp":"Capítulo 22 · Dos que os príncipes têm como secretários","w":388},{"n":24,"t":"Cap. 23 · Quomodo adulatores sint fugiendi","tp":"Capítulo 23 · Como se devem evitar os aduladores","w":602},{"n":25,"t":"Cap. 24 · Cur Italiae principes regnum amiserunt","tp":"Capítulo 24 · Por que os príncipes da Itália perderam seus Estados","w":465},{"n":26,"t":"Cap. 25 · Quantum fortuna in rebus humanis possit, et quomodo illi sit occurrendum","tp":"Capítulo 25 · Quanto pode a fortuna nas coisas humanas e como se lhe deve fazer frente","w":1026},{"n":27,"t":"Cap. 26 · Exhortatio ad capessendam Italiam in libertatemque a barbaris vindicandam","tp":"Capítulo 26 · Exortação para tomar a Itália e libertá-la dos bárbaros","w":1215}]},"perrault":{"total":9,"chs":[{"n":1,"t":"Épître à Mademoiselle","tp":"Epístola a Mademoiselle","w":336},{"n":2,"t":"La Belle au bois dormant","tp":"A Bela Adormecida no Bosque","w":3461},{"n":3,"t":"Le petit Chaperon rouge","tp":"Chapeuzinho Vermelho","w":795},{"n":4,"t":"La Barbe bleüe","tp":"Barba Azul","w":1959},{"n":5,"t":"Le Maistre Chat, ou le Chat Botté","tp":"O Mestre Gato, ou O Gato de Botas","w":1684},{"n":6,"t":"Les Fées","tp":"As Fadas","w":899},{"n":7,"t":"Cendrillon, ou la petite Pantoufle de verre","tp":"Cinderela, ou O Sapatinho de Vidro","w":2461},{"n":8,"t":"Riquet à la Houppe","tp":"Riquet com o Topete","w":2594},{"n":9,"t":"Le petit Poucet","tp":"O Pequeno Polegar","w":3637}]},"grimm":{"total":17,"chs":[{"n":1,"t":"Snowdrop [Snow White]","tp":"Branca de Neve (Snowdrop)","w":2380},{"n":2,"t":"Ashputtel [Cinderella]","tp":"Ashputtel (Cinderela)","w":2563},{"n":3,"t":"Rapunzel","tp":"Rapunzel","w":1401},{"n":4,"t":"Hansel and Gretel","tp":"João e Maria (Hansel and Gretel)","w":2929},{"n":5,"t":"Little Red-Cap [Little Red Riding Hood]","tp":"Chapeuzinho Vermelho (Little Red-Cap)","w":1378},{"n":6,"t":"Briar Rose [Sleeping Beauty]","tp":"A Bela Adormecida (Briar Rose)","w":1510},{"n":7,"t":"The Frog-Prince","tp":"O Príncipe Sapo (The Frog-Prince)","w":1192},{"n":8,"t":"Rumpelstiltskin","tp":"Rumpelstiltskin","w":1138},{"n":9,"t":"The Travelling Musicians","tp":"Os Músicos de Bremen (The Travelling Musicians)","w":1361},{"n":10,"t":"The Twelve Dancing Princesses","tp":"As Doze Princesas Dançarinas (The Twelve Dancing Princesses)","w":1601},{"n":11,"t":"The Golden Goose","tp":"O Ganso de Ouro (The Golden Goose)","w":1582},{"n":12,"t":"The Queen Bee","tp":"A Abelha-Rainha (The Queen Bee)","w":850},{"n":13,"t":"The Seven Ravens","tp":"Os Sete Corvos (The Seven Ravens)","w":1008},{"n":14,"t":"The Fisherman and His Wife","tp":"O Pescador e sua Mulher (The Fisherman and His Wife)","w":2115},{"n":15,"t":"Mother Holle","tp":"Dona Holle (Mother Holle)","w":1267},{"n":16,"t":"The Wolf and the Seven Little Kids","tp":"O Lobo e os Sete Cabritinhos (The Wolf and the Seven Little Kids)","w":1099},{"n":17,"t":"The Elves and the Shoemaker","tp":"Os Elfos e o Sapateiro (The Elves and the Shoemaker)","w":743}]},"racconti":{"total":15,"chs":[{"n":1,"t":"Barba-blu","tp":"Barba Azul","w":1838},{"n":2,"t":"La bella addormentata nel bosco","tp":"A Bela Adormecida no Bosque","w":3553},{"n":3,"t":"Cenerentola","tp":"Cinderela","w":2423},{"n":4,"t":"Puccettino","tp":"Pequeno Polegar (Puccettino)","w":3459},{"n":5,"t":"Pelle d'asino","tp":"Pele de Burro (Pelle d'asino)","w":5062},{"n":6,"t":"Le Fate","tp":"As Fadas (Le Fate)","w":927},{"n":7,"t":"Cappuccetto Rosso","tp":"Chapeuzinho Vermelho (Cappuccetto Rosso)","w":733},{"n":8,"t":"Il gatto con gli stivali","tp":"O Gato de Botas (Il gatto con gli stivali)","w":1655},{"n":9,"t":"Enrichetto dal ciuffo","tp":"Riquet do Topete (Enrichetto dal ciuffo)","w":2598},{"n":10,"t":"La Bella dai capelli d'oro","tp":"A Bela dos Cabelos de Ouro (La Bella dai capelli d'oro)","w":5408},{"n":11,"t":"L'uccello turchino","tp":"O Pássaro Azul (L'uccello turchino)","w":13961},{"n":12,"t":"La Gatta Bianca","tp":"A Gata Branca (La Gatta Bianca)","w":15162},{"n":13,"t":"La Cervia nel bosco","tp":"A Corça na Floresta (La Cervia nel bosco)","w":14035},{"n":14,"t":"Il Principe Amato","tp":"O Príncipe Amado (Il Principe Amato)","w":4615},{"n":15,"t":"La Bella e la Bestia","tp":"A Bela e a Fera (La Bella e la Bestia)","w":5392}]},"sherlock":{"total":12,"chs":[{"n":1,"t":"I. A Scandal in Bohemia","tp":"I. Um escândalo na Boêmia","w":8521},{"n":2,"t":"II. The Red-Headed League","tp":"II. A Liga dos Cabeças Vermelhas","w":9105},{"n":3,"t":"III. A Case of Identity","tp":"III. Um Caso de Identidade","w":6975},{"n":4,"t":"IV. The Boscombe Valley Mystery","tp":"IV. O Mistério do Vale de Boscombe","w":9615},{"n":5,"t":"V. The Five Orange Pips","tp":"V. As Cinco Sementes de Laranja","w":7314},{"n":6,"t":"VI. The Man with the Twisted Lip","tp":"VI. O Homem do Lábio Torcido","w":9199},{"n":7,"t":"VII. The Adventure of the Blue Carbuncle","tp":"VII. A Aventura do Carbúnculo Azul","w":7808},{"n":8,"t":"VIII. The Adventure of the Speckled Band","tp":"VIII. A Aventura da Faixa Malhada","w":9805},{"n":9,"t":"IX. The Adventure of the Engineer’s Thumb","tp":"IX. A Aventura do Polegar do Engenheiro","w":8283},{"n":10,"t":"X. The Adventure of the Noble Bachelor","tp":"X. A Aventura do Nobre Solteirão","w":8102},{"n":11,"t":"XI. The Adventure of the Beryl Coronet","tp":"XI. A Aventura da Coroa de Berilos","w":9679},{"n":12,"t":"XII. The Adventure of the Copper Beeches","tp":"XII. A Aventura das Faias de Cobre","w":9944}]},"pinocchio":{"total":36,"chs":[{"n":1,"t":"1. Come andò che Maestro Ciliegia, falegname trovò un pezzo di legno che piangeva e rideva come un bambino.","tp":"1. Como Mestre Cereja, o carpinteiro, achou um pedaço de madeira que chorava e ria como uma criança.","w":653},{"n":2,"t":"2. Maestro Ciliegia regala il pezzo di legno al suo amico Geppetto, il quale lo prende per fabbricarsi un burattino maraviglioso, che sappia ballare, tirar di scherma e fare i salti mortali.","tp":"2. Mestre Cereja dá o pedaço de madeira ao seu amigo Geppetto, que o leva para fabricar um boneco maravilhoso, que saiba dançar, esgrimir e dar saltos mortais.","w":642},{"n":3,"t":"3. Geppetto, tornato a casa, comincia subito a fabbricarsi il burattino e gli mette il nome di Pinocchio. Prime monellerie del burattino.","tp":"3. Geppetto, de volta para casa, começa logo a fabricar o boneco e lhe dá o nome de Pinóquio. Primeiras travessuras do boneco.","w":1038},{"n":4,"t":"4. La storia di Pinocchio col Grillo-parlante, dove si vede come i ragazzi cattivi hanno a noja di sentirsi correggere da chi ne sa più di loro.","tp":"4. A história de Pinóquio com o Grilo Falante, em que se vê como as crianças más têm horror de ouvir-se corrigir por quem sabe mais do que elas.","w":603},{"n":5,"t":"5. Pinocchio ha fame e cerca un uovo per farsi una frittata; ma sul più bello, la frittata gli vola via dalla finestra.","tp":"5. Pinóquio tem fome e procura um ovo para fazer uma omelete; mas, na melhor hora, a omelete voa pela janela.","w":621},{"n":6,"t":"6. Pinocchio si addormenta coi piedi sul caldano, e la mattina dopo si sveglia coi piedi tutti bruciati.","tp":"6. Pinóquio adormece com os pés sobre o braseiro e, na manhã seguinte, acorda com os pés todos queimados.","w":403},{"n":7,"t":"7. Geppetto torna a casa, e dà al burattino la colazione che il pover'uomo aveva portata per sè.","tp":"7. Geppetto volta para casa e dá ao boneco o café da manhã que o pobre homem tinha trazido para si.","w":915},{"n":8,"t":"8. Geppetto rifà i piedi a Pinocchio, e vende la propria casacca per comprargli l'Abbecedario.","tp":"8. Geppetto refaz os pés de Pinóquio e vende o próprio casaco para comprar-lhe a cartilha.","w":637},{"n":9,"t":"9. Pinocchio vende l'Abbecedario per andare a vedere il teatro dei burattini.","tp":"9. Pinóquio vende a cartilha para ir ver o teatro dos bonecos.","w":653},{"n":10,"t":"10. I burattini riconoscono il loro fratello Pinocchio e gli fanno una grandissima festa; ma sul più bello esce fuori il burattinaio Mangiafoco, e Pinocchio corre pericolo di fare una brutta fine.","tp":"10. Os bonecos reconhecem o seu irmão Pinóquio e lhe fazem uma festa enorme; mas, na melhor hora, sai o titereiro Come-Fogo (Mangiafoco), e Pinóquio corre o risco de ter um mau fim.","w":638},{"n":11,"t":"11. Mangiafoco starnutisce e perdona a Pinocchio, il quale poi difende dalla morte il suo amico Arlecchino.","tp":"11. Come-Fogo espirra e perdoa Pinóquio, que depois defende da morte o seu amigo Arlequim.","w":851},{"n":12,"t":"12. Il burattinaio Mangiafoco regala cinque monete d'oro a Pinocchio perchè le porti al suo babbo Geppetto: e Pinocchio, invece, si lascia abbindolare dalla Volpe e dal Gatto e se ne va con loro.","tp":"12. O titereiro Come-Fogo dá cinco moedas de ouro a Pinóquio para que as leve ao seu papai Geppetto: e Pinóquio, em vez disso, deixa-se enganar pela Raposa e pelo Gato e vai-se embora com eles.","w":1213},{"n":13,"t":"13. L'osteria del «Gambero Rosso.»","tp":"13. A hospedaria do «Camarão Vermelho».","w":875},{"n":14,"t":"14. Pinocchio, per non aver dato retta ai buoni consigli del Grillo-parlante, s'imbatte negli assassini.","tp":"14. Pinóquio, por não ter dado ouvidos aos bons conselhos do Grilo Falante, dá de cara com os assassinos.","w":944},{"n":15,"t":"15. Gli assassini inseguono Pinocchio; e dopo averlo raggiunto lo impiccano a un ramo della Quercia grande.","tp":"15. Os assassinos perseguem Pinóquio; e, depois de alcançá-lo, enforcam-no num ramo do Carvalho grande.","w":690},{"n":16,"t":"16. La bella Bambina dai capelli turchini fa raccogliere il burattino: lo mette a letto, e chiama tre medici per sapere se sia vivo o morto.","tp":"16. A bela Menina de cabelos azul-turquesa manda recolher o boneco: põe-no na cama e chama três médicos para saber se está vivo ou morto.","w":939},{"n":17,"t":"17. Pinocchio mangia lo zucchero, ma non vuol purgarsi; però quando vede i becchini che vengono a portarlo via, allora si purga. Poi dice una bugia e per gastigo gli cresce il naso.","tp":"17. Pinóquio come o açúcar, mas não quer se purgar; porém, quando vê os coveiros que vêm levá-lo embora, então se purga. Depois conta uma mentira e, como castigo, o nariz lhe cresce.","w":1353},{"n":18,"t":"18. Pinocchio ritrova la Volpe e il Gatto, e va con loro a seminare le quattro monete nel Campo dei miracoli.","tp":"18. Pinóquio reencontra a Raposa e o Gato e vai com eles semear as quatro moedas no Campo dos Milagres.","w":1279},{"n":19,"t":"19. Pinocchio è derubato delle sue monete d'oro, e per gastigo si busca quattro mesi di prigione.","tp":"19. Pinóquio é roubado das suas moedas de ouro e, como castigo, leva quatro meses de prisão.","w":912},{"n":20,"t":"20. Liberato dalla prigione, si avvia per tornare a casa della Fata; ma lungo la strada trova un serpente orribile, e poi rimane preso alla tagliuola.","tp":"20. Libertado da prisão, põe-se a caminho para voltar à casa da Fada; mas pelo caminho encontra uma serpente horrível e depois fica preso na armadilha.","w":777},{"n":21,"t":"21. Pinocchio è preso da un contadino, il quale lo costringe a far da can di guardia a un pollaio.","tp":"21. Pinóquio é pego por um camponês, que o obriga a servir de cão de guarda de um galinheiro.","w":687},{"n":22,"t":"22. Pinocchio scuopre i ladri, e in ricompensa di essere stato fedele vien posto in libertà.","tp":"22. Pinóquio descobre os ladrões e, como recompensa por ter sido fiel, é posto em liberdade.","w":826},{"n":23,"t":"23. Pinocchio piange la morte della bella Bambina dai capelli turchini: poi trova un Colombo, che lo porta sulla riva del mare, e lì si getta nell'acqua per andare in aiuto del suo babbo Geppetto.","tp":"23. Pinóquio chora a morte da bela Menina de cabelos azul-turquesa: depois encontra um Pombo, que o leva até a beira do mar, e ali se joga na água para ir em ajuda do seu papai Geppetto.","w":1410},{"n":24,"t":"24. Pinocchio arriva all'isola delle «Api industriose» e ritrova la Fata.","tp":"24. Pinóquio chega à ilha das «Abelhas Laboriosas» e reencontra a Fada.","w":1638},{"n":25,"t":"25. Pinocchio promette alla Fata di esser buono e di studiare, perchè è stufo di fare il burattino e vuol diventare un bravo ragazzo.","tp":"25. Pinóquio promete à Fada ser bom e estudar, porque está farto de ser boneco e quer se tornar um menino de bem.","w":771},{"n":26,"t":"26. Pinocchio va co' suoi compagni di scuola in riva al mare, per vedere il terribile Pesce-cane.","tp":"26. Pinóquio vai com os colegas de escola à beira-mar, para ver o terrível Peixe-Cão.","w":731},{"n":27,"t":"27. Gran combattimento fra Pinocchio e i suoi compagni: uno dei quali essendo rimasto ferito, Pinocchio viene arrestato dai carabinieri.","tp":"27. Grande combate entre Pinóquio e os seus colegas: um dos quais, tendo ficado ferido, Pinóquio é preso pelos carabineiros.","w":1739},{"n":28,"t":"28. Pinocchio corre pericolo di esser fritto in padella, come un pesce.","tp":"28. Pinóquio corre o perigo de ser frito na frigideira, como um peixe.","w":1324},{"n":29,"t":"29. Ritorna a casa della Fata, la quale gli promette che il giorno dopo non sarà più un burattino, ma diventerà un ragazzo. Gran colazione di caffè-e-latte per festeggiare questo grande avvenimento.","tp":"29. Volta à casa da Fada, a qual lhe promete que no dia seguinte não será mais um boneco, mas se tornará um menino. Grande café da manhã de café com leite para festejar este grande acontecimento.","w":1955},{"n":30,"t":"30. Pinocchio, invece di diventare un ragazzo, parte di nascosto col suo amico Lucignolo per il «Paese dei balocchi.»","tp":"30. Pinóquio, em vez de se tornar um menino, parte às escondidas com o seu amigo Pavio para o «País dos Brinquedos».","w":1286},{"n":31,"t":"31. Dopo cinque mesi di cuccagna, Pinocchio con sua gran meraviglia sente spuntarsi un bel pajo d'orecchie asinine, e diventa un ciuchino, con la coda e tutto.","tp":"31. Depois de cinco meses de fartura, Pinóquio, para sua grande surpresa, sente brotar-lhe um belo par de orelhas de burro e se torna um burrico, com rabo e tudo.","w":1712},{"n":32,"t":"32. A Pinocchio gli vengono gli orecchi di ciuco, e poi diventa un ciuchino vero e comincia a ragliare.","tp":"32. Em Pinóquio crescem orelhas de burro, e depois ele vira um burrico de verdade e começa a zurrar.","w":1474},{"n":33,"t":"33. Diventato un ciuchino vero è portato a vendere, e lo compra il Direttore di una compagnia di pagliacci, per insegnargli a ballare e saltare i cerchi: ma una sera azzoppisce e allora lo ricompra un altro, per far con la sua pelle un tamburo.","tp":"33. Tornado um burrico de verdade, é levado para ser vendido, e o compra o Diretor de uma companhia de palhaços, para lhe ensinar a dançar e a saltar aros: mas uma noite ele fica manco e então outro o compra, para fazer da sua pele um tambor.","w":2130},{"n":34,"t":"34. Pinocchio gettato in mare, è mangiato dai pesci, e ritorna ad essere un burattino come prima: ma mentre nuota per salvarsi, è ingoiato dal terribile Pesce-cane.","tp":"34. Jogado no mar, Pinóquio é comido pelos peixes e volta a ser um boneco como antes: mas enquanto nada para se salvar, é engolido pelo terrível Peixe-Cão.","w":1964},{"n":35,"t":"35. Pinocchio ritrova in corpo al Pesce-cane.... chi ritrova? Leggete questo capitolo e lo saprete.","tp":"35. Pinóquio reencontra no corpo do Peixe-Cão.... quem reencontra? Leiam este capítulo e saberão.","w":1619},{"n":36,"t":"36. Finalmente Pinocchio cessa d'essere un burattino e diventa un ragazzo.","tp":"36. Finalmente Pinóquio deixa de ser um boneco e se torna um menino.","w":2938}]},"grimmde":{"total":6,"chs":[{"n":1,"t":"Der süße Brei","tp":"O mingau doce","w":222},{"n":2,"t":"Rothkäppchen","tp":"Chapeuzinho Vermelho","w":1264},{"n":3,"t":"Die Bremer Stadtmusikanten","tp":"Os músicos de Bremen","w":1189},{"n":4,"t":"Der Froschkönig oder der eiserne Heinrich","tp":"O Príncipe Sapo, ou Henrique de Ferro","w":1291},{"n":5,"t":"Rumpelstilzchen","tp":"Rumpelstiltskin","w":1003},{"n":6,"t":"Die Sternthaler","tp":"As moedas de estrelas","w":298}]}};
 
 /* gerado por tools/mk_glos.py. Traduções: escritas por Claude, sem fonte conferida. */
@@ -5465,8 +5612,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   function openCad(){
     const L=S.lang,rows=S.cad.map((c,i)=>[c,i]).filter(x=>x[0].l===L);
     openSheet("Meu caderno · "+LNAME[L],
-      (rows.length?rows.map(([c,i])=>'<div class="cad-row"><span><b>'+esc(c.w)+"</b> "+speakBtn(c.w)+" "+(c.pt?esc(c.pt):"<i>sem tradução salva</i>")+(c.b&&BK[c.b]?" <small>· «"+esc(BK[c.b].name)+"»</small>":"")+'</span><button type="button" class="btn" data-cad-del="'+i+'" aria-label="Tirar '+esc(c.w)+' do caderno">Tirar</button></div>').join(""):'<p class="help">Seu caderno de '+esc(LNAME[L])+' está vazio. No leitor, toque numa palavra e use «Guardar no caderno».</p>')+
-      '<p class="help">As palavras guardadas voltam nos «Cartões de revisão» do Treino (só as que têm tradução salva).</p>',false);
+      (rows.length?rows.map(([c,i])=>'<div class="cad-row"><span><b>'+esc(c.w)+"</b> "+speakBtn(c.w)+" "+(c.pt?esc(c.pt):"<i>sem tradução salva</i>")+(c.b&&BK[c.b]?" <small>· «"+esc(BK[c.b].name)+"»</small>":"")+'</span><button type="button" class="btn" data-cad-del="'+i+'" aria-label="Tirar '+esc(c.w)+' do caderno">Tirar</button></div>').join(""):'<p class="help">Seu caderno de '+esc(LNAME[L])+' está vazio. No leitor, toque numa palavra e use «Guardar no caderno», ou escolha expressões ao terminar uma leitura.</p>')+
+      '<p class="help">O que você guarda volta em «Revisar agora», em Praticar (só o que tem tradução salva).</p>',false);
   }
   window.openCad=openCad;
   document.addEventListener("click",e=>{
@@ -5652,8 +5799,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(e.target.closest("#rd-done")){
       const items=Object.keys(rd.found).slice(0,15).map(k=>rd.found[k]);
       markDone();sfx("done");
-      if(items.length)doneSheet("Leitura concluída · palavras do trecho",items);
-      else openSheet("Leitura concluída","<p class=\"help\">Esse trecho não tem palavras do vocabulário do livro neste app, mas ler no original já conta.</p>",true);
+      {const m=/^leitura-(.+)-(\d+)$/.exec(P.id),x=m&&(BOOKEXP[m[1]]||[])[m[2]-1]||[];exprSheet("Leitura concluída",x,items,m?m[1]:"","Expressões tiradas do trecho. Tradução: escrita por Claude, sem fonte conferida.");}
     }
   });
 
@@ -5831,8 +5977,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
     if(e.target.closest("#rdr-done")){
       const items=Object.keys(RK.found).slice(0,15).map(k=>RK.found[k]);
       S.cap[capKey(RK.id,RK.data.n)]=1;save();sfx("done");
-      if(items.length)doneSheet("Capítulo concluído · palavras do capítulo",items);
-      else openSheet("Capítulo concluído","<p class=\"help\">Esse capítulo não tem palavras do vocabulário do livro neste app, mas ler no original já conta.</p>",true);
+      exprSheet("Capítulo concluído",chapExpr(RK.data.p,S.trad==="nat"),items,RK.id,"Frases do capítulo, com a tradução do livro no app (Claude, sem fonte conferida).");
     }
   });
   $("#rdr-back").addEventListener("click",()=>{if(RK.ch!==null)renderChapterList();else go("books");});
@@ -12254,7 +12399,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     if(t.closest("#train-night")){closeSheet();menu();return;}
     let b;
     if((b=t.closest("[data-nt]"))){closeSheet();start(b.dataset.nt);return;}
-    if(t.closest("#nt-stop")){closeSheet();go("index");return;}
+    if(t.closest("#nt-stop")){closeSheet();go("praticar");return;}
     if(t.closest("#nt-more")){closeSheet();newGame();return;}
   });
   window.__ntMenu=menu;
@@ -12504,9 +12649,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     const seg=L.D.segs[i];if(!seg)return;L.listening=i;render0(i,true);
     const done=()=>{if(L.listening===i){L.listening=-1;if(L.scr===1)render0(i,false);}};
     try{
-      if(!window.speechSynthesis){setTimeout(done,1800);return;}
-      const u=mkUtt(seg.s);u.onend=done;u.onerror=done;
-      speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(done,Math.max(4000,seg.s.length*130));
+      speak(seg.s,done);setTimeout(done,Math.max(6000,seg.s.length*150));
     }catch(_){setTimeout(done,1800);}
   }
   function render0(i,on){const el=$("#gstage").querySelectorAll(".rd-line")[i];if(el)el.classList.toggle("rd-play",on);}
@@ -12668,13 +12811,18 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
 (function(){
   const FORMS=["Ver","Ouvir","Escrever","Usar na frase","Ouvir e escrever","Frase traduzida"]; /* 4 e 5: só na revisão da etapa e no Treino de frases (v1.111) */
   let deck=[],ci=0,cur=null,ok=0,bad=0,heard=false,seen=[],et=null;
-  const formOf=cd=>cd.t==="c"?cd.o.s%4:((S.rvv[cd.k]||[0,0,0])[1]+((S.rvv[cd.k]||[0,0,0])[2]||0))%4;
+  /* expressão guardada na leitura (v1.113): ver, escrever a frase, ouvir */
+  const formOf=cd=>cd.t==="c"?(/\s/.test(cd.o.w)?[0,5,1][cd.o.s%3]:cd.o.s%4):((S.rvv[cd.k]||[0,0,0])[1]+((S.rvv[cd.k]||[0,0,0])[2]||0))%4;
   function entry(cd){
     if(cd.t==="p")return {w:cd.s,pt:cd.pt,_c:1};
     if(cd.t==="c")return {w:cd.o.w,pt:cd.o.pt,_c:1};
     const r=rvVocab(cd.k);return r?r.e:null;
   }
   function opts(e){
+    if(e._c&&/\s/.test(e.w)){
+      const p=[...new Set(S.cad.filter(c=>c.l===S.lang&&/\s/.test(c.w)).map(c=>c.pt).concat(BOOKS.filter(b=>b.lang===S.lang).flatMap(b=>(BOOKEXP[b.id]||[]).flat().map(x=>x[1]))))].filter(x=>x&&x!==e.pt);
+      const d=sh0(p).slice(0,3),q=R0(4);d.splice(q,0,e.pt);return {o:d,a:q};
+    }
     const all=[...new Set(Object.values(VOCAB[S.lang]).flat().map(x=>x.pt).filter(p=>p&&p!==e.pt))];
     const ds=sh0(all).slice(0,3),k=R0(4);ds.splice(k,0,e.pt);return {o:ds,a:k};
   }
@@ -12735,7 +12883,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     grade(cur.cd,good);if(!e._c){window.GDFORM=cur.f===4?2:cur.f;window.__cicRec=true;try{skRec(e.w,e.pt,good);}finally{window.GDFORM=undefined;window.__cicRec=false;}}
     good?ok++:bad++;
     if(ph){
-      openSheet(et.title,head()+'<p class="card-pt">'+esc(e.pt)+'</p><p class="help">Você escreveu: '+esc(said)+"</p>"+phraseBack(cur.chk,e.w,cur.tip)+'<button type="button" class="btn wide primary" id="cic-next">Continuar</button>',false);
+      openSheet(et?et.title:"Ciclo da palavra",head()+'<p class="card-pt">'+esc(e.pt)+'</p><p class="help">Você escreveu: '+esc(said)+"</p>"+phraseBack(cur.chk,e.w,cur.tip)+'<button type="button" class="btn wide primary" id="cic-next">Continuar</button>',false);
       const n=$("#cic-next");if(n)n.focus();return;
     }
     const dr=drawSvg(S.lang,e.w,e.pt);
@@ -13850,8 +13998,8 @@ function etReview(i){
     etMark(i,2);const nx=rvNext(i);
     if(nx){closeSheet();startLesson(nx);return;}
     etMark(i,1);const n=etNow(),left=!etDone(i);
-    openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam no Treino.":"")+"</p>"+
-      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando no Treino, e há mais lições na Biblioteca.</p>")+
+    openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam em Praticar.":"")+"</p>"+
+      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando em Praticar, e há mais lições na Biblioteca.</p>")+
       '<button type="button" class="btn wide" data-et-map>Ver as etapas</button>',false);
   }});
 }
@@ -14825,6 +14973,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.113.0", "d": "2026-12-29", "t": ["Vozes novas, com mais entonação, nas palavras, frases, Cenas e jogos dos quatro idiomas. Em italiano, os diálogos têm um homem e uma mulher. As vozes são geradas por computador. Os livros inteiros continuam com a voz do seu aparelho", "Treino agora se chama Praticar. O botão grande «Revisar agora» traz o que é hora de rever, e embaixo ficam poucas linhas: escrever frases, pouco tempo, jogos, por assunto e verbos", "A Biblioteca saiu do fim de Lições e está em Praticar, em «Por assunto». Lições ficou só com as 6 etapas", "Vocabulário em 3 grupos: Conhecer, Reconhecer e Escrever, tema por tema", "Os jogos feitos com frases dos livros (citação, trecho, sentido e ouvir) estão em Livros", "Ao terminar uma leitura ou um capítulo, você pode guardar de 3 a 5 expressões. Elas voltam no dia seguinte, em «Revisar agora»", "Estatísticas mostra primeiro as palavras que você domina. Nada foi apagado, e o seu progresso continua o mesmo"]},
 {"v": "1.112.0", "d": "2026-12-29", "t": ["Palavras básicas dentro das Cenas, de 6 a 10 por vez: perguntas, números, cores, clima, verbos e descrições. Exemplo: na feira você treina «zero», «undici», «venti»", "A revisão da etapa ficou completa: palavras e frases, a 2ª parte da gramática e, em três etapas, uma conversa com escolhas. Um assunto por tela", "Dá para parar no meio da revisão e continuar depois, ou pular o resto", "Se você já fez Cenas antes, as palavras básicas que faltaram entram nas próximas. O seu progresso continua o mesmo"]},
 {"v": "1.111.0", "d": "2026-12-29", "t": ["Lições agora é um caminho de 6 etapas, do básico ao intermediário, com o nível ao lado de cada uma (A1 a B2). Toque numa etapa para ver as Cenas dela. Nada fica trancado", "Cada Cena traz, um assunto por tela: palavra e tradução, «Do som à escrita», frases, gramática, escrita e leitura. Exemplo: na estação de trem você estuda também as preposições", "Exercícios novos: ligar cada palavra à tradução, ouvir e escrever a palavra, e ler a frase em português para escrever no idioma. Este último também está no Treino", "No fim de cada etapa há uma revisão curta, com palavras e frases das Cenas dela", "Biblioteca, no fim de Lições: toda a gramática, os sons, o vocabulário, os jogos e as conversas, por assunto. As séries foram para Livros", "Início mais limpo: só a lição de agora. O seu progresso continua o mesmo", "O aviso «Alemão em construção» saiu. O aviso sobre as traduções continua"]},
 {"v": "1.110.0", "d": "2026-12-28", "t": ["Alemão: mais 5 contos dos Grimm no texto original, com tradução literal e natural. Chapeuzinho Vermelho, Os músicos de Bremen, O Príncipe Sapo, Rumpelstiltskin e As moedas de estrelas. Para abrir: Livros", "Toque em qualquer palavra dos contos em alemão para ver o significado", "Jogos com frases dos livros agora também em alemão: Citação, Ordene o trecho, Qual o sentido? e Ouça e escolha", "43 palavras novas dos contos, 10 frases para montar e 2 trechos de leitura em alemão. As traduções foram escritas por Claude, sem fonte conferida"]},
@@ -14833,8 +14982,7 @@ const NOVIDADES=[
 {"v": "1.108.0", "d": "2026-12-28", "t": ["O nível por pontos («Nív. 27») saiu. No lugar, o app estima o seu nível em cada idioma, na escala europeia que vai de A1 a C2", "A conta usa 4 coisas: palavras dominadas, cenas e conversas, assuntos de gramática e leituras de livros. Exemplo: o A1 pede 650 palavras, 5 cenas e 5 assuntos de gramática", "Em Estatísticas, você vê quanto falta para o próximo nível e como o app calcula, com as fontes", "É uma estimativa, não um certificado. Só conta o que você fez no app, e ele nunca dá C1 nem C2, porque não avalia fala livre nem redação", "No Início, o nível do idioma aparece no alto. Pontos, sequência e conquistas continuam iguais", "Consertado: o app esquecia as palavras mais antigas de um idioma depois de 1.500 palavras. Agora ele guarda até 4.000"]},
 {"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]},
 {"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]},
-{"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]},
-{"v": "1.105.0", "d": "2026-12-28", "t": ["Alemão bem maior. Para abrir: Lições → Deutsch", "Vocabulário: 23 temas, com 483 palavras. Cada uma tem der, die ou das, áudio, pronúncia e uma frase de exemplo", "Gramática: os 17 assuntos que os outros idiomas já tinham. Exemplo: por que se diz «Heute gehe ich ins Kino», com o verbo em segundo lugar", "Treino: conjugar 24 verbos em 5 tempos, como «ich bin», «ich war» e «ich bin gewesen»", "Jogos e conversas em alemão: ligar palavras, intruso, ditado, falsos amigos («Rat» é conselho, não rato), 18 diálogos e 3 conversas com escolhas", "Consertado em todos os idiomas: o «Ditado: como se escreve», do Vocabulário, não abria", "Em alemão ainda há só 3 Cenas e 1 conto. As próximas Cenas vêm depois"]}
+{"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]}
 ]
 function renderNews(){
   const el=$("#news-list");if(!el)return;
@@ -14925,9 +15073,9 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   const STEPS=[
     {t:"Bem-vindo(a) ao Litteraria",p:["Aqui você aprende francês, italiano, inglês e alemão aos poucos: palavras, sons, jogos e livros clássicos.","São 6 telas rápidas. Dá para pular e rever depois em Ajustes."]},
     {t:"Início: uma lição de cada vez",p:["O cartão grande mostra a lição de agora. Toque no botão e faça só essa.","Exemplo: «No café». Uma Cena por dia já conta."]},
-    {t:"Lições: 6 etapas",p:["O caminho tem 6 etapas, do básico ao intermediário. Cada <b>Cena</b> traz palavras, <b>um som</b>, frases e <b>uma regra</b>, um assunto por tela.","Nada fica trancado: você pode abrir qualquer etapa. Na <b>Biblioteca</b>, no fim da tela, ficam todas as outras lições e jogos.","Em Lições você também escolhe o idioma: Francês, Italiano, Inglês ou Alemão."]},
-    {t:"Livros",p:["Textos clássicos de domínio público, em capítulos, com «Ver tradução» em cada parágrafo.","Toque numa palavra para ver o significado e guardar no caderno. As citações que você gostar vão para o Álbum."]},
-    {t:"Treino e Dicionário",p:["<b>Treino</b>: revisão das palavras que estão vencendo (Ciclo da palavra, Cartões e Memória). Errar e esquecer faz parte: elas voltam sozinhas.","<b>Dicionário</b>: busque uma palavra, veja sílabas, exemplos e palavras parecidas."]},
+    {t:"Lições: 6 etapas",p:["O caminho tem 6 etapas, do básico ao intermediário. Cada <b>Cena</b> traz palavras, <b>um som</b>, frases e <b>uma regra</b>, um assunto por tela.","Nada fica trancado: você pode abrir qualquer etapa. Os jogos e as lições por assunto ficam em <b>Praticar</b>.","Em Lições você também escolhe o idioma: Francês, Italiano, Inglês ou Alemão."]},
+    {t:"Livros e séries",p:["Textos clássicos de domínio público, em capítulos, com «Ver tradução» em cada parágrafo.","Toque numa palavra para ver o significado e guardar no caderno. Ao terminar uma leitura, escolha expressões para rever no dia seguinte. As citações que você gostar vão para o Álbum."]},
+    {t:"Praticar e Dicionário",p:["<b>Praticar</b>: toque em «Revisar agora» e o app traz o que é hora de rever. Errar e esquecer faz parte: as palavras voltam sozinhas. Embaixo ficam jogos, verbos e o estudo por assunto.","<b>Dicionário</b>: busque uma palavra, veja sílabas, exemplos e palavras parecidas."]},
     {t:"Seu espaço",p:["<b>Perfil</b> (toque no seu nome, no Início): nome, logo e livro favorito. <b>Ajustes</b> (a chave, no alto do Início): estilo visual (um por livro), som, lembretes e tamanho da letra.","<b>Conta</b> é opcional: ela guarda seu progresso na nuvem e libera <b>Amigos</b>. Sem conta, tudo fica só neste aparelho; baixe um backup em Ajustes → Dados de vez em quando."]}
   ];
   let box=null,i=0,lastFocus=null;
@@ -15039,7 +15187,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   paint();
 })();
 
-/* ===== Vozes do aparelho (v1.70.1): mostra qual voz fala cada idioma e deixa testar ===== */
+/* ===== Vozes (v1.70.1; v1.113: o app tem áudios próprios e a voz do aparelho fica de reserva): mostra e deixa testar ===== */
 (function(){
   const box=document.getElementById("voice-box");if(!box)return;
   function paint(){
@@ -15053,7 +15201,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin."};
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest("[data-voice-test]");if(!b)return;
-    const l=b.dataset.voiceTest;try{const u=mkUtt(TESTE[l],SPEECH[l]);speechSynthesis.cancel();speechSynthesis.speak(u);}catch(_){}
+    const l=b.dataset.voiceTest;speak(TESTE[l],null,l);
     paint();
   });
   const gs=document.getElementById("go-settings");if(gs)gs.addEventListener("click",paint);
@@ -15304,7 +15452,7 @@ buildSettings();applyTheme();buildKb();go("home");
    Guarda a última tela simples (Ajustes, Estatísticas, Perfil, Lições, Livros...) por até 3 horas, fora do progresso.
    A lição em andamento (retomar.js) e o passo do código da conta (nuvem.js) têm prioridade. */
 (function(){
-  const SK=KEY+"-scr",OK=["settings","stats","profile","vol","etapa","lib","index","books","album","news","garden"],MAX=3*3600e3;
+  const SK=KEY+"-scr",OK=["settings","stats","profile","vol","etapa","praticar","lib","index","books","album","news","garden"],MAX=3*3600e3;
   try{
     const u=new URL(location.href),pend=localStorage.getItem("mots-parole-cloud-pend");
     const o=JSON.parse(localStorage.getItem(SK)||"null");

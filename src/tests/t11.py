@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8780/index.html');pg.wait_for_timeout(500)
     print('goal:',pg.inner_text('#goal-txt'),'|',pg.inner_text('#today-sub'))
     # dica de alternativa errada
-    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');pg.click('#go-lib');pg.click('[data-pick-vol="4"]');pg.click('.toc-row[data-id="presente-1"]')
+    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');pg.click('#go-train');pg.click('#go-lib');pg.click('[data-pick-vol="4"]');pg.click('.toc-row[data-id="presente-1"]')
     d=pg.evaluate("()=>gm.items[gm.i].d");bad=[k for k,o in enumerate(pg.evaluate("()=>gm.items[gm.i].o")) if pg.evaluate("(k)=>gm.items[gm.i].d&&gm.items[gm.i].d[gm.items[gm.i].o[k]]",k)][0]
     pg.click(f'#gstage .lopt[data-k="{bad}"]');pg.click('#gm-submit');print('hint:',pg.inner_text('#gm-status'))
     print('goal n apos 1 resposta:',pg.evaluate("()=>dayN()"))
@@ -31,7 +31,7 @@ with sync_playwright() as p:
         pg.evaluate(f"()=>{{S.lang='{lang}';save();}}")
         for kind in ('verb','word'):
             pg.evaluate("()=>go('home')");pg.click('#go-train');pg.wait_for_timeout(50)
-            pg.evaluate("()=>document.querySelectorAll('#sheet-in details').forEach(d=>d.open=true)");btns=pg.locator('#sheet-in [data-train^="v|"]' if kind=='verb' else '#sheet-in [data-train=w]')
+            pg.click('#train-verbs' if kind=='verb' else '#train-more');btns=pg.locator('#sheet-in [data-train^="v|"]' if kind=='verb' else '#sheet-in [data-train=w]')
             btns.nth(1 if kind=='verb' else 0).click();pg.wait_for_timeout(80)
             q0=pg.inner_text('#gstage .gq');
             for i in range(10):

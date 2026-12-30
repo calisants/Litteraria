@@ -6,7 +6,7 @@ with sync_playwright() as p:
     print('today sub:',pg.inner_text('#today-sub'))
     pg.screenshot(path='t-home.png')
     # abrir presente #1 fr pelo indice
-    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');pg.click('#go-lib');pg.click('[data-pick-vol="4"]')
+    pg.click('#go-games');pg.click('#go-lang');pg.click('[data-pick-lang=fr]');pg.click('#go-train');pg.click('#go-lib');pg.click('[data-pick-vol="4"]')
     pg.click('.toc-row[data-id="presente-1"]');pg.wait_for_timeout(100)
     # errar primeiro item, acertar o resto
     for i in range(6):

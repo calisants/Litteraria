@@ -22,13 +22,13 @@ try:
     r=pg.evaluate(voz,True);assert r==['Google Deutsch','Google français','Google italiano',None],r
     r=pg.evaluate(voz,False);assert r==['Anna','Amélie','Google italiano',None],r
     # trema e ß chegam intactos; parar uma fala não é falha; falha avisa 1 vez por minuto
-    pg.evaluate("()=>{window.__on=true;S.lang='de';speak('Ä ö ü ß Straße')}")
+    pg.evaluate("()=>{window.__on=true;S.lang='de';deviceSpeak('Ä ö ü ß Straße')}")
     assert pg.evaluate("()=>[__u[0].text,__u[0].lang]")==['Ä ö ü ß Straße','de-DE']
     for e in ('interrupted','canceled','not-allowed'): assert pg.evaluate("e=>__fail(e)",e)==[],e
     t=pg.evaluate("()=>__fail('network')");assert len(t)==1 and t[0].startswith('O som não saiu agora.'),t
     pg.evaluate("()=>document.querySelectorAll('.toast').forEach(x=>x.remove())");assert pg.evaluate("()=>__fail('network')")==[]
     # sem voz do idioma: continua o aviso de sotaque, um só
-    pg.evaluate("()=>{S.lang='en';speak('hello')}");t=pg.evaluate("()=>__fail('language-unavailable')");assert len(t)==1 and 'sotaque' in t[0],t
+    pg.evaluate("()=>{S.lang='en';deviceSpeak('hello')}");t=pg.evaluate("()=>__fail('language-unavailable')");assert len(t)==1 and 'sotaque' in t[0],t
     # a Lição do Jardim troca o onerror: o aviso usa addEventListener e continua valendo
     assert pg.evaluate("()=>{document.querySelectorAll('.toast').forEach(x=>x.remove());_failAt=-6e4;const u=mkUtt('x','de-DE');let d=0;u.onerror=()=>{d=1};__u.push(u);return __fail('network').length}")==1
     # com fala, o teste de ouvido abre como antes

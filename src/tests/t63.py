@@ -65,15 +65,15 @@ try:
     assert pg.inner_text('#tr-n')=='30'
     pg.click('#go-train');pg.click('#train-now');assert pg.inner_text('#sheet-title')=='Ciclo da palavra';pg.click('#sheet-close')
     # Treino e Estatísticas: objetivo curto
-    pg.click('#go-train');assert 'stipendio' in pg.inner_text('.trgoal')
-    pg.click('#sheet [data-goal-go]');assert ev("()=>P.type==='treino'&&gm.items.length===1")
+    pg.click('#go-train');ev("()=>{S.rvv={};save();renderPraticar()}");assert 'stipendio' in pg.inner_text('.pr-now')
+    pg.click('#train-now');assert ev("()=>P.type==='treino'&&gm.items.length===1")
     ev("()=>go('stats')");assert 'Foco sugerido'.lower() in pg.inner_text('#st-next').lower() and 'stipendio' in pg.inner_text('#st-next')
     pg.click('#st-next [data-goal-go=scene]');assert ev("()=>P===trlScenes()[4]")
     # pular: a Cena sai da vez
     ev("()=>{trlMark(P,3);S.done['it:'+P.id]=1;save();window.__p=P;go('vol');openScene(P)}");assert pg.locator('.trl-l li').count()==7
     pg.click('[data-trl=skip]');assert ev("()=>trlActive()!==__p")
     # catálogo recolhido e lembrado; volume com função e próximo passo; filtros
-    ev("()=>{closeSheet();go('vol')}");assert not pg.is_visible('[data-pick-vol="5"]');pg.click('#go-lib');assert pg.locator('.vols .tile:visible').count()==6
+    ev("()=>{closeSheet();go('vol')}");assert not pg.is_visible('[data-pick-vol="5"]');pg.click('#go-train');pg.click('#go-lib');assert pg.locator('#s-lib .tile:visible').count()==5
     pg.reload();pg.wait_for_timeout(1000);assert ev("()=>Object.keys(S.trl).length")>0
     for v in (1,2,3,4,5):
         ev("v=>{S.fTheme=S.fGame=S.fLevel='all';S.vol=v;go('index')}",v)

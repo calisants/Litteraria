@@ -242,9 +242,7 @@
     const seg=L.D.segs[i];if(!seg)return;L.listening=i;render0(i,true);
     const done=()=>{if(L.listening===i){L.listening=-1;if(L.scr===1)render0(i,false);}};
     try{
-      if(!window.speechSynthesis){setTimeout(done,1800);return;}
-      const u=mkUtt(seg.s);u.onend=done;u.onerror=done;
-      speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(done,Math.max(4000,seg.s.length*130));
+      speak(seg.s,done);setTimeout(done,Math.max(6000,seg.s.length*150));
     }catch(_){setTimeout(done,1800);}
   }
   function render0(i,on){const el=$("#gstage").querySelectorAll(".rd-line")[i];if(el)el.classList.toggle("rd-play",on);}
