@@ -1068,10 +1068,10 @@ svg{display:block}
               <button type="button" data-k="snd" data-v="high">Alto</button>
             </div>
           </section><section>
-            <h2 class="lab">Voz que fala as palavras</h2>
+            <h2 class="lab">Vozes</h2>
             <div id="voice-box" class="help">Carregando…</div>
             <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button></div>
-            <p class="help">A voz é a do seu aparelho (o app não traz áudio gravado). Se faltar a voz de um idioma, instale-a nas configurações do celular (texto para fala) e o som melhora.</p>
+            <p class="help">As palavras e as frases das lições têm áudio do próprio app, com vozes geradas por computador (Supertonic 3 e, nas frases do italiano, Chatterbox). Nos livros inteiros, e no que ainda não tem áudio, fala a voz do seu aparelho, que é a da lista acima. Sem internet, tocam os áudios que você já ouviu; nos outros entra a voz do aparelho.</p>
           </section><section>
             <h2 class="lab">Vibração ao errar</h2>
             <div class="seg" role="group" aria-label="Vibração ao errar">
@@ -3293,15 +3293,17 @@ function voiceFail(err){
   voiceToast("O som não saiu agora."+(navigator.onLine===false?" Você está sem internet.":"")+" Para testar a voz: Ajustes → Som e vibração.");
 }
 let _noVoiceWarned={};
-function speak(t){
+/* a voz do aparelho: usada quando o app não tem o áudio do texto (audio.js, função speak) */
+function deviceSpeak(t,done,l){
   try{
-    if(!window.speechSynthesis)return;
-    const u=mkUtt(t);
+    if(!window.speechSynthesis){if(done)done();return;}
+    l=l||S.lang;const u=mkUtt(t,SPEECH[l]);
+    if(done){u.onend=done;u.onerror=done;}
     speechSynthesis.cancel();speechSynthesis.speak(u);
     const vs=speechSynthesis.getVoices();
-    if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[S.lang]){_noVoiceWarned[S.lang]=1;
-      voiceToast("Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
-  }catch(_){}
+    if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[l]){_noVoiceWarned[l]=1;
+      voiceToast("Este aparelho não tem uma voz em "+LNAME[l].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
+  }catch(_){if(done)done();}
 }
 if(!("speechSynthesis" in window))$("#app").classList.add("no-speech");
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".speak");if(b){e.stopPropagation();speak(b.dataset.say);}},true);
@@ -3699,6 +3701,54 @@ function applyKb(){
   $("#kb-toggle").textContent=S.kb?"Teclado: sim":"Teclado: não";
 }
 $("#kb-toggle").addEventListener("click",()=>{S.kb=!S.kb;save();applyKb();if(!S.kb&&typeof focusNative==="function")focusNative();});
+
+/* ===== Vozes do app (v1.113): áudios gerados antes (MP3 em ../audio/<idioma>/<chave>.mp3), por tools/audio/.
+   ../audio/<idioma>.txt = as chaves que existem, juntas (10 letras cada). Texto sem áudio, sem internet ou com erro: fala a voz do aparelho (deviceSpeak, p3.js). ===== */
+/* o que se fala: sem a explicação em português do fim («(aller)») nem o rótulo antes da frase */
+const spoken=t=>String(t).replace(/\u00a0/g," ").replace(/^Subjuntivo formal: /,"").replace(/ \([^()]*\)$/,"").trim();
+function audioKey(t){
+  let a=0x811c9dc5,b=0x1234567;
+  for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}
+  const f=n=>("0000000"+n.toString(36)).slice(-5);return f(a)+f(b);
+}
+const AUD={idx:{},el:null,n:0,url:null};
+function audioIndex(l){
+  if(!AUD.idx[l])AUD.idx[l]=fetch("audio/"+l+".txt").then(r=>r.ok?r.text():"").then(s=>new Set(s.trim().match(/.{10}/g)||[])).catch(()=>{delete AUD.idx[l];return new Set();});
+  return AUD.idx[l];
+}
+function audioStop(){AUD.n++;if(AUD.el){AUD.el.onended=AUD.el.onerror=null;try{AUD.el.pause();}catch(_){}}}
+const audioWait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("demorou")),ms))]);
+/* fala o texto; done (opcional) roda quando a fala termina */
+function speak(t,done,lang){
+  const l=lang||S.lang,s=spoken(t);audioStop();const me=AUD.n;
+  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(_){}
+  const dev=()=>{if(me===AUD.n)deviceSpeak(s,done,l);};
+  if(location.protocol==="file:"||!window.fetch||!window.Audio)return dev();
+  const k=audioKey(s);
+  audioWait(audioIndex(l),2500).then(ix=>{
+    if(me!==AUD.n)return;
+    if(!ix.has(k))return dev();
+    return audioWait(fetch("audio/"+l+"/"+k+".mp3").then(r=>{if(!r.ok)throw new Error("sem áudio");return r.blob();}),4000).then(b=>{
+      if(me!==AUD.n)return;
+      const el=AUD.el=AUD.el||new Audio();
+      if(AUD.url)URL.revokeObjectURL(AUD.url);AUD.url=URL.createObjectURL(b);
+      el.onended=()=>{if(me===AUD.n&&done)done();};el.src=AUD.url;
+      /* o navegador espera o 1º toque para deixar tocar: não é falha */
+      return el.play().catch(e=>{if(me!==AUD.n)return;if(e&&e.name==="NotAllowedError"){if(done)done();}else dev();});
+    });
+  }).catch(dev);
+}
+/* iPhone: o som só toca depois de um toque na tela; um silêncio curto no 1º toque libera os próximos */
+(function(){
+  const wav="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==";
+  function free(){
+    document.removeEventListener("click",free,true);
+    if(AUD.el)return;
+    try{const el=AUD.el=new Audio(wav);const p=el.play();if(p)p.catch(()=>{});}catch(_){}
+  }
+  document.addEventListener("click",free,true);
+  if(location.protocol!=="file:"&&window.fetch)setTimeout(()=>audioIndex(S.lang),1500);
+})();
 
 /* ===== Palavras cruzadas ===== */
 const cw={cred:new Set(),missed:new Set(),clueEls:[],p:null,order:[],map:{},vals:{},given:{},wrong:{},rev:{},cells:{},ei:0,cur:null,dir:0,finished:false,cfg:null};
@@ -12599,9 +12649,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     const seg=L.D.segs[i];if(!seg)return;L.listening=i;render0(i,true);
     const done=()=>{if(L.listening===i){L.listening=-1;if(L.scr===1)render0(i,false);}};
     try{
-      if(!window.speechSynthesis){setTimeout(done,1800);return;}
-      const u=mkUtt(seg.s);u.onend=done;u.onerror=done;
-      speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(done,Math.max(4000,seg.s.length*130));
+      speak(seg.s,done);setTimeout(done,Math.max(6000,seg.s.length*150));
     }catch(_){setTimeout(done,1800);}
   }
   function render0(i,on){const el=$("#gstage").querySelectorAll(".rd-line")[i];if(el)el.classList.toggle("rd-play",on);}
@@ -14925,7 +14973,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
-{"v": "1.113.0", "d": "2026-12-29", "t": ["Treino agora se chama Praticar. O botão grande «Revisar agora» traz o que é hora de rever, e embaixo ficam poucas linhas: escrever frases, pouco tempo, jogos, por assunto e verbos", "A Biblioteca saiu do fim de Lições e está em Praticar, em «Por assunto». Lições ficou só com as 6 etapas", "Vocabulário em 3 grupos: Conhecer, Reconhecer e Escrever, tema por tema", "Os jogos feitos com frases dos livros (citação, trecho, sentido e ouvir) estão em Livros", "Ao terminar uma leitura ou um capítulo, você pode guardar de 3 a 5 expressões. Elas voltam no dia seguinte, em «Revisar agora»", "Estatísticas mostra primeiro as palavras que você domina. Nada foi apagado, e o seu progresso continua o mesmo"]},
+{"v": "1.113.0", "d": "2026-12-29", "t": ["Vozes novas, com mais entonação, nas palavras, frases, Cenas e jogos dos quatro idiomas. Em italiano, os diálogos têm um homem e uma mulher. As vozes são geradas por computador. Os livros inteiros continuam com a voz do seu aparelho", "Treino agora se chama Praticar. O botão grande «Revisar agora» traz o que é hora de rever, e embaixo ficam poucas linhas: escrever frases, pouco tempo, jogos, por assunto e verbos", "A Biblioteca saiu do fim de Lições e está em Praticar, em «Por assunto». Lições ficou só com as 6 etapas", "Vocabulário em 3 grupos: Conhecer, Reconhecer e Escrever, tema por tema", "Os jogos feitos com frases dos livros (citação, trecho, sentido e ouvir) estão em Livros", "Ao terminar uma leitura ou um capítulo, você pode guardar de 3 a 5 expressões. Elas voltam no dia seguinte, em «Revisar agora»", "Estatísticas mostra primeiro as palavras que você domina. Nada foi apagado, e o seu progresso continua o mesmo"]},
 {"v": "1.112.0", "d": "2026-12-29", "t": ["Palavras básicas dentro das Cenas, de 6 a 10 por vez: perguntas, números, cores, clima, verbos e descrições. Exemplo: na feira você treina «zero», «undici», «venti»", "A revisão da etapa ficou completa: palavras e frases, a 2ª parte da gramática e, em três etapas, uma conversa com escolhas. Um assunto por tela", "Dá para parar no meio da revisão e continuar depois, ou pular o resto", "Se você já fez Cenas antes, as palavras básicas que faltaram entram nas próximas. O seu progresso continua o mesmo"]},
 {"v": "1.111.0", "d": "2026-12-29", "t": ["Lições agora é um caminho de 6 etapas, do básico ao intermediário, com o nível ao lado de cada uma (A1 a B2). Toque numa etapa para ver as Cenas dela. Nada fica trancado", "Cada Cena traz, um assunto por tela: palavra e tradução, «Do som à escrita», frases, gramática, escrita e leitura. Exemplo: na estação de trem você estuda também as preposições", "Exercícios novos: ligar cada palavra à tradução, ouvir e escrever a palavra, e ler a frase em português para escrever no idioma. Este último também está no Treino", "No fim de cada etapa há uma revisão curta, com palavras e frases das Cenas dela", "Biblioteca, no fim de Lições: toda a gramática, os sons, o vocabulário, os jogos e as conversas, por assunto. As séries foram para Livros", "Início mais limpo: só a lição de agora. O seu progresso continua o mesmo", "O aviso «Alemão em construção» saiu. O aviso sobre as traduções continua"]},
 {"v": "1.110.0", "d": "2026-12-28", "t": ["Alemão: mais 5 contos dos Grimm no texto original, com tradução literal e natural. Chapeuzinho Vermelho, Os músicos de Bremen, O Príncipe Sapo, Rumpelstiltskin e As moedas de estrelas. Para abrir: Livros", "Toque em qualquer palavra dos contos em alemão para ver o significado", "Jogos com frases dos livros agora também em alemão: Citação, Ordene o trecho, Qual o sentido? e Ouça e escolha", "43 palavras novas dos contos, 10 frases para montar e 2 trechos de leitura em alemão. As traduções foram escritas por Claude, sem fonte conferida"]},
@@ -15139,7 +15187,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   paint();
 })();
 
-/* ===== Vozes do aparelho (v1.70.1): mostra qual voz fala cada idioma e deixa testar ===== */
+/* ===== Vozes (v1.70.1; v1.113: o app tem áudios próprios e a voz do aparelho fica de reserva): mostra e deixa testar ===== */
 (function(){
   const box=document.getElementById("voice-box");if(!box)return;
   function paint(){
@@ -15153,7 +15201,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
   const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin."};
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest("[data-voice-test]");if(!b)return;
-    const l=b.dataset.voiceTest;try{const u=mkUtt(TESTE[l],SPEECH[l]);speechSynthesis.cancel();speechSynthesis.speak(u);}catch(_){}
+    const l=b.dataset.voiceTest;speak(TESTE[l],null,l);
     paint();
   });
   const gs=document.getElementById("go-settings");if(gs)gs.addEventListener("click",paint);

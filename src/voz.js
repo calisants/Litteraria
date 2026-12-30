@@ -1,4 +1,4 @@
-/* ===== Vozes do aparelho (v1.70.1): mostra qual voz fala cada idioma e deixa testar ===== */
+/* ===== Vozes (v1.70.1; v1.113: o app tem áudios próprios e a voz do aparelho fica de reserva): mostra e deixa testar ===== */
 (function(){
   const box=document.getElementById("voice-box");if(!box)return;
   function paint(){
@@ -12,7 +12,7 @@
   const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin."};
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest("[data-voice-test]");if(!b)return;
-    const l=b.dataset.voiceTest;try{const u=mkUtt(TESTE[l],SPEECH[l]);speechSynthesis.cancel();speechSynthesis.speak(u);}catch(_){}
+    const l=b.dataset.voiceTest;speak(TESTE[l],null,l);
     paint();
   });
   const gs=document.getElementById("go-settings");if(gs)gs.addEventListener("click",paint);

@@ -272,15 +272,17 @@ function voiceFail(err){
   voiceToast("O som não saiu agora."+(navigator.onLine===false?" Você está sem internet.":"")+" Para testar a voz: Ajustes → Som e vibração.");
 }
 let _noVoiceWarned={};
-function speak(t){
+/* a voz do aparelho: usada quando o app não tem o áudio do texto (audio.js, função speak) */
+function deviceSpeak(t,done,l){
   try{
-    if(!window.speechSynthesis)return;
-    const u=mkUtt(t);
+    if(!window.speechSynthesis){if(done)done();return;}
+    l=l||S.lang;const u=mkUtt(t,SPEECH[l]);
+    if(done){u.onend=done;u.onerror=done;}
     speechSynthesis.cancel();speechSynthesis.speak(u);
     const vs=speechSynthesis.getVoices();
-    if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[S.lang]){_noVoiceWarned[S.lang]=1;
-      voiceToast("Este aparelho não tem uma voz em "+LNAME[S.lang].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
-  }catch(_){}
+    if(vs&&vs.length&&!u.voice&&!_noVoiceWarned[l]){_noVoiceWarned[l]=1;
+      voiceToast("Este aparelho não tem uma voz em "+LNAME[l].toLowerCase()+": o som pode sair com sotaque errado. Veja Ajustes → Som e vibração.");}
+  }catch(_){if(done)done();}
 }
 if(!("speechSynthesis" in window))$("#app").classList.add("no-speech");
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".speak");if(b){e.stopPropagation();speak(b.dataset.say);}},true);
