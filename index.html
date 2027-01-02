@@ -6491,7 +6491,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
    Só palavras que já existem no vocabulário do app entram em S.sk (como nas Cenas), para não inflar knownWords(). */
 (function(){
   const NM="Do som à escrita",NM2="Mesma letra, outro som";
-  VOLUME2.types.splice(1,0,["som",NM+": escreva o que você ouve",NM],["dif",NM2+": compare e escreva",NM2]);
+  VOLUME2.types.splice(1,0,["som",NM+": escreva o que você ouve",NM],["dif",NM2+": compare e escreva","Letras e sons"]);
   GAMENAME.som=NM;GAMENAME.dif="Letras e sons";["som","dif"].forEach(t=>{STAGES[t]="#gstage";DOCKS[t]="none";GAMEFN[t]=startSom;});
   const ofLang=(l,n)=>(SOM[l]||[])[n-1],ofDif=(l,n)=>(DIF[l]||[])[n-1],isSom=p=>!!p&&(p.type==="som"||p.type==="dif");
   /* páginas: as mesmas (som-N) para todos os idiomas; o assunto muda com o idioma. Entram intercaladas com os Pares de sons. */
