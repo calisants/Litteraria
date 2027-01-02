@@ -376,7 +376,7 @@ function skRec(w,label,ok){
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
 
 let clearStatsArmed=false;
-const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
+const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden","friends"];
 let clearArmed=false;
 /* v1.113: jogos feitos com frases dos livros ficam em Livros, fora da lista de Jogos */
 const BKGAME={citacao:1,trecho:1,regra:1,ouvir:1};
@@ -391,6 +391,7 @@ function go(name){
   if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
   if(name==="home"){renderMe();}
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
+  if(name==="friends"&&typeof renderFriends==="function")renderFriends();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
   if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
@@ -527,7 +528,13 @@ const AVATARS={
   balloon:'<path d="M12 3c-4 0-6 3-6 6 0 3 2.5 5 4 6h4c1.5-1 4-3 4-6 0-3-2-6-6-6zM10 15l1 3h2l1-3M11 18v2h2v-2"/>',
   map:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>'
 };
+/* v1.114: ícones do Perfil em aquarela (img/d); o desenho de traço só aparece se faltar a imagem */
+const AVIMG={inkwell:"ink"};
+AVIMG.heart="hearticon";
+"compass bulb chat quill bookmark stack scroll hourglass owl balloon".split(" ").forEach(k=>{AVIMG[k]=k;});
+"book pencil globe key leaf moon sun mountain coffee glasses candle lantern castle rose teapot anchor star map".split(" ").forEach(k=>{AVIMG[k]=k;});
 function avatarHtml(k,size){
+  if(AVATARS[k]&&AVIMG[k])return '<span class="avatar av-im" style="--av:'+size+'px" aria-hidden="true"><img src="img/d/'+AVIMG[k]+'.webp" alt="" decoding="async"></span>';
   const st='style="--av:'+size+'px"';
   if(k==="initial"||!AVATARS[k])return '<span class="avatar" '+st+" aria-hidden=\"true\">"+esc((S.player||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
   return '<span class="avatar" '+st+' aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+AVATARS[k]+"</svg></span>";
@@ -556,7 +563,7 @@ function renderStats(){
   $("#st-line").textContent=mastered+(mastered===1?" palavra dominada":" palavras dominadas")+" · "+doneN+(doneN===1?" página":" páginas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
   const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
-  const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
+  const ord=["odd","sentence","resposta","tema","ditpal","som","dif","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
   const rest=Object.keys(pl).filter(t=>pl[t]&&mainT.indexOf(t)<0&&ord.indexOf(t)<0),oldG=rest.filter(t=>OLDG.indexOf(t)>=0||!GAMENAME[t]).reduce((n,t)=>n+pl[t],0);
   const more=ord.filter((t,i)=>pl[t]&&ord.indexOf(t)===i).concat(rest.filter(t=>OLDG.indexOf(t)<0&&GAMENAME[t])).map(t=>GAMENAME[t]+" "+pl[t]).concat(oldG?["Jogos que saíram do app "+oldG]:[]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);

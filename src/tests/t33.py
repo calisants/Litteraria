@@ -49,7 +49,7 @@ try:
       const au=L.map((r,i)=>r.audio?i:-1).filter(i=>i>=0);
       return {iG,iC,lastV,au,n:L.length,firstGramNeed:L[iG].nf}}""")
     assert r['iG']>r['lastV']>0 and r['iC']>r['lastV'],r
-    assert len(r['au'])==20 and r['au'][-1]>r['au'][8]>r['au'][7],r   # v1.106: 10 páginas de som + 10 «Do som à escrita»; 8 entre as Cenas, o resto espalhado
+    assert len(r['au'])==32 and r['au'][-1]>r['au'][8]>r['au'][7],r   # v1.114: mais 12 de «Mesma letra, outro som»; v1.106: 10 páginas de som + 10 «Do som à escrita»; 8 entre as Cenas, o resto espalhado
     # 5) notificação: ícone de livro em branco (badge) existe e é usado
     assert 'badge-96.png' in open(os.path.join(root,'sw.js')).read()
     assert pg.evaluate("()=>fetch('badge-96.png').then(r=>r.ok)")

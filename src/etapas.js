@@ -48,15 +48,18 @@ const RVGRAM=[["classes-2","classes-3","artigos-2","plural-2"],["presente-2","pr
 const RVCONV={0:1,2:2,3:3}; /* etapa → conversa: café, pedir o caminho, hotel */
 function rvPages(i){
   const used=new Set(trlScenes().flatMap(p=>somList()[p.n-1]||[])),left=canHear()?VOLUME2.pages.filter(p=>p.type==="sons"&&pageInLang(p)&&!used.has(p)):[];
-  return RVGRAM[i].map(id=>VOLUME4.pages.find(p=>p.id===id)).filter(p=>p&&pageInLang(p)).map(p=>({vol:4,page:p}))
+  const gr=RVGRAM[i].map(id=>VOLUME4.pages.find(p=>p.id===id)).filter(p=>p&&pageInLang(p)).map(p=>({vol:4,page:p}));
+  /* v1.114: duas páginas de «Mesma letra, outro som» por etapa, entre as de gramática */
+  VOLUME2.pages.filter(p=>p.type==="dif"&&pageInLang(p)&&Math.floor((p.n-1)/2)===i).forEach((p,k)=>gr.splice(Math.min(gr.length,1+2*k),0,{vol:2,page:p}));
+  return gr
     .concat(left[i-4]?[{vol:2,page:left[i-4]}]:[])
     .concat(VOLUME3.pages.filter(p=>RVCONV[i]&&p.id==="conversa-"+S.lang+"-"+RVCONV[i]).map(p=>({vol:3,page:p})));
 }
 const rvOn=i=>(etBits(i)&3)===2;
 const rvStage=p=>ETAPAS.findIndex((_,i)=>rvOn(i)&&rvPages(i).some(r=>r.page===p));
 const rvNext=i=>rvPages(i).find(r=>!isDone(r.page))||null;
-const rvType=p=>p.type==="conversa"?"Conversa":p.type==="sons"?"Sons parecidos":"Gramática";
-const rvSub=p=>{if(p.type==="conversa")return p.sub;if(p.type==="sons")return "Ouvir a diferença";const t=VOLUME4.types.find(y=>y[0]===p.type);return (t?t[2]:"")+" · parte "+p.id.split("-").pop();};
+const rvType=p=>p.type==="conversa"?"Conversa":p.type==="sons"?"Sons parecidos":p.type==="dif"?"Som e escrita":"Gramática";
+const rvSub=p=>{if(p.type==="conversa")return p.sub;if(p.type==="sons")return "Ouvir a diferença";if(p.type==="dif")return p.meta;const t=VOLUME4.types.find(y=>y[0]===p.type);return (t?t[2]:"")+" · parte "+p.id.split("-").pop();};
 /* «Próximo» no fim de uma página da revisão */
 function rvAfter(p){const i=rvStage(p);return i<0?null:rvNext(i);}
 {const _md=markDone;markDone=function(){

@@ -51,7 +51,7 @@ try:
     pg.click('#cl-friends');pg.wait_for_selector('#fr-box .frcard');pg.wait_for_timeout(300)
     t=pg.inner_text('#fr-box')
     assert 'regou o seu jardim hoje' in t,t[:300]
-    assert pg.locator('[data-fr=gard]').count()==1,'só quem compartilha tem «Ver jardim»'
+    assert pg.locator('.frbt[data-fr=gard]').count()==1,'só quem compartilha tem «Ver jardim»'
     assert 'Caio' in t
     # preferências: jardim desligado por padrão; ligar envia as quantidades por idioma (nunca palavras)
     pg.evaluate("()=>__frTab('set')")
@@ -65,8 +65,8 @@ try:
     pg.evaluate("()=>__frTab('set')");pg.uncheck('#fr-tone');pg.wait_for_timeout(400)
     assert ('friends_share3',{'p_garden':True,'p_cheeky':False}) in st['calls']
     # ver o jardim do amigo
-    pg.evaluate("()=>__frTab('amigos')");pg.click('[data-fr=gard]');pg.wait_for_timeout(300)
-    t=pg.inner_text('#fr-box');assert 'jardim de ana' in t.lower() and 'amigos' in t.lower(),t[:200]
+    pg.evaluate("()=>__frTab('amigos')");pg.click('.frbt[data-fr=gard]');pg.wait_for_timeout(300)
+    t=pg.inner_text('#s-friends');assert 'jardim de ana' in t.lower(),t[:200]
     assert pg.locator('#fr-box .gd-sky svg').count()==1 and pg.locator('#fr-box .gd-tile').count()==4
     nums=pg.evaluate("()=>[...document.querySelectorAll('#fr-box .gd-tile b')].map(e=>e.textContent)");assert nums==['1','4','2','3'],nums
     assert pg.locator('[data-fr=gl]').count()==3,'fr, it e de; o idioma inválido (xx) é ignorado'
@@ -75,9 +75,9 @@ try:
     pg.click('[data-fr=gl][data-l=de]');pg.wait_for_timeout(200)
     nums=pg.evaluate("()=>[...document.querySelectorAll('#fr-box .gd-tile b')].map(e=>e.textContent)");assert nums==['8','7','6','5'],nums
     # com 4 idiomas numa tela estreita (320 px) os botões quebram de linha em vez de empurrar a folha
-    F['garden']['en']=[1,1,1,1];pg.set_viewport_size({'width':320,'height':700});pg.evaluate("()=>__frTab('amigos')");pg.click('#fr-refresh');pg.wait_for_timeout(300);pg.click('[data-fr=gard]');pg.wait_for_timeout(200)
+    F['garden']['en']=[1,1,1,1];pg.set_viewport_size({'width':320,'height':700});pg.evaluate("()=>__frTab('amigos')");pg.click('#fr-refresh');pg.wait_for_timeout(300);pg.click('.frbt[data-fr=gard]');pg.wait_for_timeout(200)
     assert pg.locator('[data-fr=gl]').count()==4
-    assert pg.evaluate("()=>{const s=document.querySelector('#sheet-in').getBoundingClientRect();return [...document.querySelectorAll('[data-fr=gl]')].every(b=>b.getBoundingClientRect().right<=s.right-16+1&&b.scrollWidth<=b.clientWidth)}"),'os botões de idioma não podem passar da borda'
+    assert pg.evaluate("()=>{const s=document.querySelector('#s-friends .scroll').getBoundingClientRect();return [...document.querySelectorAll('[data-fr=gl]')].every(b=>b.getBoundingClientRect().right<=s.right-16+1&&b.scrollWidth<=b.clientWidth)}"),'os botões de idioma não podem passar da borda'
     pg.set_viewport_size({'width':390,'height':844})
     # o SQL do servidor aceita os mesmos idiomas que o app envia
     sql=open(os.path.join(root,'nuvem','jardim.sql'),encoding='utf-8').read();js=open(os.path.join(root,'src','amigos.js'),encoding='utf-8').read()
@@ -90,11 +90,11 @@ try:
     assert pg.is_disabled('[data-fr=water]') and 'já regou hoje' in pg.inner_text('#fr-box')
     # o que o app diz quando o aviso não sai
     for resp,txt in [((200,{'status':'sem_aviso','why':'sem_aparelho'}),'ainda não tem um aparelho recebendo avisos'),((200,{'status':'sem_aviso','why':'sem_aceite'}),'desligou os avisos dos amigos'),((404,{}),'«poke» ainda não está publicada'),((200,{'status':'falhou','why':'envio:410'}),'não aceitou o aviso'),((200,{'status':'ok','sent':0}),'desatualizada')]:
-        F['wby']=False;st['pokeResp']=resp;pg.evaluate("()=>__frTab('amigos')");pg.click('#fr-refresh');pg.wait_for_timeout(300);pg.click('[data-fr=gard]');pg.wait_for_timeout(200)
+        F['wby']=False;st['pokeResp']=resp;pg.evaluate("()=>__frTab('amigos')");pg.click('#fr-refresh');pg.wait_for_timeout(300);pg.click('.frbt[data-fr=gard]');pg.wait_for_timeout(200)
         pg.click('[data-fr=water]');pg.wait_for_timeout(500);t=pg.inner_text('#fr-box');assert txt in t,(txt,t[:300])
     st['pokeResp']=None
     # voltar à lista
-    pg.click('[data-fr=gback]');pg.wait_for_timeout(200);assert pg.locator('.frcard').count()==2
+    pg.click('#fr-back');pg.wait_for_timeout(200);assert pg.locator('.frcard').count()==2
     # servidor sem o SQL novo
     st['installed']=False;pg.evaluate("()=>__frTab('set')");pg.uncheck('#fr-s5');pg.wait_for_timeout(500)
     assert 'jardim.sql' in pg.inner_text('#fr-box'),pg.inner_text('#fr-box')[:300]
