@@ -24,7 +24,7 @@
     return {k:"m",e:e,opts:shuffle([e.pt].concat(wrong))};
   }
   function build(){
-    const steps=pickWords(TOTAL<=3?2:3).map(meaningQ);
+    const steps=pickWords(S.lang==="zh"?TOTAL:TOTAL<=3?2:3).map(meaningQ);
     const gen=window.__genArts[S.lang]?shuffle(window.__genPool(S.lang)).slice(0,2).map(e=>({k:"g",e:e})):null;
     if(gen&&gen.length)gen.forEach(x=>steps.push(x));
     else{

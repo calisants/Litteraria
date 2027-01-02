@@ -10,6 +10,7 @@
   3. `conferir.py` (Whisper transcreve e compara o som); refaça as notas baixas; se continuar ruim, apague o MP3
   4. só no italiano (Chatterbox): `sobra.py` acha o murmúrio que ele às vezes deixa depois da última palavra (282 de 1.185 frases) e `corta.py` corta; foi reclamação dela
   5. `python3 -I tools/audio/indice.py` e o teste `tests/t68.py`
+- **Mandarim:** outro caminho, em `tools/zh/` (gravações de pessoas nas palavras, Kokoro nas frases). `textos.py` e `gerar.py` não cuidam dele.
 - **Se trocar um MP3 que já foi publicado,** suba `AUDCACHE` em `sw.js`; senão o app instalado fica com o antigo.
 - **Licenças (conferidas em 29/12/2026):** Supertonic 3 OpenRAIL-M (exige avisar que a voz é de computador: está em Ajustes); Chatterbox MIT (marca d'água inaudível); Kokoro Apache 2.0 (só a referência).
 - **Sem MP3 de propósito** (saíram pouco claras, fala o aparelho): fr «un», «tasse»; en «vain», «mere»; de «dort», «satt»; it «gli».

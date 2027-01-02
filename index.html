@@ -446,6 +446,16 @@ svg{display:block}
 .mb .mic{width:34px;height:34px;border-radius:10px;margin-bottom:2px}
 .mb{color:var(--ink)}
 .tile.plain:has(>.mic){flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:14px}.tile.plain>.mic{margin-right:12px}.tile.plain>.tt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+/* mandarim (mandarim.js) */
+.langsel{display:flex;align-items:center;gap:12px;margin:4px 0 12px;font-weight:700;font-size:1rem;letter-spacing:0;text-transform:none}.langsel select.field{font-family:inherit;flex:1;min-width:0;min-height:48px;font-weight:400;font-size:1rem}:root[data-l="zh"] .card-w{font-size:1.8rem;margin:8px 0}:root[data-l="zh"] .srcbox a,:root[data-l="zh"] #gstage a{color:var(--accent)}
+ruby{ruby-align:center;margin:0 2px}.cn-t ruby,#gstage ruby{font-size:1.5rem;font-weight:400}rt,.zh-p{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}rt{font-size:.92rem;color:var(--muted)}.lopt.right rt,.lopt.sel rt{color:inherit}.cn-ans .cn-tk rt{color:inherit}
+.zh-row{display:flex;align-items:center;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--line);width:100%}.zh-tx{flex:1;min-width:0}.zh-tx b{font-size:1.1rem}.zh-tx small{display:block;color:var(--muted);font-size:.95rem}.zh-hz{font-size:2.1rem;line-height:1.2;min-width:72px;text-align:center}.lopt .zh-hz{min-width:0}
+.zh-pt{background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}.zh-pt[aria-pressed="true"]{background:var(--surface-2);border-radius:var(--radius)}.zh-pt .zh-hz{background:#fff;border-radius:10px}
+.zh-cv,.zh-mn{width:52px;flex:none;overflow:visible}.zh-mn{width:36px;margin-right:12px}.zh-cv path,.zh-mn path{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.zh-mid,.zh-ctr{text-align:center;margin:6px 0}.zh-ctr .zh-hz{font-size:3.2rem}.zh-mid .speak{transform:scale(1.4);margin:12px}.lopts.zh-3{grid-template-columns:repeat(3,1fr)}.zh-msg{text-align:center;min-height:24px;margin:4px 0}
+.zh-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.zh-g3 figure{margin:0;text-align:center}.zh-g3 figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}.zh-q{aspect-ratio:3/4;background:#fff;border:var(--bw) solid var(--line);border-radius:14px;overflow:hidden;display:grid;place-items:center}.zh-q img{width:100%;height:100%;object-fit:cover}.zh-q img.ant{object-fit:contain;padding:8px;box-sizing:border-box}.zh-g3.alto .zh-q{aspect-ratio:1/2}.zh-q.one{aspect-ratio:1;width:200px;margin:4px auto}.zh-gl{width:92%}
+#zh-w{width:276px;height:276px;margin:4px auto;background:#fff;border-radius:20px;border:2px solid var(--line);touch-action:none;cursor:crosshair}#zh-w svg{display:block;touch-action:none}#zh-n{display:flex;gap:10px;justify-content:center}#zh-n i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}#zh-n i.f{background:var(--accent)}.zh-ac{justify-content:center;align-items:center}
+.zh-in{font-size:1.4rem;text-align:center;min-height:54px;font-family:system-ui,sans-serif}.zh-tb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.zh-tb .btn{font:600 1.4rem system-ui,sans-serif;padding:4px;min-height:48px}
 /* BEGIN wallpapers */
 :root[data-style="pp"]{--radius:16px;--bw:1px;--font-title:"Newsreader",Georgia,serif;--font-body:"Atkinson Hyperlegible",system-ui,sans-serif}
 :root[data-style="pp"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;background:linear-gradient(to bottom,transparent 50%,color-mix(in srgb,var(--bg) 65%,transparent) 82%),url("img/fundos/pp.webp") center bottom/cover no-repeat}
@@ -914,13 +924,7 @@ svg{display:block}
     </header>
     <div class="scroll">
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-      <h2 class="lab">Idioma</h2>
-      <div class="seg" role="group" aria-label="Idioma das estatísticas">
-        <button type="button" data-k="lang" data-v="fr">Français</button>
-        <button type="button" data-k="lang" data-v="it">Italiano</button>
-        <button type="button" data-k="lang" data-v="en">English</button>
-        <button type="button" data-k="lang" data-v="de">Deutsch</button>
-      </div>
+      <label class="flt langsel">Idioma <select class="field" id="st-lang"></select></label>
       <section id="cefr-box"></section>
       <p class="help" id="st-line" style="margin-top:10px"></p>
       <div class="stats open"><div class="in" id="st-body"></div></div>
@@ -942,6 +946,7 @@ svg{display:block}
         <button type="button" class="tile plain" data-pick-lang="it"><b>Italiano</b><small>Italiano: palavras, sons e conversas</small></button>
         <button type="button" class="tile plain" data-pick-lang="en"><b>English</b><small>Inglês: palavras, sons e conversas</small></button>
         <button type="button" class="tile plain" data-pick-lang="de"><b>Deutsch</b><small>Alemão: palavras, sons e conversas</small></button>
+        <button type="button" class="tile plain" data-pick-lang="zh"><b lang="zh-CN">中文</b><small>Mandarim: em teste, com a primeira Cena</small></button>
       </div>
     </div>
   </section>
@@ -954,6 +959,7 @@ svg{display:block}
     <div class="scroll">
       <div id="etapas"></div>
       <p class="note mvnote" id="lib-moved" hidden>A <b>Biblioteca</b> mudou de lugar: agora fica em <b>Praticar</b>, na linha <b>Por assunto</b>. <button type="button" class="nx-all" id="lib-ok">Entendi</button></p>
+      <p class="help" id="zh-pilot" hidden>Mandarim em teste: só a primeira Cena. Frases, traduções e explicações: escritas por Claude, sem fonte conferida. Nenhuma pessoa que fala chinês revisou ainda.</p>
       <p class="help" id="vol-pilot" hidden>Traduções do alemão: escritas por Claude, sem fonte conferida. <span id="rev-de"></span></p>
     </div>
   </section>
@@ -1088,7 +1094,7 @@ svg{display:block}
           </section><section>
             <h2 class="lab">Vozes</h2>
             <div id="voice-box" class="help">Carregando…</div>
-            <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button></div>
+            <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button><button type="button" data-voice-test="zh">Testar mandarim</button></div>
             <p class="help">As palavras e as frases das lições têm áudio do próprio app, com vozes geradas por computador (Supertonic 3 e, nas frases do italiano, Chatterbox). Nos livros inteiros, e no que ainda não tem áudio, fala a voz do seu aparelho, que é a da lista acima. Sem internet, tocam os áudios que você já ouviu; nos outros entra a voz do aparelho.</p>
           </section><section>
             <h2 class="lab">Vibração ao errar</h2>
@@ -1150,7 +1156,7 @@ svg{display:block}
       <div class="ttl"><h2 id="dict-title">Dicionário</h2></div>
     </header>
     <div class="scroll">
-      <div class="seg" role="group" aria-label="Idioma do dicionário" id="dict-lang" style="margin-bottom:10px"></div>
+      <label class="flt langsel">Idioma <select class="field" id="dict-lang"></select></label>
       <input class="tin" id="dict-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Pesquisar no dicionário" placeholder="Pesquisar palavra ou tradução">
       <p class="help" id="dict-count" aria-live="polite"></p>
       <div id="dict-list"></div>
@@ -1186,9 +1192,10 @@ svg{display:block}
     <div class="scroll">
             <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
       <div class="tiles one">
-        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie" id="books-serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
         <button type="button" class="tile plain" id="books-games"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos com os livros</b><small>Citações, trechos e frases para ouvir</small></span></button>
       </div>
+      <p class="note" id="books-none" hidden>Ainda não há livros nem séries em mandarim.</p>
       <div id="books-list"></div>
     </div>
   </section>
@@ -1362,7 +1369,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.114.0",d:"2027-01-02"};
+const APP_REL={v:"1.115.0",d:"2027-01-02"};
 
 
 const RAW={
@@ -1546,7 +1553,7 @@ for(const lang in RAW){
     VOCAB[lang][cat].forEach(it=>{POOL[lang]+=it.s;});
   }
 }
-function full(it){return it.a?(it.a.endsWith("'")?it.a+it.w:it.a+" "+it.w):it.w;}
+function full(it){return it.p?it.w+" "+it.p:it.a?(it.a.endsWith("'")?it.a+it.w:it.a+" "+it.w):it.w;}
 function genSearch(items,size,dirs,letters){
   const sorted=items.slice().sort((a,b)=>b.s.length-a.s.length);
   for(let attempt=0;attempt<80;attempt++){
@@ -2143,6 +2150,61 @@ const SIL={"fr":{"bonjour":"bon·jour","bonsoir":"bon·soir","bonne nuit":"bonne
 /* gerado por tools/mk_cena_sil.py: sílabas das palavras das Cenas (mesmo método do mk_livros.py) */
 (function(){const X={"de": {"Abfahrt": "Ab·fahrt", "Abflug": "Ab·flug", "Altstadt": "Alt·stadt", "Ampel": "Am·pel", "Angebot": "An·ge·bot", "Angst": "Angst", "Ankunft": "An·kunft", "Apfelstrudel": "Ap·fel·stru·del", "Apothekerin": "Apo·the·ke·rin", "Atomkraftwerk": "Atom·kraft·werk", "Auftrag": "Auf·trag", "Aufzug": "Auf·zug", "Ausgang": "Aus·gang", "Automat": "Au·to·mat", "Bad": "Bad", "Bahnsteig": "Bahn·steig", "Bargeld": "Bar·geld", "Becherglas": "Be·cher·glas", "Beilage": "Bei·la·ge", "Blumenstrauß": "Blu·men·strauß", "Bordkarte": "Bord·kar·te", "Bratwurst": "Brat·wurst", "Brezel": "Bre·zel", "Brief": "Brief", "Brot": "Brot", "Brötchen": "Bröt·chen", "Bunsenbrenner": "Bun·sen·bren·ner", "Butter": "But·ter", "Bäckerei": "Bä·cke·rei", "Croissant": "Crois·sant", "Date": "Date", "Deckname": "Deck·na·me", "Doppelzimmer": "Dop·pel·zim·mer", "Dusche": "Du·sche", "Eingang": "Ein·gang", "Einzelfahrkarte": "Ein·zel·fahr·kar·te", "Einzelzimmer": "Ein·zel·zim·mer", "Entwerter": "Ent·wer·ter", "Erdgeschoss": "Erd·ge·schoss", "Fahrgast": "Fahr·gast", "Fahrkartenautomat": "Fahr·kar·ten·au·to·mat", "Fahrplan": "Fahr·plan", "Fahrrad": "Fahr·rad", "Fehler": "Feh·ler", "Feier": "Fei·er", "Fensterplatz": "Fens·ter·platz", "Fernseher": "Fern·se·her", "Flamme": "Flam·me", "Flug": "Flug", "Flugsteig": "Flug·steig", "Flüssigkeit": "Flüs·sig·keit", "Folge": "Fol·ge", "Freiheit": "Frei·heit", "Frieden": "Frie·den", "Fußgänger": "Fuß·gän·ger", "Fächer": "Fä·cher", "Gangplatz": "Gang·platz", "Gast": "Gast", "Geburtstag": "Ge·burts·tag", "Gefahr": "Ge·fahr", "Geheimnis": "Ge·heim·nis", "Gen": "Gen", "Gepäck": "Ge·päck", "Glas": "Glas", "Gleis": "Gleis", "Glühwein": "Glüh·wein", "Grenze": "Gren·ze", "Gurke": "Gur·ke", "Halsschmerzen": "Hals·schmer·zen", "Haltestelle": "Hal·te·stel·le", "Handgepäck": "Hand·ge·päck", "Handtuch": "Hand·tuch", "Hauptgericht": "Haupt·ge·richt", "Haus": "Haus", "Haustür": "Haus·tür", "Heft": "Heft", "Heizung": "Hei·zung", "Hochzeit": "Hoch·zeit", "Hof": "Hof", "Hofdame": "Hof·da·me", "Hustensaft": "Hus·ten·saft", "Höhle": "Höh·le", "Kaffee": "Kaf·fee", "Kaffeekanne": "Kaf·fee·kan·ne", "Kaiser": "Kai·ser", "Kaiserin": "Kai·se·rin", "Karotte": "Ka·rot·te", "Kellnerin": "Kell·ne·rin", "Kerze": "Ker·ze", "Kilo": "Ki·lo", "Kinderpunsch": "Kin·der·punsch", "Kittel": "Kit·tel", "Kleid": "Kleid", "Kleingeld": "Klein·geld", "Knödel": "Knö·del", "Koffer": "Kof·fer", "Kolben": "Kol·ben", "Kontrolle": "Kon·trol·le", "Kopfschmerzen": "Kopf·schmer·zen", "Kreuzung": "Kreu·zung", "Kuchen": "Ku·chen", "Kurs": "Kurs", "Kutsche": "Kut·sche", "Käsekuchen": "Kä·se·ku·chen", "Laterne": "La·ter·ne", "Lebkuchen": "Leb·ku·chen", "Linie": "Li·nie", "Marktstand": "Markt·stand", "Mauer": "Mau·er", "Milch": "Milch", "Mitbewohnerin": "Mit·be·woh·ne·rin", "Müll": "Müll", "Nachbar": "Nach·bar", "Nachbarin": "Nach·ba·rin", "Name": "Na·me", "Note": "No·te", "Oma": "Oma", "Opa": "Opa", "Osten": "Os·ten", "Pause": "Pau·se", "Pfand": "Pfand", "Pfannkuchen": "Pfann·ku·chen", "Pferd": "Pferd", "Pfund": "Pfund", "Pipette": "Pi·pet·te", "Professorin": "Pro·fes·so·rin", "Radweg": "Rad·weg", "Reagenzglas": "Re·a·genz·glas", "Rechnung": "Rech·nung", "Regen": "Re·gen", "Restaurant": "Re·stau·rant", "Rezeption": "Re·zep·ti·on", "Richtung": "Rich·tung", "Riesenrad": "Rie·sen·rad", "Rolltreppe": "Roll·trep·pe", "Rotkraut": "Rot·kraut", "Salbe": "Sal·be", "Satz": "Satz", "Schalter": "Schal·ter", "Schloss": "Schloss", "Schnupfen": "Schnup·fen", "Schrippe": "Schrip·pe", "Schutzbrille": "Schutz·bril·le", "Schweinebraten": "Schwei·ne·bra·ten", "Schwester": "Schwes·ter", "Schwiegermutter": "Schwie·ger·mut·ter", "Seife": "Sei·fe", "Serie": "Se·rie", "Sicherheitskontrolle": "Si·cher·heits·kon·trol·le", "Sitzplatz": "Sitz·platz", "Spargel": "Spar·gel", "Speisekarte": "Spei·se·kar·te", "Spion": "Spi·on", "Staffel": "Staf·fel", "Station": "Sta·ti·on", "Stern": "Stern", "Stock": "Stock", "Stollen": "Stol·len", "Streuselkuchen": "Streu·sel·ku·chen", "Studentin": "Stu·den·tin", "Studium": "Stu·di·um", "Tafel": "Ta·fel", "Tageskarte": "Ta·ges·kar·te", "Tasse": "Tas·se", "Tee": "Tee", "Telefon": "Te·le·fon", "Tisch": "Tisch", "Tomate": "To·ma·te", "Torte": "Tor·te", "Treppe": "Trep·pe", "Trinkgeld": "Trink·geld", "Tüte": "Tü·te", "Uhr": "Uhr", "Umkleidekabine": "Um·klei·de·ka·bi·ne", "Umtausch": "Um·tausch", "Untertitel": "Un·ter·ti·tel", "Verabredung": "Ver·ab·re·dung", "Vergangenheit": "Ver·gan·gen·heit", "Verkäuferin": "Ver·käu·fe·rin", "Verspätung": "Ver·spä·tung", "Vollkornbrot": "Voll·korn·brot", "Vorspeise": "Vor·spei·se", "WG": "WG", "Waage": "Waa·ge", "Wahrheit": "Wahr·heit", "Wald": "Wald", "Wasser": "Was·ser", "Wecker": "We·cker", "Weg": "Weg", "Weihnachtsmarkt": "Weih·nachts·markt", "Westen": "Wes·ten", "Wohngemeinschaft": "Wohn·ge·mein·schaft", "Wörterbuch": "Wör·ter·buch", "Zahnbürste": "Zahn·bürs·te", "Zeit": "Zeit", "Zeitreise": "Zeit·rei·se", "Zeitung": "Zei·tung", "Zucker": "Zu·cker", "Zukunft": "Zu·kunft", "Zwiebel": "Zwie·bel", "auf Wiedersehen": "auf Wie·der·se·hen", "aufstehen": "auf·ste·hen", "aufwachen": "auf·wa·chen", "bitte": "bit·te", "danke": "dan·ke", "frühstücken": "früh·stü·cken", "guten Abend": "gu·ten Abend", "guten Morgen": "gu·ten Mor·gen", "guten Tag": "gu·ten Tag", "hallo": "hal·lo", "sich anziehen": "sich an·zie·hen", "sich duschen": "sich du·schen", "tschüss": "tschüss", "Übung": "Übung"}, "en": {"Mrs": "mrs", "Tube": "tube", "aisle": "aisle", "alarm clock": "a·larm clock", "backpack": "back·pack", "banana": "ba·na·na", "basement": "base·ment", "battery": "bat·te·ry", "beaker": "bea·ker", "bike": "bike", "birthday": "birth·day", "boarding pass": "board·ing pass", "booking": "book·ing", "bookshelf": "book·shelf", "budget": "bud·get", "burner": "burn·er", "carrot": "car·rot", "chemist": "che·mist", "counter": "coun·ter", "cup": "cup", "delayed": "de·layed", "dictionary": "dic·tio·na·ry", "documentary": "do·cu·men·ta·ry", "episode": "e·pi·sode", "fireplace": "fire·place", "flashlight": "flash·light", "flask": "flask", "flatmate": "flat·mate", "gap": "gap", "get dressed": "get dressed", "get up": "get up", "globe": "globe", "gloves": "gloves", "goggles": "gog·gles", "good evening": "good eve·ning", "grade": "grade", "gravy": "gra·vy", "hand luggage": "hand lug·gage", "handshake": "hand·shake", "heir": "heir", "hug": "hug", "janitor": "jan·i·tor", "jumper": "jum·per", "kettle": "ket·tle", "kid": "kid", "kilo": "ki·lo", "lab": "lab", "lab coat": "lab coat", "liquid": "liq·uid", "liquids": "liq·uids", "magnifying glass": "mag·ni·fy·ing glass", "main course": "main course", "muffin": "muf·fin", "mug": "mug", "nice to meet you": "nice to meet you", "notebook": "note·book", "paper bag": "pa·per bag", "pear": "pear", "pencil case": "pen·cil case", "pharmacist": "phar·ma·cist", "picnic": "pic·nic", "platform": "plat·form", "principal": "prin·ci·pal", "queue": "queue", "roast": "roast", "rubber": "rub·ber", "ruler": "ru·ler", "sandwich": "sand·wich", "scientist": "sci·en·tist", "scone": "scone", "security": "se·cu·ri·ty", "see you later": "see you lat·er", "shower": "show·er", "slice": "slice", "sliced": "sliced", "stall": "stall", "stallholder": "stall·hold·er", "starter": "star·ter", "straight on": "straight on", "substitute": "sub·sti·tute", "sunset": "sun·set", "supplies": "sup·plies", "syrup": "sy·rup", "tablecloth": "ta·ble·cloth", "tablet": "ta·blet", "tap water": "tap wa·ter", "teapot": "tea·pot", "test tube": "test tube", "thank you": "thank you", "thermometer": "ther·mo·me·ter", "toothbrush": "tooth·brush", "traffic lights": "traf·fic lights", "trainers": "train·ers", "tray": "tray", "violin": "vi·o·lin", "wake up": "wake up", "war": "war", "way out": "way out", "whiteboard": "white·board", "wholemeal": "whole·meal", "woods": "woods", "zebra crossing": "ze·bra cross·ing"}, "fr": {"acteur": "ac·teur", "actrice": "ac·trice", "agence": "a·gence", "apéritif": "a·pé·ri·tif", "ardoise": "ar·doise", "ascenseur": "as·cen·seur", "bagage": "ba·gage", "balance": "ba·lance", "balcon": "bal·con", "barrage": "bar·rage", "bien cuite": "bien cuite", "bise": "bise", "blouse": "blouse", "bonne journée": "bonne jour·née", "bonne soirée": "bonne soi·rée", "bougie": "bou·gie", "boulanger": "bou·lan·ger", "boulot": "bou·lot", "brosse à dents": "brosse à dents", "bécher": "bé·cher", "béret": "bé·ret", "cafetière": "ca·fe·tière", "cahier": "ca·hier", "carafe": "ca·rafe", "carotte": "ca·rotte", "carte d'embarquement": "carte d'em·bar·que·ment", "cinéma": "ci·né·ma", "collier": "col·lier", "comprimé": "com·pri·mé", "comptoir": "comp·toir", "copain": "co·pain", "copine": "co·pine", "correspondance": "cor·res·pon·dance", "coucher de soleil": "cou·cher de so·leil", "couloir": "cou·loir", "cours": "cours", "cousine": "cou·sine", "craie": "craie", "croissant": "crois·sant", "devoirs": "de·voirs", "dictionnaire": "dic·tion·naire", "douche": "douche", "déguisement": "dé·gui·se·ment", "enregistrement": "en·re·gis·tre·ment", "entrée": "en·trée", "ficelle": "fi·celle", "flacon": "fla·con", "flamme": "flamme", "gants": "gants", "gomme": "gomme", "hublot": "hu·blot", "jean": "jean", "kilo": "ki·lo", "lavabo": "la·va·bo", "liquide": "li·quide", "lunettes de protection": "lu·nettes de pro·tec·tion", "madame": "ma·dame", "mensonge": "men·songe", "message": "mes·sage", "mort": "mort", "mûr": "mûr", "nappe": "nappe", "page": "page", "pain au chocolat": "pain au cho·co·lat", "passage piéton": "pas·sage pi·é·ton", "passé": "pas·sé", "petit-déjeuner": "pe·tit-dé·jeu·ner", "pharmacien": "phar·ma·cien", "plat": "plat", "poignée de main": "poi·gnée de main", "police": "po·lice", "porte d'embarquement": "porte d'em·bar·que·ment", "pyjama": "py·ja·ma", "rendez-vous": "ren·dez-vous", "rupture": "rup·ture", "réveil": "ré·veil", "rôle": "rôle", "s'habiller": "s'ha·bil·ler", "s'il vous plaît": "s'il vous plaît", "sachet": "sa·chet", "scénario": "scé·na·rio", "se laver": "se la·ver", "se lever": "se le·ver", "se réveiller": "se ré·veil·ler", "sirop": "si·rop", "soirée": "soi·rée", "sonnette": "son·nette", "série": "sé·rie", "tarte": "tarte", "tasse": "tasse", "terrasse": "ter·rasse", "thermomètre": "ther·mo·mètre", "thé": "thé", "ticket": "tic·ket", "ticket de caisse": "tic·ket de caisse", "tomate": "to·mate", "tournage": "tour·nage", "tout droit": "tout droit", "tradition": "tra·di·tion", "trousse": "trousse", "tube à essai": "tube à es·sai", "vedette": "ve·dette", "vitrine": "vi·trine", "voie": "voie", "à droite": "à droite", "à gauche": "à gauche", "à point": "à point", "épisode": "é·pi·sode", "étage": "é·tage"}, "it": {"a destra": "a de·stra", "a sinistra": "a si·ni·stra", "alzarsi": "al·zar·si", "amica": "a·mi·ca", "antipasto": "an·ti·pa·sto", "appuntamento": "ap·pun·ta·men·to", "arancia": "aran·cia", "ascensore": "ascen·so·re", "avvocata": "av·vo·ca·ta", "bacio": "ba·cio", "bagaglio a mano": "ba·ga·glio a ma·no", "bambola": "bam·bo·la", "banchina": "ban·chi·na", "banco": "ban·co", "basilico": "ba·si·li·co", "becher": "be·cher", "bilancia": "bi·lan·cia", "binario": "bi·na·rio", "biscotti": "bi·scot·ti", "buona giornata": "buo·na gior·na·ta", "camerino": "ca·me·ri·no", "camice": "ca·mi·ce", "campana": "cam·pa·na", "campanello": "cam·pa·nel·lo", "campanile": "cam·pa·ni·le", "candelina": "can·de·li·na", "cappuccino": "cap·puc·ci·no", "carciofo": "car·cio·fo", "carta d'imbarco": "car·ta d'im·bar·co", "cartina": "car·ti·na", "chilo": "chi·lo", "colloquio": "col·lo·quio", "colpevole": "col·pe·vo·le", "commissario": "com·mis·sa·rio", "compiti": "com·pi·ti", "compleanno": "com·plean·no", "compressa": "com·pres·sa", "cono": "co·no", "contorno": "con·tor·no", "coperto": "co·per·to", "cornetto": "cor·net·to", "corridoio": "cor·ri·do·io", "cugina": "cu·gi·na", "dialetto": "dia·let·to", "diga": "di·ga", "direzione": "di·re·zio·ne", "diritto": "di·rit·to", "dizionario": "di·zio·na·rio", "doccia": "doc·cia", "dogana": "do·ga·na", "domanda": "do·man·da", "edicola": "edi·co·la", "etto": "et·to", "farmacista": "far·ma·ci·sta", "faro": "fa·ro", "fermata": "fer·ma·ta", "fetta": "fet·ta", "finestrino": "fi·ne·stri·no", "focaccia": "fo·cac·cia", "fornaio": "for·na·io", "frizzante": "friz·zan·te", "fruttivendolo": "frut·ti·ven·do·lo", "gelato": "ge·la·to", "genitore": "ge·ni·to·re", "gomma": "gom·ma", "grissino": "gris·si·no", "guanti": "guan·ti", "gusto": "gu·sto", "imbarco": "im·bar·co", "inchiostro": "in·chio·stro", "incrocio": "in·cro·cio", "indizio": "in·di·zio", "infanzia": "in·fan·zia", "lavagna": "la·va·gna", "lavarsi": "la·var·si", "leggenda": "leg·gen·da", "lettera": "let·te·ra", "liceo": "li·ceo", "limone": "li·mo·ne", "linea": "li·nea", "liquido": "li·qui·do", "maestra": "ma·e·stra", "marmellata": "mar·mel·la·ta", "matita": "ma·ti·ta", "maturo": "ma·tu·ro", "mistero": "mi·ste·ro", "moka": "mo·ka", "motorino": "mo·to·ri·no", "numero": "nu·me·ro", "occhiali protettivi": "oc·chia·li pro·tet·ti·vi", "orologio": "oro·lo·gio", "oroscopo": "oro·sco·po", "pagina": "pa·gi·na", "pagnotta": "pa·gnot·ta", "panchina": "pan·chi·na", "passeggiata": "pas·seg·gia·ta", "per favore": "per fa·vo·re", "piano": "pia·no", "pistacchio": "pi·stac·chio", "pomodoro": "po·mo·do·ro", "posto": "po·sto", "preside": "pre·si·de", "presto": "pre·sto", "processo": "pro·ces·so", "prova": "pro·va", "provetta": "pro·vet·ta", "puntata": "pun·ta·ta", "quarto": "quar·to", "righello": "ri·ghel·lo", "ritardo": "ri·tar·do", "sacchetto": "sac·chet·to", "sciroppo": "sci·rop·po", "secondo": "se·con·do", "segreto": "se·gre·to", "semaforo": "se·ma·fo·ro", "sorriso": "sor·ri·so", "spazzolino": "spaz·zo·li·no", "squadra": "squa·dra", "stretta di mano": "stret·ta di ma·no", "studio": "stu·dio", "sveglia": "sve·glia", "svegliarsi": "sve·gliar·si", "tazzina": "taz·zi·na", "telecamera": "te·le·ca·me·ra", "termometro": "ter·mo·me·tro", "terrazza": "ter·raz·za", "testimone": "te·sti·mo·ne", "tovaglia": "to·va·glia", "tribunale": "tri·bu·na·le", "uscita": "usci·ta", "vestirsi": "ve·stir·si", "volo": "vo·lo", "vulcano": "vul·ca·no", "zaino": "zai·no", "zucchina": "zuc·chi·na"}};for(const l in X){SIL[l]=SIL[l]||{};for(const w in X[l])if(!SIL[l][w])SIL[l][w]=X[l][w];}})();
 
+/* ===== Mandarim: 5º idioma, em teste (1 Cena) =====
+   Pedido dela (02/01/2027). Caracteres simplificados com pinyin; escrever = pinyin com o tom. Sem cruzadinha, caça-palavras e leitor de livros.
+   Dados e funções de pinyin; as telas ficam em mandarim.js.
+   Palavra: w caractere, p pinyin, py sílabas, pt tradução (conferidas no CC-CEDICT). Frases, traduções e explicações: Claude, sem fonte conferida. */
+VOCAB.zh={};GRAM.items.zh={};GRAM.rules.zh={};DRILL_ZH=1;
+window.CENAS_ZH=[{id:"nihao",zh:1,img:"zh-nihao",t:"你好",pt:"Cumprimentos em Pequim",
+  intro:"Ana, do Brasil, chega à primeira aula de chinês e conhece o professor Li.",
+  legend:[],care:[],cult:[],ex:[],
+  words:[
+    {"w": "你", "p": "nǐ", "py": ["nǐ"], "pt": "você"},
+    {"w": "好", "p": "hǎo", "py": ["hǎo"], "pt": "bom, bem"},
+    {"w": "我", "p": "wǒ", "py": ["wǒ"], "pt": "eu"},
+    {"w": "叫", "p": "jiào", "py": ["jiào"], "pt": "chamar-se"},
+    {"w": "什么", "p": "shénme", "py": ["shén", "me"], "pt": "o quê, qual"},
+    {"w": "名字", "p": "míngzi", "py": ["míng", "zi"], "pt": "nome"},
+    {"w": "是", "p": "shì", "py": ["shì"], "pt": "ser"},
+    {"w": "人", "p": "rén", "py": ["rén"], "pt": "pessoa"},
+    {"w": "老师", "p": "lǎoshī", "py": ["lǎo", "shī"], "pt": "professor, professora"},
+    {"w": "高兴", "p": "gāoxìng", "py": ["gāo", "xìng"], "pt": "contente"},
+    {"w": "谢谢", "p": "xièxie", "py": ["xiè", "xie"], "pt": "obrigado, obrigada"},
+    {"w": "再见", "p": "zàijiàn", "py": ["zài", "jiàn"], "pt": "tchau, até logo"}],
+  /* frases: as palavras já vêm separadas (caractere:pinyin); v = quem fala (a Ana, l professor Li) */
+  f:{nihao:["你:nǐ 好:hǎo ！","Olá!","l"],ninhao:["您:nín 好:hǎo ！","Olá! (com respeito)","a"],jiao:["你:nǐ 叫:jiào 什么:shénme 名字:míngzi ？","Como você se chama?","l"],anna:["我:wǒ 叫:jiào 安娜:Ānnà 。","Eu me chamo Ana.","a"],guo:["你:nǐ 是:shì 哪:nǎ 国:guó 人:rén ？","De que país você é?","l"],baxi:["我:wǒ 是:shì 巴西人:Bāxīrén 。","Eu sou do Brasil.","a"],li:["我:wǒ 是:shì 李:Lǐ 老师:lǎoshī 。","Eu sou o professor Li.","l"],hen:["很:hěn 高兴:gāoxìng 认识:rènshi 你:nǐ ！","Muito prazer em conhecer você!","l"],ye:["我:wǒ 也:yě 很:hěn 高兴:gāoxìng ！","Eu também!","a"],xiexie:["谢谢:xièxie 老师:lǎoshī ！","Obrigada, professor!","a"],buke:["不客气:búkèqi ！","De nada!","l"],zaijian:["再见:zàijiàn ！","Tchau!","a"]},
+  /* diálogo: quem fala, frase e, nas falas da Ana, duas respostas que não cabem ali */
+  conversa:[["l","nihao"],["a","ninhao",["zaijian","xiexie"]],["l","jiao"],["a","anna",["jiao","baxi"]],["l","li"],["l","guo"],["a","baxi",["anna","zaijian"]],["l","hen"],["a","ye",["guo","ninhao"]],["a","xiexie",["nihao","jiao"]],["l","buke"],["a","zaijian",["ninhao","anna"]]]
+}];
+CENAS_ZH.forEach(c=>{
+  const txt=f=>f[0].split(" ").map(x=>x.split(":")[0]).join("");
+  c.phrases=Object.values(c.f).map(f=>[txt(f),f[1],f[0].split(" ").map(x=>x.split(":")[1]).filter(Boolean).join(" ")]);
+  c.dlg=c.conversa.map(d=>[d[0]==="a"?"c":"s",txt(c.f[d[1]]),c.f[d[1]][1]]);
+});
+SIL.zh={};CENAS_ZH.forEach(c=>c.words.forEach(w=>{SIL.zh[w.w]=w.py.join("·");}));
+/* ----- pinyin: 2 = certo, 1 = letras certas e tom errado, 0 = letras erradas. Aceita «nǐ hǎo», «ni3 hao3» e «nǐhǎo» ----- */
+const ZHMK={"\u0304":1,"\u0301":2,"\u030c":3,"\u0300":4};
+function zhPin(s,syl){
+  let L="";const T=[];
+  for(const c of String(s).toLowerCase().normalize("NFD")){if(/[a-z]/.test(c))L+=c;else if(ZHMK[c])T.push([L.length-1,ZHMK[c]]);else if(/[1-4]/.test(c))T.push([L.length-1,+c]);else if(c==="\u0306")T.push([L.length-1,3]);}
+  const at=i=>{let n=0;for(let k=0;k<syl.length;k++){n+=syl[k].normalize("NFD").replace(/[^a-z]/gi,"").length;if(i<n)return k;}return 9;};
+  return {l:L,t:T.map(x=>at(x[0])+":"+x[1]).join()};
+}
+function zhCheck(inp,e){
+  const syl=e.py;if(String(inp).trim()===e.w)return 2;
+  const a=zhPin(inp,syl),b=zhPin(syl.join(" "),syl);return a.l!==b.l?0:a.t===b.t?2:1;
+}
+/* põe a marca do tom na última sílaba digitada, na vogal certa (regra da marca: a ou e; senão o «o» de «ou»; senão a última vogal) */
+function zhTone(s,t){
+  s=s.normalize("NFD");const g=[...s.matchAll(/(?:[aeiou][\u0300-\u036f]*)+/gi)].pop();if(!g)return s.normalize("NFC");
+  const v=g[0].replace(/[\u0304\u0301\u030c\u0300]/g,"");let i=v.search(/[ae]/i);if(i<0)i=v.search(/o(?=u)/i);if(i<0)i=v.search(/[aeiou][\u0300-\u036f]*$/i);
+  let e=i+1;while(v[e]==="\u0308")e++;
+  return (s.slice(0,g.index)+v.slice(0,e)+["","\u0304","\u0301","\u030c","\u0300"][t]+v.slice(e)+s.slice(g.index+g[0].length)).normalize("NFC");
+}
+/* botões de tom para o campo de resposta de id «id» */
+const zhTones=id=>'<div class="zh-tb" role="group" aria-label="Marcar o tom da última sílaba">'+["ā","á","ǎ","à"].map((t,k)=>'<button type="button" class="btn" data-zht="'+(k+1)+'" data-zhi="'+id+'" aria-label="'+(k+1)+'º tom">'+t+"</button>").join("")+"</div>";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-zht]");if(!b)return;const i=document.getElementById(b.dataset.zhi);if(!i||i.disabled)return;i.value=zhTone(i.value,+b.dataset.zht);i.dispatchEvent(new Event("input",{bubbles:true}));i.focus();});
+
 /* gerado por tools/mk_ex.py: exemplos do Wikcionário (CC BY-SA 4.0), traduzidos por Claude */
 const EX={"fr":{"orange":["Les premiers TGV atlantiques étaient orange.","Os primeiros TGV do Atlântico eram laranja."],"coin":["L'église fait le coin.","A igreja fica na esquina."],"cousin":["Mon cousin et son fils sont venus me voir.","Meu primo e o filho dele vieram me ver."],"verre":["Ça casse comme le verre.","Isso quebra como vidro."],"jaune":["Le citron est un fruit jaune.","O limão é uma fruta amarela."],"lit":["Où est-il? Il dort dans son lit.","Onde ele está? Está dormindo na cama dele."],"addition":["payer l'addition","pagar a conta"],"short":["Avec un pantalon, j'ai moins froid aux jambes qu'avec un short.","De calça, sinto menos frio nas pernas do que de short."],"pull":["Il fait froid; je vais mettre mon pull.","Está frio; vou vestir meu suéter."],"courage":["Le courage est à mi-chemin entre la lâcheté et la témérité.","A coragem está a meio caminho entre a covardia e a temeridade."],"être":["Après être allé au yoga, je suis rentré chez moi.","Depois de ir à aula de ioga, voltei para casa."],"avoir":["J'aimerais bien avoir 20 dollars.","Eu gostaria muito de ter 20 dólares."],"cinq":["Mon père a cinq sœurs.","Meu pai tem cinco irmãs."],"soleil":["Regarder le soleil fait mal aux yeux.","Olhar para o sol machuca os olhos."],"abeille":["Je me suis fait piquer par une abeille.","Uma abelha me picou."],"jamais":["Es-tu jamais allé en France ?","Você já foi alguma vez à França?"],"personne":["Il le sait mieux que personne.","Ele sabe isso melhor do que ninguém."],"neige":["travailler sous la neige","trabalhar sob a neve"],"aimer":["Donne-moi une raison de t’aimer.","Dê-me um motivo para gostar de você."],"table":["Pourquoi as-tu laissé ces livres sur la table ?","Por que você deixou esses livros em cima da mesa?"],"bonjour":["Tu passeras le bonjour à ta mère !","Diga olá à sua mãe por mim!"],"rouge":["La voiture rouge est en panne.","O carro vermelho quebrou."],"dormir":["Vous devriez essayer de dormir.","Você deveria tentar dormir."],"vélo":["J'adore le vélo.","Adoro andar de bicicleta."],"patron":["Mon patron m’a accordé quelques jours de vacances supplémentaires.","Meu chefe me deu alguns dias de férias a mais."],"monsieur":["Il y a un monsieur pour vous voir.","Tem um senhor aqui para ver você."],"boisson":["Puis-je vous offrir une boisson ?","Posso lhe oferecer uma bebida?"],"où":["Comment savez-vous où j'habite ?","Como o senhor sabe onde eu moro?"],"facile":["Il n'est pas facile de vivre avec le diabète.","Não é fácil viver com diabetes."],"noir":["Il fait encore noir dehors.","Ainda está escuro lá fora."],"avant":["Elle est arrivé un jour avant moi.","Ela chegou um dia antes de mim."],"peu":["Beaucoup sont appelés mais peu sont élus.","Muitos são chamados, mas poucos são escolhidos."],"loin":["L'église est si loin de l'usine.","A igreja fica muito longe da fábrica."],"beaucoup":["On connaît beaucoup de gens.","Conhecemos muita gente."],"dehors":["Le spectacle se déroule dehors, et c’est gratuit.","O espetáculo acontece do lado de fora, e é gratuito."],"grand":["Il l'a fait tout seul comme un grand garçon.","Ele fez isso sozinho, como um menino grande."],"serviette":["Essuie ta bouche avec ta serviette !","Limpe a boca com o guardanapo!"],"santé":["en bonne santé","com boa saúde"],"courriel":["Donne-nous ton courriel et on t'enverra le fichier.","Nos dê o seu e-mail e enviaremos o arquivo."],"qui":["La personne qui parle connait bien son sujet.","A pessoa que fala conhece bem o assunto."],"avion":["Regarde comme cet avion vole vite !","Olhe como esse avião voa rápido!"],"mille":["Presque mille enfants y habitent.","Quase mil crianças moram lá."],"parler":["Il a commencé à parler à l’âge de quatre ans.","Ele começou a falar aos quatro anos."],"prendre":["Je vais prendre le plat du jour.","Vou querer o prato do dia."],"prix":["Ils vont augmenter leurs prix et dire que c'est ainsi que le système fonctionne.","Eles vão aumentar os preços e dizer que é assim que o sistema funciona."],"billet":["billet de banque","nota de dinheiro"],"gens":["Ces gens-là ont toujours été sympas avec moi.","Essas pessoas sempre foram simpáticas comigo."],"devoir":["Il est de mon devoir de protéger le roi.","É meu dever proteger o rei."],"trop":["La soupe est trop chaude.","A sopa está quente demais."],"peut-être":["Peut-être que je vais bientôt partir.","Talvez eu vá embora em breve."],"aussi":["Mon fils est devenu aussi grand que moi.","Meu filho ficou tão alto quanto eu."],"toujours":["Elle n'est toujours pas revenue.","Ela ainda não voltou."],"entre":["Nice est située entre la mer et les montagnes.","Nice fica entre o mar e as montanhas."],"cuisine":["J’aime la cuisine française.","Gosto da culinária francesa."],"aller":["Je vais aller au magasin.","Vou à loja."],"travail":["Il se plonge dans le travail.","Ele mergulha no trabalho."],"riche":["Cet aliment est riche en fibres.","Este alimento é rico em fibras."],"sable":["un grain de sable","um grão de areia"],"homme":["C'est un homme bien, le meilleur d'entre nous.","É um homem bom, o melhor de nós."],"écrire":["écrire des lettres à ses amis","escrever cartas aos amigos"],"ouvrir":["On sonne à la porte. Je vais ouvrir.","Tocaram a campainha. Vou abrir."],"saison":["La saison des fraises","A temporada dos morangos"],"quand":["Appelez-moi quand vous arriverez chez vous.","Me ligue quando chegar em casa."],"déjà":["As-tu déjà visité la Suisse ?","Você já visitou a Suíça?"],"soupe":["La soupe est trop chaude.","A sopa está quente demais."],"combien":["Combien de chansons va-t-elle chanter ?","Quantas músicas ela vai cantar?"],"heure":["C'est l'heure de partir.","É hora de ir embora."],"après":["On mange après avoir bu.","Come-se depois de beber."],"encore":["Voulez-vous encore du pain ?","Quer mais pão?"],"devant":["Il marchait devant.","Ele andava na frente."],"quel":["Quel est son nom?","Qual é o nome dele?"],"demain":["Demain c'est dimanche.","Amanhã é domingo."],"souvent":["Je visite la France trop souvent.","Visito a França com frequência demais."],"comprendre":["Il est trop intelligent pour ne pas comprendre ce que vous lui avez dit.","Ele é inteligente demais para não entender o que você disse a ele."],"examen":["examen d'admission, examen d'entrée","exame de admissão"],"travailler":["Il ne fait que travailler.","Ele só faz trabalhar."],"jouer":["Est-ce que tu voudrais jouer à un jeu avec moi ?","Você gostaria de jogar um jogo comigo?"],"côté":["Elle est parti de ce côté !","Ela foi por aquele lado!"],"tante":["Ma mère et ma tante sont jumelles.","Minha mãe e minha tia são gêmeas."],"difficile":["la critique est aisée mais l’art est difficile","a crítica é fácil, mas a arte é difícil"],"merci":["Merci pour ton aide.","Obrigado pela sua ajuda."],"derrière":["Je me demande qui est derrière tout ça.","Me pergunto quem está por trás de tudo isso."],"pourquoi":["Pourquoi n'a-t-il pas fini son travail ?","Por que ele não terminou o trabalho?"],"printemps":["Je veux visiter la France au printemps.","Quero visitar a França na primavera."],"propre":["C'est ma propre maison","É a minha própria casa."],"semaine":["Je l'ai vu il n'y a pas plus longtemps qu'une semaine.","Eu o vi há não mais de uma semana."],"garçon":["Garçon, l'addition s'il vous plaît.","Garçom, a conta, por favor."],"salut":["Salut toi. Ça fait un bail, comment ça va?","Oi, você. Faz um tempão, como vai?"],"pantalon":["Quel mec a volé mon pantalon?","Qual cara roubou minha calça?"],"professeur":["Professeur de français, professeur de mathématiques.","Professor de francês, professor de matemática."],"ordinateur":["Elle est à l’ordinateur.","Ela está no computador."],"près":["J'habite près de l'épicerie.","Moro perto da mercearia."],"clé":["La différence est la clé de l'existence.","A diferença é a chave da existência."],"malade":["Elle est si malade qu’elle ne peut pas venir.","Ela está tão doente que não pode vir."],"monnaie":["Le dollar est la monnaie d'Australie.","O dólar é a moeda da Austrália."],"oncle":["Mon père et mon oncle sont jumeaux.","Meu pai e meu tio são gêmeos."],"nièce":["Je suis allé en ville avec ma nièce.","Fui à cidade com minha sobrinha."],"musée":["Tous les dimanches, nous allons au musée.","Todo domingo vamos ao museu."],"pâtes":["J'aime manger des pâtes italiennes.","Gosto de comer massa italiana."],"emploi":["Il y a un manque d'emploi dans ce quartier.","Há falta de emprego neste bairro."],"expérience":["L'expérience est souvent un critère important pour l'embauche.","A experiência costuma ser um critério importante na contratação."],"énergie":["loi de conservation de l'énergie","lei da conservação da energia"],"température":["température corporelle","temperatura corporal"],"rhume":["Mon fils a un gros rhume car il a attrapé froid.","Meu filho está muito resfriado porque pegou friagem."],"désolé":["Je suis désolé.","Sinto muito."],"réduction":["La réduction des coûts a permis à l’entreprise de rester compétitive.","A redução de custos permitiu que a empresa continuasse competitiva."],"volontiers":["Il écoutera volontiers cette proposition.","Ele ouvirá com prazer essa proposta."],"tchao":["Tchao, chéri ! Fais attention au verglas !","Tchau, querido! Cuidado com o gelo na pista!"],"félicitations":["Félicitations ! Vous avez gagné !","Parabéns! Vocês ganharam!"],"formule":["Je vais prendre la formule plat-dessert.","Vou querer o menu de prato e sobremesa."],"laid":["laid comme les sept péchés capitaux","feio como os sete pecados capitais"],"poisson":["Poisson sans boisson est poison.","Peixe sem bebida é veneno."],"lion":["se défendre comme un lion","defender-se como um leão"],"plan":["un plan du métro","um mapa do metrô"],"faire":["faire la vaisselle","lavar a louça"],"magasin":["comme un éléphant dans un magasin de porcelaine","como um elefante numa loja de porcelana (muito desajeitado)"]},"it":{"grazie":["Se ne andò senza neppure dirmi grazie.","Foi embora sem sequer me dizer obrigado."],"come":["blu come il mare","azul como o mar"],"dove":["Lo troverai dove l'hai lasciato.","Você vai encontrá-lo onde o deixou."],"uno":["Sono uno a cui piace alzarsi presto.","Sou do tipo que gosta de acordar cedo."],"testa":["La prima classe è in testa al treno","A primeira classe fica na frente do trem."],"forte":["Sono alto e forte.","Sou alto e forte."],"uovo":["un uovo di gallina","um ovo de galinha"],"acqua":["acqua distillata","água destilada"],"nipote":["Aveva regalato alla sua nipote un abito nuovo per l'evento.","Ele tinha dado à sua neta (ou sobrinha) um vestido novo para o evento."],"vino":["Vino e olio caratterizzano la genuina e saporita cucina chiantigiana.","Vinho e azeite caracterizam a culinária genuína e saborosa do Chianti."],"pagare":["pagare la gentilezza con l'ingratitudine","pagar a gentileza com ingratidão"],"pioggia":["una pioggia battente","uma chuva forte"],"ballare":["Andiamo a ballare.","Vamos dançar."],"bene":["Leggere bene le istruzioni prima dell'uso.","Leia bem as instruções antes do uso."],"bicchiere":["Vuoi un bicchiere di vino?","Você quer um copo de vinho?"],"occhiali":["occhiali da sole","óculos de sol"],"tra":["tra due settimane","em duas semanas"],"ancora":["Se possibile, vorrei ancora caffè.","Se for possível, gostaria de mais café."],"molto":["A essere onesto, non mi piace molto.","Para ser sincero, não gosto muito."],"quando":["Hanno pianto tutti quando è partito","Todos choraram quando ele partiu."],"spesso":["Spesso sto a casa.","Muitas vezes fico em casa."],"giocare":["Tocca a te giocare","É a sua vez de jogar."],"ora":["Sei libero ora?","Você está livre agora?"],"telefono":["chiamare qualcuno al telefono","ligar para alguém por telefone"],"perché":["L'ho fatto perché potesse essere libero.","Fiz isso para que ele pudesse ser livre."],"abbastanza":["non ho abbastanza denaro","não tenho dinheiro suficiente"],"addio":["Addio per sempre!","Adeus para sempre!"],"davvero":["Chi amo davvero?","Quem eu amo de verdade?"],"cattivo":["Ho un cattivo presentimento.","Estou com um mau pressentimento."],"quale":["Quale dei tre è il più grande?","Qual dos três é o maior?"],"piacere":["Piacere, Alberto","Prazer, Alberto."],"quartiere":["quartiere residenziale","bairro residencial"],"dopo":["Vediamo il ristorante dopo un chilometro.","Vemos o restaurante depois de um quilômetro."],"birra":["Mi piace la birra.","Eu gosto de cerveja."],"ordine":["in ordine di tempo","em ordem cronológica"],"quanto":["La pasta non mi piace quanto mi piace la pizza.","Não gosto de massa tanto quanto gosto de pizza."],"prima":["Pensa prima di parlare.","Pense antes de falar."],"frutta":["L'arancia è un tipo di frutta.","A laranja é um tipo de fruta."],"signora":["Egregia Signora","Prezada Senhora"],"signore":["È venuto a cercarti un signore.","Um senhor veio te procurar."],"stanco":["Sono stanco morto.","Estou morto de cansaço."],"salute":["L'igiene è una garanzia di salute.","A higiene é uma garantia de saúde."],"spiaggia":["Mi sono abbronzata sulla spiaggia.","Me bronzeei na praia."],"cucchiaio":["Questo cucchiaio è per il tè.","Esta colher é para o chá."],"mancia":["Salutò Manuel e gli lasciò una buona mancia.","Cumprimentou Manuel e deixou-lhe uma boa gorjeta."],"erba":["erba medicinale","erva medicinal"],"lavoro":["Siamo al lavoro.","Estamos no trabalho."],"maiale":["Versare l’olio in un tegame e far rosolare il filetto di maiale.","Despeje o óleo em uma panela e doure o filé de porco."],"tetto":["L'acqua entra dal tetto.","A água entra pelo telhado."],"stagione":["la stagione calda","a estação quente"],"malato":["Visita suo padre malato nell'ospedale.","Ela visita o pai doente no hospital."],"azienda":["Questa azienda produce microchip.","Esta empresa produz microchips."],"misura":["Qual è la misura dei pantaloni?","Qual é o tamanho da calça?"],"stazione":["stazione ferroviaria","estação ferroviária"],"sciarpa":["La ragazza aveva una lunga sciarpa al collo.","A menina tinha um longo cachecol no pescoço."]},"en":{"hello":["Hello? How may I help you?","Alô? Como posso ajudar?"],"goodbye":["Goodbye! - Goodbye, Anna.","Tchau! — Tchau, Anna."],"please":["Please, pass the bread.","Por favor, passe o pão."],"welcome":["Refugees are welcome in our city!","Refugiados são bem-vindos na nossa cidade!"],"yes":["Yes, you may go play outside now.","Sim, você pode ir brincar lá fora agora."],"hi":["Hi, how are you?","Oi, como vai?"],"congratulations":["Warm congratulations on your newborn boy!","Parabéns calorosos pelo seu filho recém-nascido!"],"indeed":["Yes, I do indeed look very similar to you.","Sim, eu de fato me pareço muito com você."],"exactly":["The edge is not exactly straight.","A borda não é exatamente reta."],"certainly":["The accident was certainly caused by human error.","O acidente foi com certeza causado por erro humano."],"when":["When will they arrive?","Quando eles vão chegar?"],"why":["Why is the sky blue?","Por que o céu é azul?"],"which":["Which song shall we play?","Qual música vamos tocar?"],"where":["Where are you going?","Para onde você vai?"],"because":["I hid myself because I was afraid.","Eu me escondi porque estava com medo."],"often":["I often walk to work when the weather is nice.","Eu costumo ir a pé para o trabalho quando o tempo está bom."],"sometimes":["Sometimes I sit and think, but mostly I just sit.","Às vezes eu me sento e penso, mas na maior parte do tempo só me sento."],"before":["I want this done before Monday.","Quero isso pronto antes de segunda-feira."],"enough":["I've already had enough coffee today.","Já tomei café suficiente hoje."],"child":["Go easy on him: he is but a child.","Pegue leve com ele: é só uma criança."],"neighbour":["My neighbour has two noisy cats.","Meu vizinho tem dois gatos barulhentos."],"person":["Each person is unique, both mentally and physically.","Cada pessoa é única, tanto mental quanto fisicamente."],"people":["There were so many people at the restaurant last night.","Havia muita gente no restaurante ontem à noite."],"customer":["Every person who passes by is a potential customer.","Toda pessoa que passa é um cliente em potencial."],"father":["My father was a strong influence on me.","Meu pai teve uma forte influência sobre mim."],"sister":["My sister is always driving me crazy.","Minha irmã sempre me tira do sério."],"niece":["My niece just celebrated her 15th birthday.","Minha sobrinha acabou de comemorar o aniversário de 15 anos."],"family":["Our family lives in town.","Nossa família mora na cidade."],"twin":["Katie is Jessica's twin.","Katie é gêmea da Jessica."],"happy":["Music makes me feel happy.","A música me deixa feliz."],"sad":["She gets sad when he's away.","Ela fica triste quando ele está longe."],"big":["Elephants are big animals, and they eat a lot.","Elefantes são animais grandes e comem muito."],"beautiful":["There's a beautiful lake by the town.","Há um lindo lago perto da cidade."],"bad":["That movie was really bad!","Esse filme foi muito ruim!"],"poor":["We were so poor that we couldn't afford shoes.","Éramos tão pobres que não podíamos comprar sapatos."],"dirty":["Despite a walk in the rain, my shoes weren't too dirty.","Apesar da caminhada na chuva, meus sapatos não estavam muito sujos."],"bread":["We made sandwiches with the bread we bought from the bakery.","Fizemos sanduíches com o pão que compramos na padaria."],"fish":["Salmon is a fish.","Salmão é um peixe."],"soup":["Pho is a traditional Vietnamese soup.","Pho é uma sopa tradicional vietnamita."],"honey":["The honey in the pot should last for years.","O mel no pote deve durar anos."],"menu":["The server handed us the menu.","O garçom nos entregou o cardápio."],"waiter":["Waiter! There's a fly in my soup.","Garçom! Tem uma mosca na minha sopa."],"wine":["Wine is usually stronger than beer.","O vinho costuma ser mais forte que a cerveja."],"beer":["Beer is brewed all over the world.","A cerveja é produzida no mundo todo."],"juice":["Squeeze the orange and some juice will come out.","Esprema a laranja e sairá um pouco de suco."],"dessert":["Can I see the dessert menu, please?","Posso ver o cardápio de sobremesas, por favor?"],"dinner":["I want to cook dinner.","Quero cozinhar o jantar."],"knife":["He was looking for a knife to chop some steak.","Ele procurava uma faca para cortar um bife."],"money":["I cannot take money that I did not work for.","Não posso aceitar dinheiro pelo qual não trabalhei."],"price":["I paid a high price for my folly.","Paguei um preço alto pela minha tolice."],"basket":["A basket of fake fruit adorned the table.","Uma cesta de frutas falsas enfeitava a mesa."],"gift":["She gave him a cell phone as a birthday gift.","Ela deu um celular a ele de presente de aniversário."],"door":["That's the door to the bathroom.","Aquela é a porta do banheiro."],"window":["She opened the window to let some air in.","Ela abriu a janela para entrar um pouco de ar."],"table":["Set that dish on the table over there, please.","Coloque esse prato naquela mesa ali, por favor."],"bed":["My cat often sleeps on my bed.","Meu gato costuma dormir na minha cama."],"kitchen":["We cook in the kitchen.","Nós cozinhamos na cozinha."],"roof":["The roof was blown off by the tornado.","O telhado foi arrancado pelo tornado."],"stairs":["There're two cats at the top of the stairs.","Há dois gatos no alto da escada."],"bedroom":["Please don't enter my bedroom without knocking.","Por favor, não entre no meu quarto sem bater."],"sofa":["He bought a big sofa two days before his relatives arrived.","Ele comprou um sofá grande dois dias antes de os parentes chegarem."],"mirror":["He broke the mirror with the pickaxe.","Ele quebrou o espelho com a picareta."],"key":["This key is to the backdoor.","Esta chave é da porta dos fundos."],"ceiling":["The dining room had an ornate ceiling.","A sala de jantar tinha um teto ornamentado."],"trousers":["The trousers need to be shortened.","A calça precisa ser encurtada."],"swimsuit":["Put on your swimsuit and let's go for a swim.","Vista seu traje de banho e vamos nadar."],"foot":["Southern Italy is shaped like a foot.","O sul da Itália tem formato de pé."],"leg":["The left leg of these jeans has a tear.","A perna esquerda deste jeans está rasgada."],"nose":["She had a small nose between two sparkling blue eyes.","Ela tinha um nariz pequeno entre dois olhos azuis brilhantes."],"heart":["She has a cold heart.","Ela tem um coração frio."],"face":["That girl has a pretty face.","Aquela garota tem um rosto bonito."],"shoulder":["The parrot was sitting on Steve's shoulder.","O papagaio estava sentado no ombro do Steve."],"doctor":["If you still feel unwell tomorrow, see your doctor.","Se você ainda se sentir mal amanhã, procure seu médico."],"hospital":["Luckily an ambulance arrived quickly and he was rushed to hospital.","Por sorte uma ambulância chegou rápido e ele foi levado às pressas ao hospital."],"health":["My grampa still enjoys very good health.","Meu vovô ainda goza de ótima saúde."],"cough":["Behind me, I heard a distinct, dry cough.","Atrás de mim, ouvi uma tosse seca e nítida."],"nurse":["The nurse made her rounds through the hospital ward.","A enfermeira fez a ronda pela ala do hospital."],"blood":["Some insects are known for consuming blood.","Alguns insetos são conhecidos por se alimentar de sangue."],"phone":["My phone ran out of battery.","Meu telefone ficou sem bateria."],"boss":["The boss of the company was going to Spain for work.","O chefe da empresa ia à Espanha a trabalho."],"career":["This scandal could ruin his career.","Esse escândalo pode arruinar a carreira dele."],"school":["Our children attend a public school in our neighborhood.","Nossos filhos frequentam uma escola pública do nosso bairro."],"university":["She's studying mathematics at university.","Ela estuda matemática na universidade."],"homework":["You must do your homework before you can watch television.","Você precisa fazer o dever de casa antes de poder assistir à televisão."],"street":["The man wearing a red coat is standing on the street.","O homem de casaco vermelho está parado na rua."],"station":["The next station is Esperanza.","A próxima estação é Esperanza."],"car":["He drove his car to the theatre.","Ele foi de carro ao teatro."],"beach":["Up and down, the beach lay empty for miles.","Por quilômetros, a praia se estendia vazia."],"city":["São Paulo is the largest city in South America.","São Paulo é a maior cidade da América do Sul."],"bridge":["The rope bridge crosses the river.","A ponte de corda atravessa o rio."],"market":["There's a market every Thursday and Saturday in the town square.","Há feira toda quinta e sábado na praça da cidade."],"ticket":["You must show your ticket to the conductor.","Você deve mostrar o bilhete ao condutor."],"suitcase":["My suitcase is stowed in the luggage rack.","Minha mala está guardada no bagageiro."],"subway":["He is going to Westminster by subway.","Ele vai a Westminster de metrô."],"church":["There is a lovely little church in the valley.","Há uma igrejinha encantadora no vale."],"park":["She went to the park for a jog with him.","Ela foi ao parque correr com ele."],"museum":["They're opening a new coin exhibition at the local museum.","Estão abrindo uma nova exposição de moedas no museu local."],"bus":["I can't read on the bus because I get sick.","Não consigo ler no ônibus porque enjoo."],"map":["He bought a map for the tour of Edinburgh Castle.","Ele comprou um mapa para a visita ao Castelo de Edimburgo."],"here":["You wait here while I fetch my coat.","Espere aqui enquanto eu pego meu casaco."],"behind":["The children were hiding behind the wall.","As crianças estavam escondidas atrás do muro."],"up":["I looked up and saw the airplane overhead.","Olhei para cima e vi o avião passando."],"down":["The cat jumped down from the table.","O gato pulou da mesa."],"north":["Minnesota is in the north of the USA.","Minnesota fica no norte dos EUA."],"south":["Germany is south of Denmark.","A Alemanha fica ao sul da Dinamarca."],"east":["Portsmouth is to the east of Southampton.","Portsmouth fica a leste de Southampton."],"west":["Portugal lies to the west of Spain.","Portugal fica a oeste da Espanha."],"middle":["I woke up in the middle of the night.","Acordei no meio da noite."],"rain":["We've been having a lot of rain lately.","Tem chovido muito ultimamente."],"hot":["It is too hot to be outside.","Está quente demais para ficar do lado de fora."],"cold":["A cold wind whistled through the trees.","Um vento frio assobiava entre as árvores."],"sky":["That year, a meteor fell from the sky.","Naquele ano, um meteoro caiu do céu."],"thunder":["Thunder is preceded by lightning.","O trovão é precedido pelo relâmpago."],"summer":["I'm going to the Gambia in the summer.","Vou à Gâmbia no verão."],"spring":["Spring is the time of the year most species reproduce.","A primavera é a época do ano em que a maioria das espécies se reproduz."],"tree":["Birds have a nest in a tree in the garden.","Há um ninho de pássaros numa árvore do jardim."],"mountain":["Everest is the highest mountain in the world.","O Everest é a montanha mais alta do mundo."],"valley":["The Indus River valley was the site of an ancient civilization.","O vale do rio Indo foi sede de uma civilização antiga."],"field":["There are several species of wild flowers growing in this field.","Há várias espécies de flores silvestres crescendo neste campo."],"dog":["The dog barked all night long.","O cachorro latiu a noite inteira."],"horse":["A cowboy's greatest friend is his horse.","O maior amigo de um vaqueiro é o seu cavalo."],"rabbit":["She was cooking rabbit stew for dinner.","Ela estava fazendo ensopado de coelho para o jantar."],"fox":["The quick brown fox jumps over the lazy dog.","A rápida raposa marrom pula sobre o cachorro preguiçoso."],"formula":["H₂O is the formula for water.","H₂O é a fórmula da água."],"four":["There are four seasons: spring, summer, autumn and winter.","Existem quatro estações: primavera, verão, outono e inverno."],"eight":["He works eight hours a day.","Ele trabalha oito horas por dia."],"twelve":["There are twelve months in a year.","Há doze meses em um ano."],"thousand":["The company earned fifty thousand dollars last month.","A empresa faturou cinquenta mil dólares no mês passado."],"tomorrow":["Tomorrow will be sunny.","Amanhã vai fazer sol."],"today":["I want this done today.","Quero isso pronto hoje."],"month":["July is my favourite month.","Julho é o meu mês favorito."],"evening":["Toward evening, there was heavy rain.","Perto do anoitecer, houve chuva forte."],"night":["Most animals are awake at day and sleep at night.","A maioria dos animais fica acordada de dia e dorme à noite."],"morning":["I'm working in the morning, so let's meet in the afternoon.","Vou trabalhar de manhã, então vamos nos encontrar à tarde."],"red":["The girl wore a red skirt.","A menina usava uma saia vermelha."],"blue":["He was wearing a blue t-shirt.","Ele vestia uma camiseta azul."],"green":["He is wearing a green shirt.","Ele está vestindo uma camisa verde."],"yellow":["He had a yellow laptop in his bag.","Ele tinha um notebook amarelo na bolsa."],"white":["Write in black ink on white paper.","Escreva com tinta preta em papel branco."],"golden":["She wore a golden crown.","Ela usava uma coroa dourada."],"dark":["The room was too dark for reading.","O quarto estava escuro demais para ler."],"sleep":["We sleep in the bedroom.","Nós dormimos no quarto."],"speak":["I was so surprised I couldn't speak.","Fiquei tão surpreso que não consegui falar."],"read":["He doesn’t like to read.","Ele não gosta de ler."],"have":["I have a house and a car.","Eu tenho uma casa e um carro."],"can":["She can speak English, French, and German.","Ela sabe falar inglês, francês e alemão."],"want":["I want you as a friend, not a foe.","Quero você como amigo, não como inimigo."],"take":["I'll take that plate off the table.","Vou tirar esse prato da mesa."],"pay":["How much will the job pay?","Quanto esse trabalho vai pagar?"],"understand":["Can you repeat what you just said? I didn't understand.","Pode repetir o que você disse? Eu não entendi."],"wait":["Wait here until your car arrives.","Espere aqui até seu carro chegar."],"open":["Come in – the door's open.","Entre — a porta está aberta."],"help":["I need some help with my homework.","Preciso de ajuda com o dever de casa."],"go":["Why don’t you go with us?","Por que você não vai com a gente?"]}};
 
@@ -2642,6 +2704,7 @@ const BOOKTHEMES=BOOKS.map(b=>["livro-"+b.id,b.name+" ("+b.ln+")"]);
 /* Página sem «langs» = existe em francês, italiano e inglês. Em alemão também (v1.105), menos as páginas de som e de gramática que não têm conteúdo no idioma. */
 const pageInLang=p=>{
   if(p.langs)return p.langs.indexOf(S.lang)>=0;
+  if(S.lang==="zh")return false; /* mandarim: só as páginas feitas para ele */
   if(S.lang!=="de")return true;
   const T={sons:SONS,fala:FALA}[p.type]||(GRAM.items.fr[p.type]||GRAM.items.en[p.type]?GRAM.items:null);
   return !T||!!(T.de&&(T===GRAM.items?T.de[p.type]:T.de)||[])[p.n-1];
@@ -2710,7 +2773,7 @@ window.IMGNOVAS="croissant=croissant,cornetto|counter=balcão|terrace=terraço d
   const SKIP={cores:1,verbos:1,descricoes:1,saudacoes:1,perguntas:1,numeros:1,dias:1,direcoes:1,pessoas:1,familia:1};
   const BAD={"compras|caixa":1};
   const NO={fr:{bourse:1,banc:1,langue:1,arrestation:1,quart:1,vapeur:1,chair:1,mouton:1,rayon:1},it:{raggio:1,figura:1,rimedio:1,vapore:1,saetta:1,stanza:1},en:{bench:1,goose:1,present:1,figure:1,dressing:1,examination:1,account:1,country:1,note:1,way:1,room:1,quarter:1,lounge:1,steam:1,flesh:1,breast:1,bosom:1},de:{bluse:1}};
-  const IMG=window.DRAWIMG={fr:{},it:{},en:{},de:{}};
+  const IMG=window.DRAWIMG={fr:{},it:{},en:{},de:{},zh:{}};
   ["fr","it","en","de"].forEach(l=>{
     const d=DRAW[l]||(DRAW[l]={});
     Object.keys(VOCAB[l]||{}).forEach(cat=>{
@@ -3073,8 +3136,8 @@ const plural=(n,a,b)=>n+" "+(n===1?a:b);
 const hl=s=>esc(s).replace(/«([^»]*)»/g,"<b>$1</b>");
 function setStatus(id,msg,kind){const n=$(id);n.innerHTML=hl(msg);n.className="status"+(kind?" "+kind:"");}
 
-const LNAME={fr:"Francês",it:"Italiano",en:"Inglês",de:"Alemão"};
-const SPEECH={fr:"fr-FR",it:"it-IT",en:"en-GB",de:"de-DE"};
+const LNAME={fr:"Francês",it:"Italiano",en:"Inglês",de:"Alemão",zh:"Mandarim"};
+const SPEECH={fr:"fr-FR",it:"it-IT",en:"en-GB",de:"de-DE",zh:"zh-CN"};
 const CATLABEL=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 const GROUPLABEL=Object.fromEntries(GROUPS);
 const ALL8=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
@@ -3084,7 +3147,7 @@ const CFG={
   connect:{easy:{groups:3,showTr:false},classic:{groups:4,showTr:false},adv:{groups:5,showTr:false}}
 };
 const PALS={
-  auto:{name:"Automática: azul no francês, verde no italiano, vinho no inglês",bg:"linear-gradient(135deg,#1f3d7a 33%,#1b5e43 33% 66%,#8a2a45 66%)"},
+  auto:{name:"Automática: azul no francês, verde no italiano, vinho no inglês, marrom no alemão, verde-azulado no mandarim",bg:"linear-gradient(135deg,#1f3d7a 33%,#1b5e43 33% 66%,#8a2a45 66%)"},
   ocean:{name:"Oceano",l:"#0f5c73",d:"#6cc4dc"},
   forest:{name:"Floresta",l:"#2d6a3e",d:"#7fd09a"},
   wine:{name:"Vinho",l:"#8a2a45",d:"#e58aa5"},
@@ -3094,7 +3157,7 @@ const PALS={
   custom:{name:"Personalizada: escolha sua cor abaixo",bg:"conic-gradient(#e0413a,#e8b933,#4fbf6b,#35a7d9,#6b5bd6,#d9489a,#e0413a)"}
 };
 Object.keys(PALS).forEach(k=>{if(PALS[k].l)PALS[k].bg=PALS[k].l;});
-const AUTO_ACC={fr:["#1f3d7a","#8fa9e8"],it:["#1b5e43","#6fcf9f"],en:["#8a2a45","#e58aa5"],de:["#7a4a12","#e0b070"]};
+const AUTO_ACC={fr:["#1f3d7a","#8fa9e8"],it:["#1b5e43","#6fcf9f"],en:["#8a2a45","#e58aa5"],de:["#7a4a12","#e0b070"],zh:["#1f5f5b","#7fcdc4"]};
 
 /* ----- preferências e páginas concluídas (nada de progresso parcial) ----- */
 /* ----- estilos visuais: cada estilo tem variações de cor. Esquema: [nome, escuro?, fundo, cartão, cartão2, linha, borda, texto, texto2, destaque, ok, erro] ----- */
@@ -3160,8 +3223,8 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.plays&&typeof sv.plays==="object")Object.keys(sv.plays).forEach(l=>{if(LNAME[l]&&sv.plays[l]&&typeof sv.plays[l]==="object"){S.plays[l]={};Object.keys(sv.plays[l]).forEach(t=>{const n=+sv.plays[l][t];if(/^[a-z][a-z0-9]*$/.test(t)&&n>0)S.plays[l][t]=Math.min(n,1e6);});}});
   if(sv.gs&&typeof sv.gs==="object")Object.keys(sv.gs).forEach(l=>{if(LNAME[l]&&sv.gs[l]&&typeof sv.gs[l]==="object"){S.gs[l]={};Object.keys(sv.gs[l]).slice(0,60).forEach(k=>{const a=sv.gs[l][k];if(/^[a-z]{2,20}$/.test(k)&&Array.isArray(a)&&a.length>=2)S.gs[l][k]=[Math.min(100000,Math.max(0,+a[0]||0)),Math.min(100000,Math.max(0,+a[1]||0))];});}});
   if(sv.sk&&typeof sv.sk==="object")Object.keys(sv.sk).forEach(l=>{if(LNAME[l]&&sv.sk[l]&&typeof sv.sk[l]==="object"){S.sk[l]={};Object.keys(sv.sk[l]).forEach(k=>{const a=sv.sk[l][k];if(Array.isArray(a)&&a.length>=2)S.sk[l][k]=[Math.max(0,+a[0]||0),Math.max(0,+a[1]||0),String(a[2]||"").slice(0,120)];});}});
-  if(sv.rv&&typeof sv.rv==="object")Object.keys(sv.rv).forEach(k=>{const a=sv.rv[k];if(/^(fr|it|en|de):[a-z]+\|\d+\|\d+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.rv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0)),Math.min(99,Math.max(0,+a[2]||0))];});
-  if(sv.rvv&&typeof sv.rvv==="object")Object.keys(sv.rvv).slice(0,400).forEach(k=>{const a=sv.rvv[k];if(/^(fr|it|en|de):v\|[^|]{1,40}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.rvv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0)),Math.min(99,Math.max(0,+a[2]||0))];});
+  if(sv.rv&&typeof sv.rv==="object")Object.keys(sv.rv).forEach(k=>{const a=sv.rv[k];if(/^(fr|it|en|de|zh):[a-z]+\|\d+\|\d+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.rv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0)),Math.min(99,Math.max(0,+a[2]||0))];});
+  if(sv.rvv&&typeof sv.rvv==="object")Object.keys(sv.rvv).slice(0,400).forEach(k=>{const a=sv.rvv[k];if(/^(fr|it|en|de|zh):v\|[^|]{1,40}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.rvv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0)),Math.min(99,Math.max(0,+a[2]||0))];});
   if(sv.goal===10||sv.goal===20||sv.goal===40)S.goal=sv.goal;
   if(sv.day&&typeof sv.day==="object"&&/^\d{4}-\d\d-\d\d$/.test(sv.day.d)&&+sv.day.n>=0)S.day={d:sv.day.d,n:Math.min(+sv.day.n,100000)};
   if(typeof sv.typed==="boolean")S.typed=sv.typed;
@@ -3179,16 +3242,16 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(typeof sv.fGame==="string"&&/^[a-z]+$/.test(sv.fGame))S.fGame=sv.fGame;
   if(sv.trad==="nat"||sv.trad==="lit")S.trad=sv.trad;
   if(sv.rd&&typeof sv.rd==="object"){S.rd={fs:[0,1,2,3].indexOf(+sv.rd.fs)>=0?+sv.rd.fs:0,bg:["pad","sepia","escuro"].indexOf(sv.rd.bg)>=0?sv.rd.bg:"pad",lh:+sv.rd.lh===1?1:0};}
-  if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<=100&&typeof c.pt==="string"&&c.pt.length<=140&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
+  if(Array.isArray(sv.cad))sv.cad.slice(0,300).forEach(c=>{if(c&&/^(fr|it|en|de|zh)$/.test(c.l)&&typeof c.w==="string"&&c.w.length>0&&c.w.length<=100&&typeof c.pt==="string"&&c.pt.length<=140&&!S.cad.some(x=>x.l===c.l&&x.w===c.w))S.cad.push({l:c.l,w:c.w,pt:c.pt,b:typeof c.b==="string"?c.b.slice(0,20):"",d:+c.d>0?+c.d:Date.now(),s:Math.min(4,Math.max(0,+c.s||0))});});
   /* v1.91: «Revisitar a Cena» — {"idioma:cena-<idioma>-<id>": [data, degrau 0..2]} (máx. 60) */
-  if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de):(cena-(fr|it|en|de)-[a-z]+|etapa-[1-6])$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
-  if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de):cena-(fr|it|en|de)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
+  if(sv.trl&&typeof sv.trl==="object")Object.keys(sv.trl).slice(0,200).forEach(k=>{const a=sv.trl[k];if(/^(fr|it|en|de|zh):(cena-(fr|it|en|de|zh)-[a-z]+|etapa-[1-6])$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.trl[k]=[(+a[0])&63,Math.max(0,+a[1]||0)];});
+  if(sv.crv&&typeof sv.crv==="object")Object.keys(sv.crv).slice(0,60).forEach(k=>{const a=sv.crv[k];if(/^(fr|it|en|de|zh):cena-(fr|it|en|de|zh)-[a-z]+$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.crv[k]=[+a[0],Math.min(2,Math.max(0,Math.floor(+a[1]||0)))];});
   if(sv.qrv&&typeof sv.qrv==="object")Object.keys(sv.qrv).slice(0,200).forEach(k=>{const a=sv.qrv[k];if(/^[a-z]+:\d{1,2}$/.test(k)&&Array.isArray(a)&&+a[0]>0)S.qrv[k]=[+a[0],Math.min(4,Math.max(0,+a[1]||0))];});
   if(sv.cap&&typeof sv.cap==="object")Object.keys(sv.cap).forEach(k=>{if(/^[a-z]+-\d{1,3}$/.test(k))S.cap[k]=1;});
   const ci=(v,a,b)=>Math.min(b,Math.max(a,Math.floor(+v)||0));
   if(Number.isInteger(sv.sq)&&sv.sq>=0&&sv.sq<100)S.sq=sv.sq;
   if(typeof sv.lgt==="string"&&/^[a-z]{0,20}$/.test(sv.lgt))S.lgt=sv.lgt;
-  if(sv.gd&&typeof sv.gd==="object"&&!Array.isArray(sv.gd)){const g={};Object.keys(sv.gd).slice(0,8000).forEach(k=>{const a=sv.gd[k];if(/^(fr|it|en|de):[^|]{1,40}$/.test(k)&&Array.isArray(a))g[k]=[ci(a[0],0,3),ci(a[1],0,99999),ci(a[2],0,63),ci(a[3],0,999),ci(a[4],0,1),ci(a[5],0,99999),ci(a[6],-1,5)];});S.gd=g;}
+  if(sv.gd&&typeof sv.gd==="object"&&!Array.isArray(sv.gd)){const g={};Object.keys(sv.gd).slice(0,8000).forEach(k=>{const a=sv.gd[k];if(/^(fr|it|en|de|zh):[^|]{1,40}$/.test(k)&&Array.isArray(a))g[k]=[ci(a[0],0,3),ci(a[1],0,99999),ci(a[2],0,63),ci(a[3],0,999),ci(a[4],0,1),ci(a[5],0,99999),ci(a[6],-1,5)];});S.gd=g;}
   S.gdt=ci(sv.gdt,0,99999);
   if(sv.wkd&&typeof sv.wkd==="object"&&!Array.isArray(sv.wkd)){const w={};Object.keys(sv.wkd).filter(k=>DAYRE.test(k)).sort().slice(-21).forEach(k=>{w[k]=ci(sv.wkd[k],0,30);});S.wkd=w;}
   if(sv.gam&&typeof sv.gam==="object"){
@@ -3200,7 +3263,7 @@ try{S.kb=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);}catch(_)
   if(sv.rm&&typeof sv.rm==="object"){S.rm={on:sv.rm.on===true,h:ci(sv.rm.h,0,23)||(+sv.rm.h===0?0:19),q:(Number.isInteger(+sv.rm.q)&&+sv.rm.q>=18&&+sv.rm.q<=23)?+sv.rm.q:22,st:["anim","calma"].indexOf(sv.rm.st)>=0?sv.rm.st:"anim"};}
   if(sv.wd&&typeof sv.wd==="object"){S.wd={u:sv.wd.u?1:0,src:WD_SRC.indexOf(sv.wd.src)>=0&&(sv.wd.u||sv.wd.src!=="hoje")?sv.wd.src:"off",bk:typeof sv.wd.bk==="string"&&/^[a-z]{1,12}$/.test(sv.wd.bk)?sv.wd.bk:"all"};}
   /* as marcas de concluído das versões antigas não são trazidas: os ids das páginas mudaram */
-  if(!old&&sv.done&&typeof sv.done==="object")Object.keys(sv.done).forEach(k=>{if(/^(fr|it|en|de):[a-z0-9-]+$/.test(k))S.done[k]=1;});
+  if(!old&&sv.done&&typeof sv.done==="object")Object.keys(sv.done).forEach(k=>{if(/^(fr|it|en|de|zh):[a-z0-9-]+$/.test(k))S.done[k]=1;});
 })();
 function save(){
   if(!S.since)S.since=Date.now();
@@ -3468,7 +3531,7 @@ function go(name){
 }
 $$("[data-back]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.back)));
 $("#go-games").addEventListener("click",()=>go("vol"));
-$("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;lastDrill=null;save();syncPrefs();go(langBack);});
+$("#s-lang").addEventListener("click",e=>{const b=e.target.closest("[data-pick-lang]");if(!b)return;S.lang=b.dataset.pickLang;lastDrill=null;save();applyTheme();syncPrefs();go(langBack);});
 ["#s-lib","#s-books","#s-praticar"].forEach(q=>$(q).addEventListener("click",e=>{const b=e.target.closest("[data-pick-vol]");if(!b)return;S.vol=+b.dataset.pickVol;S.fGame=b.dataset.game||"all";save();go("index");}));
 const openLang=from=>{langBack=from;$("#s-lang [data-back]").dataset.back=from;go("lang");};
 $("#go-lang").addEventListener("click",()=>openLang("vol"));
@@ -3671,7 +3734,9 @@ function syncStyle(){
 }
 $("#style-grid").addEventListener("click",e=>{const b=e.target.closest("[data-style]");if(!b)return;S.style=b.dataset.style;S.scheme=0;save();applyTheme();syncStyle();});
 $("#scheme-row").addEventListener("click",e=>{const b=e.target.closest("[data-scheme]");if(!b)return;S.scheme=+b.dataset.scheme;save();applyTheme();syncStyle();});
-function syncPrefs(){
+/* menu suspenso de idioma (Estatísticas e Dicionário): cinco nomes não cabem numa linha do celular */
+function langOpts(q){const e=$(q);e.innerHTML=Object.keys(LNAME).map(l=>'<option value="'+l+'">'+LNAME[l]+"</option>").join("");e.value=S.lang;}
+function syncPrefs(){document.documentElement.dataset.l=S.lang;langOpts("#st-lang");
   syncStyle();
   $$("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(String(S[b.dataset.k])===b.dataset.v)));
   $$("#swatches .sw").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pal===S.pal)));
@@ -3685,7 +3750,7 @@ function syncPrefs(){
   $("#vol-lang").textContent=$("#lib-lang").textContent=LNAME[S.lang];$("#pr-lang").textContent=LNAME[S.lang]+" ▾";
   /* alemão: só mostra o que já tem página no idioma; o aviso sobre as traduções fica no pé de Lições (o «em construção» saiu na v1.111, com o ok dela) */
   $$("[data-pick-vol]").forEach(b=>{const v=VOLUMES.find(x=>x.id===+b.dataset.pickVol);b.hidden=!v||!v.pages.some(p=>pageInLang(p)&&(!b.dataset.game||p.type===b.dataset.game));});
-  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");
+  $("#vol-pilot").hidden=S.lang!=="de";$("#rev-de").textContent=revNote("de");$("#zh-pilot").hidden=S.lang!=="zh";
   /* o botão «Séries» diz o idioma e cita a primeira série dele (v1.103) */
   if(window.SERIES&&SERIES[S.lang]){$("#serie-t").textContent="Séries em "+LNAME[S.lang].toLowerCase();$("#serie-d").textContent=SERIES[S.lang][0].t+" e outras: palavras, leitura e conversa, sem spoiler";}
   $("#app").dataset.lang=S.lang;
@@ -3707,6 +3772,7 @@ $("#player").addEventListener("input",e=>{S.player=e.target.value.slice(0,24);sa
 $("#motto").addEventListener("input",e=>{S.motto=e.target.value.slice(0,60);save();renderMe();});
 $("#avgrid").addEventListener("click",e=>{const b=e.target.closest("[data-av]");if(!b)return;S.avatar=b.dataset.av;save();syncPrefs();const bx=$("#avbox");if(bx)bx.open=false;});
 $(".me").addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gam-chip"))return;go("profile");});
+$("#st-lang").addEventListener("change",e=>{S.lang=e.target.value;save();applyTheme();renderIndex();renderStats();});
 $("#s-stats").addEventListener("click",e=>{if(e.target.closest("#cefr-box"))return; /* redesenhar aqui fecharia o «Como o app calcula» no toque */
   onPrefClick(e);renderStats();});
 $("#s-profile").addEventListener("click",onPrefClick);
@@ -3755,7 +3821,8 @@ $("#kb-toggle").addEventListener("click",()=>{S.kb=!S.kb;save();applyKb();if(!S.
 /* ===== Vozes do app (v1.113): áudios gerados antes (MP3 em ../audio/<idioma>/<chave>.mp3), por tools/audio/.
    ../audio/<idioma>.txt = as chaves que existem, juntas (10 letras cada). Texto sem áudio, sem internet ou com erro: fala a voz do aparelho (deviceSpeak, p3.js). ===== */
 /* o que se fala: sem a explicação em português do fim («(aller)») nem o rótulo antes da frase */
-const spoken=t=>String(t).replace(/\u00a0/g," ").replace(/^Subjuntivo formal: /,"").replace(/ \([^()]*\)$/,"").trim();
+const spoken=t=>/[\u4e00-\u9fff]/.test(t)?String(t).replace(/[^\u3400-\u9fff，。！？、]/g,""): /* mandarim: o pinyin ao lado não se fala */
+  String(t).replace(/\u00a0/g," ").replace(/^Subjuntivo formal: /,"").replace(/ \([^()]*\)$/,"").trim();
 function audioKey(t){
   let a=0x811c9dc5,b=0x1234567;
   for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}
@@ -4649,12 +4716,12 @@ function vocabItem(e){
   return {q:"Como se diz «"+e.pt+"»?",o:o,a:k,w:"«"+e.pt+"» = «"+full(e)+"».",s:full(e),k:e.w,lbl:e.pt,ok:[...new Set(Object.values(VOCAB[S.lang]).flat().filter(x=>x.pt===e.pt).flatMap(x=>[x.w,full(x)]))],_v:true};
 }
 function rvItem(key){
-  const m=/^(fr|it|en|de):([a-z]+)\|(\d+)\|(\d+)$/.exec(key);if(!m)return null;
+  const m=/^(fr|it|en|de|zh):([a-z]+)\|(\d+)\|(\d+)$/.exec(key);if(!m)return null;
   const pg=GRAM.items[m[1]]&&GRAM.items[m[1]][m[2]]&&GRAM.items[m[1]][m[2]][+m[3]-1];
   return pg&&pg[+m[4]]?{lang:m[1],type:m[2],id:m[2]+"|"+m[3]+"|"+m[4],it:pg[+m[4]]}:null;
 }
 function rvVocab(key){
-  const m=/^(fr|it|en|de):v\|(.+)$/.exec(key);if(!m)return null;
+  const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(key);if(!m)return null;
   const e=vIdx()[m[1]][m[2]];
   return e?{type:"vocab",id:"v|"+m[2],e:e}:null;
 }
@@ -4728,6 +4795,8 @@ function drillWord(){
   const all=Object.values(VOCAB[S.lang]).flat(),e=all[R0(all.length)],it=vocabItem(e);it._force=true;return it;
 }
 function startDrill(kind,tid){
+  /* mandarim: as perguntas de escrever comparam letras; o Ciclo sabe comparar pinyin com tom */
+  if(S.lang==="zh"){const l=kind==="f"?focusWords().l:kind==="r"?weakWords().slice(0,10):sh0(Object.values(vIdx().zh)).slice(0,6);startCiclo({title:"Praticar",keys:l.map(e=>"zh:v|"+e.w),forms:[0,1,2],end:(ok,bad)=>openSheet("Praticar: "+ok+" de "+(ok+bad),'<p class="help">As palavras que você errou voltam amanhã.</p>',false)});return;}
   lastDrill={kind:kind,tid:tid};
   P={id:"treino",type:"treino",n:0};
   showGame("Praticar",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
@@ -4752,9 +4821,9 @@ function renderPraticar(){
     '<button type="button" class="nx-all" id="train-more">Revisar de outro jeito ›</button></div>'+
     '<div class="tiles one vols">'+
     (phraseScenes().length?row('id="train-trad"',"pen","Escrever frases","Leia em português e escreva em "+esc(LNAME[S.lang].toLowerCase())):"")+
-    row('id="train-short"',"clock","Tenho pouco tempo","2 minutos, 5 minutos ou cruzadas calmas")+
-    row('data-pick-vol="1"',"ball","Jogos","Cruzadas, memória e outros")+
-    row('id="go-lib"',"list","Por assunto","Gramática, pronúncia, vocabulário e conversas")+
+    row('id="train-short"',"clock","Tenho pouco tempo",S.lang==="zh"?"2 ou 5 minutos":"2 minutos, 5 minutos ou cruzadas calmas")+
+    (VOLUMES.find(v=>v.id===1).pages.some(pageInLang)?row('data-pick-vol="1"',"ball","Jogos","Cruzadas, memória e outros"):"")+
+    row('id="go-lib"',"list","Por assunto",S.lang==="zh"?"A Cena e os caracteres":"Gramática, pronúncia, vocabulário e conversas")+
     (Object.keys(L).length?row('id="train-verbs"',"ink","Verbos","Escreva cada verbo na forma certa"):"")+"</div>";
 }
 /* v1.113: os 4 jogos feitos com frases dos livros abrem em Livros */
@@ -4768,10 +4837,10 @@ $("#go-train").addEventListener("click",openTrainMenu);
 $("#s-praticar").addEventListener("click",e=>{
   if(e.target.closest("#go-lib"))return go("lib");
   if(e.target.closest("#train-now")){if(prDue())startReview();else if(focusGoal().text)startDrill("f");else if(window.__f5Open)__f5Open();return;}
-  if(e.target.closest("#train-short"))return openSheet("Tenho pouco tempo",trBtn('id="train-two"',"2 minutos: 3 passos")+trBtn('id="train-five"',"5 minutos: 6 passos")+trBtn('id="train-night"',"Cruzadas da noite: sem tempo e sem som"),false);
+  if(e.target.closest("#train-short"))return openSheet("Tenho pouco tempo",trBtn('id="train-two"',"2 minutos: 3 passos")+trBtn('id="train-five"',"5 minutos: 6 passos")+(S.lang==="zh"?"":trBtn('id="train-night"',"Cruzadas da noite: sem tempo e sem som")),false);
   if(e.target.closest("#train-more")){
     const due=typeof dueWords==="function"?dueWords().length:0,nw=weakWords().length;
-    return openSheet("Revisar de outro jeito",trBtn('id="train-cards"',"Cartões: Fácil ou Preciso rever ("+due+")",!due)+trBtn('id="train-mem"',"Memória com as palavras em revisão")+trBtn('data-train="r"',"Palavras que errei ("+nw+")",!nw)+trBtn('data-train="w"',"Palavras sorteadas: português → "+esc(LNAME[S.lang]))+(due?"":'<p class="help">Os Cartões voltam quando houver palavras para rever.</p>'),false);
+    return openSheet("Revisar de outro jeito",trBtn('id="train-cards"',"Cartões: Fácil ou Preciso rever ("+due+")",!due)+(S.lang==="zh"?"":trBtn('id="train-mem"',"Memória com as palavras em revisão"))+trBtn('data-train="r"',"Palavras que errei ("+nw+")",!nw)+trBtn('data-train="w"',"Palavras sorteadas: português → "+esc(LNAME[S.lang]))+(due?"":'<p class="help">Os Cartões voltam quando houver palavras para rever.</p>'),false);
   }
   if(e.target.closest("#train-verbs")){const L=DRILL.labels[S.lang]||{};openSheet("Verbos em "+LNAME[S.lang].toLowerCase(),Object.keys(L).map(t=>trBtn('data-train="v|'+esc(t)+'"',esc(L[t]))).join(""),false);}
 });
@@ -4977,6 +5046,7 @@ const SIL_SRC={
   fr:"Sílabas do francês: regras aplicadas por Claude (o «e» final que não se pronuncia fica junto da sílaba anterior). Conferidas contra o Wikcionário: bateram 37 de 41 divisões (as diferenças são escolhas para estudo: a-mi, a-cide, nu-age) e a quantidade de sílabas bateu em 474 de 481 palavras com pronúncia (IPA); nas 7 restantes, a fala come um «e» do meio (ex.: samedi), mas a escrita foi mantida.",
   it:"Sílabas do italiano: divisão do Wikcionário (arquivo Kaikki), em 473 de 480 palavras. As outras 7 foram divididas por Claude, sem fonte conferida.",
   en:"Sílabas do inglês: padrões de hifenização do LibreOffice (pacote Pyphen), com a quantidade de sílabas conferida no dicionário de pronúncia CMU. 7 palavras foram corrigidas à mão. Hifenização de dicionário nem sempre coincide com a divisão pela pronúncia.",
+  zh:"Pinyin e sentido das palavras conferidos no CC-CEDICT (CC BY-SA 4.0). Tradução para o português: escrita por Claude, sem fonte conferida.",
   de:"Sílabas do alemão: padrões de hifenização do LibreOffice (pacote Pyphen), que mostram onde a palavra pode ser cortada no fim da linha. Uma vogal sozinha no começo não é separada (ex.: «Abend» aparece inteira, mas tem 2 sílabas). Gênero dos substantivos conferido no Wikcionário em alemão (pelo pacote german-nouns). Traduções: escritas por Claude, sem fonte conferida."
 };
 const dnorm=s=>String(s).toLowerCase().replace(/ß/g,"ss").replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -4989,7 +5059,7 @@ function dictBuild(){
   const seen=new Set(),rows=[];
   Object.values(VOCAB[S.lang]).flat().forEach(e=>{
     const k=e.w+"|"+e.pt;if(seen.has(k))return;seen.add(k);
-    rows.push({e:e,key:dnorm(e.w),txt:dnorm(full(e)+" "+e.pt)});
+    rows.push({e:e,key:dnorm(e.p||e.w),txt:dnorm(full(e)+" "+e.pt)});
   });
   rows.sort((a,b)=>a.key.localeCompare(b.key,S.lang)||a.e.pt.localeCompare(b.e.pt,"pt"));
   dictRows=rows;
@@ -5011,11 +5081,11 @@ function dictRender(){
   $("#dict-src").textContent=SIL_SRC[S.lang]+" "+(nEx?"Exemplos: frases do Wikcionário (licença CC BY-SA 4.0), traduzidas para o português por Claude. Só aparecem "+nEx+" exemplos: escolhi apenas frases que usam a palavra no mesmo sentido do app e descartei expressões, frases antigas e sentidos diferentes.":"Exemplos: ainda não há para este idioma.")+" "+bookNote(S.lang);
 }
 function dictOpen(){
-  $("#dict-lang").innerHTML=Object.keys(LNAME).map(l=>'<button type="button" data-dictlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("");
+  langOpts("#dict-lang");
   dictBuild();$("#dict-q").value="";dictRender();go("dict");
 }
 $("#go-dict").addEventListener("click",dictOpen);
-$("#dict-lang").addEventListener("click",e=>{const b=e.target.closest("[data-dictlang]");if(!b)return;S.lang=b.dataset.dictlang;save();syncPrefs();dictOpen();});
+$("#dict-lang").addEventListener("change",e=>{S.lang=e.target.value;save();applyTheme();syncPrefs();dictOpen();});
 $("#dict-q").addEventListener("input",dictRender);
 
 /* ===== Palavras parecidas (v1.53): pares que se confundem, no Dicionário =====
@@ -5062,7 +5132,7 @@ function lessonPath(){
   const out=[],add=(vid,id,extra)=>{const p=M[vid].get(id);if(p)out.push(Object.assign({vol:vid,page:p},extra||{}));};
   /* Pedido dela (23/10/2026): «Hoje» alterna entre os volumes 1, 2 e 3 (Pronúncia, Vocabulário e Jogos) e só leva à Gramática e à Conversação (volumes 4 e 5) bem depois.
      Pronúncia: 3 páginas no começo e o resto espalhado, uma por tema; Gramática e Conversação entram depois de TODOS os grupos de temas (variável late). */
-  const pron=VOLUME2.pages.slice(),late=[];
+  const pron=VOLUME2.pages.filter(p=>p.type!=="hanzi"),late=[];
   /* v1.82 (decisão dela, 06/12/2026): as Cenas do dia a dia são o caminho principal. Elas abrem a trilha, cada uma seguida de uma página de pronúncia;
      depois das cenas, a trilha antiga continua (as lições antigas também ficam em «Praticar mais este tema», no fim de cada cena). */
   const cenas=VOLUME3.pages.filter(p=>p.type==="cena");
@@ -5869,6 +5939,7 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
   function renderBooks(){
     const bs=BOOKS.filter(b=>b.lang===S.lang),sk=S.sk[S.lang]||{};
     $("#books-lang").textContent=LNAME[S.lang];
+    {const no=S.lang==="zh";$("#books-none").hidden=!no;$("#books-games").hidden=no;}
     const fav=S.fav.filter(id=>phById[id]).length;
     $("#books-album").textContent="★ Álbum de citações"+(fav?" ("+fav+")":"");
     const card=b=>{
@@ -8594,6 +8665,191 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     /*IMG*/
   };
   window.CENAS_DE.forEach(c=>{const m=IMG[c.id];c.img="de-"+c.id;if(!m){c.off=1;return;}c.alt="Ilustração em aquarela: "+m[0];c.pins=m[1];c.legend=m[2].map((x,i)=>[i+1,x[0],x[1]]);});
+})();
+
+/* ===== Mandarim: telas da Cena (em teste) =====
+   Mesma trilha das outras Cenas (trilha.js), com partes próprias: palavras (tons e palavras) → caracteres (página «hanzi», no lugar de «Do som à escrita»)
+   → frases (frases, conversa e cultura) → escrever em pinyin. Não há passo de gramática nem de leitura.
+   Escrita com o dedo: Hanzi Writer; a biblioteca, os traços e as escritas antigas ficam em ../zh/ e só são baixados quando a Cena abre. */
+(function(){
+  const NM="Do desenho ao caractere";
+  VOLUME2.types=VOLUME2.types.concat([["hanzi",NM,"Caracteres"]]);
+  GAMENAME.hanzi=NM;STAGES.hanzi="#gstage";DOCKS.hanzi="none";GAMEFN.hanzi=()=>start();
+  VOLUME2.pages.push({id:"hanzi-nihao",type:"hanzi",n:1,langs:["zh"],themes:[],cena:"nihao",meta:"人, 你, 好 e 叫: a ideia, as partes e os traços"});
+  const TONS=[["mā","妈","alto e reto","M6 14H58"],["má","麻","sobe, como numa pergunta","M8 42L56 12"],["mǎ","马","desce fundo e volta a subir","M6 28Q28 72 36 46T58 22"],["mà","骂","cai de uma vez, como uma ordem","M8 10L56 48"]];
+  const PC=["#9c3f5c","#1f5f7a"];
+  const CH={人:{pt:"pessoa",p:"rén",m:[0,0],des:["pessoa","人","Uma pessoa em pé, vista de lado.","Na escrita antiga, a linha comprida é o corpo e a curta é o braço. Hoje ficaram dois traços que se apoiam."]},
+    你:{pt:"você",p:"nǐ",m:[0,0,1,1,1,1,1],parts:[["亻","pessoa","É o 人 (pessoa) espremido, para caber do lado esquerdo."],["尔","você","É uma palavra antiga para «você»."]],why:"pessoa + «você» antigo = você",q:["亻","pessoa",["他","ele"],["好","bom"],["叫","chamar-se"],"他 (tā) quer dizer «ele». O 亻 avisa que se trata de uma pessoa."]},
+    好:{pt:"bom, bem",p:"hǎo",m:[0,0,0,1,1,1],parts:[["女","mulher","Ocupa o lado esquerdo."],["子","criança, filho","Ocupa o lado direito."]],why:"uma mulher de frente para o filho: o sentido antigo era «amar»; hoje é «bom»",q:["女","mulher",["妈","mãe"],["你","você"],["叫","chamar-se"],"妈 (mā) quer dizer «mãe». O 女 dá o sentido, e a outra parte, 马 (mǎ), lembra o som."]},
+    叫:{pt:"chamar-se",p:"jiào",m:[0,0,0,1,1],des:["boca","口","Uma boca aberta. Sozinho, 口 (kǒu) quer dizer «boca».","Na escrita antiga ela parece um sorriso. Hoje virou um quadrado. O 口 é uma parte do próximo caractere."],parts:[["口","boca","Dá o sentido: a gente chama com a boca."],["丩","parte do som","Lê-se jiū. Está aqui pelo som parecido com jiào, e não pelo sentido."]],why:"boca + som parecido com jiào = chamar",q:["口","boca",["吃","comer"],["你","você"],["好","bom"],"吃 (chī) quer dizer «comer». O 口 avisa que se usa a boca."]}};
+  const IMG={人:["img/zh/ren.webp","img/zh/ren-antigo.svg"],口:["img/d/mouth.webp","img/zh/kou-antigo.svg"]};
+  const lk=(u,t)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+"</a>";
+  const FONTES='<details class="srcbox"><summary>Fontes e créditos</summary><ul class="help"><li>Vozes das palavras e dos tons: pessoas, '+lk("https://github.com/hugolpz/audio-cmn","Audio-CMN")+' (Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez, 2015; '+lk("https://creativecommons.org/licenses/by-sa/4.0/","CC BY-SA 4.0")+').</li><li>Vozes das frases: computador, '+lk("https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh","Kokoro-82M-v1.1-zh")+' (Apache 2.0).</li><li>Pinyin e sentido das palavras: '+lk("https://www.mdbg.net/chinese/dictionary?page=cc-cedict","CC-CEDICT")+' (CC BY-SA 4.0).</li><li>Mudança de tom em nǐ hǎo e bú kèqi: '+lk("https://en.wikipedia.org/wiki/Tone_sandhi","Wikipédia, Tone sandhi")+'.</li><li>Origem de '+["人","你","好","叫"].map(c=>lk("https://www.dong-chinese.com/wiki/"+c,c)).join(", ")+': Dong Chinese. Partes de 他, 妈, 吃 e 口: '+lk("https://github.com/skishore/makemeahanzi","Make Me a Hanzi")+'. O que cada risco antigo representa: Claude, como ajuda para lembrar.</li><li>Escritas antigas: Wikimedia Commons, domínio público.</li><li>Traços: '+lk("https://github.com/chanind/hanzi-writer","Hanzi Writer")+' (MIT) e seus dados ('+lk("https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT","Arphic Public License")+').</li><li>Frases, traduções e explicações: escritas por Claude, sem fonte conferida. Nenhuma pessoa que fala chinês revisou ainda.</li></ul></details>';
+  const rub=(z,p)=>'<ruby lang="zh-CN">'+esc(z)+(p?"<rt>"+esc(p)+"</rt>":"")+"</ruby>";
+  const snd=(t,lab)=>speakBtn(t).replace(/aria-label="[^"]*"/,'aria-label="Ouvir '+esc(lab||"")+'"');
+  const PARTES=["Ouvir os tons","Palavras","Caracteres","Frases","Conversa","Escrever em pinyin","Cultura"];
+  const OF={palavras:[0,1],hanzi:[2],frases:[3,4,6],ouvir:[5]};
+  let z=null;
+  const on=()=>!!z&&!!P&&P===z.page;
+  const f=k=>z.c.f[k],toks=k=>f(k)[0].split(" ").map(x=>x.split(":"));
+  const fr=k=>"<span>"+toks(k).map(a=>rub(a[0],a[1])).join("")+"</span>";
+  const ft=k=>toks(k).map(a=>a[0]).join("");
+  const wd=w=>z.c.words.find(x=>x.w===w);
+  function build(part){
+    const W=z.c.words,L=[],add=(p,o)=>L.push(Object.assign({p:p},o));
+    if(part!=="hanzi"&&part!=="ouvir"&&part!=="frases")add(0,{k:"ini"});
+    add(0,{k:"tons"});sh0([0,1,2,3]).forEach(i=>add(0,{k:"qtom",a:i}));
+    add(1,{k:"pal",l:W.slice(0,4)});add(1,{k:"pal",l:W.slice(4,8)});add(1,{k:"pal",l:W.slice(8)});
+    {const m=sh0(W);add(1,{k:"par",l:m.slice(0,4)});add(1,{k:"par",l:m.slice(4,8)});add(1,{k:"par",l:m.slice(8)});}
+    sh0(W.slice(2)).slice(0,4).forEach(w=>add(1,{k:"qpal",w:w}));
+    Object.keys(CH).forEach(c=>{const x=CH[c];if(x.des)add(2,{k:"des",c:c});if(x.parts)add(2,{k:"partes",c:c});add(2,{k:"mao",c:c});if(x.q)add(2,{k:"qparte",c:c});});
+    add(3,{k:"fra",l:["nihao","ninhao","jiao","anna"]});add(3,{k:"fra",l:["guo","baxi","hen"]});["anna","jiao","hen"].forEach(k=>add(3,{k:"ord",f:k}));
+    add(4,{k:"dlg"});
+    add(5,{k:"expl"});[{w:"你好",p:"nǐhǎo",py:["nǐ","hǎo"],pt:"olá",au:"你好！"},"我","谢谢","老师","再见"].forEach(a=>add(5,{k:"dig",w:typeof a==="string"?wd(a):a}));
+    add(6,{k:"cult"});
+    return part?L.filter(s=>OF[part].indexOf(s.p)>=0):L;
+  }
+  /* biblioteca da escrita e traços: um arquivo só, na 1ª vez */
+  let lib=null;
+  const load=()=>window.ZHLIB?Promise.resolve():lib||(lib=new Promise((ok,no)=>{const s=document.createElement("script");s.src="zh/hanzi.js";s.onload=()=>ok();s.onerror=()=>{lib=null;s.remove();no();};document.head.appendChild(s);}));
+  function start(){
+    const part=P.type==="hanzi"?"hanzi":window.__cnPart||null;
+    z={page:P,c:CENAS_ZH.find(c=>P.type==="hanzi"?c.id===P.cena:P.id==="cena-zh-"+c.id),part:part,i:0,hits:0,tot:0,rec:{},X:{},wr:null};
+    z.S=build(part);
+    const me=z;
+    if(part&&part!=="hanzi"){draw();return;}
+    $("#gstage").innerHTML='<p class="help">Abrindo…</p>';
+    load().then(()=>{if(z===me&&on())draw();},()=>{if(z===me&&on())$("#gstage").innerHTML='<p class="note">Não deu para abrir os traços dos caracteres. Na primeira vez é preciso ter internet.</p><div class="row cn-nav"><button type="button" class="btn primary" id="zh-again">Tentar de novo</button></div>';});
+  }
+  window.startZh=start;
+  window.__zh=()=>z;window.__zhGo=i=>go1(i);
+  function stop(){if(z&&z.wr){try{z.wr.cancelQuiz();}catch(_){}z.wr=null;}}
+  function go1(i){stop();z.i=i;z.X={};draw();window.scrollTo(0,0);const sc=$("#gstage").closest(".scroll");if(sc)sc.scrollTop=0;const e=$("#zh-in");if(e)e.focus();}
+  /* cada palavra conta até 2 vezes por sessão, como nas outras Cenas */
+  function rec(w,form,ok){
+    if(!w||(z.rec[w.w]||0)>=2||!vIdx().zh[w.w])return;z.rec[w.w]=(z.rec[w.w]||0)+1;
+    window.GDFORM=form;try{skRec(w.w,w.pt,ok);}finally{window.GDFORM=undefined;}
+  }
+  function score(ok){const X=z.X;if(X.sc)return;X.sc=1;z.tot++;if(ok)z.hits++;bump();if(typeof gamAns==="function")gamAns(ok);sfx(ok?"ok":"bad");}
+  const note=(ok,t)=>'<p class="note" role="status"><b>'+(ok?"Certo!":"Quase.")+"</b> "+t+"</p>";
+  const opts=(l,lab,cls)=>{const X=z.X;return '<div class="lopts'+(cls||"")+'">'+l.map((o,k)=>'<button type="button" class="lopt'+(X.sel!==undefined?(o===X.a?" right":k===X.sel?" wrong":""):"")+'" data-zo="'+k+'"'+(X.sel!==undefined?" disabled":"")+">"+lab(o)+"</button>").join("")+"</div>";};
+  const curve=(d,c)=>'<svg class="'+c+'" viewBox="0 0 64 56" aria-hidden="true"><path d="'+d+'"/></svg>';
+  function glyph(c,m,only){const d=ZHLIB.hz[c];return '<svg class="zh-gl" viewBox="0 0 1024 1024" role="img" aria-label="'+c+'"><g transform="translate(0,900) scale(1,-1)">'+d.strokes.map((s,i)=>'<path d="'+s+'" fill="'+(only!==undefined&&m[i]!==only?"#eadfce":m?PC[m[i]]:"#2c2433")+'"/>').join("")+"</g></svg>";}
+  const row=(z1,b,s,t)=>'<div class="zh-row">'+(z1?'<span class="zh-hz" lang="zh-CN">'+z1+"</span>":"")+'<span class="zh-tx"><b class="zh-p">'+b+"</b><small>"+s+"</small></span>"+(t||"")+"</div>";
+  function draw(){
+    const s=z.S[z.i],X=z.X,N=z.S.length,c=s.c&&CH[s.c],w=s.w;let h="",next="Continuar",can=true,main="";
+    h='<div class="cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+(N-1)+'" aria-valuenow="'+z.i+'"><i style="width:'+Math.round(z.i/Math.max(1,N-1)*100)+'%"></i></div><p class="help cn-step">'+(z.i+1)+" de "+N+" · "+PARTES[s.p]+"</p>";
+    $("#g-new").hidden=true;
+    if(s.k==="ini"){
+      h+='<div class="cn-scene"><div class="cn-pic"><img src="img/cenas/'+z.c.img+'.webp" alt="Os caracteres 你好, «olá»" decoding="async"></div></div><h3 class="cn-t">'+esc(z.c.pt)+'</h3><p class="cn-in">'+esc(z.c.intro)+"</p>"+FONTES;next="Começar";
+    }else if(s.k==="tons"){
+      h+='<h3 class="cn-t">A mesma sílaba, quatro tons</h3><p>Em chinês, a melodia muda a palavra. Toque e compare.</p>'+TONS.map((t,k)=>'<div class="zh-row">'+curve(t[3],"zh-cv")+'<span class="zh-tx"><b class="zh-p">'+t[0]+"</b><small>"+(k+1)+"º tom: "+t[2]+"</small></span>"+snd(t[1],t[0])+"</div>").join("")+'<p class="help">Há também o tom neutro, curto e leve, sem marca: o «zi» de <span class="zh-p">míngzi</span>.</p>';
+    }else if(s.k==="qtom"){
+      X.a=s.a;h+='<h3 class="cn-t">Qual tom você ouviu?</h3><div class="zh-mid">'+snd(TONS[s.a][1],"a sílaba")+"</div>"+opts([0,1,2,3],k=>curve(TONS[k][3],"zh-mn")+'<span class="zh-p">'+TONS[k][0]+"</span>");
+      if(X.sel!==undefined)h+=note(X.ok,'É <b class="zh-p">'+TONS[s.a][0]+"</b>, o "+(s.a+1)+"º tom: "+TONS[s.a][2]+".");can=X.sel!==undefined;
+    }else if(s.k==="pal"){
+      h+='<h3 class="cn-t">Ouça e repita</h3>'+s.l.map(w=>row(w.w,w.p,esc(w.pt),snd(w.w,w.p))).join("")+(s.l.includes(wd("人"))?'<p class="note">O <b>r</b> de <span class="zh-p">rén</span> parece o <b>j</b> de «já», com a ponta da língua mais para trás. Não é o «r» de «rato» nem o «gue» de «guerra».</p>':"");
+    }else if(s.k==="par"){
+      X.r=X.r||sh0(s.l);X.hit=X.hit||[];X.miss=X.miss||[];
+      const col=(l,d)=>'<div class="cn-pc">'+l.map(w=>'<button type="button" class="lopt'+(X.hit.includes(w)?" right":X.cur&&X.cur[0]===d&&X.cur[1]===w?" sel":"")+'" data-zm="'+d+z.c.words.indexOf(w)+'"'+(X.hit.includes(w)?" disabled":"")+">"+(d==="l"?rub(w.w,w.p):esc(w.pt))+"</button>").join("")+"</div>";
+      h+='<h3 class="cn-t">Ligue a palavra à tradução</h3><div class="cn-par">'+col(s.l,"l")+col(X.r,"r")+'</div><p class="help zh-msg" role="status">'+(X.bad?"Esse par não combina. Tente outra tradução.":"")+"</p>";can=X.hit.length===s.l.length;
+    }else if(s.k==="qpal"){
+      X.l=X.l||sh0([w].concat(sh0(z.c.words.filter(x=>x!==w)).slice(0,2)));X.a=w;
+      h+='<h3 class="cn-t">O que você ouviu?</h3><div class="zh-mid">'+snd(w.w,"a palavra")+"</div>"+opts(X.l,o=>esc(o.pt));if(X.sel!==undefined)h+=note(X.ok,rub(w.w,w.p)+" = "+esc(w.pt)+".");can=X.sel!==undefined;
+    }else if(s.k==="des"){
+      const d=c.des;h+='<h3 class="cn-t">O desenho: '+d[0]+"</h3><p>"+d[2]+'</p><div class="zh-g3'+(s.c==="人"?" alto":"")+'"><figure><div class="zh-q"><img alt="'+d[0]+', em aquarela" src="'+IMG[d[1]][0]+'"></div><figcaption>A ideia</figcaption></figure><figure><div class="zh-q"><img class="ant" alt="Escrita antiga" src="'+IMG[d[1]][1]+'"></div><figcaption>Escrita antiga</figcaption></figure><figure><div class="zh-q">'+glyph(d[1])+"</div><figcaption>Hoje</figcaption></figure></div><p>"+d[3]+"</p>";
+    }else if(s.k==="partes"){
+      h+='<h3 class="cn-t">As partes de '+rub(s.c,c.p)+'</h3><div class="zh-q one">'+glyph(s.c,c.m,X.f)+'</div><p class="help">Toque numa parte para vê-la sozinha.</p>'+c.parts.map((p,k)=>'<button type="button" class="zh-row zh-pt" aria-pressed="'+(X.f===k)+'" data-zf="'+k+'"><span class="zh-hz" lang="zh-CN" style="color:'+PC[k]+'">'+p[0]+'</span><span class="zh-tx"><b>'+p[1]+"</b><small>"+p[2]+"</small></span></button>").join("")+"<p><b>"+s.c+"</b>: "+c.why+".</p>";
+    }else if(s.k==="mao"){
+      h+='<h3 class="cn-t">Escreva '+rub(s.c,c.p)+" <small>"+c.pt+'</small></h3><div id="zh-w"></div><div id="zh-n" aria-hidden="true"></div><p class="zh-msg" id="zh-msg" role="status"></p><div class="row zh-ac"><button type="button" class="btn" id="zh-ver">Ver traços</button>'+snd(s.c,c.p)+'<button type="button" class="btn" id="zh-mais">Recomeçar</button></div>';next="Pular";
+    }else if(s.k==="qparte"){
+      const q=c.q;X.l=X.l||sh0([q[2],q[3],q[4]]);X.a=q[2];
+      h+='<h3 class="cn-t">Onde está <span lang="zh-CN">'+q[0]+"</span> ("+q[1]+")?</h3><p>Ache o caractere que tem essa parte.</p>"+opts(X.l,o=>'<span><span class="zh-hz" lang="zh-CN">'+o[0]+"</span>"+(X.sel!==undefined?"<br>"+o[1]:"")+"</span>"," zh-3");if(X.sel!==undefined)h+=note(X.ok,q[5]);can=X.sel!==undefined;
+    }else if(s.k==="fra"){
+      h+='<h3 class="cn-t">Frases úteis</h3>'+s.l.map(k=>'<div class="zh-row"><span class="zh-tx">'+fr(k)+"<small>"+f(k)[1]+"</small></span>"+snd(ft(k),"a frase")+"</div>").join("")+(s.l[0]==="nihao"?'<p class="note">Escreve-se <b class="zh-p">nǐ hǎo</b>, mas fala-se <b class="zh-p">ní hǎo</b>: dois terceiros tons seguidos, e o primeiro sobe.</p>':'<p class="note"><b>是</b> (shì) não muda: 我是, «eu sou»; 你是, «você é».</p>');
+    }else if(s.k==="ord"){
+      const t=toks(s.f).filter(x=>x.length>1);if(!X.b){do X.b=sh0(t.map((_,k)=>k));while(X.b.every((x,k)=>x===k));X.pk=[];}
+      const b=(k,d)=>'<button type="button" class="cn-tk" data-z'+d+'="'+k+'"'+(X.done?" disabled":"")+">"+rub(t[k][0],t[k][1])+"</button>";
+      h+='<h3 class="cn-t">Monte a frase</h3><p class="cn-pt">'+f(s.f)[1]+'</p><div class="cn-ans" aria-live="polite">'+(X.pk.map(k=>b(k,"u")).join("")||'<span class="help">As palavras que você tocar aparecem aqui.</span>')+'</div><div class="cn-bank">'+X.b.filter(k=>!X.pk.includes(k)).map(k=>b(k,"k")).join("")+"</div>";
+      if(X.done)h+=note(X.ok,fr(s.f)+" "+snd(ft(s.f),"a frase"));else{can=false;main='<button type="button" class="btn primary" id="zh-chk"'+(X.pk.length===t.length?"":" disabled")+">Verificar</button>";}
+    }else if(s.k==="dlg"){
+      const D=z.c.conversa;X.n=X.n||0;X.rv=X.rv||{};X.o=X.o||{};
+      h+='<h3 class="cn-t">Na porta da sala</h3><p>Você é a Ana. Escolha o que ela responde.</p><div class="cn-dlg">';
+      for(let k=0;k<=X.n&&k<D.length;k++){const d=D[k];
+        if(d[0]==="a"&&k===X.n){X.o[k]=X.o[k]||sh0([d[1]].concat(d[2]));h+='<div class="cn-b me cn-ask"><small>Sua vez: o que você diz?</small><div class="lopts">'+X.o[k].map((q,j)=>'<button type="button" class="lopt long'+(X.bad===q?" wrong":"")+'" data-zd="'+j+'">'+fr(q)+"</button>").join("")+'</div><p class="help" role="status">'+(X.bad?"«"+f(X.bad)[1]+"» não combina aqui. Tente outra.":"")+"</p></div>";}
+        else h+='<div class="cn-b '+(d[0]==="a"?"me":"sv")+'"><small>'+(d[0]==="a"?"Ana":"Professor Li")+"</small><p>"+fr(d[1])+" "+snd(ft(d[1]),"a fala")+"</p>"+(X.rv[k]?'<p class="help">'+f(d[1])[1]+"</p>":'<button type="button" class="btn small" data-zr="'+k+'">Ver tradução</button>')+"</div>";}
+      h+="</div>";
+      if(X.n<D.length){can=false;if(D[X.n][0]!=="a")main='<button type="button" class="btn primary" id="zh-mor">Próxima fala</button>';}
+    }else if(s.k==="expl"){
+      h+='<h3 class="cn-t">Escrever com o teclado comum</h3><p>Você digita as letras e marca o tom de um destes jeitos:</p>'+row("","Com os botões","Digite «ni» e toque em ǎ: vira nǐ.")+row("","Com números","Digite ni3 hao3.")+"<p>O tom errado não passa como certo: nì hǎo não é nǐ hǎo.</p>";
+    }else if(s.k==="dig"){
+      h+='<h3 class="cn-t">Escreva em pinyin</h3><div class="zh-mid">'+snd(w.au||w.w,"a palavra")+'</div><p class="zh-ctr"><span class="zh-hz" lang="zh-CN">'+w.w+"</span><br>"+esc(w.pt)+'</p><input id="zh-in" class="field zh-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Sua resposta em pinyin" value="'+esc(X.v||"")+'"'+(X.done?" disabled":"")+">";
+      if(!X.done){h+=zhTones("zh-in")+'<p class="help zh-msg" role="status">'+(X.m||"")+"</p>";can=false;main='<button type="button" class="btn primary" id="zh-pok">Verificar</button>';}
+      else h+=note(X.ok,'<b class="zh-p">'+w.p+"</b> = "+esc(w.pt)+"."+(w.w==="你好"?" Você ouve ní hǎo, mas a escrita continua nǐ hǎo.":""));
+    }else if(s.k==="cult"){
+      h+='<h3 class="cn-t">Para não errar em Pequim</h3>'+row("","Sobrenome e título","Chame a pessoa pelo sobrenome e pelo título: 李老师 (Lǐ lǎoshī), «professor Li». O sobrenome vem antes.")+row("","Aperto de mão leve","Costuma ser mais leve e mais demorado que o nosso. Em situação formal, as pessoas também acenam com a cabeça.")+row("","Mais velhos primeiro","Cumprimente antes a pessoa mais velha.")+row("","你 ou 您","您 (nín) é o «você» de respeito: para um professor, diga 您好.")+'<p class="help">Cumprimentos e títulos: '+lk("https://theculturalatlas.org/chinese-culture/chinese-culture-greetings","The Cultural Atlas")+". 您: CC-CEDICT.</p>"+FONTES;
+    }
+    const last=z.i===N-1;if(last&&s.k!=="mao")next=z.part&&z.part!=="hanzi"?"Continuar":"Concluir";
+    $("#gstage").innerHTML=h+'<div class="row cn-nav">'+(z.i>0?'<button type="button" class="btn" id="zh-back">Voltar</button>':"")+(main||'<button type="button" class="btn primary" id="zh-next"'+(can?"":" disabled")+">"+next+"</button>")+"</div>";
+    if(s.k==="mao")mao(s.c);
+  }
+  /* escrita com o dedo: 2 vezes sobre o contorno e 1 de memória; depois, quantas ela quiser */
+  function mao(c){
+    const N=3,X=z.X,me=z;let n=0,g=0;const ok=k=>k===g&&z===me&&z.X===X&&on(),say1=t=>{const e=$("#zh-msg");if(e)e.textContent=t;};
+    const dots=()=>{const e=$("#zh-n");if(e)e.innerHTML=Array.from({length:N},(_,k)=>'<i class="'+(k<n?"f":"")+'"></i>').join("");};
+    const w=z.wr=ZHLIB.HanziWriter.create("zh-w",c,{width:272,height:272,padding:16,strokeAnimationSpeed:1.3,delayBetweenStrokes:250,showCharacter:false,strokeColor:"#2c2433",outlineColor:"#e9dcc6",drawingColor:"#9c3f5c",drawingWidth:26,highlightColor:"#d98aa2",charDataLoader:()=>ZHLIB.hz[c]});
+    const quiz=()=>{const k=g;dots();if(n>=N){say1("Pronto: você escreveu "+c+" "+N+" vezes.");w.showCharacter();$("#zh-next").textContent=z.i===z.S.length-1?"Concluir":"Continuar";$("#zh-mais").textContent="Mais "+N+" vezes";return;}
+      const mem=n===N-1;mem?w.hideOutline():w.showOutline();w.hideCharacter();say1("Vez "+(n+1)+" de "+N+": "+(mem?"agora de memória.":"siga o contorno, um traço por vez."));
+      w.quiz({showHintAfterMisses:2,leniency:1.2,onMistake:d=>{if(ok(k))say1(d.mistakesOnStroke>1?"Siga o traço que apareceu.":"Ainda não. Tente o mesmo traço de novo.");},onCorrectStroke:d=>{if(ok(k))say1(d.strokesRemaining?"Certo. Falta"+(d.strokesRemaining>1?"m ":" ")+d.strokesRemaining+" traço"+(d.strokesRemaining>1?"s.":"."):"Certo.");},onComplete:()=>{if(!ok(k))return;n++;dots();speak(c);setTimeout(()=>{if(ok(k))quiz();},1100);}});};
+    X.ver=()=>{const k=++g;w.cancelQuiz();say1("Veja a ordem dos traços.");w.animateCharacter({onComplete:()=>setTimeout(()=>{if(ok(k))quiz();},600)});};
+    X.mais=()=>{g++;w.cancelQuiz();n=0;$("#zh-mais").textContent="Recomeçar";quiz();};X.nn=()=>n;quiz();
+  }
+  /* palavras da Cena na fila: amanhã as não praticadas, em 2 dias as acertadas (mesma regra das outras Cenas) */
+  function schedule(){
+    const sk=S.sk.zh||{};
+    z.c.words.forEach(w=>{const key="zh:v|"+w.w;if(S.rvv[key]||Object.keys(S.rvv).length>=400)return;const a=sk[w.w];S.rvv[key]=a&&a[0]>=1?[rvDue(2),1,0]:[rvDue(1),0,0];});
+    save();
+  }
+  function finish(){
+    const part=z.part,res=": "+z.hits+" de "+z.tot;stop();sfx("done");
+    if(part==="palavras"){schedule();trlMark(P,1);startLesson(trlRef(P,trlStep(P)));return;}
+    if(part==="hanzi")markDone();
+    else if(part==="ouvir")trlMark(P,4);
+    else{schedule();trlMark(P,part?3:7);if(!part)S.done["zh:hanzi-"+z.c.id]=1;markDone();}
+    if(part){const r=trlAfter(P);if(r){startLesson(r);return;}}
+    openSheet((part==="hanzi"?"Caracteres":part==="ouvir"?"Escrever em pinyin":"Cena concluída")+(z.tot?res:""),'<p class="help">'+(part==="hanzi"?"Você viu a ideia, as partes e os traços de 人, 你, 好 e 叫.":"As palavras desta Cena voltam em Praticar nos próximos dias.")+"</p>",true);
+  }
+  function typed(){
+    const s=z.S[z.i],X=z.X,e=$("#zh-in"),v=e.value.trim();if(!v){e.focus();return;}X.v=v;const r=zhCheck(v,s.w),w=wd(s.w.w);
+    if(r<2&&!X.tries){X.tries=1;score(false);rec(w,2,false);X.m=r?"As letras estão certas. Confira o tom e tente de novo.":"Confira as letras e tente de novo.";draw();$("#zh-in").focus();return;}
+    X.done=1;X.ok=r===2;if(!X.tries)rec(w,2,X.ok);score(X.ok);draw();
+  }
+  $("#gstage").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="zh-in"&&on()){e.preventDefault();typed();}});
+  $("#gstage").addEventListener("click",ev=>{
+    if(!on())return;const q=s=>ev.target.closest(s),X=z.X,s=z.S[z.i];let b;
+    if(q("#zh-again"))return start();
+    if(q("#zh-back"))return go1(z.i-1);
+    if(q("#zh-next"))return z.i===z.S.length-1?finish():go1(z.i+1);
+    if((b=q("[data-zo]"))&&X.sel===undefined){X.sel=+b.dataset.zo;const o=(X.l||[0,1,2,3])[X.sel];X.ok=o===X.a;score(X.ok);if(s.k==="qpal")rec(s.w,1,X.ok);draw();if(s.k==="qpal")speak(s.w.w);if(s.k==="qtom")speak(TONS[s.a][1]);return;}
+    if(b=q("[data-zm]")){const d=b.dataset.zm[0],w=z.c.words[+b.dataset.zm.slice(1)];X.bad=0;if(d==="l")speak(w.w);
+      if(!X.cur||X.cur[0]===d)X.cur=[d,w];
+      else{const l=d==="l"?w:X.cur[1];if(X.cur[1]===w){X.hit.push(w);rec(w,0,X.miss.indexOf(w)<0);sfx("ok");}else{X.bad=1;X.miss.push(l);sfx("bad");}X.cur=null;if(X.hit.length===s.l.length)score(!X.miss.length);}
+      return draw();}
+    if(b=q("[data-zf]")){X.f=X.f===+b.dataset.zf?undefined:+b.dataset.zf;return draw();}
+    if(q("#zh-ver"))return X.ver();if(q("#zh-mais"))return X.mais();
+    if(b=q("[data-zk]")){X.pk.push(+b.dataset.zk);return draw();}
+    if(b=q("[data-zu]")){X.pk=X.pk.filter(k=>k!==+b.dataset.zu);return draw();}
+    if(q("#zh-chk")){X.done=1;X.ok=X.pk.every((x,k)=>x===k);score(X.ok);toks(s.f).forEach(t=>rec(wd(t[0]),3,X.ok));draw();speak(ft(s.f));return;}
+    if(q("#zh-mor")){speak(ft(z.c.conversa[X.n][1]));X.n++;draw();end();return;}
+    if(b=q("[data-zr]")){X.rv[b.dataset.zr]=1;return draw();}
+    if(b=q("[data-zd]")){const k=X.o[X.n][+b.dataset.zd];if(k===z.c.conversa[X.n][1]){speak(ft(k));X.bad=0;X.n++;}else X.bad=k;draw();end();return;}
+    if(q("#zh-pok"))return typed();
+  });
+  function end(){const n=$("#gstage .cn-nav");if(n)n.scrollIntoView({block:"end"});}
+  /* retomar no mesmo passo, se o aparelho descartar a página */
+  window.zhResume={get:()=>on()?{zh:1,part:z.part,i:z.i,hits:z.hits,tot:z.tot,rec:z.rec}:null,
+    set:st=>{if(!on()||!st||!st.zh)return;z.part=st.part||null;z.S=build(z.part);z.i=Math.min(z.S.length-1,Math.max(0,st.i|0));z.hits=st.hits|0;z.tot=st.tot|0;z.rec=st.rec||{};z.X={};load().then(()=>{if(on())draw();},()=>{});}};
+  RESUME.reg("hanzi",window.zhResume);
 })();
 
 /* ===== Cenas do dia a dia (v1.78) =====
@@ -11782,6 +12038,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
 
   /* v1.106: as outras 14 cenas do alemão (cenas_de.js) */
   CENAS.de=CENAS.de.concat(window.CENAS_DE||[]);
+  CENAS.zh=CENAS_ZH; /* mandarim: telas próprias em mandarim.js */
   /* v1.102: séries feitas em cada idioma (series.js: alemão; series2.js: francês, italiano e inglês): mesmo motor das Cenas, tipo próprio "serie", fora da trilha «Hoje»/«Próximo» e sem revisita agendada */
   Object.keys(window.SERIES||{}).forEach(l=>{CENAS[l]=(CENAS[l]||[]).concat(SERIES[l]);});
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
@@ -11792,8 +12049,8 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:7,stazione:7,station:7,vetements:6,negozio:6,shop:6,metro:8,tube:8,chemin:9,strada:9,directions:9,routine:10,mattina:10,morning:10,hotel:11,albergo:11,pharmacie:12,farmacia:12,pharmacy:12,aeroport:13,aeroporto:13,airport:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:17,famiglia:17,rendezvous:16,appuntamento:16,date:16,roast:17,gasthaus:4,wochenmarkt:5,bahnhof:7,kleidung:6,ubahn:8,weg:9,morgens:10,apotheke:12,flughafen:13,deutschkurs:14,labor:15,geburtstag:17,weihnachtsmarkt:16};
-  const TEMAS={hallo:["saudacoes"],imcafe:["restaurante","comida"],baeckerei:["comida","compras"],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"],gasthaus:["restaurante","comida"],wochenmarkt:["comida","compras"],bahnhof:["dias","cidade"],kleidung:["roupas","compras"],ubahn:["cidade","direcoes"],weg:["direcoes","cidade"],apotheke:["saude","corpo"],flughafen:["cidade","dias"],morgens:["casa","dias"],deutschkurs:["trabalho","pessoas"],labor:["laboratorio"],geburtstag:["familia","casa"],weihnachtsmarkt:["pessoas","comida"]};
+  const ORD={nihao:1,bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:7,stazione:7,station:7,vetements:6,negozio:6,shop:6,metro:8,tube:8,chemin:9,strada:9,directions:9,routine:10,mattina:10,morning:10,hotel:11,albergo:11,pharmacie:12,farmacia:12,pharmacy:12,aeroport:13,aeroporto:13,airport:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:17,famiglia:17,rendezvous:16,appuntamento:16,date:16,roast:17,gasthaus:4,wochenmarkt:5,bahnhof:7,kleidung:6,ubahn:8,weg:9,morgens:10,apotheke:12,flughafen:13,deutschkurs:14,labor:15,geburtstag:17,weihnachtsmarkt:16};
+  const TEMAS={nihao:[],hallo:["saudacoes"],imcafe:["restaurante","comida"],baeckerei:["comida","compras"],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"],gasthaus:["restaurante","comida"],wochenmarkt:["comida","compras"],bahnhof:["dias","cidade"],kleidung:["roupas","compras"],ubahn:["cidade","direcoes"],weg:["direcoes","cidade"],apotheke:["saude","corpo"],flughafen:["cidade","dias"],morgens:["casa","dias"],deutschkurs:["trabalho","pessoas"],labor:["laboratorio"],geburtstag:["familia","casa"],weihnachtsmarkt:["pessoas","comida"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off&&!x[0].serie).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -11808,7 +12065,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
      Agora cada cena ganha um «tema» escondido (cena_<idioma>_<id>, fora de CATS: não gera lições) com as palavras que faltavam.
      Palavras já existentes ficam no tema antigo (sem repetir). Desenho: a aquarela da cena (img/d) ou o desenho vetorial dela. */
   window.SCENECAT={};
-  ["fr","it","en","de"].forEach(l=>{
+  ["fr","it","en","de","zh"].forEach(l=>{
     if(!VOCAB[l]||!CENAS[l])return;
     const ix={};Object.values(VOCAB[l]).flat().forEach(e=>{ix[e.w.toLowerCase()]=1;});
     const IMG=window.DRAWIMG&&(DRAWIMG[l]||(DRAWIMG[l]={})),DR=typeof DRAW!=="undefined"&&(DRAW[l]||(DRAW[l]={}));
@@ -11820,7 +12077,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
         if(w.d&&IMG&&DR&&!IMG[k]){const id=w.d.indexOf("img:")===0?w.d.slice(4):IMGK[w.d];
           if(id){IMG[k]=id;if(!DR[k])DR[k]="<!--img:"+id+"-->";}else if(CD()[w.d]&&!DR[k])DR[k]=CD()[w.d];}
         if(ix[k])return;ix[k]=1;
-        arr.push({w:w.w,a:w.a||"",pt:w.pt,s:norm(w.w),cat:cat});
+        arr.push(Object.assign({w:w.w,a:w.a||"",pt:w.pt,s:norm(w.w),cat:cat},w.p?{p:w.p,py:w.py}:{}));
       });
       if(arr.length){VOCAB[l][cat]=arr;SCENECAT[cat]={name:(c.serie?"Série «":"Cena «")+c.pt+"»",lang:l,cena:c.id};}
     });
@@ -12004,6 +12261,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   const baseIds=()=>{const g=baseGroup(P),n=g<0?0:Math.ceil(baseWords(g).length/BASE[g][2]);return Array.from({length:n},(_,k)=>"b:"+g+":"+k);};
   const owIds=c=>somIds(c,3).concat(tradIds(c,4));
   function startCena(){
+    if(S.lang==="zh"){cn=null;startZh();return;}
     seedNow();fitFn=null;
     const c=CENAS[S.lang][P.cn];
     const rv=!!window.__cnRevisit;window.__cnRevisit=false;
@@ -12105,7 +12363,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     $("#gstage").innerHTML=h+'<div class="row cn-nav">'+nav+"</div>";
     if(s.k==="ex"&&typed(cn.ex[s.i].e)&&cn.ex[s.i].ok===null){const inp=document.getElementById("cn-win");if(inp)inp.value=cn.ex[s.i].inp||"";}
   }
-  const NEWL={fr:"francês",it:"italiano",en:"inglês",de:"alemão"};
+  const NEWL={fr:"francês",it:"italiano",en:"inglês",de:"alemão",zh:"mandarim"};
   const plain=t=>String(t||"").toLowerCase().replace(/[’]/g,"'").replace(/\s+/g," ").trim();
   function exHtml(r){
     const e=r.e,done=r.ok!==null;
@@ -12233,6 +12491,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
      nem de Claude (p11.js ctxFor), usa uma frase útil ou do diálogo de uma cena em que ela aparece. */
   window.sceneCtx=function(e){
     const w=String(e&&e.w||"");if(!w||!CENAS[S.lang])return null;
+    if(S.lang==="zh"){for(const c of CENAS.zh)for(const p of c.phrases)if(p[0].indexOf(w)>=0)return {s:p[0]+" "+p[2],pt:p[1],src:"Frase da cena «"+c.pt+"», escrita por Claude, sem fonte conferida."};return null;}
     const re=new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu");
     for(const c of CENAS[S.lang]){if(c.off)continue;
       for(const p of c.phrases.concat(c.dlg.map(l=>[l[1],l[2]])))if(re.test(p[0]))return {s:p[0],pt:p[1],src:(c.serie?"Frase da página sobre a série «":"Frase da cena «")+c.pt+"», escrita por Claude, sem fonte conferida."};}
@@ -12293,10 +12552,11 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   /* (v1.89; v1.90 com a ordem sorteada) retomar no passo em que parou, se o Android descartar a página no meio da cena.
      Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
   const RSM={
-    get(){if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
+    get(){if(S.lang==="zh")return zhResume.get();if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
       return {c:cn.c.id,rv:!!cn.revisit,part:cn.part||null,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
         ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show,pr:r.pr||null,hit:r.hit||null,miss:r.miss||null}))};},
     set(st){
+      if(S.lang==="zh")return zhResume.set(st);
       if(!cn||!st||st.c!==cn.c.id||!Array.isArray(st.ids)||!Array.isArray(st.ex)||st.ids.length!==st.ex.length)return;
       const c=cn.c,ex=st.ids.map(id=>typeof id==="string"?mkEx(c,id):null);
       if(ex.some(r=>!r))return;
@@ -12347,7 +12607,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     return {k:"m",e:e,opts:shuffle([e.pt].concat(wrong))};
   }
   function build(){
-    const steps=pickWords(TOTAL<=3?2:3).map(meaningQ);
+    const steps=pickWords(S.lang==="zh"?TOTAL:TOTAL<=3?2:3).map(meaningQ);
     const gen=window.__genArts[S.lang]?shuffle(window.__genPool(S.lang)).slice(0,2).map(e=>({k:"g",e:e})):null;
     if(gen&&gen.length)gen.forEach(x=>steps.push(x));
     else{
@@ -12858,7 +13118,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     }
     const key=card.k;if(!S.rvv[key])return;
     srsApply(S.rvv,key,ok);
-    {const m=/^(fr|it|en|de):v\|(.+)$/.exec(key);if(m&&typeof gdRec==="function")gdRec(m[1],m[2],ok,0);}
+    {const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(key);if(m&&typeof gdRec==="function")gdRec(m[1],m[2],ok,0);}
     save();
   }
   function render(){
@@ -12924,7 +13184,8 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   function build(cd){
     const e=entry(cd);if(!e)return null;
     let f=cd.t==="p"?5:cd.f!==undefined?cd.f:formOf(cd),c=null;
-    if(cd.f===undefined&&f<4){const m=cd.k&&/^(fr|it|en|de):v\|(.+)$/.exec(cd.k);if(m&&typeof gdLastForm==="function"&&gdLastForm(m[1],m[2])===f)f=(f+1)%4;}
+    if(cd.f===undefined&&f<4){const m=cd.k&&/^(fr|it|en|de|zh):v\|(.+)$/.exec(cd.k);if(m&&typeof gdLastForm==="function"&&gdLastForm(m[1],m[2])===f)f=(f+1)%4;}
+    if(e.py&&f===3)f=2; /* mandarim: escrever é em pinyin */
     if(f===3){c=ctxFor(e);if(!c)f=2;}
     const o={cd:cd,e:e,f:f,c:c,res:null};
     if(f<2)Object.assign(o,opts(e));
@@ -12936,7 +13197,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   }
   function typeHtml(){
     return '<input id="cic-in" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sua resposta" style="width:100%;margin:8px 0">'+
-      '<button type="button" class="btn wide primary" id="cic-check">Verificar</button>';
+      (cur.e.py?zhTones("cic-in")+'<p class="help" id="cic-zh" role="status"></p>':"")+'<button type="button" class="btn wide primary" id="cic-check">Verificar</button>';
   }
   function render(){
     if(ci>=deck.length&&et){const e2=et;et=null;e2.end(ok,bad);return;}
@@ -12953,14 +13214,14 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     const e=cur.e,dr=cur.f===5?"":drawSvg(S.lang,e.w,e.pt),w=e._c?e.w:full(e);let b="";
     if(cur.f===0)b=(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="card-w">'+esc(w)+"</p><p class=\"help\">O que significa?</p>"+optsHtml();
     else if(cur.f===1)b='<p class="help">Ouça a palavra e escolha o significado.</p><p>'+speakBtn(w)+' <button type="button" class="btn" id="cic-show">Mostrar a palavra (sem áudio)</button></p><p class="card-w" id="cic-word"></p>'+optsHtml();
-    else if(cur.f===4)b='<p class="help">Ouça, repita em voz alta e escreva.</p>'+(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="card-w">'+esc(e.pt)+" "+speakBtn(w).replace(/aria-label="[^"]*"/,'aria-label="Ouvir a palavra"')+"</p>"+typeHtml();
+    else if(cur.f===4)b='<p class="help">Ouça, repita em voz alta e escreva'+(e.py?" em pinyin, com o tom":"")+'.</p>'+(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="card-w">'+esc(e.pt)+" "+speakBtn(w).replace(/aria-label="[^"]*"/,'aria-label="Ouvir a palavra"')+"</p>"+typeHtml();
     else if(cur.f===5)b='<p class="help">Escreva esta frase em '+esc(LNAME[S.lang].toLowerCase())+':</p><p class="card-w">'+esc(e.pt)+"</p>"+typeHtml().replace('<input id="cic-in" class="field" type="text"','<textarea id="cic-in" class="field" rows="2"').replace('margin:8px 0">','margin:8px 0"></textarea><p id="cic-tip"><button type="button" class="btn small" id="cic-hint">Dica: primeira letra de cada palavra</button></p>');
-    else if(cur.f===2)b=(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="help">Escreva em '+esc(LNAME[S.lang])+':</p><p class="card-w">'+esc(e.pt)+"</p>"+typeHtml();
+    else if(cur.f===2)b=(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="help">Escreva em '+(e.py?"pinyin, com o tom":esc(LNAME[S.lang]))+':</p><p class="card-w">'+esc(e.pt)+"</p>"+typeHtml();
     else{
       const re=new RegExp("(^|[^\\p{L}\\p{N}])"+e.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","giu");
       b='<p class="help">Complete a frase:</p><p class="card-w">'+esc(cur.c.s.replace(re,(m,p)=>p+"_____"))+'</p><p class="help">Significa: '+esc(cur.c.pt)+"<br>Palavra que falta: «"+esc(e.pt)+"»</p>"+typeHtml();
     }
-    if((cur.f===2||cur.f===3)&&typeof gdWilted==="function"&&gdWilted(S.lang,e.w))b+='<p class="help">Precisa de água. Dica: começa com «'+esc(e.w.charAt(0))+'»</p>';
+    if((cur.f===2||cur.f===3)&&typeof gdWilted==="function"&&gdWilted(S.lang,e.w))b+='<p class="help">Precisa de água. Dica: começa com «'+esc((e.p||e.w).charAt(0))+'»</p>';
     openSheet(et?et.title:"Ciclo da palavra",head()+b,false);
     const i=$("#cic-in");if(i)i.focus();
   }
@@ -12984,6 +13245,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     const i=$("#cic-in");if(!i)return;const v=i.value.trim();if(!v)return;
     const e=cur.e,n=norm(v);
     if(cur.f===5){cur.chk=phraseCheck(v,e.w);feedback(cur.chk.ok,v);return;}
+    if(e.py){const r=zhCheck(v,e);if(r===1&&!cur.tt){cur.tt=1;$("#cic-zh").textContent="As letras estão certas. Confira o tom e tente de novo.";i.focus();return;}feedback(r===2,v);return;}
     feedback(n===norm(e.w)||((cur.f===2||cur.f===4)&&n===norm(full(e))),v);
   }
   function start(only){ /* only: Set de chaves, para regar só as palavras de uma Cena (trilha.js); {title,keys,end} = revisão da etapa (etapas.js) */
@@ -13134,7 +13396,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     const n=REQ[i+1]||null;let near=0;
     if(n){near=1;["w","s","g","r"].forEach(k=>{if(n[k])near=Math.min(near,have[k]/n[k]);});}
     const half=i>=0&&n&&near>=QUASE;
-    return {lang:l,i:i,max:max,any:full+solo+have.s+have.g+have.r>0,full:full,solo:solo,have:have,top:top,
+    return {lang:l,i:i,max:max,any:l!=="zh"&&full+solo+have.s+have.g+have.r>0,full:full,solo:solo,have:have,top:top,
       next:n?LV[i+1]:null,need:n,code:i<0?"<A1":half?LV[i]+"/"+LV[i+1]:LV[i]};
   }
   const codeText=c=>c==="<A1"?"rumo ao A1":"~"+c;
@@ -13180,8 +13442,11 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   }
   function head(r){return '<p class="cefr-n"><span>'+LNAME[r.lang]+"</span><b>"+codeText(r.code)+"</b></p>";}
   /* resumo curto, para o painel de pontos */
-  window.cefrShort=l=>{const r=cefrOf(l);return '<h3 class="sub">Nível estimado</h3>'+head(r)+ruler(r)+'<p class="help">Estimativa do app, não é certificado. Os detalhes estão em Estatísticas.</p>';};
+  /* mandarim: o exame chinês (HSK) não tem equivalência aceita com A1–C2, e o app só tem 1 Cena */
+  const ZHNO='<p class="help">Ainda não há estimativa de nível para o mandarim: só existe uma Cena, e a prova chinesa (HSK) não tem uma equivalência aceita com a escala A1–C2.</p>';
+  window.cefrShort=l=>{if(l==="zh")return '<h3 class="sub">Nível estimado</h3>'+ZHNO;const r=cefrOf(l);return '<h3 class="sub">Nível estimado</h3>'+head(r)+ruler(r)+'<p class="help">Estimativa do app, não é certificado. Os detalhes estão em Estatísticas.</p>';};
   function boxHtml(l){
+    if(l==="zh")return '<div class="cefr">'+ZHNO+"</div>";
     const r=cefrOf(l),ot=Object.keys(LNAME).filter(x=>x!==l).map(cefrOf).filter(x=>x.any);
     return '<div class="cefr">'+head(r)+ruler(r)+
       '<p class="help">'+(r.any?"Estimativa do app pelo que você praticou aqui. Não é certificado.":"Faça a primeira lição para a estimativa começar.")+"</p>"+falta(r)+
@@ -13453,7 +13718,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   };
   /* degraus que a fila de revisão perde ao errar: 1 se a palavra é Flor/Fruto, 2 nos demais */
   window.gdDrop=function(rvKey){
-    const m=/^(fr|it|en|de):v\|(.+)$/.exec(rvKey||"");if(!m)return 2;
+    const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(rvKey||"");if(!m)return 2;
     const g=S.gd[m[1]+":"+m[2].toLowerCase().slice(0,40)];return g&&g[0]>=2?1:2;
   };
   window.gdRec=rec;
@@ -13490,7 +13755,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
   /* até 3 palavras murchas por sessão; as demais ficam para outro dia */
   window.gdCap=function(keys,max){
     max=max||3;let n=0;
-    return keys.filter(k=>{const m=/^(fr|it|en|de):v\|(.+)$/.exec(k);if(!m)return true;
+    return keys.filter(k=>{const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(k);if(!m)return true;
       const g=S.gd[m[1]+":"+m[2].toLowerCase().slice(0,40)];if(g&&g[4]){return ++n<=max;}return true;});
   };
   tick();
@@ -13634,14 +13899,14 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
     const pr=q.dataset.g.split("|"),g=G.find(x=>x.key===pr[0]),x=g&&g.items[+pr[1]];if(!x)return;
     const e=x.e;
     if(b.dataset.gdw==="start"){
-      q.innerHTML='<p><b>Como se escreve em '+LNAME[S.lang]+'?</b> «'+esc(e.pt)+'»</p>'+(e.a?'<p class="help">Pode escrever só a palavra, sem o artigo.</p>':"")+'<input type="text" id="gd-in" class="gd-in" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Sua resposta"><div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-gdw="ok">Conferir</button></div><p class="help" id="gd-res" aria-live="polite"></p>';
+      q.innerHTML='<p><b>Como se escreve em '+(e.py?"pinyin, com o tom":LNAME[S.lang])+'?</b> «'+esc(e.pt)+'»</p>'+(e.a?'<p class="help">Pode escrever só a palavra, sem o artigo.</p>':"")+'<input type="text" id="gd-in" class="gd-in" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Sua resposta">'+(e.py?zhTones("gd-in"):"")+'<div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-gdw="ok">Conferir</button></div><p class="help" id="gd-res" aria-live="polite"></p>';
       const inp=document.getElementById("gd-in");inp.focus();
       inp.addEventListener("keydown",kv=>{if(kv.key==="Enter"){kv.preventDefault();q.querySelector("[data-gdw=ok]").click();}});
       return;
     }
     if(b.dataset.gdw==="ok"){
       const v=n2(document.getElementById("gd-in").value);if(!v)return;
-      const ok=v===n2(e.w)||v===n2(full(e));
+      const ok=e.py?zhCheck(document.getElementById("gd-in").value,e)===2:v===n2(e.w)||v===n2(full(e));
       const key=S.lang+":v|"+e.w.toLowerCase(),cur=S.rvv[key];
       window.GDFORM=2;try{skRec(e.w,e.pt,ok);}finally{window.GDFORM=undefined;}
       if(ok&&cur){srsApply(S.rvv,key,true);save();}
@@ -13671,7 +13936,7 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
    Botão «Compartilhar meu jardim» (Meu jardim): link, imagem ou texto. O link leva DENTRO do endereço (?jardim=...) só: idioma, quantas plantas em cada estágio,
    total de palavras e um nome opcional que a pessoa digita. Nada vai a servidor. Quem abre o link vê o jardim (só leitura) e um convite para fazer o seu. */
 (function(){
-  const LN={fr:"francês",it:"italiano",en:"inglês",de:"alemão"};
+  const LN={fr:"francês",it:"italiano",en:"inglês",de:"alemão",zh:"mandarim"};
   const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   const unb=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)));};
   const base=()=>location.origin+location.pathname.replace(/index\.html$/,"");
@@ -13791,6 +14056,9 @@ const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». An
    Cena já concluída sem registro (feita antes desta versão) não vira pendência: fica só como sugestão quando não há Cena nova.
    O Jardim depende do dia (as palavras voltam em 1 ou 2 dias), por isso não segura a próxima Cena. A ordem dos passos é julgamento de Claude, sem fonte. */
 const TRL_STEPS=[[1,"Palavra e tradução","Ligue as palavras, ouça e escreva"],["s","Do som à escrita","Como se fala e como se escreve"],[2,"Frase na situação","Frases úteis e diálogo"],["g","Gramática","Uma regra e perguntas curtas"],[4,"Da tradução à escrita","Leia em português e escreva no idioma"],[8,"Leitura do tema","Frases curtas para ler, com tradução"],[16,"Regar no Jardim","As palavras voltam para você lembrar"]];
+/* nome e descrição de cada passo; em mandarim, os caracteres ficam no lugar do «Do som à escrita» e escrever é em pinyin */
+const TRL_ZH={s:["Do desenho ao caractere","A ideia, as partes e os traços"],"1":["Tons e palavras","Ouça, ligue as palavras e reconheça o tom"],"4":["Escrever em pinyin","As letras e o tom de cada palavra"]};
+const trlNm=(i,d)=>{const s=TRL_STEPS[i],z=S.lang==="zh"&&TRL_ZH[s[0]];return z?z[d?1:0]:s[d?2:1];};
 const trlScenes=()=>VOLUME3.pages.filter(p=>p.type==="cena"&&pageInLang(p));
 const trlKey=p=>S.lang+":"+p.id;
 const trlData=p=>__cenaData[S.lang][p.cn];
@@ -13889,7 +14157,7 @@ function trailHtml(a){
   const rows=TRL_STEPS.map((s,i)=>{
     if(!trlHas(a,i))return "";
     const jd=s[0]===16,ok=trlOk(a,i),on=i===cur&&(!jd||w.due>0);n++;
-    let d=s[2],lab=i===0?"Começar":"Continuar",can=!jd;
+    let d=trlNm(i,1),lab=i===0?"Começar":"Continuar",can=!jd;
     if(s[0]==="s")d=etSom(a);
     if(s[0]==="g")d=etGram(a);
     if(s[0]===8)d=catName(read.tema)+": frases curtas para ler, com tradução";
@@ -13897,7 +14165,7 @@ function trailHtml(a){
       can=w.due>0;lab="Regar";
       d=w.due?w.due+(w.due>1?" palavras precisam":" palavra precisa")+" de água hoje":w.days&&(b&3)===3?"As palavras voltam "+(w.days===1?"amanhã":"em "+w.days+" dias"):"As palavras voltam 1 ou 2 dias depois da Cena";
     }
-    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":n)+'</span><span class="trl-t"><b>'+s[1]+"</b><small>"+esc(d)+"</small></span>";
+    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":n)+'</span><span class="trl-t"><b>'+trlNm(i)+"</b><small>"+esc(d)+"</small></span>";
     return '<li class="'+(ok?"ok":"")+(on?" on":"")+'">'+(can?'<button type="button" class="trl-s" data-trl="'+i+'"'+(on?' aria-current="step"':"")+">"+body+(on?'<span class="trl-go">'+lab+"</span>":ok?'<span class="vh">feito</span>':"")+"</button>":'<div class="trl-s">'+body+"</div>")+"</li>";
   }).join("");
   return '<div id="trl" data-id="'+a.id+'"><ol class="trl-l">'+rows+"</ol>"+
@@ -13973,7 +14241,7 @@ function phrasePick(scenes,n){
   for(let k=0;out.length<n&&by.some(l=>k<l.length);k++)sh0(by).forEach(l=>{if(l[k]&&out.length<n)out.push({t:"p",s:l[k][0],pt:l[k][1]});});
   return out.sort((a,b)=>a.s.length-b.s.length);
 }
-const phraseScenes=()=>trlScenes().filter(p=>trlBits(p)&2);
+const phraseScenes=()=>S.lang==="zh"?[]:trlScenes().filter(p=>trlBits(p)&2);
 function trainPhrases(){
   startCiclo({title:"Frases para escrever",keys:[],phrases:phrasePick(phraseScenes(),5),end:(ok,bad)=>openSheet("Frases: "+ok+" de "+(ok+bad),'<p class="help">Frases das Cenas que você já fez. Repetir a mesma frase outro dia ajuda a guardar.</p><button type="button" class="btn wide primary" id="train-trad">Mais 5 frases</button>',false)});
 }
@@ -13999,6 +14267,7 @@ const GRAMCENA=["classes","artigos","plural","presente","negacao","possessivos",
 const _som={};
 function somList(){
   if(_som[S.lang])return _som[S.lang];
+  if(S.lang==="zh")return _som.zh=[VOLUME2.pages.filter(p=>p.type==="hanzi")];
   const by=t=>VOLUME2.pages.filter(p=>p.type===t&&pageInLang(p)),so=by("som"),pa=by("sons"),fa=by("fala");
   const at={6:[5,8,10,12,14,15],5:[5,8,10,12,14],4:[5,8,11,14]}[Math.max(4,14-so.length)]||[];
   const out=[by("alfabeto")];
@@ -14006,7 +14275,7 @@ function somList(){
   out.push(fa.slice(0,1),fa.slice(1,2));
   return _som[S.lang]=out;
 }
-const somOf=p=>(somList()[p.n-1]||[]).filter(x=>x.type==="som"||canHear());
+const somOf=p=>(somList()[p.n-1]||[]).filter(x=>x.type==="som"||x.type==="hanzi"||canHear());
 const gramOf=p=>VOLUME4.pages.filter(x=>x.id===GRAMCENA[p.n-1]+"-1"&&pageInLang(x));
 /* v1.112 (pedido dela, 29/12/2026): o que estava solto entra no caminho, sem linha nova na tela.
    1. Palavras básicas (perguntas, números, cores, clima, verbos, descrições) quase não apareciam nas Cenas: cada Cena traz um grupo, no fim de «Palavra e tradução» (cenas.js).
@@ -14047,12 +14316,13 @@ function rvAfter(p){const i=rvStage(p);return i<0?null:rvNext(i);}
   if(i>=0&&!rvNext(i))etMark(i,1);
   return r;
 };}
-const etSom=p=>{const x=somOf(p)[0];return !x?"":x.type==="alfabeto"?"O alfabeto":x.type==="som"?x.meta:x.type==="sons"?"Sons parecidos":"Sons difíceis";};
+const etSom=p=>{const x=somOf(p)[0];return !x?"":x.type==="alfabeto"?"O alfabeto":x.type==="hanzi"?x.meta:x.type==="som"?x.meta:x.type==="sons"?"Sons parecidos":"Sons difíceis";};
 const etGram=p=>{const x=gramOf(p)[0],t=x&&VOLUME4.types.find(y=>y[0]===x.type);return t?t[2]:"";};
 const etBits=i=>((S.trl||{})[S.lang+":etapa-"+(i+1)]||[0])[0];
 function etMark(i,bit){if(!S.trl)S.trl={};S.trl[S.lang+":etapa-"+(i+1)]=[etBits(i)|bit,Date.now()];save();}
 function etScenes(i){let a=0;for(let k=0;k<i;k++)a+=ETAPAS[k].n;const l=trlScenes();return i===ETAPAS.length-1?l.slice(a):l.slice(a,a+ETAPAS[i].n);}
-function etItems(i){return etScenes(i).map(p=>({i:i,k:"cena",p:p,done:isDone(p)&&!(trlRec(p)&&trlOpen(p))})).concat([{i:i,k:"rev",done:!!(etBits(i)&1)}]);}
+function etItems(i){if(!etScenes(i).length)return []; /* mandarim: só há Cenas na 1ª etapa */
+  return etScenes(i).map(p=>({i:i,k:"cena",p:p,done:isDone(p)&&!(trlRec(p)&&trlOpen(p))})).concat([{i:i,k:"rev",done:!!(etBits(i)&1)}]);}
 /* etapa feita = todas as Cenas dela feitas; a revisão tem a própria marca, para quem já tinha Cenas antes desta versão não perder o ✓ */
 const etDone=i=>etItems(i).every(x=>x.k!=="cena"||x.done);
 /* o que vem agora: a Cena começada; senão a próxima Cena nova, mas antes dela a revisão da etapa que acabou de fechar */
@@ -14085,8 +14355,8 @@ function etReview(i){
     etMark(i,2);const nx=rvNext(i);
     if(nx){closeSheet();startLesson(nx);return;}
     etMark(i,1);const n=etNow(),left=!etDone(i);
-    openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam em Praticar.":"")+"</p>"+
-      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando em Praticar, e há mais lições na Biblioteca.</p>")+
+    openSheet(left?"Revisão concluída":S.lang==="zh"?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam em Praticar.":"")+"</p>"+
+      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':S.lang==="zh"?"<p>Por enquanto, o mandarim só tem esta Cena. As palavras continuam voltando em Praticar.</p>":"<p>Você concluiu as 6 etapas. As palavras continuam voltando em Praticar, e há mais lições na Biblioteca.</p>")+
       '<button type="button" class="btn wide" data-et-map>Ver as etapas</button>',false);
   }});
 }
@@ -14098,6 +14368,7 @@ function renderEtapas(){
   const el=$("#etapas");if(!el)return;
   const now=etNow();
   el.innerHTML=ETAPAS.map((E,i)=>{
+    if(!etItems(i).length)return "";
     const ok=etDone(i),on=!!now&&now.i===i;
     const row='<button type="button" class="et-r'+(ok?" ok":"")+'" data-etapa="'+i+'"'+(on?' aria-current="step"':"")+'><span class="et-n">'+(ok?'✓<span class="vh">feita</span>':i+1)+"</span><b>"+E.t+'</b><span class="et-lv">'+etLv(i)+"</span></button>";
     return (i===0?'<h3 class="et-h">Básico</h3>':i===4?'<h3 class="et-h">Intermediário</h3>':"")+(on?'<div class="et-now">'+row+'<button type="button" class="btn primary wide" data-et-now>'+(now.k==="rev"?(etOn(now)?"Continuar a revisão":"Fazer a revisão"):etItems(i).some(x=>x.done||etOn(x))?"Continuar":"Começar")+"</button></div>":row);
@@ -14134,7 +14405,7 @@ document.addEventListener("click",e=>{
 /* ----- Início: só em que etapa a pessoa está ----- */
 function renderPath(){
   const n=etNow();
-  $("#et-line").innerHTML=LNAME[S.lang]+" · "+(n?"Etapa "+(n.i+1)+" · "+esc(ETAPAS[n.i].t):"6 etapas concluídas");
+  $("#et-line").innerHTML=LNAME[S.lang]+" · "+(n?"Etapa "+(n.i+1)+" · "+esc(ETAPAS[n.i].t):S.lang==="zh"?"primeira Cena concluída":"6 etapas concluídas");
 }
 /* ----- dentro da Cena: uma barra só, com um pedaço por assunto ----- */
 function segScene(){
@@ -14157,7 +14428,7 @@ function renderSeg(){
   const c=segStep(a),st=TRL_STEPS.map((_,i)=>i).filter(i=>TRL_STEPS[i][0]!==16&&trlHas(a,i));
   el.innerHTML=st.map(i=>'<i class="'+(i===c?"on":trlOk(a,i)?"ok":"")+'"></i>').join("");
   el.setAttribute("aria-label","Assunto "+(st.indexOf(c)+1)+" de "+st.length+" desta Cena");
-  $("#g-title").textContent=TRL_STEPS[c][1];$("#g-sub").textContent=a.sub;$("#g-new").hidden=true;
+  $("#g-title").textContent=trlNm(c);$("#g-sub").textContent=a.sub;$("#g-new").hidden=true;
   $("#s-game [data-back]").dataset.back="etapa";ETV=ETAPAS.findIndex((_,i)=>etScenes(i).indexOf(a)>=0);
 }
 {const _sp=startPage;startPage=function(){const r=_sp.apply(this,arguments);renderSeg();return r;};}
@@ -15070,6 +15341,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.115.0", "d": "2027-01-02", "t": ["Mandarim, em teste: uma Cena completa, «你好», para cumprimentar e dizer o seu nome. Para abrir: Lições → botão do idioma, no alto → 中文", "A Cena tem quatro partes: tons e palavras, do desenho ao caractere, frases e escrita em pinyin", "Você vê de onde vem o caractere, o que cada parte significa e treina os traços com o dedo", "As palavras foram gravadas por pessoas. As frases usam vozes geradas por computador", "Em Estatísticas e no Dicionário, o idioma agora é escolhido em um menu"]},
 {"v": "1.114.0", "d": "2027-01-02", "t": ["Amigos ganhou uma tela própria. Cada amigo tem um cartão com o jardim dele, os números e três botões: Cutucar, Regar e Desafiar. Para abrir: Início → Amigos", "Convites e ajustes de Amigos ficaram em telas separadas. Em Ajustes, você escolhe o que os amigos veem", "Cerca de 230 ilustrações novas em aquarela para palavras do dia a dia: pessoas, comidas, saúde, cidade, cores e ações. Exemplos: «kettle», «zaino», «Großmutter»", "Os últimos desenhos antigos também viraram aquarela, como os ícones do Perfil", "Letras e sons: 46 lições novas na Pronúncia mostram quando a mesma letra tem sons diferentes, como o c de «café» e o de «ciel» em francês. Você escolhe o som, acha a palavra que soa diferente e escreve", "Duas lições de Letras e sons entram na revisão de cada etapa. O seu progresso continua o mesmo"]},
 {"v": "1.113.0", "d": "2026-12-29", "t": ["Vozes novas, com mais entonação, nas palavras, frases, Cenas e jogos dos quatro idiomas. Em italiano, os diálogos têm um homem e uma mulher. As vozes são geradas por computador. Os livros inteiros continuam com a voz do seu aparelho", "Treino agora se chama Praticar. O botão grande «Revisar agora» traz o que é hora de rever, e embaixo ficam poucas linhas: escrever frases, pouco tempo, jogos, por assunto e verbos", "A Biblioteca saiu do fim de Lições e está em Praticar, em «Por assunto». Lições ficou só com as 6 etapas", "Vocabulário em 3 grupos: Conhecer, Reconhecer e Escrever, tema por tema", "Os jogos feitos com frases dos livros (citação, trecho, sentido e ouvir) estão em Livros", "Ao terminar uma leitura ou um capítulo, você pode guardar de 3 a 5 expressões. Elas voltam no dia seguinte, em «Revisar agora»", "Estatísticas mostra primeiro as palavras que você domina. Nada foi apagado, e o seu progresso continua o mesmo"]},
 {"v": "1.112.0", "d": "2026-12-29", "t": ["Palavras básicas dentro das Cenas, de 6 a 10 por vez: perguntas, números, cores, clima, verbos e descrições. Exemplo: na feira você treina «zero», «undici», «venti»", "A revisão da etapa ficou completa: palavras e frases, a 2ª parte da gramática e, em três etapas, uma conversa com escolhas. Um assunto por tela", "Dá para parar no meio da revisão e continuar depois, ou pular o resto", "Se você já fez Cenas antes, as palavras básicas que faltaram entram nas próximas. O seu progresso continua o mesmo"]},
@@ -15078,8 +15350,7 @@ const NOVIDADES=[
 {"v": "1.109.0", "d": "2026-12-28", "t": ["Trilha da Cena: cada Cena agora tem 5 passos. Palavras e gênero, frase na situação, ouvir e escrever, leitura do tema e regar no Jardim. Para abrir: Lições", "Início: o cartão grande é a Cena de hoje. A revisão ficou numa linha menor, logo abaixo. As Cenas que você já fez continuam feitas", "Lições: a trilha fica em cima, e «Ver catálogo completo» abre as Cenas, as séries e os 5 volumes. Cada volume diz para que serve", "Filtros: «Jogo» agora se chama «Atividade», e a caixa fica fechada quando não há filtro em uso", "Treino e Estatísticas mostram um objetivo curto. Exemplo: rever «stipendio» e fechar a Cena «No restaurante»", "Alemão: 14 Cenas novas, com ilustração própria. Agora são 17, os mesmos assuntos do francês e do italiano. Exemplo: «halb neun» é 8h30, e não 9h30", "4 séries novas: «Plan Cœur» (francês), «Guida astrologica per cuori infranti» (italiano), «Abbott Elementary» (inglês) e «Biohackers» (alemão). Para abrir: Lições → Ver catálogo completo → Séries", "As 17 séries mostram o lugar da história e o nível estimado por nós, por exemplo B1-B2", "3 exercícios novos nas séries: montar uma mensagem curta, escolher entre a frase formal e a informal, e ouvir e completar (dá para fazer sem áudio)", "As frases novas foram escritas por Claude, sem fonte conferida. Nada foi copiado das séries"]},
 {"v": "1.108.1", "d": "2026-12-28", "t": ["Estatísticas: a tradução ao lado da palavra voltou a ser a certa. Exemplo: «stipendio» aparecia como «ciclo», e agora aparece como «salário»", "Estatísticas: a conta de páginas usa só as que existem hoje, e a lista de partidas mostra todos os tipos de lição", "Alemão, Séries e «Do som à escrita» agora dizem se alguém já revisou o texto", "Amigos: «1 dia seguido», no singular"]},
 {"v": "1.108.0", "d": "2026-12-28", "t": ["O nível por pontos («Nív. 27») saiu. No lugar, o app estima o seu nível em cada idioma, na escala europeia que vai de A1 a C2", "A conta usa 4 coisas: palavras dominadas, cenas e conversas, assuntos de gramática e leituras de livros. Exemplo: o A1 pede 650 palavras, 5 cenas e 5 assuntos de gramática", "Em Estatísticas, você vê quanto falta para o próximo nível e como o app calcula, com as fontes", "É uma estimativa, não um certificado. Só conta o que você fez no app, e ele nunca dá C1 nem C2, porque não avalia fala livre nem redação", "No Início, o nível do idioma aparece no alto. Pontos, sequência e conquistas continuam iguais", "Consertado: o app esquecia as palavras mais antigas de um idioma depois de 1.500 palavras. Agora ele guarda até 4.000"]},
-{"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]},
-{"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]}
+{"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]}
 ]
 function renderNews(){
   const el=$("#news-list");if(!el)return;
@@ -15291,11 +15562,11 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#op
     if(!window.speechSynthesis){box.textContent="Este navegador não tem fala (texto para voz). Os exercícios com áudio levam «(com áudio)» no nome; os outros funcionam sem som.";return;}
     const vs=speechSynthesis.getVoices();
     if(!vs||!vs.length){box.textContent="O aparelho ainda não informou a lista de vozes. Toque em um dos botões abaixo para testar.";return;}
-    box.innerHTML=["fr","it","en","de"].map(l=>{const v=pickVoice(SPEECH[l]);return "<b>"+LNAME[l]+"</b>: "+(v?esc(v.name)+" ("+esc(v.lang)+")":"<span class=\"bad\">nenhuma voz encontrada: vai sair com sotaque errado</span>");}).join("<br>");
+    box.innerHTML=["fr","it","en","de","zh"].map(l=>{const v=pickVoice(SPEECH[l]);return "<b>"+LNAME[l]+"</b>: "+(v?esc(v.name)+" ("+esc(v.lang)+")":"<span class=\"bad\">nenhuma voz encontrada: vai sair com sotaque errado</span>");}).join("<br>");
   }
   paint();
   if(window.speechSynthesis){try{speechSynthesis.addEventListener("voiceschanged",paint);}catch(_){}}
-  const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin."};
+  const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin.",zh:"你好！"};
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest("[data-voice-test]");if(!b)return;
     const l=b.dataset.voiceTest;speak(TESTE[l],null,l);

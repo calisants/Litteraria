@@ -1,7 +1,8 @@
 /* ===== Vozes do app (v1.113): áudios gerados antes (MP3 em ../audio/<idioma>/<chave>.mp3), por tools/audio/.
    ../audio/<idioma>.txt = as chaves que existem, juntas (10 letras cada). Texto sem áudio, sem internet ou com erro: fala a voz do aparelho (deviceSpeak, p3.js). ===== */
 /* o que se fala: sem a explicação em português do fim («(aller)») nem o rótulo antes da frase */
-const spoken=t=>String(t).replace(/\u00a0/g," ").replace(/^Subjuntivo formal: /,"").replace(/ \([^()]*\)$/,"").trim();
+const spoken=t=>/[\u4e00-\u9fff]/.test(t)?String(t).replace(/[^\u3400-\u9fff，。！？、]/g,""): /* mandarim: o pinyin ao lado não se fala */
+  String(t).replace(/\u00a0/g," ").replace(/^Subjuntivo formal: /,"").replace(/ \([^()]*\)$/,"").trim();
 function audioKey(t){
   let a=0x811c9dc5,b=0x1234567;
   for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,0x01000193)>>>0;b=Math.imul(b^c,0x5bd1e995)>>>0;b=(b^(b>>>15))>>>0;}

@@ -32,7 +32,8 @@
   function build(cd){
     const e=entry(cd);if(!e)return null;
     let f=cd.t==="p"?5:cd.f!==undefined?cd.f:formOf(cd),c=null;
-    if(cd.f===undefined&&f<4){const m=cd.k&&/^(fr|it|en|de):v\|(.+)$/.exec(cd.k);if(m&&typeof gdLastForm==="function"&&gdLastForm(m[1],m[2])===f)f=(f+1)%4;}
+    if(cd.f===undefined&&f<4){const m=cd.k&&/^(fr|it|en|de|zh):v\|(.+)$/.exec(cd.k);if(m&&typeof gdLastForm==="function"&&gdLastForm(m[1],m[2])===f)f=(f+1)%4;}
+    if(e.py&&f===3)f=2; /* mandarim: escrever é em pinyin */
     if(f===3){c=ctxFor(e);if(!c)f=2;}
     const o={cd:cd,e:e,f:f,c:c,res:null};
     if(f<2)Object.assign(o,opts(e));
@@ -44,7 +45,7 @@
   }
   function typeHtml(){
     return '<input id="cic-in" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sua resposta" style="width:100%;margin:8px 0">'+
-      '<button type="button" class="btn wide primary" id="cic-check">Verificar</button>';
+      (cur.e.py?zhTones("cic-in")+'<p class="help" id="cic-zh" role="status"></p>':"")+'<button type="button" class="btn wide primary" id="cic-check">Verificar</button>';
   }
   function render(){
     if(ci>=deck.length&&et){const e2=et;et=null;e2.end(ok,bad);return;}
@@ -61,14 +62,14 @@
     const e=cur.e,dr=cur.f===5?"":drawSvg(S.lang,e.w,e.pt),w=e._c?e.w:full(e);let b="";
     if(cur.f===0)b=(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="card-w">'+esc(w)+"</p><p class=\"help\">O que significa?</p>"+optsHtml();
     else if(cur.f===1)b='<p class="help">Ouça a palavra e escolha o significado.</p><p>'+speakBtn(w)+' <button type="button" class="btn" id="cic-show">Mostrar a palavra (sem áudio)</button></p><p class="card-w" id="cic-word"></p>'+optsHtml();
-    else if(cur.f===4)b='<p class="help">Ouça, repita em voz alta e escreva.</p>'+(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="card-w">'+esc(e.pt)+" "+speakBtn(w).replace(/aria-label="[^"]*"/,'aria-label="Ouvir a palavra"')+"</p>"+typeHtml();
+    else if(cur.f===4)b='<p class="help">Ouça, repita em voz alta e escreva'+(e.py?" em pinyin, com o tom":"")+'.</p>'+(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="card-w">'+esc(e.pt)+" "+speakBtn(w).replace(/aria-label="[^"]*"/,'aria-label="Ouvir a palavra"')+"</p>"+typeHtml();
     else if(cur.f===5)b='<p class="help">Escreva esta frase em '+esc(LNAME[S.lang].toLowerCase())+':</p><p class="card-w">'+esc(e.pt)+"</p>"+typeHtml().replace('<input id="cic-in" class="field" type="text"','<textarea id="cic-in" class="field" rows="2"').replace('margin:8px 0">','margin:8px 0"></textarea><p id="cic-tip"><button type="button" class="btn small" id="cic-hint">Dica: primeira letra de cada palavra</button></p>');
-    else if(cur.f===2)b=(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="help">Escreva em '+esc(LNAME[S.lang])+':</p><p class="card-w">'+esc(e.pt)+"</p>"+typeHtml();
+    else if(cur.f===2)b=(dr?'<div class="wdraw">'+dr+"</div>":"")+'<p class="help">Escreva em '+(e.py?"pinyin, com o tom":esc(LNAME[S.lang]))+':</p><p class="card-w">'+esc(e.pt)+"</p>"+typeHtml();
     else{
       const re=new RegExp("(^|[^\\p{L}\\p{N}])"+e.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","giu");
       b='<p class="help">Complete a frase:</p><p class="card-w">'+esc(cur.c.s.replace(re,(m,p)=>p+"_____"))+'</p><p class="help">Significa: '+esc(cur.c.pt)+"<br>Palavra que falta: «"+esc(e.pt)+"»</p>"+typeHtml();
     }
-    if((cur.f===2||cur.f===3)&&typeof gdWilted==="function"&&gdWilted(S.lang,e.w))b+='<p class="help">Precisa de água. Dica: começa com «'+esc(e.w.charAt(0))+'»</p>';
+    if((cur.f===2||cur.f===3)&&typeof gdWilted==="function"&&gdWilted(S.lang,e.w))b+='<p class="help">Precisa de água. Dica: começa com «'+esc((e.p||e.w).charAt(0))+'»</p>';
     openSheet(et?et.title:"Ciclo da palavra",head()+b,false);
     const i=$("#cic-in");if(i)i.focus();
   }
@@ -92,6 +93,7 @@
     const i=$("#cic-in");if(!i)return;const v=i.value.trim();if(!v)return;
     const e=cur.e,n=norm(v);
     if(cur.f===5){cur.chk=phraseCheck(v,e.w);feedback(cur.chk.ok,v);return;}
+    if(e.py){const r=zhCheck(v,e);if(r===1&&!cur.tt){cur.tt=1;$("#cic-zh").textContent="As letras estão certas. Confira o tom e tente de novo.";i.focus();return;}feedback(r===2,v);return;}
     feedback(n===norm(e.w)||((cur.f===2||cur.f===4)&&n===norm(full(e))),v);
   }
   function start(only){ /* only: Set de chaves, para regar só as palavras de uma Cena (trilha.js); {title,keys,end} = revisão da etapa (etapas.js) */

@@ -1,6 +1,6 @@
 // Service worker do Litteraria: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do index.html, troque o número em CACHE (v6 -> v7, e APP_VERSION no index.html).
-const CACHE = "mots-parole-v173"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
+const CACHE = "mots-parole-v174"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
 // Ilustrações (v1.79): guardadas à parte, na 1ª vez que aparecem; não se apagam a cada versão.
 const IMGCACHE = "litt-img-v3";
 // Áudios das vozes (v1.113): cada um fica guardado depois da 1ª vez que toca. Se um áudio for refeito, suba este número.
@@ -20,6 +20,7 @@ const ASSETS = [
   "./books/grimmde.js",
   "./books/sherlock.js",
   "./books/pinocchio.js",
+  "./zh/hanzi.js",
   "./icon-192.png",
   "./icon-512.png",
   "./badge-96.png",
@@ -71,7 +72,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin === self.location.origin && (url.pathname.indexOf("/img/d/") >= 0 || url.pathname.indexOf("/img/cenas/") >= 0 || url.pathname.indexOf("/img/jardim/") >= 0 || url.pathname.indexOf("/img/fundos/") >= 0)) {
+  if (url.origin === self.location.origin && (url.pathname.indexOf("/img/d/") >= 0 || url.pathname.indexOf("/img/cenas/") >= 0 || url.pathname.indexOf("/img/jardim/") >= 0 || url.pathname.indexOf("/img/fundos/") >= 0 || url.pathname.indexOf("/img/zh/") >= 0)) {
     event.respondWith(
       caches.open(IMGCACHE).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }))

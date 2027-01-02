@@ -31,12 +31,12 @@ function vocabItem(e){
   return {q:"Como se diz «"+e.pt+"»?",o:o,a:k,w:"«"+e.pt+"» = «"+full(e)+"».",s:full(e),k:e.w,lbl:e.pt,ok:[...new Set(Object.values(VOCAB[S.lang]).flat().filter(x=>x.pt===e.pt).flatMap(x=>[x.w,full(x)]))],_v:true};
 }
 function rvItem(key){
-  const m=/^(fr|it|en|de):([a-z]+)\|(\d+)\|(\d+)$/.exec(key);if(!m)return null;
+  const m=/^(fr|it|en|de|zh):([a-z]+)\|(\d+)\|(\d+)$/.exec(key);if(!m)return null;
   const pg=GRAM.items[m[1]]&&GRAM.items[m[1]][m[2]]&&GRAM.items[m[1]][m[2]][+m[3]-1];
   return pg&&pg[+m[4]]?{lang:m[1],type:m[2],id:m[2]+"|"+m[3]+"|"+m[4],it:pg[+m[4]]}:null;
 }
 function rvVocab(key){
-  const m=/^(fr|it|en|de):v\|(.+)$/.exec(key);if(!m)return null;
+  const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(key);if(!m)return null;
   const e=vIdx()[m[1]][m[2]];
   return e?{type:"vocab",id:"v|"+m[2],e:e}:null;
 }
@@ -110,6 +110,8 @@ function drillWord(){
   const all=Object.values(VOCAB[S.lang]).flat(),e=all[R0(all.length)],it=vocabItem(e);it._force=true;return it;
 }
 function startDrill(kind,tid){
+  /* mandarim: as perguntas de escrever comparam letras; o Ciclo sabe comparar pinyin com tom */
+  if(S.lang==="zh"){const l=kind==="f"?focusWords().l:kind==="r"?weakWords().slice(0,10):sh0(Object.values(vIdx().zh)).slice(0,6);startCiclo({title:"Praticar",keys:l.map(e=>"zh:v|"+e.w),forms:[0,1,2],end:(ok,bad)=>openSheet("Praticar: "+ok+" de "+(ok+bad),'<p class="help">As palavras que você errou voltam amanhã.</p>',false)});return;}
   lastDrill={kind:kind,tid:tid};
   P={id:"treino",type:"treino",n:0};
   showGame("Praticar",LNAME[S.lang]+" · "+(kind==="v"?"verbos: "+DRILL.labels[S.lang][tid]:kind==="f"?"foco sugerido":kind==="r"?"palavras que você errou":"palavras: português → "+LNAME[S.lang]));
@@ -134,9 +136,9 @@ function renderPraticar(){
     '<button type="button" class="nx-all" id="train-more">Revisar de outro jeito ›</button></div>'+
     '<div class="tiles one vols">'+
     (phraseScenes().length?row('id="train-trad"',"pen","Escrever frases","Leia em português e escreva em "+esc(LNAME[S.lang].toLowerCase())):"")+
-    row('id="train-short"',"clock","Tenho pouco tempo","2 minutos, 5 minutos ou cruzadas calmas")+
-    row('data-pick-vol="1"',"ball","Jogos","Cruzadas, memória e outros")+
-    row('id="go-lib"',"list","Por assunto","Gramática, pronúncia, vocabulário e conversas")+
+    row('id="train-short"',"clock","Tenho pouco tempo",S.lang==="zh"?"2 ou 5 minutos":"2 minutos, 5 minutos ou cruzadas calmas")+
+    (VOLUMES.find(v=>v.id===1).pages.some(pageInLang)?row('data-pick-vol="1"',"ball","Jogos","Cruzadas, memória e outros"):"")+
+    row('id="go-lib"',"list","Por assunto",S.lang==="zh"?"A Cena e os caracteres":"Gramática, pronúncia, vocabulário e conversas")+
     (Object.keys(L).length?row('id="train-verbs"',"ink","Verbos","Escreva cada verbo na forma certa"):"")+"</div>";
 }
 /* v1.113: os 4 jogos feitos com frases dos livros abrem em Livros */
@@ -150,10 +152,10 @@ $("#go-train").addEventListener("click",openTrainMenu);
 $("#s-praticar").addEventListener("click",e=>{
   if(e.target.closest("#go-lib"))return go("lib");
   if(e.target.closest("#train-now")){if(prDue())startReview();else if(focusGoal().text)startDrill("f");else if(window.__f5Open)__f5Open();return;}
-  if(e.target.closest("#train-short"))return openSheet("Tenho pouco tempo",trBtn('id="train-two"',"2 minutos: 3 passos")+trBtn('id="train-five"',"5 minutos: 6 passos")+trBtn('id="train-night"',"Cruzadas da noite: sem tempo e sem som"),false);
+  if(e.target.closest("#train-short"))return openSheet("Tenho pouco tempo",trBtn('id="train-two"',"2 minutos: 3 passos")+trBtn('id="train-five"',"5 minutos: 6 passos")+(S.lang==="zh"?"":trBtn('id="train-night"',"Cruzadas da noite: sem tempo e sem som")),false);
   if(e.target.closest("#train-more")){
     const due=typeof dueWords==="function"?dueWords().length:0,nw=weakWords().length;
-    return openSheet("Revisar de outro jeito",trBtn('id="train-cards"',"Cartões: Fácil ou Preciso rever ("+due+")",!due)+trBtn('id="train-mem"',"Memória com as palavras em revisão")+trBtn('data-train="r"',"Palavras que errei ("+nw+")",!nw)+trBtn('data-train="w"',"Palavras sorteadas: português → "+esc(LNAME[S.lang]))+(due?"":'<p class="help">Os Cartões voltam quando houver palavras para rever.</p>'),false);
+    return openSheet("Revisar de outro jeito",trBtn('id="train-cards"',"Cartões: Fácil ou Preciso rever ("+due+")",!due)+(S.lang==="zh"?"":trBtn('id="train-mem"',"Memória com as palavras em revisão"))+trBtn('data-train="r"',"Palavras que errei ("+nw+")",!nw)+trBtn('data-train="w"',"Palavras sorteadas: português → "+esc(LNAME[S.lang]))+(due?"":'<p class="help">Os Cartões voltam quando houver palavras para rever.</p>'),false);
   }
   if(e.target.closest("#train-verbs")){const L=DRILL.labels[S.lang]||{};openSheet("Verbos em "+LNAME[S.lang].toLowerCase(),Object.keys(L).map(t=>trBtn('data-train="v|'+esc(t)+'"',esc(L[t]))).join(""),false);}
 });

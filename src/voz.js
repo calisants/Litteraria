@@ -5,11 +5,11 @@
     if(!window.speechSynthesis){box.textContent="Este navegador não tem fala (texto para voz). Os exercícios com áudio levam «(com áudio)» no nome; os outros funcionam sem som.";return;}
     const vs=speechSynthesis.getVoices();
     if(!vs||!vs.length){box.textContent="O aparelho ainda não informou a lista de vozes. Toque em um dos botões abaixo para testar.";return;}
-    box.innerHTML=["fr","it","en","de"].map(l=>{const v=pickVoice(SPEECH[l]);return "<b>"+LNAME[l]+"</b>: "+(v?esc(v.name)+" ("+esc(v.lang)+")":"<span class=\"bad\">nenhuma voz encontrada: vai sair com sotaque errado</span>");}).join("<br>");
+    box.innerHTML=["fr","it","en","de","zh"].map(l=>{const v=pickVoice(SPEECH[l]);return "<b>"+LNAME[l]+"</b>: "+(v?esc(v.name)+" ("+esc(v.lang)+")":"<span class=\"bad\">nenhuma voz encontrada: vai sair com sotaque errado</span>");}).join("<br>");
   }
   paint();
   if(window.speechSynthesis){try{speechSynthesis.addEventListener("voiceschanged",paint);}catch(_){}}
-  const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin."};
+  const TESTE={fr:"Bonjour, je m'appelle Camille. J'habite à Paris.",it:"Ciao, mi chiamo Camilla. Abito a Roma.",en:"Hello, my name is Camila. I live in Rio.",de:"Hallo, ich heiße Camila. Ich wohne in Berlin.",zh:"你好！"};
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest("[data-voice-test]");if(!b)return;
     const l=b.dataset.voiceTest;speak(TESTE[l],null,l);

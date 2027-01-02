@@ -2,7 +2,7 @@
    Botão «Compartilhar meu jardim» (Meu jardim): link, imagem ou texto. O link leva DENTRO do endereço (?jardim=...) só: idioma, quantas plantas em cada estágio,
    total de palavras e um nome opcional que a pessoa digita. Nada vai a servidor. Quem abre o link vê o jardim (só leitura) e um convite para fazer o seu. */
 (function(){
-  const LN={fr:"francês",it:"italiano",en:"inglês",de:"alemão"};
+  const LN={fr:"francês",it:"italiano",en:"inglês",de:"alemão",zh:"mandarim"};
   const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   const unb=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)));};
   const base=()=>location.origin+location.pathname.replace(/index\.html$/,"");

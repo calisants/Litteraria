@@ -19,6 +19,7 @@ const BOOKTHEMES=BOOKS.map(b=>["livro-"+b.id,b.name+" ("+b.ln+")"]);
 /* Página sem «langs» = existe em francês, italiano e inglês. Em alemão também (v1.105), menos as páginas de som e de gramática que não têm conteúdo no idioma. */
 const pageInLang=p=>{
   if(p.langs)return p.langs.indexOf(S.lang)>=0;
+  if(S.lang==="zh")return false; /* mandarim: só as páginas feitas para ele */
   if(S.lang!=="de")return true;
   const T={sons:SONS,fala:FALA}[p.type]||(GRAM.items.fr[p.type]||GRAM.items.en[p.type]?GRAM.items:null);
   return !T||!!(T.de&&(T===GRAM.items?T.de[p.type]:T.de)||[])[p.n-1];

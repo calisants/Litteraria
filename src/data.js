@@ -180,7 +180,7 @@ for(const lang in RAW){
     VOCAB[lang][cat].forEach(it=>{POOL[lang]+=it.s;});
   }
 }
-function full(it){return it.a?(it.a.endsWith("'")?it.a+it.w:it.a+" "+it.w):it.w;}
+function full(it){return it.p?it.w+" "+it.p:it.a?(it.a.endsWith("'")?it.a+it.w:it.a+" "+it.w):it.w;}
 function genSearch(items,size,dirs,letters){
   const sorted=items.slice().sort((a,b)=>b.s.length-a.s.length);
   for(let attempt=0;attempt<80;attempt++){

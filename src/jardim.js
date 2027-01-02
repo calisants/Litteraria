@@ -36,7 +36,7 @@
   };
   /* degraus que a fila de revisão perde ao errar: 1 se a palavra é Flor/Fruto, 2 nos demais */
   window.gdDrop=function(rvKey){
-    const m=/^(fr|it|en|de):v\|(.+)$/.exec(rvKey||"");if(!m)return 2;
+    const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(rvKey||"");if(!m)return 2;
     const g=S.gd[m[1]+":"+m[2].toLowerCase().slice(0,40)];return g&&g[0]>=2?1:2;
   };
   window.gdRec=rec;
@@ -73,7 +73,7 @@
   /* até 3 palavras murchas por sessão; as demais ficam para outro dia */
   window.gdCap=function(keys,max){
     max=max||3;let n=0;
-    return keys.filter(k=>{const m=/^(fr|it|en|de):v\|(.+)$/.exec(k);if(!m)return true;
+    return keys.filter(k=>{const m=/^(fr|it|en|de|zh):v\|(.+)$/.exec(k);if(!m)return true;
       const g=S.gd[m[1]+":"+m[2].toLowerCase().slice(0,40)];if(g&&g[4]){return ++n<=max;}return true;});
   };
   tick();

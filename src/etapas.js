@@ -18,6 +18,7 @@ const GRAMCENA=["classes","artigos","plural","presente","negacao","possessivos",
 const _som={};
 function somList(){
   if(_som[S.lang])return _som[S.lang];
+  if(S.lang==="zh")return _som.zh=[VOLUME2.pages.filter(p=>p.type==="hanzi")];
   const by=t=>VOLUME2.pages.filter(p=>p.type===t&&pageInLang(p)),so=by("som"),pa=by("sons"),fa=by("fala");
   const at={6:[5,8,10,12,14,15],5:[5,8,10,12,14],4:[5,8,11,14]}[Math.max(4,14-so.length)]||[];
   const out=[by("alfabeto")];
@@ -25,7 +26,7 @@ function somList(){
   out.push(fa.slice(0,1),fa.slice(1,2));
   return _som[S.lang]=out;
 }
-const somOf=p=>(somList()[p.n-1]||[]).filter(x=>x.type==="som"||canHear());
+const somOf=p=>(somList()[p.n-1]||[]).filter(x=>x.type==="som"||x.type==="hanzi"||canHear());
 const gramOf=p=>VOLUME4.pages.filter(x=>x.id===GRAMCENA[p.n-1]+"-1"&&pageInLang(x));
 /* v1.112 (pedido dela, 29/12/2026): o que estava solto entra no caminho, sem linha nova na tela.
    1. Palavras básicas (perguntas, números, cores, clima, verbos, descrições) quase não apareciam nas Cenas: cada Cena traz um grupo, no fim de «Palavra e tradução» (cenas.js).
@@ -66,12 +67,13 @@ function rvAfter(p){const i=rvStage(p);return i<0?null:rvNext(i);}
   if(i>=0&&!rvNext(i))etMark(i,1);
   return r;
 };}
-const etSom=p=>{const x=somOf(p)[0];return !x?"":x.type==="alfabeto"?"O alfabeto":x.type==="som"?x.meta:x.type==="sons"?"Sons parecidos":"Sons difíceis";};
+const etSom=p=>{const x=somOf(p)[0];return !x?"":x.type==="alfabeto"?"O alfabeto":x.type==="hanzi"?x.meta:x.type==="som"?x.meta:x.type==="sons"?"Sons parecidos":"Sons difíceis";};
 const etGram=p=>{const x=gramOf(p)[0],t=x&&VOLUME4.types.find(y=>y[0]===x.type);return t?t[2]:"";};
 const etBits=i=>((S.trl||{})[S.lang+":etapa-"+(i+1)]||[0])[0];
 function etMark(i,bit){if(!S.trl)S.trl={};S.trl[S.lang+":etapa-"+(i+1)]=[etBits(i)|bit,Date.now()];save();}
 function etScenes(i){let a=0;for(let k=0;k<i;k++)a+=ETAPAS[k].n;const l=trlScenes();return i===ETAPAS.length-1?l.slice(a):l.slice(a,a+ETAPAS[i].n);}
-function etItems(i){return etScenes(i).map(p=>({i:i,k:"cena",p:p,done:isDone(p)&&!(trlRec(p)&&trlOpen(p))})).concat([{i:i,k:"rev",done:!!(etBits(i)&1)}]);}
+function etItems(i){if(!etScenes(i).length)return []; /* mandarim: só há Cenas na 1ª etapa */
+  return etScenes(i).map(p=>({i:i,k:"cena",p:p,done:isDone(p)&&!(trlRec(p)&&trlOpen(p))})).concat([{i:i,k:"rev",done:!!(etBits(i)&1)}]);}
 /* etapa feita = todas as Cenas dela feitas; a revisão tem a própria marca, para quem já tinha Cenas antes desta versão não perder o ✓ */
 const etDone=i=>etItems(i).every(x=>x.k!=="cena"||x.done);
 /* o que vem agora: a Cena começada; senão a próxima Cena nova, mas antes dela a revisão da etapa que acabou de fechar */
@@ -104,8 +106,8 @@ function etReview(i){
     etMark(i,2);const nx=rvNext(i);
     if(nx){closeSheet();startLesson(nx);return;}
     etMark(i,1);const n=etNow(),left=!etDone(i);
-    openSheet(left?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam em Praticar.":"")+"</p>"+
-      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':"<p>Você concluiu as 6 etapas. As palavras continuam voltando em Praticar, e há mais lições na Biblioteca.</p>")+
+    openSheet(left?"Revisão concluída":S.lang==="zh"?"Revisão concluída":"Etapa "+(i+1)+" concluída",'<p class="help">'+esc(ETAPAS[i].t)+": "+ok+" de "+(ok+bad)+" certas, entre palavras e frases."+(bad?" As palavras que você errou voltam em Praticar.":"")+"</p>"+
+      (n?'<p><b>Agora:</b> '+esc(etText(n).t)+'</p><button type="button" class="btn wide primary" data-et-now style="margin-bottom:8px">Continuar</button>':S.lang==="zh"?"<p>Por enquanto, o mandarim só tem esta Cena. As palavras continuam voltando em Praticar.</p>":"<p>Você concluiu as 6 etapas. As palavras continuam voltando em Praticar, e há mais lições na Biblioteca.</p>")+
       '<button type="button" class="btn wide" data-et-map>Ver as etapas</button>',false);
   }});
 }
@@ -117,6 +119,7 @@ function renderEtapas(){
   const el=$("#etapas");if(!el)return;
   const now=etNow();
   el.innerHTML=ETAPAS.map((E,i)=>{
+    if(!etItems(i).length)return "";
     const ok=etDone(i),on=!!now&&now.i===i;
     const row='<button type="button" class="et-r'+(ok?" ok":"")+'" data-etapa="'+i+'"'+(on?' aria-current="step"':"")+'><span class="et-n">'+(ok?'✓<span class="vh">feita</span>':i+1)+"</span><b>"+E.t+'</b><span class="et-lv">'+etLv(i)+"</span></button>";
     return (i===0?'<h3 class="et-h">Básico</h3>':i===4?'<h3 class="et-h">Intermediário</h3>':"")+(on?'<div class="et-now">'+row+'<button type="button" class="btn primary wide" data-et-now>'+(now.k==="rev"?(etOn(now)?"Continuar a revisão":"Fazer a revisão"):etItems(i).some(x=>x.done||etOn(x))?"Continuar":"Começar")+"</button></div>":row);
@@ -153,7 +156,7 @@ document.addEventListener("click",e=>{
 /* ----- Início: só em que etapa a pessoa está ----- */
 function renderPath(){
   const n=etNow();
-  $("#et-line").innerHTML=LNAME[S.lang]+" · "+(n?"Etapa "+(n.i+1)+" · "+esc(ETAPAS[n.i].t):"6 etapas concluídas");
+  $("#et-line").innerHTML=LNAME[S.lang]+" · "+(n?"Etapa "+(n.i+1)+" · "+esc(ETAPAS[n.i].t):S.lang==="zh"?"primeira Cena concluída":"6 etapas concluídas");
 }
 /* ----- dentro da Cena: uma barra só, com um pedaço por assunto ----- */
 function segScene(){
@@ -176,7 +179,7 @@ function renderSeg(){
   const c=segStep(a),st=TRL_STEPS.map((_,i)=>i).filter(i=>TRL_STEPS[i][0]!==16&&trlHas(a,i));
   el.innerHTML=st.map(i=>'<i class="'+(i===c?"on":trlOk(a,i)?"ok":"")+'"></i>').join("");
   el.setAttribute("aria-label","Assunto "+(st.indexOf(c)+1)+" de "+st.length+" desta Cena");
-  $("#g-title").textContent=TRL_STEPS[c][1];$("#g-sub").textContent=a.sub;$("#g-new").hidden=true;
+  $("#g-title").textContent=trlNm(c);$("#g-sub").textContent=a.sub;$("#g-new").hidden=true;
   $("#s-game [data-back]").dataset.back="etapa";ETV=ETAPAS.findIndex((_,i)=>etScenes(i).indexOf(a)>=0);
 }
 {const _sp=startPage;startPage=function(){const r=_sp.apply(this,arguments);renderSeg();return r;};}

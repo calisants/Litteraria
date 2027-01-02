@@ -680,3 +680,13 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - **Diversidade (crítica dela, 02/01/2027: «pq só tem gente branca?»)**: todo desenho com pessoas varia raça, cabelo, idade e corpo e inclui pessoas com deficiência em situações comuns, sem estereótipo. Descreva cada pessoa no pedido ao gerador e confira a folha antes de mostrar. Folhas H1 a H5 de `grades.txt` refizeram os 78 desenhos com gente. Faltam 20 aquarelas antigas (arm, belly, cheek, chest, dentist, doctor, ear, eye, face, finger, foot, hand, knee, leg, lip, meeting, mouth, nose, nurse, waiter) e as Cenas; ao trocar, suba `IMGCACHE`.
 - `linkImgs()` liga também as palavras das Cenas que não tinham desenho. Ícones do Perfil: `AVIMG` em `p3.js`.
 - **Ela escolheu «Dia a dia primeiro»**: faltam ~332 desenhos só das palavras dos livros (parte 3 de `novas.txt`); não fazer sem ela pedir. Cache `mots-parole-v173`.
+
+## v1.115.0 (02/01/2027): mandarim, 1ª Cena
+- Pedido dela; escolheu «Começar por uma Cena». 5º idioma (`zh`), com 1 Cena («Cumprimentos em Pequim») em 4 partes: Tons e palavras → Do desenho ao caractere → Frase na situação → Escrever em pinyin. Sem cruzadinha, memória, ditado, livros, séries nem nível estimado.
+- `src/mandarim_dados.js` (`CENAS_ZH`, palavras com `p` = pinyin e `py` = sílabas; `zhCheck`, `zhTones`) e `src/mandarim.js` (telas; `startZh`). Página sem `langs:["zh"]` nunca aparece em mandarim (`pageInLang`).
+- **Nunca use `norm()` para comparar resposta em mandarim**: `norm("你好")` é vazio e o tom some. Use `zhCheck(digitado, palavra)`: 2 certo, 1 tom errado, 0 letras erradas. Tom errado não passa; a 1ª vez avisa.
+- Áudio (`audio/zh/`, `tools/zh/montar_zh.py`): palavras e tons = pessoas (Audio-CMN, CC BY-SA 4.0, sem alterar); frases = Kokoro v1.1-zh, vozes escolhidas por ela: B (zf_044) para a Ana, D (zm_050) para o professor Li. Claude não ouve áudio.
+- Caracteres: `zh/hanzi.js` (Hanzi Writer + traços), carregado só na tela de caracteres; licenças em `zh/LICENCAS.md`. Traço sozinho não tem significado; a parte tem.
+- Imagem `img/cenas/zh-nihao.webp`: Canva (`MAHfdks8SgU`, editada a partir de `MAHfdelpdNY`), sem escrita nem selo; a Ana é uma brasileira negra de cabelo cacheado (regra da diversidade). `friends_garden` no Supabase não aceita `zh`: o jardim de mandarim não aparece para amigos.
+- Estatísticas e Dicionário: o idioma é um menu suspenso (`#st-lang`, `#dict-lang`, `langOpts`), a pedido dela: cinco botões não cabiam. Trocar o idioma muda a cor na hora (antes, só ao reabrir).
+- Teste: `t71.py`. Cache `mots-parole-v174`.
