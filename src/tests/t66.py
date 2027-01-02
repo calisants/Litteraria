@@ -29,7 +29,8 @@ try:
         gr=ev("()=>VOLUME4.pages.filter(pageInLang).map(p=>p.id).filter(id=>!GRAMCENA.some(t=>t+'-1'===id))")
         so=ev("()=>{const u=new Set(somList().flat());return VOLUME2.pages.filter(p=>p.type==='sons'&&pageInLang(p)&&!u.has(p)).map(p=>p.id)}")
         cv=[f'conversa-{l}-{n}' for n in (1,2,3)]
-        assert sorted(al)==sorted(gr+so+cv),(l,set(gr+so+cv)^set(al));assert max(map(len,r))<=5,r
+        df=ev("()=>VOLUME2.pages.filter(p=>p.type==='dif'&&pageInLang(p)).map(p=>p.id)")   # v1.114: 2 de «Mesma letra, outro som» por etapa
+        assert sorted(al)==sorted(gr+so+cv+df),(l,set(gr+so+cv+df)^set(al));assert max(map(len,r))<=7,r
         assert [i for i,a in enumerate(r) if any(x.startswith('conversa') for x in a)]==[0,2,3]
         print(l,len(w),r)
         assert ev("""()=>ETAPAS.every((_,i)=>{S.trl[S.lang+':etapa-'+(i+1)]=[2,1];return rvPages(i).every(r=>{startLesson(r);
@@ -47,16 +48,16 @@ try:
     # fluxo da revisão da etapa 1: palavras → gramática → conversa → feita, com barra, pausa e retomada
     ev("()=>{closeSheet();Object.assign(S,{done:{},trl:{},rvv:{},crv:{}});etScenes(0).forEach(p=>S.done['it:'+p.id]=1);etMark(0,2);save();go('home')}")
     assert pg.inner_text('#today-t')=='Revisão da etapa' and 'Continuar' in pg.inner_text('#today-go')
-    pg.click('#go-today');assert ev("()=>P.id")=='classes-2' and pg.inner_text('#g-title')=='Gramática' and pg.locator('#cn-seg i').count()==6
+    pg.click('#go-today');assert ev("()=>P.id")=='classes-2' and pg.inner_text('#g-title')=='Gramática' and pg.locator('#cn-seg i').count()==8
     for i in range(6):
         a=ev("()=>gm.items[gm.i].a")
         if pg.locator('#gm-go').count(): pg.click('#gm-go')
         pg.click(f'#gstage .lopt[data-k="{a}"]');pg.click('#gm-submit');pg.click('#gm-next')
-    pg.wait_for_timeout(200);pg.click('#sheet-next');assert ev("()=>P.id")=='classes-3'
+    pg.wait_for_timeout(200);pg.click('#sheet-next');assert ev("()=>P.id")=='dif-1' and pg.inner_text('#g-title')=='Som e escrita'
     pg.click('#s-game [data-back]');assert pg.is_visible('#s-etapa') and pg.inner_text('#et-title')=='Primeiros encontros'
-    pg.click('[data-et="0.3.go"]');assert pg.locator('#sheet .trl-l li').count()==6 and pg.locator('#sheet .trl-l li.ok').count()==2 and 'Conversa' in pg.inner_text('#sheet')
-    pg.click('[data-rv="0.3"]');assert ev("()=>P.id")=='artigos-2'
-    ev("()=>{['classes-3','artigos-2','plural-2'].forEach(x=>S.done['it:'+x]=1);startLesson(etRef(etNow()))}");assert ev("()=>P.id")=='conversa-it-1' and pg.inner_text('#g-title')=='Conversa'
+    pg.click('[data-et="0.3.go"]');assert pg.locator('#sheet .trl-l li').count()==8 and pg.locator('#sheet .trl-l li.ok').count()==2 and 'Conversa' in pg.inner_text('#sheet')
+    pg.click('[data-rv="0.5"]');assert ev("()=>P.id")=='artigos-2'
+    ev("()=>{['classes-3','artigos-2','plural-2','dif-1','dif-2'].forEach(x=>S.done['it:'+x]=1);startLesson(etRef(etNow()))}");assert ev("()=>P.id")=='conversa-it-1' and pg.inner_text('#g-title')=='Conversa'
     ev("()=>markDone()");assert ev("()=>(S.trl['it:etapa-1'][0]&1)===1&&etNow().i===1&&nextAfter(P).page.id===etScenes(1)[0].id")
     # revisão feita antes da v1.112 continua feita; pular fecha
     assert ev("()=>{S.trl={'it:etapa-1':[1,1]};S.done={};etScenes(0).forEach(p=>S.done['it:'+p.id]=1);return etNow().i===1&&rvStage(VOLUME4.pages.find(p=>p.id==='classes-2'))===-1}")

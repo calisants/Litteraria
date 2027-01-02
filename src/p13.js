@@ -147,7 +147,7 @@ function sceneCats(){
   return _scS;
 }
 const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!==_themeOK&&sceneCats().has(refCat(r));
-const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
+const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&r.page.type!=="dif"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const tr=trlPendRef();if(tr)return tr; /* v1.109: primeiro fecha a Cena começada (trilha.js) */

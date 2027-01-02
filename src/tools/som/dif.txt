@@ -1,0 +1,517 @@
+# Lições «Mesma letra, outro som» (Volume 1). Fonte de src/som_data.js (const DIF), gerada por mk_som.py.
+# @idioma ; = letras | regra ; - som (como fala) | trecho que o IPA de cada palavra do grupo precisa ter (expressão regular)
+# palavra: pal[letras]avra|como fala|tradução . Nenhuma palavra se repete dentro do idioma.
+@fr
+= c, ç|Antes de «e» e «i», o «c» soa «s». Antes de «a», «o», «u», no fim ou antes de consoante, soa como em «casa». Com cedilha («ç»), soa sempre «s».
+- c de «casa»|k
+[c]afé|ca-fê|café
+[c]ou|cu|pescoço
+la[c]|lac|lago
+é[c]ole|ê-cól|escola
+- s de «sapo»|s
+[c]iel|siél|céu
+mer[c]i|mér-si|obrigado, obrigada
+gla[c]e|glas|sorvete; gelo
+gar[ç]on|gar-sõ|menino
+= g|Antes de «e» e «i», o «g» soa como em «gente». Antes de «a», «o», «u» ou consoante, soa como em «gato». Para manter o som de «gato» antes de «e» e «i», o francês escreve «gu».
+- g de «gato»|ɡ|
+[g]are|gar|estação de trem
+[g]oût|gu (t mudo)|gosto, sabor
+lé[g]ume|lê-güm|legume, verdura
+[g]uerre|guér|guerra
+- j de «gente»|ʒ
+[g]entil|jã-ti (l mudo)|gentil
+pla[g]e|plaj|praia
+[g]irafe|ji-raf|girafa
+oran[g]e|o-rãj|laranja
+= s, ss|Um «s» sozinho entre duas vogais soa «z». No começo da palavra, ao lado de consoante ou dobrado («ss»), soa «s».
+- s de «sapo»|s
+[s]el|sél|sal
+dan[s]e|dãs|dança
+cla[ss]e|clas|aula, turma
+poi[ss]on|pua-sõ|peixe
+- z de «zebra»|z
+ro[s]e|rôz|rosa
+mai[s]on|mé-zõ|casa
+cho[s]e|chôz|coisa
+va[s]e|vaz|vaso
+= é, è, ê, e|O acento muda o som do «e». «É» é fechado, como em «você». «È» e «ê» são abertos, como em «pé». Sem acento, no fim de palavras curtas, é um «ö» fraco.
+- ê (fechado)|e
+id[é]e|i-dê|ideia
+cl[é]|clê|chave
+b[é]b[é]|bê-bê|bebê
+- é (aberto)|ɛ
+m[è]re|mér|mãe
+t[ê]te|tét|cabeça
+fr[è]re|frér|irmão
+- ö fraco|ə
+j[e]|jö (ö fraco)|eu
+l[e]|lö (ö fraco)|o (artigo)
+= consoante no fim|No fim da palavra, «t», «d», «s» e «p» costumam ser mudos. Já «c», «r», «f» e «l» muitas vezes são ditos. Há exceções, então ouça cada palavra.
+- muda|[aeiouyøwɛɔɑə]̃?$
+peti[t]|pö-ti (t mudo)|pequeno
+froi[d]|fruá (d mudo)|frio
+gro[s]|grô (s mudo)|gordo, grande
+beaucou[p]|bô-cu (p mudo)|muito
+- é dita|[kʁfl]$
+ave[c]|a-véc|com
+hive[r]|i-vér|inverno
+neu[f]|nöf (ö aberto)|nove; novo
+avri[l]|a-vril|abril
+= er|No fim dos verbos e de muitas palavras compridas, «er» soa «ê» e o «r» é mudo. Em algumas palavras curtas, soa «ér», com o «r».
+- ê (r mudo)|e$
+parl[er]|par-lê|falar
+mang[er]|mã-jê|comer
+premi[er]|prö-miê|primeiro
+boulang[er]|bu-lã-jê|padeiro
+- ér|ɛʁ$
+m[er]|mér|mar
+ch[er]|chér|caro; querido
+f[er]|fér|ferro
+v[er]|vér|minhoca, verme
+= in, ine|No fim da palavra, «in» soa «ẽ», pelo nariz. Com um «e» depois («ine»), o som vira «in», com o «n» dito. Muitas vezes é assim que o feminino muda de som.
+- ẽ pelo nariz|ɛ̃$
+cous[in]|cu-zẽ|primo
+jard[in]|jar-dẽ|jardim
+mat[in]|ma-tẽ|manhã
+vois[in]|vua-zẽ|vizinho
+- in (n dito)|in$
+cous[in]e|cu-zin|prima
+cuis[in]e|cüi-zin|cozinha
+mach[in]e|ma-chin|máquina
+pisc[in]e|pi-sin|piscina
+= on, om|«On» e «om» soam «õ», pelo nariz. Quando o «n» ou o «m» é dobrado, o nariz não entra: «o» aberto e consoante dita.
+- õ pelo nariz|ɔ̃
+p[on]t|põ (t mudo)|ponte
+r[on]d|rõ (d mudo)|redondo
+[om]bre|õbr|sombra
+mel[on]|mö-lõ|melão
+- ón, óm|ɔ[nm]
+b[onn]e|bón|boa
+pers[onn]e|pér-són|pessoa; ninguém
+c[omm]e|cóm|como
+h[omm]e|óm (h mudo)|homem
+= ent|No fim de um verbo com «eles» ou «elas», «ent» é mudo. Nas outras palavras, soa «ã».
+- ã|ɑ̃$
+d[ent]|dã|dente
+v[ent]|vã|vento
+arg[ent]|ar-jã|dinheiro
+mom[ent]|mo-mã|momento
+- mudo|[^ɑ̃]$
+arriv[ent]|a-riv|(eles) chegam
+mang[ent]|mãj|(eles) comem
+chant[ent]|chãt|(eles) cantam
+donn[ent]|dón|(eles) dão
+= ill|Em muitas palavras, «ill» soa como um «i» rápido e o «l» some. Em outras, o «l» é dito, como em «ville», «mille» e «tranquille». A escrita não avisa.
+- i (sem l)|j
+fi[ll]e|fii|filha, menina
+papi[ll]on|pa-pi-iõ|borboleta
+jui[ll]et|jüi-ié|julho
+coqui[ll]age|co-qui-iaj|concha
+- il (com l)|l
+vi[ll]e|vil|cidade
+mi[ll]e|mil|mil
+vi[ll]age|vi-laj|vilarejo
+tranqui[ll]e|trã-quil|tranquilo
+= ti|Em «-tion» e em palavras como «patience», o «t» soa «s». Nas outras, soa «t», sempre seco: nunca «tch».
+- t|t[iyj]
+[t]igre|tigr (t seco)|tigre
+ques[t]ion|qués-tiõ|pergunta
+par[t]ie|par-ti (t seco)|parte
+bou[t]ique|bu-tic (t seco)|loja
+- s|sj
+sta[t]ion|sta-siõ|estação
+na[t]ion|na-siõ|nação
+pa[t]ience|pa-siãs|paciência
+atten[t]ion|a-tã-siõ|atenção, cuidado
+= o|No fim da palavra e antes do som «z», o «o» é fechado: «ô». Antes de outra consoante dita, costuma ser aberto: «ó».
+- ô (fechado)|o
+vél[o]|vê-lô|bicicleta
+pian[o]|pia-nô|piano
+styl[o]|sti-lô|caneta
+p[o]se|pôz|pose
+- ó (aberto)|ɔ
+p[o]rte|pórt|porta
+r[o]be|rób|vestido
+enc[o]re|ã-cór|ainda
+f[o]rt|fór (t mudo)|forte
+@it
+= c, cc|Antes de «e» e «i», o «c» soa «tch». Antes de «a», «o», «u», soa como em «casa».
+- c de «casa»|k
+[c]ane|CA-ne|cachorro
+[c]uore|CUÓ-re|coração
+ami[c]o|a-MI-co|amigo
+bo[cc]a|BÔC-ca (cc longo)|boca
+- tch|tʃ
+[c]ento|TCHÉN-to|cem
+[c]ielo|TCHÉ-lo|céu
+die[c]i|DIÉ-tchi|dez
+fa[cc]ia|FAT-tcha (tch longo)|rosto
+= g, gg|Antes de «e» e «i», o «g» soa «dj». Antes de «a», «o», «u», soa como em «gato».
+- g de «gato»|ɡ
+[g]amba|GAM-ba|perna
+la[g]o|LA-go|lago
+[g]usto|GUS-to|gosto, sabor
+le[gg]o|LÉG-go (gg longo)|(eu) leio
+- dj|dʒ
+[g]iro|DJI-ro|volta, passeio
+pa[g]ina|PA-dji-na|página
+le[gg]ere|LÉD-dje-re (dj longo)|ler
+ma[gg]io|MAD-djo (dj longo)|maio
+= sc|Antes de «e» e «i», «sc» soa como o «ch» de «chave». Antes de «a», «o», «u», soa «sc», como em «escola».
+- sc de «escola»|sk
+[sc]uola|SCUÓ-la|escola
+[sc]arpa|SCAR-pa|sapato
+di[sc]o|DIS-co|disco
+ta[sc]a|TAS-ca|bolso
+- ch de «chave»|ʃ
+pe[sc]e|PÊ-che|peixe
+a[sc]ensore|a-chen-SÔ-re|elevador
+u[sc]ire|u-CHI-re|sair
+pro[sc]iutto|pro-CHUT-to (tt longo)|presunto
+= s|No começo da palavra antes de vogal e quando é dobrado, o «s» soa «s». Entre duas vogais, muitas vezes soa «z», e isso varia de região para região. Antes de «b», «d», «g», «l», «m», «n», «r» e «v», soa «z».
+- s de «sapo»|s
+[s]ole|SÔ-le|sol
+bor[s]a|BÔR-sa|bolsa
+fe[s]ta|FÉS-ta|festa
+ro[ss]o|RÔS-so (ss longo)|vermelho
+- z de «zebra»|z
+ro[s]a|RÓ-za|rosa
+vi[s]o|VI-zo|rosto
+[s]baglio|ZBA-lho|erro
+mu[s]ica|MU-zi-ca|música
+= z, zz|O «z» italiano tem dois sons: «ts» e «dz». Não há regra segura: aprenda cada palavra com o som dela.
+- ts|ts
+pi[zz]a|PIT-tsa (ts longo)|pizza
+pia[zz]a|PIAT-tsa (ts longo)|praça
+gra[z]ie|GRAT-tsie|obrigado, obrigada
+sta[z]ione|stat-TSIÔ-ne|estação
+- dz|dz
+[z]ero|DZÉ-ro|zero
+[z]aino|DZAI-no|mochila
+[z]ona|DZÓ-na|zona, região
+me[zz]o|MÉD-dzo (dz longo)|meio
+= e|Na sílaba forte, o «e» pode ser fechado («ê») ou aberto («é»). A escrita não mostra a diferença, e ela muda um pouco de região para região.
+- ê (fechado)|e
+s[e]ra|SÊ-ra|noite
+m[e]la|MÊ-la|maçã
+n[e]ve|NÊ-ve|neve
+v[e]rde|VÊR-de|verde
+- é (aberto)|ɛ
+b[e]llo|BÉL-lo (ll longo)|bonito
+t[e]sta|TÉS-ta|cabeça
+t[e]mpo|TÉM-po|tempo
+v[e]nto|VÉN-to|vento
+= o|Na sílaba forte, o «o» pode ser fechado («ô») ou aberto («ó»). A escrita não mostra a diferença, e ela muda um pouco de região para região.
+- ô (fechado)|o.*$
+n[o]me|NÔ-me|nome
+m[o]ndo|MÔN-do|mundo
+s[o]tto|SÔT-to (tt longo)|embaixo
+c[o]rto|CÔR-to|curto
+- ó (aberto)|ɔ
+c[o]sa|CÓ-za|coisa
+p[o]rta|PÓR-ta|porta
+[o]tto|ÓT-to (tt longo)|oito
+n[o]ve|NÓ-ve|nove
+= vogal no fim|Sem acento, a última vogal é fraca. Com acento, ela é a sílaba forte. Só isso já muda a palavra.
+- fraca|^ˈ
+pap[a]|PA-pa|papa (o Papa)
+met[a]|MÊ-ta|destino, objetivo
+cant[o]|CAN-to|(eu) canto
+parl[o]|PAR-lo|(eu) falo
+- forte|[^^]ˈ
+pap[à]|pa-PÁ|papai
+met[à]|me-TÁ|metade
+per[ò]|pe-RÓ|porém, mas
+citt[à]|tchit-TÁ|cidade
+= ia|Em «cia» e «gia», o «i» quase sempre só serve para dar o som «tch» ou «dj», e some. Em algumas palavras ele é a vogal forte, e você ouve «í-a».
+- o i some|(tʃ|dʒ)a$
+camic[i]a|ca-MI-tcha|camisa
+valig[i]a|va-LI-dja|mala
+aranc[i]a|a-RAN-tcha|laranja
+spiagg[i]a|SPIAD-dja (dj longo)|praia
+- í forte|i.?a$
+farmac[i]a|far-ma-TCHI-a|farmácia
+energ[i]a|e-ner-DJI-a|energia
+mag[i]a|ma-DJI-a|magia
+allerg[i]a|al-ler-DJI-a|alergia
+= sílaba forte|Muitas palavras são fortes na penúltima sílaba. Outras são fortes na antepenúltima, e a escrita não avisa. As letras marcadas são a sílaba forte.
+- penúltima|ˈ[^aeiouɛɔ]*[wj]?[aeiouɛɔ][^aeiouɛɔ]*[aeiouɛɔ]$
+sa[lu]te|sa-LU-te|saúde
+ve[de]re|ve-DÊ-re|ver
+cu[gi]no|cu-DJI-no|primo
+for[ma]ggio|for-MAD-djo (dj longo)|queijo
+- antepenúltima|ˈ[^aeiouɛɔ]*[aeiouɛɔ][^aeiouɛɔ]*[aeiouɛɔ][^aeiouɛɔ]*[aeiouɛɔ]$
+[ta]volo|TA-vo-lo|mesa
+[al]bero|AL-be-ro|árvore
+[ca]mera|CA-me-ra|quarto
+[me]dico|MÉ-di-co|médico
+@en
+= a|Muitas vezes, um «e» mudo no fim faz o «a» soar «êi», o nome da letra em inglês. Sem o «e», o «a» é curto e aberto.
+- é curto|æ
+c[a]t|quét|gato
+h[a]t|hét (h soprado)|chapéu
+pl[a]n|plén|plano
+m[a]n|mén|homem
+- êi|eɪ
+l[a]te|lêit|tarde, atrasado
+h[a]te|hêit (h soprado)|odiar
+pl[a]ne|plêin|avião
+g[a]me|guêim|jogo
+= i|Muitas vezes, um «e» mudo no fim faz o «i» soar «ai», o nome da letra em inglês. Sem o «e», o «i» é curto.
+- i curto|ɪ
+s[i]t|sit (i curto)|sentar
+b[i]t|bit (i curto)|pedaço
+w[i]n|uin (i curto)|ganhar
+p[i]n|pin (i curto)|alfinete
+- ai|aɪ
+s[i]te|sait|local, lugar
+b[i]te|bait|morder
+w[i]ne|uain|vinho
+p[i]ne|pain|pinheiro
+= o|Muitas vezes, um «e» mudo no fim faz o «o» soar «ôu», o nome da letra em inglês. Sem o «e», o «o» é curto.
+- ó curto|ɒ
+h[o]p|hóp (h soprado)|pular
+n[o]t|nót|não (negação)
+r[o]b|rób|roubar
+d[o]g|dóg|cachorro
+- ôu|əʊ
+h[o]pe|hôup (h soprado)|esperança
+n[o]te|nôut|bilhete, anotação
+r[o]be|rôub|roupão
+ph[o]ne|fôun|telefone
+= u|Muitas vezes, um «e» mudo no fim faz o «u» soar «iú», o nome da letra em inglês. Sem o «e», o «u» é um «â» curto.
+- â curto|ʌ
+c[u]t|cât|cortar
+t[u]b|tâb|banheira; pote
+b[u]s|bâs|ônibus
+c[u]p|câp|xícara, copo
+- iú|juː
+c[u]te|quiuut|fofo
+t[u]be|tiuub|tubo; metrô de Londres
+h[u]ge|hiuudj (h soprado)|enorme
+m[u]sic|MIUU-zic|música
+= ea|«Ea» costuma soar «ii». Em várias palavras comuns, porém, soa «é» curto. Não há regra segura: aprenda cada palavra.
+- ii|iː
+m[ea]t|miit|carne
+cl[ea]n|cliin|limpo
+t[ea]cher|TII-tcha|professor, professora
+b[ea]ch|biitch|praia
+- é curto|ɛ|
+br[ea]d|bréd|pão
+h[ea]d|héd (h soprado)|cabeça
+br[ea]kfast|BRÉK-fast|café da manhã
+w[ea]ther|UÉ-dha|tempo (clima)
+= oo|«Oo» tem dois sons: «uu» longo e «u» curto. Antes de «k», costuma ser curto.
+- uu longo|uː
+sch[oo]l|scuul|escola
+sp[oo]n|spuun|colher
+r[oo]m|ruum|quarto, sala
+m[oo]n|muun|lua
+- u curto|ʊ
+b[oo]k|buk (u curto)|livro
+f[oo]t|fut (u curto)|pé
+g[oo]d|gud (u curto)|bom
+l[oo]k|luk (u curto)|olhar
+= ow|«Ow» pode soar «áu» ou «ôu». Não há regra segura: aprenda cada palavra.
+- áu|aʊ
+n[ow]|náu|agora
+c[ow]|cáu|vaca
+t[ow]n|táun|cidade pequena
+br[ow]n|bráun|marrom
+- ôu|əʊ
+wind[ow]|UIN-dôu|janela
+yell[ow]|IÉ-lôu|amarelo
+sl[ow]|slôu|lento
+sn[ow]|snôu|neve
+= c|Antes de «e», «i» e «y», o «c» soa «s». Antes de «a», «o», «u» ou consoante, soa como em «casa».
+- c de «casa»|k
+[c]ar|caa|carro
+[c]offee|CÓ-fi|café
+[c]old|côuld|frio
+[c]lock|clók|relógio
+- s de «sapo»|s
+[c]ity|SI-ti|cidade
+ri[c]e|rais|arroz
+fa[c]e|fêis|rosto
+bi[c]ycle|BAI-si-quel|bicicleta
+= g|Antes de «a», «o», «u», no fim ou antes de consoante, o «g» soa como em «gato». Antes de «e» e «i», muitas vezes soa «dj», mas há exceções comuns, como «girl» e «get».
+- g de «gato»|ɡ
+[g]irl|gâârl (r quase mudo)|menina
+[g]arden|GAA-dn|jardim
+bi[g]|big (i curto)|grande
+e[gg]|ég|ovo
+- dj|dʒ
+[g]iant|DJAI-ant|gigante
+oran[g]e|Ó-rindj|laranja
+pa[g]e|pêidj|página
+villa[g]e|VI-lidj|vilarejo
+= th|Os dois sons se fazem com a língua entre os dentes. No primeiro, só sai ar. No segundo, a garganta vibra.
+- só ar (th)|θ
+[th]ree|thrii|três
+ba[th]|baath|banho; banheira
+mon[th]|mânth|mês
+bir[th]day|BÂÂTH-dêi|aniversário
+- garganta vibra (dh)|ð
+mo[th]er|MÂ-dha|mãe
+fa[th]er|FAA-dha|pai
+[th]ere|dhéa|lá, ali
+toge[th]er|tu-GUÉ-dha|juntos
+= ed|No passado dos verbos, «ed» tem três sons. Depois de «t» ou «d», soa «id». Depois de som sem vibração na garganta, como «k», «p» e «sh», soa «t». Nos outros casos, soa «d».
+- t|t$
+look[ed]|lukt (u curto)|olhou
+work[ed]|uâârkt (r quase mudo)|trabalhou
+wash[ed]|uócht|lavou
+- d|(?<![td]ɪ)d$
+play[ed]|plêid|brincou, jogou
+call[ed]|cóóld|chamou
+open[ed]|ÔU-pnd|abriu
+- id|[td]ɪd$
+want[ed]|UÓN-tid|quis
+need[ed]|NII-did|precisou
+= s no fim|No plural e nos verbos, o «s» soa «s» depois de som sem vibração na garganta, como «t», «k» e «p». Nos outros casos, soa «z».
+- s de «sapo»|s$
+cat[s]|quéts|gatos
+book[s]|buks (u curto)|livros
+shop[s]|chóps|lojas
+like[s]|laiks|gosta
+- z de «zebra»|z$
+dog[s]|dógz|cachorros
+i[s]|iz (i curto)|é, está
+ha[s]|héz (h soprado)|tem
+car[s]|caaz|carros
+@de
+= a|O «a» pode ser longo ou curto. Costuma ser curto antes de duas consoantes e longo antes de uma só.
+- aa longo|aː
+V[a]ter|FAA-ta|pai
+Str[a]ße|CHTRAA-sse|rua
+[A]bend|AA-bent|noite (começo)
+b[a]den|BAA-den|tomar banho
+- a curto|a(?!ː)
+M[a]nn|man (a curto)|homem; marido
+K[a]tze|KA-tse|gato
+H[a]nd|hant (h soprado)|mão
+k[a]lt|calt|frio
+= e, ee|O «e» longo é fechado: «êê». O «e» curto é aberto: «é». «Ee» e «eh» são sempre longos.
+- êê longo|eː
+T[ee]|têê|chá
+g[e]hen|GUÊÊ-en|ir (a pé)
+l[e]ben|LÊÊ-ben|viver
+S[ee]|zêê|lago; mar
+- é curto|ɛ
+B[e]tt|bét|cama
+[e]ssen|É-ssen|comer
+F[e]nster|FÉNS-ta|janela
+H[e]md|hémt (h soprado)|camisa
+= o|O «o» longo é fechado: «ôô». O «o» curto é aberto: «ó».
+- ôô longo|oː
+Br[o]t|brôôt|pão
+r[o]t|rôôt|vermelho
+gr[o]ß|grôôs|grande
+[O]bst|ôôpst|frutas
+- ó curto|ɔ
+P[o]st|póst|correio
+k[o]mmen|KÓ-men|vir
+K[o]pf|kópf|cabeça
+W[o]lke|VÓL-ke|nuvem
+= u|O «u» pode ser longo ou curto. «Uh» é sempre longo. Antes de consoante dobrada, o «u» é curto.
+- uu longo|uː
+g[u]t|guut|bom, bem
+B[u]ch|buurr|livro
+Bl[u]me|BLUU-me|flor
+F[u]ß|fuus|pé
+- u curto|ʊ
+M[u]nd|munt (u curto)|boca
+M[u]tter|MU-ta|mãe
+S[u]ppe|ZU-pe|sopa
+B[u]tter|BU-ta|manteiga
+= s|Antes de vogal, o «s» soa «z». No fim da palavra, soa «s».
+- z de «zebra»|z
+[s]agen|ZAA-guen|dizer
+le[s]en|LÊÊ-zen|ler
+Rei[s]e|RAI-ze|viagem
+Ho[s]e|HÔÔ-ze (h soprado)|calça
+- s de «sapo»|s$
+Hau[s]|háus (h soprado)|casa
+Prei[s]|prais|preço
+Ei[s]|ais|gelo; sorvete
+Kur[s]|kurs|curso
+= st|No começo da palavra, «st» soa «cht». No meio ou no fim, costuma soar «st» mesmo.
+- cht|ʃt
+[St]uhl|chtuul|cadeira
+[St]unde|CHTUN-de|hora (duração)
+[st]ehen|CHTÊÊ-en|estar de pé
+[St]adt|chtat|cidade
+- st|st
+Fe[st]|fést|festa
+Schwe[st]er|CHVÉS-ta|irmã
+ge[st]ern|GUÉS-tan|ontem
+Herb[st]|hérpst (h soprado)|outono
+= ch|Depois de «e», «i», «ä», «ö», «ü» e de consoante, «ch» é um sopro: «hj». Depois de «a», «o» e «u», soa na garganta: «rr». «Chs», em muitas palavras, soa «ks».
+- hj (sopro)|ç
+Li[ch]t|lihjt|luz
+Kü[ch]e|KÜ-hje|cozinha
+re[ch]ts|réhjts|à direita
+- rr (garganta)|[xχ]
+Ku[ch]en|KUU-rren|bolo
+ho[ch]|hôôrr (h soprado)|alto
+Wo[ch]e|VÓ-rre|semana
+- k|ks
+se[ch]s|zéks|seis
+Fu[ch]s|fuks|raposa
+= h|No começo da palavra, o «h» é um sopro de ar. Depois de vogal, costuma ser mudo: só avisa que a vogal é longa.
+- soprado|^ˈ?h
+[H]aar|haar (h soprado)|cabelo
+[h]olen|HÔÔ-len (h soprado)|buscar
+[H]immel|HI-mel (h soprado)|céu
+[h]elfen|HÉL-fen (h soprado)|ajudar
+- mudo|^[^h]*$
+Za[h]n|tsaan|dente
+se[h]en|ZÊÊ-en|ver
+fa[h]ren|FAA-ren|ir, dirigir
+Ja[h]r|iaa|ano
+= e, er no fim|No fim da palavra, «e» é um «e» fraco. «Er» soa como um «a» fraco: o «r» não é dito.
+- e fraco|ə$
+bitt[e]|BI-te|por favor
+Lamp[e]|LAM-pe|luminária
+Tasch[e]|TA-che|bolsa
+müd[e]|MÜÜ-de|cansado
+- a fraco|ɐ$
+bitt[er]|BI-ta|amargo
+Zimm[er]|TSI-ma|quarto
+Lehr[er]|LÊÊ-ra|professor
+Somm[er]|ZÓ-ma|verão
+= v|Nas palavras alemãs, o «v» costuma soar «f». Em muitas palavras que vieram de outras línguas, soa «v».
+- f de «faca»|f
+[V]ogel|FÔÔ-guel|pássaro
+[v]ielleicht|fi-LAIHJT|talvez
+[v]erstehen|féa-CHTÊÊ-en|entender
+[v]oll|fól|cheio
+- v de «vaca»|v
+Kur[v]e|KUR-ve|curva
+[V]ideo|VII-dê-ô|vídeo
+Kla[v]ier|cla-VIIA|piano
+[V]isum|VII-zum|visto (de viagem)
+= g|No começo e no meio da palavra, o «g» soa como em «gato». No fim, soa «k». Em «-ig», no fim, a pronúncia padrão é «ihj».
+- g de «gato»|ɡ
+[G]arten|GAR-ten|jardim
+Au[g]e|ÁU-gue|olho
+[g]ern|guérn|com prazer
+- k|k$
+Ta[g]|taak|dia
+genu[g]|gue-NUUK|suficiente
+Flugzeu[g]|FLUUK-tsóik|avião
+- hj (sopro)|ɪç$
+weni[g]|VÊÊ-nihj|pouco
+Köni[g]|KÖÖ-nihj|rei
+= d|No começo e no meio da palavra, o «d» soa «d». No fim, soa «t». Por isso o som muda entre «Kind» (criança) e «Kinder» (crianças).
+- d|d
+[d]anke|DAN-ke|obrigado, obrigada
+Kin[d]er|KIN-da|crianças
+Bru[d]er|BRUU-da|irmão
+Freun[d]e|FRÓIN-de|amigos
+- t|t$
+Kin[d]|kint|criança
+Freun[d]|fróint|amigo
+Bil[d]|bilt|imagem, quadro
+Gel[d]|guélt|dinheiro
