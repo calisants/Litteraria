@@ -562,7 +562,7 @@ function renderStats(){
   $("#st-line").textContent=mastered+(mastered===1?" palavra dominada":" palavras dominadas")+" · "+doneN+(doneN===1?" página":" páginas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
   const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
-  const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
+  const ord=["odd","sentence","resposta","tema","ditpal","som","dif","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
   const rest=Object.keys(pl).filter(t=>pl[t]&&mainT.indexOf(t)<0&&ord.indexOf(t)<0),oldG=rest.filter(t=>OLDG.indexOf(t)>=0||!GAMENAME[t]).reduce((n,t)=>n+pl[t],0);
   const more=ord.filter((t,i)=>pl[t]&&ord.indexOf(t)===i).concat(rest.filter(t=>OLDG.indexOf(t)<0&&GAMENAME[t])).map(t=>GAMENAME[t]+" "+pl[t]).concat(oldG?["Jogos que saíram do app "+oldG]:[]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);

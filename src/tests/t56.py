@@ -15,7 +15,7 @@ try:
     # nos 4 idiomas: as mesmas 10 páginas; metade do alfabeto em cada página
     for L,h in (('fr',[13,13]),('it',[13,13]),('en',[13,13]),('de',[15,15])):
         pg.evaluate("(l)=>{S.lang=l;save();go('vol')}",L)
-        assert pg.evaluate("()=>VOLUME2.pages.filter(p=>pageInLang(p)&&p.type!=='som').map(p=>p.id)")==IDS,L
+        assert pg.evaluate("()=>VOLUME2.pages.filter(p=>pageInLang(p)&&p.type!=='som'&&p.type!=='dif').map(p=>p.id)")==IDS,L
         for k in (1,2):
             pg.evaluate("(k)=>{closeSheet();S.vol=2;save();startPage('alfabeto-'+k)}",k);pg.wait_for_timeout(80)
             assert pg.evaluate("()=>ls.items.length")==h[k-1],(L,k)

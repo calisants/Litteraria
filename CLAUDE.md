@@ -11,7 +11,7 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 
 ## Regras técnicas
 - Ao publicar, troque o número do cache em `sw.js` (mots-parole-vNN) e a linha de `src/VERSION` (versão e data mostradas no app). **Não mude `APP_VERSION` em `src/p3.js`** (v6), senão o progresso dela some.
-- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t58`, `t61` a `t68` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
+- Rodar antes de publicar, **um teste de cada vez e sem editar `src/` nem rebuildar durante a rodada** (dois rodadores ao mesmo tempo ou edição no meio geram falhas falsas): `gt`, `t10`, `t11`, `t13` a `t70`, `t61` a `t68` (`python3 -I tests/<nome>.py`, dentro de `src/`). O t11 agora roda pelo servidor local (como os outros) e deve terminar com `errs []`; qualquer erro é falha de verdade.
 - Conteúdo de gramática: `src/tools/` (geradores) e `src/content5.js` (gerado por `tools/mk_content5.py`). As correções de rótulo e de texto dos cartões ficam em `tools/gram_rules3.py` (dicionário `OV`).
 - Commits terminam com os trailers de atribuição pedidos pela sessão.
 
@@ -663,3 +663,12 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Fora, por recomendação aceita: 4 áreas novas no lugar da barra, livro ou série obrigatório em cada Cena, nível por média de pesos.
 - **Vozes próprias** (`src/audio.js`, MP3 em `audio/`; pedido dela em 29/12/2026): `speak()` toca o MP3 do texto e, sem ele, usa a voz do aparelho (`deviceSpeak`). **Texto falado novo ou mudado fica com a voz do aparelho até gerar o áudio**: passo a passo, vozes escolhidas por ela e licenças em `src/tools/audio/LEIA-ME.md`. Mudança no áudio só com o ok dela. MP3 trocado depois de publicado: suba `AUDCACHE` em `sw.js`.
 - Testes: `t67.py` (telas) e `t68.py` (vozes). Cache `mots-parole-v172`.
+
+## v1.114.0 (02/01/2027): «Mesma letra, outro som»
+- Pedido dela: «mais exercícios de som e escrita, mais exemplos de diferenças do som de letras e sílabas em cada idioma». Tipo `dif` na Pronúncia (ids `dif-1`…, mesmo arquivo `src/som.js`; título na tela: «Letras e sons»): 12 páginas em fr, 10 em it, 12 em en e 12 em de, com 8 palavras cada (368 palavras). Cada página = a mesma escrita com 2 ou 3 sons (ex.: «c» em «café» e em «ciel»).
+- Exercícios: escolher o som da parte marcada (4), achar a palavra que soa diferente (2), escrever a palavra (4). O que se erra volta uma vez no fim. Só a palavra escrita entra em `S.sk`; a escolha não, porque um chute pode acertar.
+- Lugar: 2 páginas por revisão de etapa (`rvPages`, entre as de gramática) e em Praticar → Por assunto → Pronúncia. O passo de som das Cenas não mudou. Revisão já feita continua feita.
+- Dados: `src/tools/som/dif.txt` → `mk_som.py` → `DIF` em `som_data.js`. Cada grupo traz o trecho de IPA que a palavra precisa ter; se os dados (ipa-dict, WikiPron) não confirmam, a geração para. Sílaba forte do italiano: `pron.js` ou o acento escrito (`forte`). Regras comparadas com as páginas «… orthography» da Wikipédia em inglês. «Como fala» e traduções: Claude, sem fonte conferida.
+- Áudio: 203 MP3 novos com as vozes escolhidas por ela (palavras: F2; italiano: M1). Palavras que o conferidor não entendeu foram trocadas por outras (ex.: «poche» por «encore»). Ninguém ouviu; a sílaba forte do italiano também não foi conferida por ouvido.
+- Corrigido em Pares de sons: «leggo» tem g duro longo, não «dj».
+- Testes: `t70.py`; `t33`, `t56` e `t66` contam as páginas novas.
