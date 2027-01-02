@@ -1,8 +1,8 @@
 // Service worker do Litteraria: guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova do index.html, troque o número em CACHE (v6 -> v7, e APP_VERSION no index.html).
-const CACHE = "mots-parole-v174"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
+const CACHE = "mots-parole-v175"; // só o cache muda; a chave do LocalStorage (APP_VERSION) segue v6 para não apagar o progresso
 // Ilustrações (v1.79): guardadas à parte, na 1ª vez que aparecem; não se apagam a cada versão.
-const IMGCACHE = "litt-img-v3";
+const IMGCACHE = "litt-img-v4";
 // Áudios das vozes (v1.113): cada um fica guardado depois da 1ª vez que toca. Se um áudio for refeito, suba este número.
 const AUDCACHE = "litt-audio-v1";
 const ASSETS = [

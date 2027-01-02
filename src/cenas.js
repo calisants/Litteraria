@@ -1392,7 +1392,7 @@
     ]
   },{
     id:"stazione",t:"In stazione",pt:"Na estação de trem",who:"Ferroviere",place:"a Itália",cultT:"O que muda na Itália",
-    img:"it-stazione",alt:"Ilustração em aquarela: a plataforma de uma estação de trem italiana antiga, com arcos, paredes ocre e teto de ferro e vidro; um relógio redondo preso à parede; uma viajante de mochila e mala de rodinhas conversa com um ferroviário de uniforme azul-escuro e quepe, que aponta para a plataforma; à esquerda, um banco de madeira e uma oliveira num vaso; à direita, um trem regional vermelho e branco e uma máquina verde de validar bilhetes",pins:[[35,22],[43,62],[33,72],[88,50],[22,72],[82,66]],
+    img:"it-stazione",alt:"Ilustração em aquarela: a plataforma de uma estação de trem italiana antiga, com arcos, paredes ocre e teto de ferro e vidro; um relógio redondo preso à parede; uma viajante de mochila e mala de rodinhas, com uma prótese na perna, conversa com um ferroviário de uniforme azul-escuro e quepe, que aponta para a plataforma; à esquerda, um banco de madeira e uma oliveira num vaso; à direita, um trem regional vermelho e branco e uma máquina verde de validar bilhetes",pins:[[35,22],[43,62],[33,72],[88,50],[22,72],[82,66]],
     intro:"Você está numa estação de trem italiana de manhã. Pergunta as horas, a que horas sai o trem para Florença e de qual plataforma, e aprende a dizer os dias.",
     legend:[[1,"l'orologio","o relógio"],[2,"il ferroviere","o ferroviário (funcionário da estação)"],[3,"la viaggiatrice","a viajante"],[4,"il treno","o trem"],[5,"la panchina","o banco"],[6,"l'obliteratrice","a máquina de validar o bilhete"]],
     words:[
@@ -2453,7 +2453,7 @@
     ]
   },{
     id:"tube",t:"On the Tube",pt:"No metrô",who:"Station worker",place:"o Reino Unido",cultT:"O que muda no Reino Unido",
-    img:"en-tube",alt:"Ilustração em aquarela: a plataforma de uma estação do metrô de Londres, com teto curvo em forma de túnel e azulejos creme; um trem vermelho chega com os faróis acesos; uma jovem de casaco mostarda e bolsa de pano pede informação a um funcionário de uniforme azul-marinho e colete laranja, que aponta para o trem; ao redor, a faixa amarela na beira da plataforma, um relógio pendurado, um mapa das linhas na parede, um passageiro lendo e um banco de madeira",pins:[[27,52],[47,18],[91,28],[92,82],[22,90],[62,85]],
+    img:"en-tube",alt:"Ilustração em aquarela: a plataforma de uma estação do metrô de Londres, com teto curvo em forma de túnel e azulejos creme; um trem vermelho chega com os faróis acesos; uma jovem de casaco mostarda e bolsa de pano pede informação a um funcionário de turbante, uniforme azul-marinho e colete laranja, que aponta para o trem; ao redor, a faixa amarela na beira da plataforma, um relógio pendurado, um mapa das linhas na parede, um passageiro lendo e um banco de madeira",pins:[[27,52],[47,18],[91,28],[92,82],[22,90],[62,85]],
     intro:"Você está na estação King's Cross, em Londres, e quer ir ao British Museum. Pergunta a um funcionário qual linha pegar, onde descer e como pagar.",
     legend:[[1,"the train","o trem"],[2,"the clock","o relógio"],[3,"the map","o mapa (das linhas)"],[4,"the bench","o banco"],[5,"the yellow line","a faixa amarela (não passe dela)"],[6,"the platform","a plataforma"]],
     words:[
@@ -2901,7 +2901,7 @@
     ]
   },{
     id:"date",t:"A date in London",pt:"O encontro de casal",who:"Tom",place:"a Inglaterra",cultT:"Romance na Inglaterra",
-    img:"en-date",alt:"Aquarela: um casal faz um piquenique numa toalha xadrez sobre a grama, no alto de uma colina de um parque de Londres, no fim da tarde. Ele serve chá de uma garrafa térmica e os dois riem; ao lado, uma cesta de vime aberta, morangos, scones e canecas. Ao fundo, árvores, uma pessoa passeando com um cachorro e a silhueta da cidade com a cúpula da Catedral de São Paulo.",pins:[[73,72],[70,58],[61,40],[56,92],[17,90],[90,15]],
+    img:"en-date",alt:"Aquarela: um casal faz um piquenique numa toalha xadrez sobre a grama, no alto de uma colina de um parque de Londres, no fim da tarde. Ele serve chá de uma garrafa térmica e os dois riem; ao lado, uma cesta de vime aberta, morangos, scones e canecas. Ao fundo, árvores, uma pessoa passeando com um cachorro e a silhueta da cidade com a cúpula da Catedral de São Paulo.",pins:[[77,90],[69,79],[61,50],[56,92],[17,90],[90,15]],
     intro:"Você combinou um encontro com o Tom, um colega do curso de inglês. Ele preparou um piquenique no alto de uma colina, num parque de Londres, no fim da tarde. Vocês conversam, tomam chá, falam de quem paga da próxima vez e combinam de sair de novo.",
     legend:[[1,"the picnic basket","a cesta de piquenique"],[2,"the strawberries","os morangos"],[3,"the flask","a garrafa térmica"],[4,"the scones","os scones"],[5,"the blanket","a toalha (manta)"],[6,"St Paul's Cathedral","a Catedral de São Paulo"]],
     words:[
