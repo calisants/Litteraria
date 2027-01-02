@@ -530,8 +530,9 @@ const AVATARS={
 };
 /* v1.114: ícones do Perfil em aquarela (img/d); o desenho de traço só aparece se faltar a imagem */
 const AVIMG={inkwell:"ink"};
+AVIMG.heart="hearticon";
 "compass bulb chat quill bookmark stack scroll hourglass owl balloon".split(" ").forEach(k=>{AVIMG[k]=k;});
-"book pencil globe key leaf moon sun mountain coffee heart glasses candle lantern castle rose teapot anchor star map".split(" ").forEach(k=>{AVIMG[k]=k;});
+"book pencil globe key leaf moon sun mountain coffee glasses candle lantern castle rose teapot anchor star map".split(" ").forEach(k=>{AVIMG[k]=k;});
 function avatarHtml(k,size){
   if(AVATARS[k]&&AVIMG[k])return '<span class="avatar av-im" style="--av:'+size+'px" aria-hidden="true"><img src="img/d/'+AVIMG[k]+'.webp" alt="" decoding="async"></span>';
   const st='style="--av:'+size+'px"';

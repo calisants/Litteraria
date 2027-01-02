@@ -35,7 +35,7 @@ student|a student sitting at a desk with a book
 neighbour|two neighbours talking over a garden fence
 bride_groom|a bride and a groom
 people|a small group of five people
-# G4
+# G4 MAHfdJ1JZPA
 tourist|a tourist with a hat, camera and folded map
 waitress|a waitress carrying a tray with cups
 salesperson|a shop assistant holding a folded sweater
@@ -52,7 +52,7 @@ tongue|a child sticking the tongue out
 fever|a sick person in bed with a thermometer in the mouth
 cold_sneeze|a person sneezing into a handkerchief
 cough|a person coughing into the elbow
-# G5
+# G5 MAHfdN5zDC4
 headache|a person holding the head with a headache
 sorethroat|a person touching a sore throat with a pained face
 runnynose|a child with a red runny nose and a tissue
@@ -61,15 +61,15 @@ prescription|a blank paper prescription with a pen
 pill|a blister pack with two white tablets beside it
 syrup|a brown syrup bottle with a spoon
 ointment|an open tube of ointment with cream coming out
-swimsuit|a one-piece red swimsuit
-swimtrunks|blue swimming trunks
+swimsuit|a one-piece red swimsuit laid flat, no person
+swimtrunks|blue swimming trunks laid flat, no person
 fittingroom|a fitting room with a half-open curtain and a mirror
 drink|a glass of orange drink with a straw and ice
 breakfast|a breakfast tray with coffee, bread, butter and jam
 pistachio|a handful of pistachios
 muffin|a blueberry muffin
 scone|a scone with cream and strawberry jam
-# G6
+# G6 MAHfdKHcCWk
 sandwich|a sandwich cut in half
 cheesecake|a slice of cheesecake
 pretzel|a soft pretzel with salt
@@ -86,7 +86,7 @@ cookies|a plate of cookies
 zucchini|two zucchini
 basil|a pot of basil
 asparagus|a bundle of white asparagus
-# G7
+# G7 MAHfdKhy-o4
 vegetables|a wooden crate full of mixed vegetables
 fruits|a bowl full of mixed fruits
 redcabbage|a red cabbage
@@ -103,7 +103,7 @@ stall|a market stall with a striped awning
 showcase|a glass display case with pastries
 chalkboard|an empty blackboard on a stand
 whiteboard|an empty whiteboard with a marker
-# G8
+# G8 MAHfdQxObes
 notebook|a closed blue notebook with a pencil
 dictionary|one very thick hardcover dictionary, blank cover
 eraser|a pink eraser
@@ -120,7 +120,7 @@ goggles|safety goggles
 toothbrush|a toothbrush with toothpaste
 soap|a bar of soap with bubbles
 shower|a shower head with falling water
-# G9
+# G9 Gemini
 bathroom|a bathroom with bathtub and sink
 trash|a trash can with a lid slightly open
 radiator|a white radiator heater
@@ -137,7 +137,7 @@ bikelane|a bicycle on a red bike lane
 square|a small town square with a fountain
 oldtown|old half-timbered houses on a cobbled street
 scooter|a mint green motor scooter
-# G10
+# G10 Gemini
 lighthouse|a red and white lighthouse
 belltower|a stone bell tower
 dam|a concrete dam with water
@@ -154,7 +154,7 @@ bouquet|a bouquet of flowers
 birthday|a birthday cake with candles and balloons
 tv|an old television set with blank screen
 tvcamera|a studio television camera on a tripod
-# G11
+# G11 Gemini
 battery|a single small battery
 flashlight|a flashlight shining
 doll|a rag doll
@@ -171,7 +171,7 @@ rainbow|a rainbow over a green hill
 planet|a planet with rings
 earth|a handful of dark soil with a small sprout
 calendar|a wall calendar page with empty squares
-# G12
+# G12 Gemini
 c_red|red
 c_blue|blue
 c_green|green
@@ -188,7 +188,7 @@ c_beige|beige
 c_turquoise|turquoise
 c_lightblue|light blue
 c_navy|navy blue
-# G13
+# G13 Gemini
 c_lilac|a round lilac watercolor paint blot
 c_silver|a round silver-grey metallic watercolor paint blot
 eat|a boy eating soup with a spoon
@@ -205,7 +205,7 @@ work|a person working at a desk with a laptop
 open|a hand opening a door
 listen|a person listening with headphones
 walk|a man walking with a dog
-# G14
+# G14 Gemini
 buy|a person handing a basket to a cashier
 pay|a hand giving coins to another hand
 wait|a person waiting on a bench looking at a wristwatch
@@ -222,7 +222,7 @@ happy|a very happy jumping child
 sad|a sad child with a tear
 tired|a tired man yawning
 big_small|a big elephant beside a small mouse
-# G15
+# G15 Gemini
 small|a tiny mouse beside a big cheese
 fast|a hare running very fast with speed lines
 slow|a slow snail

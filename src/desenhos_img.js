@@ -50,7 +50,7 @@
   window.linkImgs=function(){
     ["fr","it","en","de"].forEach(l=>{const d=DRAW[l];
       Object.keys(VOCAB[l]||{}).forEach(cat=>VOCAB[l][cat].forEach(e=>{
-        const k=e.w.toLowerCase(),id=n3[first(e.pt)];
+        const k=e.w.toLowerCase(),id=(l==="en"&&k==="swimsuit")?"swimsuit":n3[first(e.pt)];
         if(!id||IMG[l][k]||NO3[l][k])return;
         IMG[l][k]=id;d[k]="<!--img:"+id+"-->";
       }));
