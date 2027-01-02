@@ -43,6 +43,20 @@
       });
     });
   });
+  /* v1.114: aquarelas novas (desenhos_novas.js). Valem também para pessoas, família, cores, verbos e descrições, que antes ficavam de fora.
+     Nos livros, só substantivos e verbos. NO3 = palavra com outro sentido. Chamada de novo em cenas.js, depois que as palavras das Cenas entram no vocabulário. */
+  const NO3={fr:{"sûreté":1,"tas":1,"cendre":1,"jeter":1,"étage":1,"espérer":1},it:{"vocina":1,"sicurezza":1,"processo":1,"cenere":1,"gettare":1,"buttare":1,"piano":1,"sperare":1,"procurare":1,"tardo":1},en:{"language":1,"mrs":1,"safety":1,"pile":1,"cinder":1,"throw":1,"toss":1,"ride":1,"expect":1,"great":1},de:{"stock":1}};
+  const n3={};String(window.IMGNOVAS||"").split("|").forEach(x=>{const p=x.split("=");if(p[1])p[1].split(",").forEach(q=>{n3[q]=p[0];});});
+  window.linkImgs=function(){
+    ["fr","it","en","de"].forEach(l=>{const d=DRAW[l];
+      Object.keys(VOCAB[l]||{}).forEach(cat=>VOCAB[l][cat].forEach(e=>{
+        const k=e.w.toLowerCase(),id=(l==="en"&&k==="swimsuit")?"swimsuit":n3[first(e.pt)];
+        if(!id||IMG[l][k]||NO3[l][k])return;
+        IMG[l][k]=id;d[k]="<!--img:"+id+"-->";
+      }));
+    });
+  };
+  linkImgs();
   const old=window.drawSvg;
   window.drawSvg=drawSvg=function(lang,w,alt){
     const id=IMG[lang]&&IMG[lang][String(w).toLowerCase()];

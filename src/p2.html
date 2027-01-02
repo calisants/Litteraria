@@ -110,7 +110,7 @@
       <p class="help">Escolha um assunto e estude o que quiser, na ordem que quiser.</p>
       <div class="tiles one vols">
         <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Artigos, verbos, preposições e outras regras</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>«Do som à escrita», alfabeto e sons parecidos</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>Do som à escrita, letras com mais de um som, alfabeto</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Conhecer, reconhecer e escrever as palavras de cada tema</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas</b><small>Todas as situações do dia a dia</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Montar falas, conversas e leituras</small></span></button>
@@ -328,6 +328,14 @@
     <div class="scroll"><div id="news-list"></div></div>
   </section>
 
+  <section class="screen" id="s-friends" hidden>
+    <header class="bar">
+      <button type="button" class="btn icon" id="fr-back" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ttl"><h2 id="fr-title">Amigos</h2></div>
+    </header>
+    <div class="scroll"><div id="fr-box"></div></div>
+  </section>
+
   <section class="screen" id="s-album" hidden>
     <header class="bar">
       <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -460,7 +468,7 @@
     <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
     <button type="button" class="tab side" data-tab="dict" data-side="dict"><img src="img/d/magnifier.webp" alt="" aria-hidden="true" width="34" height="34"><span>Dicionário</span></button>
     <p class="side-h">Você</p>
-    <button type="button" class="tab side" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
+    <button type="button" class="tab side" data-tab="friends" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
     <button type="button" class="tab side" data-tab="stats" data-side="stats"><img src="img/d/list.webp" alt="" aria-hidden="true" width="34" height="34"><span>Estatísticas</span></button>
     <button type="button" class="tab side" data-tab="profile" data-side="profile"><img src="img/d/mirror.webp" alt="" aria-hidden="true" width="34" height="34"><span>Perfil</span></button>
     <button type="button" class="tab side" data-tab="settings" data-side="settings"><img src="img/d/key.webp" alt="" aria-hidden="true" width="34" height="34"><span>Ajustes</span></button>

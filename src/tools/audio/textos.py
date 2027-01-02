@@ -11,6 +11,7 @@ JS="""()=>{const out={};for(const l of ['fr','it','en','de']){const m=new Map(),
  (SONS[l]||[]).flat().forEach(r=>r.split('||').forEach(x=>W(x.split('|')[0],'p','som')));
  (FALA[l]||[]).flat().forEach(r=>W(r.split('|')[0],'p','som'));
  (SOM[l]||[]).forEach(g=>g.w.forEach(w=>W(w[0].replace(/[\\[\\]]/g,''),'p','som')));
+ (DIF[l]||[]).forEach(g=>g.w.forEach(w=>W(w[0].replace(/[\\[\\]]/g,''),'p','som')));
  (PARES[l]||[]).forEach(r=>{W(r[0],'p','palavra');W(r[2],'p','palavra');});
  (__FA[l]||[]).forEach(r=>W(r[0],'p','palavra'));
  (window.__CENAS[l]||[]).forEach(c=>{if(c.off)return;(c.legend||[]).forEach(x=>W(x[1],'p','palavra'));(c.words||[]).forEach(w=>W(full(w),'p','palavra'));

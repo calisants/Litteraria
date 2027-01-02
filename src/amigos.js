@@ -74,20 +74,28 @@
   }
   const h=s=>esc(String(s==null?"":s));
   function avt(f,size){
-    const k=f.avatar,st='style="--av:'+size+'px"';
-    if(k&&typeof AVATARS!=="undefined"&&AVATARS[k]&&/^[a-z]+$/.test(k))return '<span class="avatar" '+st+' aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+AVATARS[k]+"</svg></span>";
-    return '<span class="avatar" '+st+' aria-hidden="true">'+h(String(f.nick||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
+    const k=f.avatar;
+    if(k&&typeof AVATARS!=="undefined"&&AVATARS[k]&&/^[a-z]+$/.test(k))return avatarHtml(k,size);
+    return '<span class="avatar" style="--av:'+size+'px" aria-hidden="true">'+h(String(f.nick||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
   }
   function ago(at){
     if(!at)return "";const d=Math.floor((Date.now()-new Date(at).getTime())/864e5);
     return d<=0?"ativo hoje":d===1?"ativo ontem":d<30?"ativo há "+d+" dias":"";
   }
-  function chips(f){
-    const c=[];
-    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia seguido":"dias seguidos")+"</span>");
-    if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
-    if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
-    return c.join("");
+  /* v1.114: cada número com a sua aquarela (img/d) */
+  const pic=(id,c)=>'<img class="'+(c||"frpic")+'" src="img/d/'+id+'.webp" alt="" loading="lazy" decoding="async">';
+  function stats(f){
+    const c=[],one=(id,n,t)=>c.push('<div class="frst">'+pic(id)+"<span><b>"+h(n)+"</b> "+t+"</span></div>");
+    if(f.streak!=null)one("flame",f.streak,f.streak===1?"dia seguido":"dias seguidos");
+    if(f.words!=null)one("book",f.words,f.words===1?"palavra":"palavras");
+    if(f.week!=null)one("sun",f.week,"de 7 dias na semana");
+    return c.length?'<div class="frsts">'+c.join("")+"</div>":"";
+  }
+  /* idioma com mais plantas no jardim do amigo (capa do cartão) */
+  function topGarden(f){
+    const g=f.garden;if(!g||typeof g!=="object")return null;let b=null,n=0;
+    LORD.forEach(l=>{if(!Array.isArray(g[l])||g[l].length!==4)return;const c=g[l].map(x=>Math.max(0,Math.min(99999,x|0))),s=c[0]+c[1]+c[2]+c[3];if(s>n){n=s;b={l:l,c:c};}});
+    return b;
   }
   function langsLine(f){
     if(!f.langs||typeof f.langs!=="object")return "";
@@ -96,12 +104,12 @@
   }
   function chBlock(f){
     const c=f.ch;if(!c)return "";const u=h(f.uid),nn=h(f.nick);
-    if(c.st==="sent")return '<div class="frch">🏁 Desafio enviado a <b>'+nn+'</b>. Aguardando a resposta. <button type="button" class="btn" data-fr="che" data-u="'+u+'">Cancelar</button></div>';
+    if(c.st==="sent")return '<div class="frch">Desafio enviado a <b>'+nn+'</b>. Aguardando a resposta. <button type="button" class="btn" data-fr="che" data-u="'+u+'">Cancelar</button></div>';
     if(c.st==="recv")return '<div class="frch"><b>'+nn+'</b> te desafiou: quem conclui mais lições nesta semana (de segunda a domingo)? Só o total de lições aparece para os dois.<div class="row"><button type="button" class="btn primary" data-fr="cha" data-u="'+u+'">Aceitar</button><button type="button" class="btn" data-fr="che" data-u="'+u+'">Recusar</button></div></div>';
     const m=c.mine|0,t=c.theirs|0,lead=m>t?"Você está na frente":m<t?nn+" está na frente":"Empatados";
     let prev="";
     if(c.mine_prev!=null||c.theirs_prev!=null){const a=c.mine_prev|0,b=c.theirs_prev|0;prev='<div class="frl">Semana passada: você <b>'+a+"</b> × <b>"+b+"</b> "+nn+" · "+(a>b?"você venceu":a<b?nn+" venceu":"empate")+"</div>";}
-    return '<div class="frch"><b>🏁 Desafio da semana</b><div class="frvs"><span><b>'+m+'</b><small>você</small></span><span class="frx" aria-hidden="true">×</span><span><b>'+t+'</b><small>'+nn+'</small></span></div><div class="frl">'+lead+'. Conta as lições concluídas de segunda a domingo.</div>'+prev+"</div>";
+    return '<div class="frch"><b class="frh">'+pic("crown")+'Desafio da semana</b><div class="frvs"><span><b>'+m+'</b><small>você</small></span><span class="frx" aria-hidden="true">×</span><span><b>'+t+'</b><small>'+nn+'</small></span></div><div class="frl">'+lead+'. Conta as lições concluídas de segunda a domingo.</div>'+prev+"</div>";
   }
   /* jardim de um amigo (só números por estágio, vindos do servidor); regar é brincadeira: não muda o progresso de ninguém */
   let gv=null;
@@ -109,25 +117,27 @@
   function gardenView(f,lang){
     const g=f.garden||{},ls=LORD.filter(l=>Array.isArray(g[l])&&g[l].length===4),u=h(f.uid),nn=h(f.nick);
     const note=msg?'<p class="help" role="status"><b>'+h(msg)+"</b></p>":"";
-    const back='<button type="button" class="btn" data-fr="gback">← Amigos</button>';
-    if(!ls.length)return '<div class="row">'+back+'</div><p class="help"><b>'+nn+"</b> ainda não tem plantas para mostrar.</p>"+note;
+    if(!ls.length)return '<p class="help"><b>'+nn+"</b> ainda não tem plantas para mostrar.</p>"+note;
     const lg=ls.includes(lang)?lang:ls[0],c=g[lg].map(n=>Math.max(0,Math.min(99999,n|0)));
     const tile=lv=>'<div class="gd-tile gd'+lv+'">'+window.gdPlantSvg(lv,330,false)+"<b>"+c[lv]+"</b><span>"+GN[lv][c[lv]===1?0:1]+"</span></div>";
-    return '<div class="row">'+back+"</div>"+'<h3 class="lab" style="margin-top:10px">Jardim de '+nn+"</h3>"+
-      (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
-      '<div class="gd-sky">'+window.gdSceneSvg(c)+"</div>"+
+    return (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
+      '<div class="gd-sky fr-sky">'+window.gdSceneSvg(c)+"</div>"+
       '<div class="gd-sum">'+tile(3)+tile(2)+tile(1)+tile(0)+"</div>"+
       '<button type="button" class="btn primary wide" data-fr="water" data-u="'+u+'"'+(f.wby?" disabled":"")+">"+(f.wby?"💧 Você já regou hoje":"💧 Regar o jardim de "+nn)+"</button>"+
       '<p class="help">Regar é só uma brincadeira: você pode regar o jardim de cada amigo 1 vez por dia e isso não muda o progresso de ninguém. Se '+nn+" aceita avisos, chega uma notificação.</p>"+note;
   }
   function friendCard(f){
-    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!cefrLine(f)&&!f.garden;
-    const u=h(f.uid),nn=h(f.nick),ag=ago(f.at);
-    return '<article class="frcard"><div class="frtop">'+avt(f,44)+'<div class="frw"><b class="frn">'+nn+"</b>"+
-      (ag&&(f.streak!=null||f.words!=null)?'<small class="frs">'+h(ag)+"</small>":"")+(f.motto?'<div class="frm">“'+h(f.motto)+"”</div>":"")+"</div></div>"+
-      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+cefrLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
-      '<div class="fract"><button type="button" class="btn primary" data-fr="poke" data-u="'+u+'" aria-label="Cutucar '+nn+'">👋 Cutucar</button>'+(f.garden?'<button type="button" class="btn" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">🌱 Jardim</button>':"")+(f.ch?"":'<button type="button" class="btn" data-fr="chp" data-u="'+u+'" aria-label="Desafiar '+nn+' na semana">🏁 Desafiar</button>')+"</div>"+
-      '<details class="frmore"><summary>Mais opções</summary><div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
+    const u=h(f.uid),nn=h(f.nick),ag=(f.streak!=null||f.words!=null)?ago(f.at):"",st=stats(f),G=window.gdSceneSvg?topGarden(f):null,more=langsLine(f)+cefrLine(f);
+    const none=!st&&!f.motto&&!more&&!f.garden;
+    const ac=(a,id,label,aria)=>'<button type="button" class="frbt" data-fr="'+a+'" data-u="'+u+'" aria-label="'+aria+'">'+pic(id,"mic")+"<span>"+label+"</span></button>";
+    return '<article class="frcard'+(G?" cv":"")+'">'+
+      (G?'<button type="button" class="frcv" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">'+window.gdSceneSvg(G.c)+"</button>":"")+
+      '<div class="frtop">'+avt(f,64)+'<div class="frw"><b class="frn">'+nn+"</b>"+(ag?'<small class="frs">'+h(ag)+"</small>":"")+"</div></div>"+
+      (f.motto?'<p class="frm">“'+h(f.motto)+"”</p>":"")+st+
+      (f.wme?'<p class="frwet">'+pic("drop")+"<span>"+nn+" regou o seu jardim hoje</span></p>":"")+
+      (none?'<p class="help">'+nn+" não compartilha detalhes.</p>":"")+chBlock(f)+
+      '<div class="fract">'+ac("poke","bell","Cutucar","Cutucar "+nn)+(f.garden&&!G?ac("gard","garden","Jardim","Ver o jardim de "+nn):"")+(G?ac("gard","garden",f.wby?"Jardim":"Regar",(f.wby?"Ver":"Regar")+" o jardim de "+nn):"")+(f.ch?"":ac("chp","crown","Desafiar","Desafiar "+nn+" na semana"))+"</div>"+
+      '<details class="frmore"><summary>Mais sobre '+nn+"</summary>"+more+'<div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
   }
   /* convite por link: ?amigo=CODIGO (guardado até a pessoa entrar/ativar; nunca envia sozinho) */
   const IK="mots-parole-invite";
@@ -154,64 +164,65 @@
     if(me&&me.poke_ok===false)falta.push("marcar «Aceitar avisos dos amigos» acima");
     return falta.length?'<div class="frdev bad"><b>Este aparelho ainda não recebe avisos.</b> Falta: '+falta.join("; ")+".</div>":'<div class="frdev ok"><b>Este aparelho está pronto para receber avisos dos amigos.</b></div>';
   }
-  function tabsBar(L){
-    const n=L.incoming.length,T=[["amigos","Amigos"+(L.friends.length?" ("+L.friends.length+")":"")+(n?" ●":"")],["add","Adicionar"],["set","Ajustes"]];
-    return '<div class="seg frtabs" role="group" aria-label="Seções de Amigos">'+T.map(x=>'<button type="button" data-fr="tab" data-t="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+"</button>").join("")+"</div>";
-  }
+  /* v1.114: Amigos é uma tela (#s-friends), uma coisa por vez: lista → Adicionar, Ajustes ou Jardim; a seta do topo volta para a lista */
+  const cover=src=>'<img class="frhero" src="img/cenas/'+src+'.webp" alt="" decoding="async">';
+  const sw=(id,on,txt,sub)=>'<label class="frsw"><span><b>'+txt+"</b>"+(sub?"<small>"+sub+"</small>":"")+'</span><input type="checkbox" role="switch" id="'+id+'"'+(on?" checked":"")+"></label>";
   function view(){
-    if(!ses())return invNote()+ '<p class="help">Para usar Amigos, primeiro entre na conta: Perfil → Conta e backup na nuvem.</p><button type="button" class="btn primary wide" id="fr-login">Ir para Conta e nuvem</button>';
-    const note0=msg?'<p class="help frnote" role="status"><b>'+h(msg)+"</b></p>":"";
-    const note=invNote()+note0;
+    const note0=msg?'<p class="help frnote" role="status"><b>'+h(msg)+"</b></p>":"",note=invNote()+note0;
+    if(!ses())return cover("bonjour")+'<div class="frbox"><h3>Estude junto com alguém</h3>'+invNote()+'<p class="help">Para usar Amigos, primeiro entre na conta: Perfil → Conta e backup na nuvem.</p><button type="button" class="btn primary wide" id="fr-login">Ir para Conta e nuvem</button></div>';
     if(!me){
-      return '<p class="help">Amigos é opcional e começa desligado. Quando você ativar:</p><ul class="help"><li>Seus amigos veem o seu <b>apelido</b> e só os números que você deixar marcados.</li><li>Ninguém te encontra por busca: só entra quem tiver o seu <b>código</b>.</li><li>Não há chat, foto nem mensagens.</li><li>Você pode bloquear, denunciar e desativar quando quiser; desativar apaga seus convites e amizades.</li></ul>'+
-        '<input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Apelido (não use seu nome completo)">'+
-        '<label class="chk"><input type="checkbox" id="fr-s1"> Mostrar minha sequência de dias</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s2"> Mostrar palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone e minha frase</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s4"> Mostrar os idiomas que estudo</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s5"> Mostrar o meu jardim (só quantas plantas há em cada estágio) para os amigos poderem regá-lo</label>'+
-        '<button type="button" class="btn primary wide" id="fr-on" style="margin-top:8px">Ativar Amigos</button>'+note;
+      return cover("bonjour")+'<div class="frbox"><h3>Estude junto com alguém</h3><p class="help">Amigos é opcional e começa desligado. Quando você ativar:</p><ul class="help"><li>Seus amigos veem o seu <b>apelido</b> e só o que você ligar abaixo.</li><li>Ninguém te encontra por busca: só entra quem tiver o seu <b>código</b>.</li><li>Não há chat, foto nem mensagens.</li><li>Você pode bloquear, denunciar e desativar quando quiser; desativar apaga seus convites e amizades.</li></ul></div>'+note+
+        '<div class="frbox"><h3>Seu apelido</h3><input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Não use seu nome completo">'+
+        '</div><div class="frbox frset"><h3>O que seus amigos podem ver</h3>'+
+        sw("fr-s1",0,"Sequência de dias")+sw("fr-s2",0,"Palavras e dias da semana","Palavras acertadas e dias estudados na semana.")+sw("fr-s3",0,"Ícone e frase","Os que estão no seu Perfil.")+sw("fr-s4",0,"Idiomas que estudo")+sw("fr-s5",0,"Meu jardim","Só quantas plantas há em cada estágio, para os amigos poderem regá-lo.")+
+        '</div><button type="button" class="btn primary wide" id="fr-on">Ativar Amigos</button>';
     }
     const L=lst||{friends:[],incoming:[],outgoing:[],blocked:[]};
     if(gv){const f=L.friends.find(x=>x.uid===gv.u);if(f&&window.gdSceneSvg)return gardenView(f,gv.l);gv=null;}
-    const head='<div class="frme">'+avt({nick:me.nick,avatar:S.avatar&&AVATARS[S.avatar]?S.avatar:null},40)+'<div class="frw"><b class="frn">'+h(me.nick)+"</b>"+(S.motto?'<div class="frm">“'+h(S.motto)+"”</div>":"")+"</div></div>";
-    let o=head+tabsBar(L)+note;
     if(tab==="amigos"){
-      if(L.incoming.length)o+='<h3 class="lab">Convites recebidos</h3>'+L.incoming.map(f=>'<div class="cad-row"><span>'+avt(f,32)+' <b>'+h(f.nick)+'</b></span><span><button type="button" class="btn primary" data-fr="acc" data-u="'+h(f.uid)+'">Aceitar</button> <button type="button" class="btn" data-fr="rej" data-u="'+h(f.uid)+'">Recusar</button> <button type="button" class="btn" data-fr="blk" data-u="'+h(f.uid)+'">Bloquear</button></span></div>').join("");
-      o+=(L.friends.length?L.friends.map(friendCard).join(""):'<p class="help">Ainda sem amigos. Na aba «Adicionar» você envia o seu código ou digita o de alguém.</p>');
-      if(L.outgoing.length)o+='<h3 class="lab">Convites enviados</h3>'+L.outgoing.map(f=>'<div class="cad-row"><span><b>'+h(f.nick)+'</b> · aguardando</span><button type="button" class="btn" data-fr="del" data-u="'+h(f.uid)+'">Cancelar</button></div>').join("");
-      o+='<div class="row" style="margin-top:12px"><button type="button" class="btn" id="fr-refresh">↻ Atualizar lista</button></div>';
-    }else if(tab==="add"){
-      o+='<h3 class="lab">Adicionar um amigo</h3>'+
-        '<input class="tin" id="fr-add" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="Código do amigo" placeholder="Código do amigo" value="'+h(inv)+'">'+
-        '<button type="button" class="btn primary wide" id="fr-req" style="margin-top:8px">Enviar convite</button>'+
-        '<h3 class="lab">Seu código de amigo</h3><p class="frcode" id="fr-code">'+h(me.code)+'</p>'+
-        '<p class="help">Passe este código só para quem você quer como amigo.</p><div class="row"><button type="button" class="btn primary" id="fr-share">Convidar por link</button> <button type="button" class="btn" id="fr-copy">Copiar código</button> <button type="button" class="btn" id="fr-copylink">Copiar link</button></div><p class="help">O link abre o Litteraria com o seu código já preenchido. Quem recebe ainda precisa tocar em «Enviar convite» e você aceita depois.</p>';
-    }else{
-      o+='<div class="frset"><h3 class="lab">O que meus amigos veem</h3>'+
-        '<label class="chk"><input type="checkbox" id="fr-s1" '+(me.share_streak?"checked":"")+'> Minha sequência de dias</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s2" '+(me.share_words?"checked":"")+'> Palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone e minha frase (vêm do Perfil)</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s4" '+(me.share_langs?"checked":"")+'> Os idiomas que estudo e quantas páginas concluí em cada um</label>'+
-        (typeof me.share_cefr==="boolean"?'<label class="chk"><input type="checkbox" id="fr-s6" '+(me.share_cefr?"checked":"")+'> Meu nível estimado em cada idioma (exemplo: Italiano ~A1)</label>':"")+
-        '<label class="chk"><input type="checkbox" id="fr-s5" '+(me.share_garden?"checked":"")+'> O meu jardim: a cena e quantas plantas tenho em cada estágio, por idioma (nunca as palavras). Quem é seu amigo pode regá-lo 1 vez por dia, de brincadeira.</label>'+
-        '<h3 class="lab">Avisos</h3>'+
-        '<label class="chk"><input type="checkbox" id="fr-tone" '+(me.cheeky!==false?"checked":"")+'> Avisos de rega em tom brincalhão (desmarcado, o aviso é neutro)</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-poke" '+(me.poke_ok!==false?"checked":"")+'> Aceitar avisos dos amigos (cutucadas, convites, desafios e regas)</label>'+devLine()+
-        '<p class="help">Apelido atual: <b>'+h(me.nick)+'</b>.</p></div>';
-      if(L.blocked.length)o+='<h3 class="lab">Bloqueados</h3>'+L.blocked.map(f=>'<div class="cad-row"><span>'+h(f.nick)+'</span><button type="button" class="btn" data-fr="unb" data-u="'+h(f.uid)+'">Desbloquear</button></div>').join("");
-      o+='<div class="row" style="margin-top:16px"><button type="button" class="btn" id="fr-off">Desativar Amigos</button></div>'+
-        '<p class="help">Denunciar bloqueia a pessoa e registra a denúncia para a criadora do app. Veja a <a href="#" data-open-priv>Política de Privacidade</a>.</p>';
+      const nv=(t,id,label)=>'<button type="button" class="frbt" data-fr="tab" data-t="'+t+'">'+pic(id,"mic")+"<span>"+label+"</span></button>";
+      let o='<div class="frme">'+avt({nick:me.nick,avatar:S.avatar&&AVATARS[S.avatar]?S.avatar:null},56)+'<div class="frw"><b class="frn">'+h(me.nick)+"</b>"+(S.motto?'<div class="frm">'+h(S.motto)+"</div>":"")+"</div>"+nv("add","envelope","Adicionar")+nv("set","key","Ajustes")+"</div>"+note;
+      o+=L.incoming.map(f=>{const u=h(f.uid),nn=h(f.nick);return '<div class="frbox frin"><div class="frtop">'+avt(f,48)+'<div class="frw"><b class="frn">'+nn+'</b><small class="frs">quer se conectar com você</small></div></div><div class="row"><button type="button" class="btn primary" data-fr="acc" data-u="'+u+'">Aceitar</button><button type="button" class="btn" data-fr="rej" data-u="'+u+'">Recusar</button></div><button type="button" class="frlk" data-fr="blk" data-u="'+u+'">Bloquear '+nn+"</button></div>";}).join("");
+      if(L.friends.length)o+='<h3 class="lab">Seus amigos ('+L.friends.length+")</h3>"+'<div class="frlist">'+L.friends.map(friendCard).join("")+"</div>";
+      else o+='<div class="frbox fremp">'+cover("en-hello")+'<h3>Seus amigos aparecem aqui</h3><p class="help">Envie o seu link ou o seu código para alguém que também estuda idiomas.</p><button type="button" class="btn primary wide" data-fr="tab" data-t="add">Convidar um amigo</button></div>';
+      if(L.outgoing.length)o+='<h3 class="lab">Convites enviados</h3><div class="frbox frout">'+L.outgoing.map(f=>'<div class="cad-row"><span><b>'+h(f.nick)+'</b> <small class="frs">aguardando resposta</small></span><button type="button" class="btn" data-fr="del" data-u="'+h(f.uid)+'">Cancelar</button></div>').join("")+"</div>";
+      return o+'<button type="button" class="frlk" id="fr-refresh">Atualizar lista</button>';
     }
-    return o;
+    if(tab==="add"){
+      const a='<div class="frbox"><h3>Convidar alguém</h3><p class="help">O link abre o Litteraria com o seu código já preenchido. A pessoa envia o convite e você aceita.</p><button type="button" class="btn primary wide" id="fr-share">Convidar por link</button><p class="help frcl">Ou passe o seu código, só para quem você quer como amigo:</p><p class="frcode" id="fr-code">'+h(me.code)+'</p><div class="row"><button type="button" class="btn" id="fr-copy">Copiar código</button><button type="button" class="btn" id="fr-copylink">Copiar link</button></div></div>';
+      const b='<div class="frbox"><h3>Recebi um código</h3><input class="tin" id="fr-add" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="Código do amigo" placeholder="Código do amigo" value="'+h(inv)+'"><button type="button" class="btn wide'+(inv?" primary":"")+'" id="fr-req">Enviar convite</button></div>';
+      return note+(inv?b+a:a+b);
+    }
+    let o=note+'<div class="frbox frset"><h3>O que meus amigos veem</h3><p class="help">Sempre aparece o seu apelido: <b>'+h(me.nick)+"</b>.</p>"+
+      sw("fr-s1",me.share_streak,"Sequência de dias")+
+      sw("fr-s2",me.share_words,"Palavras e dias da semana","Palavras acertadas e dias estudados na semana.")+
+      sw("fr-s3",me.share_profile,"Ícone e frase","Os que estão no seu Perfil.")+
+      sw("fr-s4",me.share_langs,"Idiomas que estudo","E quantas páginas concluí em cada um.")+
+      (typeof me.share_cefr==="boolean"?sw("fr-s6",me.share_cefr,"Nível estimado","Em cada idioma. Exemplo: Italiano ~A1."):"")+
+      sw("fr-s5",me.share_garden,"Meu jardim","A cena e quantas plantas tenho em cada estágio, nunca as palavras. Cada amigo pode regá-lo 1 vez por dia, de brincadeira.")+
+      '</div><div class="frbox frset"><h3>Avisos</h3>'+
+      sw("fr-poke",me.poke_ok!==false,"Aceitar avisos dos amigos","Cutucadas, convites, desafios e regas.")+
+      sw("fr-tone",me.cheeky!==false,"Rega em tom brincalhão","Desligado, o aviso é neutro.")+devLine()+"</div>";
+    if(L.blocked.length)o+='<div class="frbox frout"><h3>Bloqueados</h3>'+L.blocked.map(f=>'<div class="cad-row"><span>'+h(f.nick)+'</span><button type="button" class="btn" data-fr="unb" data-u="'+h(f.uid)+'">Desbloquear</button></div>').join("")+"</div>";
+    return o+'<p class="help">Denunciar bloqueia a pessoa e registra a denúncia para a criadora do app. Veja a <a href="#" data-open-priv>Política de Privacidade</a>.</p><button type="button" class="btn wide" id="fr-off">Desativar Amigos</button>';
   }
   window.__frTab=t=>{tab=t;gv=null;paint();};
-  function paint(){const el=$("#fr-box");if(!el)return;el.innerHTML=view();}
-  async function openFriends(){
-    openSheet("Amigos",'<div id="fr-box"><p class="help">Carregando…</p></div>',false);
-    tab=inv?"add":"amigos";
-    if(ses()){await load();dev().then(()=>{if(tab==="set")paint();});}paint();
+  const sub=()=>gv||tab!=="amigos";
+  function paint(){
+    const el=$("#fr-box");if(!el)return;el.innerHTML=view();
+    const f=gv&&lst&&(lst.friends||[]).find(x=>x.uid===gv.u),on2=me&&ses();
+    $("#fr-title").textContent=!on2?"Amigos":f?"Jardim de "+f.nick:tab==="add"?"Adicionar amigo":tab==="set"?"Ajustes de Amigos":"Amigos";
+    $("#fr-back").setAttribute("aria-label",on2&&sub()?"Voltar para Amigos":"Voltar ao início");
   }
+  const toTop=()=>{const s=$("#s-friends .scroll");if(s)s.scrollTop=0;};
+  $("#fr-back").addEventListener("click",()=>{if(me&&ses()&&sub()){gv=null;tab="amigos";msg="";paint();toTop();}else go("home");});
+  /* chamada por go("friends") */
+  window.renderFriends=async function(){
+    gv=null;msg="";tab=inv?"add":"amigos";
+    $("#fr-title").textContent="Amigos";$("#fr-box").innerHTML='<p class="help">Carregando…</p>';
+    if(ses()){await load();dev().then(()=>{if(tab==="set")paint();});}paint();
+  };
+  function openFriends(){closeSheet();go("friends");}
   window.openFriends=openFriends;
   /* aviso por notificação (convite, aceite, desafio): melhor esforço, em segundo plano; falhar nunca atrapalha a ação */
   async function notify(kind,uid,code){
@@ -254,7 +265,7 @@
   }
   document.addEventListener("click",e=>{
     const t=e.target.closest&&e.target.closest("#fr-login,#fr-on,#fr-copy,#fr-share,#fr-copylink,#fr-req,#fr-off,#fr-refresh,[data-fr]");if(!t||!$("#fr-box")||!$("#fr-box").contains(t))return;
-    if(t.id==="fr-login"){closeSheet();go("profile");const d=$("#sec-cloud");if(d){setTimeout(()=>d.scrollIntoView({block:"start"}),50);}return;}
+    if(t.id==="fr-login"){go("profile");const d=$("#sec-cloud");if(d){setTimeout(()=>d.scrollIntoView({block:"start"}),50);}return;}
     if(t.id==="fr-on")return act(async()=>{
       const nick=($("#fr-nick").value||"").trim(),s1=$("#fr-s1").checked,s2=$("#fr-s2").checked;
       await rpc("friends_enable",{p_nick:nick});await rpc("friends_share",{p_streak:s1,p_words:s2});
@@ -300,16 +311,15 @@
     if(a==="cha")return act(async()=>{await rpc("challenge_respond",{p_uid:u,p_accept:true});notify("ch_ok",u);lst=await rpc("friends_list");await pushCh();msg="Desafio aceito! Vale a semana de segunda a domingo.";});
     if(a==="che")return act(async()=>{await rpc("challenge_end",{p_uid:u});msg="Pronto. Nada ficou guardado no servidor.";});
     if(a==="chx")return act(async()=>{if(!confirm("Encerrar o desafio? O total da semana de vocês dois é apagado do servidor."))return;await rpc("challenge_end",{p_uid:u});msg="Desafio encerrado e totais apagados do servidor.";});
-    if(a==="gard"){gv={u:u,l:null};msg="";paint();const bx=$("#fr-box");if(bx)bx.scrollIntoView({block:"start"});return;}
+    if(a==="gard"){gv={u:u,l:null};msg="";paint();toTop();return;}
     if(a==="gl"){if(gv){gv.l=t.dataset.l;msg="";paint();}return;}
-    if(a==="gback"){gv=null;msg="";paint();return;}
     if(a==="water")return act(async()=>{
       const f=(lst&&lst.friends||[]).find(x=>x.uid===u),nn=f?f.nick:"seu amigo";
       const r=await rpc("garden_water",{p_uid:u});
       if(r&&r.status==="ok"){msg="Regando… 💧";paint();msg=waterMsg(nn,await notify("water",u));return;}
       msg={ja_hoje:"Você já regou o jardim de "+nn+" hoje. Amanhã pode de novo.",sem_jardim:nn+" não está mostrando o jardim.",nao_amigo:"Vocês não estão mais conectados.",limite:"O jardim de "+nn+" já foi regado muitas vezes hoje. Tente amanhã."}[r&&r.status]||"Pronto.";
     });
-    if(a==="tab"){tab=t.dataset.t;msg="";if(tab==="set")dev().then(paint);paint();return;}
+    if(a==="tab"){tab=t.dataset.t;msg="";if(tab==="set")dev().then(paint);paint();toTop();return;}
     if(a==="unb")return act(()=>rpc("friends_unblock",{p_uid:u}));
     if(a==="rep")return act(async()=>{const m=prompt("Conte em poucas palavras o que aconteceu (opcional):","");if(m===null)return;await rpc("friends_report",{p_uid:u,p_reason:m});msg="Denúncia enviada e pessoa bloqueada.";});
   });
@@ -335,5 +345,5 @@
   if(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key)b.hidden=false;
   {const s=$("[data-side=friends]");if(s)s.hidden=b.hidden;} // menu lateral do computador
   b.addEventListener("click",()=>openFriends());
-  if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if(!$("#fr-box"))openFriends();},1500);
+  if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if($("#s-friends").hidden)openFriends();},1500);
 })();

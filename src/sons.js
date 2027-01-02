@@ -67,7 +67,7 @@ const SONS={
 "sano|ˈsano|SA-no|saudável||sanno|ˈsanno|SAN-no (nn longo)|eles sabem",
 "tono|ˈtɔno|TÓ-no|tom||tonno|ˈtonno|TÔN-no (nn longo)|atum",
 "moto|ˈmɔto|MÓ-to|movimento; moto||motto|ˈmɔtto|MÓT-to (tt longo)|lema",
-"lego|ˈleɡo|LÊ-go (g duro)|eu amarro||leggo|ˈlɛɡɡo|LÉG-go (gg = dj longo)|eu leio"
+"lego|ˈleɡo|LÊ-go (g duro)|eu amarro||leggo|ˈlɛɡɡo|LÉG-go (gg longo, g duro)|eu leio"
 ],
 [
 "che|ke|quê (qué)|que||ce|tʃe|tchê (tché)|nos, lá",

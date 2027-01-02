@@ -372,6 +372,9 @@ svg{display:block}
 .prow .sm-w{color:var(--ink)}.sm-l{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .sm-q{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.sm-q small{color:var(--muted);font-size:1rem}.sm-q .how{font-size:1.25rem}
 .sm-b{font-family:var(--font-title);font-size:2.2rem;font-weight:600;line-height:1.2}.sm-gap i{display:inline-block;width:.55em;margin:0 2px;border-bottom:3px solid var(--accent)}
+.sm-h{margin:18px 0 4px;font-family:var(--font-title);font-size:1.25rem;font-weight:600}.sm-h .sm-is{font-size:1.1rem}
+.sm-two{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 32px;margin-top:36px}.sm-two>div{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:160px}.sm-two .wd{margin-top:0;font-size:1.7rem}
+.sm-odd{display:grid;gap:10px}.sm-odd>div{display:flex;align-items:center;gap:10px}.sm-odd .lopt{flex:1;min-height:60px;font-family:var(--font-title);font-size:1.5rem}.sm-odd small{font-size:1rem}.sm-g{margin-top:18px}
 .sm-in{width:100%;min-height:52px;padding:10px 14px;font-size:1.25rem;text-align:center}
 .lopts{display:grid;gap:10px}
 .lopt{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 14px;border:var(--bw) solid var(--grid);border-radius:var(--radius);background:var(--surface);font-weight:700;font-size:1.1rem;cursor:pointer;text-align:center}
@@ -540,7 +543,6 @@ svg{display:block}
 /* início */
 .hero{padding:12px 0 0}.hero .brand{font-size:clamp(1.7rem,8vw,2.2rem)}
 .me{padding:6px 0 0;gap:10px}.me .avatar{--av:40px!important}.me .who b{font-size:1.08rem}.me .who small{font-size:.85rem}
-.frme{display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--radius);background:var(--soft)}.frcard{border:var(--bw) solid var(--line);border-radius:var(--radius);padding:12px;margin:10px 0;background:var(--surface)}.frtop{display:flex;gap:12px;align-items:center}.frw{min-width:0}.frn{font-size:1.05rem}.frm{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:2px;overflow-wrap:anywhere}.frs{display:block;color:var(--muted);font-size:.8rem}.frchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.frc{border-radius:99px;padding:3px 10px;background:var(--soft);font-size:.82rem}.frl{font-size:.88rem;margin:6px 0}.frcard .row{align-items:flex-start;margin-top:10px}.frmore summary{list-style:none;cursor:pointer}.frmore summary::-webkit-details-marker{display:none}.frcard>.row{flex-wrap:wrap}.frch{margin:10px 0 4px;padding:10px;border-radius:var(--radius);background:var(--soft);font-size:.92rem}.frch .row{margin-top:8px}.frvs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}.frvs span{display:flex;flex-direction:column;align-items:center;min-width:64px}.frvs b{font-size:1.9rem;line-height:1}.frvs small{color:var(--muted);font-size:.8rem;max-width:110px;overflow-wrap:anywhere;text-align:center}.frx{color:var(--muted);font-size:1.3rem}.frmore{align-self:flex-start}.frmore[open]{flex:1 0 100%;order:3}.frmore .row{margin-top:8px;flex-wrap:wrap}.frmore[open] summary{margin-bottom:0}
 .skr{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:center;margin:6px 0}.skr .gbar{margin:0;background:var(--line)}.skr .gbar i{background:var(--accent)}.skr b{text-align:right}.skh{margin:12px 0 2px;font-size:.9rem}
 .gchip{display:flex;flex:none;gap:10px;border:0;border-radius:99px;padding:6px 12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:.82rem;cursor:pointer}
 .gchip[hidden]{display:none}.gchip span{display:inline-flex;align-items:center;gap:4px}.gchip svg{color:var(--accent)}.gchip.idle span:first-child svg{opacity:.4}
@@ -699,18 +701,34 @@ svg{display:block}
 @keyframes gdsun{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes gdlady{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
 /* Amigos mais enxuto (v1.76) */
-.frtabs{margin:10px 0 6px;display:flex}.frtabs button{flex:1;min-height:44px}
-.frme{padding:6px 10px}.frme .frn{font-size:1rem}.frme .frm{margin-top:0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frcard{padding:12px;margin:8px 0}.frcard .frtop{gap:10px}.frcard .frm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.frcard .frchips{margin:8px 0 2px;gap:5px}.frcard .frc{font-size:.78rem;padding:2px 8px}.frwet{background:hsl(200 85% 90%);color:#0b3a5a}
-.frcard .frl{font-size:.82rem;margin:4px 0;color:var(--muted)}
-.fract{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:10px}.fract .btn{min-height:44px;width:100%;margin:0}
-.frcard .frmore{margin-top:6px}.frcard .frmore summary{display:inline-block;min-height:32px;padding:4px 2px;font-size:.82rem;color:var(--muted);text-decoration:underline}
-.frcard .frmore[open]{flex:none;order:0}
-.frnote{margin:8px 0;padding:8px 10px;border-radius:var(--radius);background:var(--soft)}
-.frcode{font-size:1.6rem;font-weight:800;letter-spacing:.12em;margin:4px 0}
-.frdev{margin:10px 0;padding:10px;border-radius:var(--radius);font-size:.9rem}.frdev.ok{background:hsl(140 55% 90%);color:#0d3b1c}.frdev.bad{background:hsl(40 90% 90%);color:#4a3000}
-.frset .lab,#fr-box .lab{margin-top:14px}
+/* ----- Amigos (v1.114): tela própria, cartões com a cena do jardim, aquarelas ----- */
+.av-im{background:#fdf8ea;overflow:hidden;box-shadow:0 1px 3px rgba(60,40,20,.2)}.av-im img{width:100%;height:100%;object-fit:cover;display:block}
+#fr-box{max-width:640px;margin:0 auto;padding-bottom:20px}#fr-box a{color:var(--accent)}#fr-off{margin-top:14px}#fr-box .lab{margin:20px 2px 10px}
+.frbox,.frcard{background:var(--surface);border-radius:18px;box-shadow:var(--sh);padding:16px;margin:0 0 14px}
+.frbox h3{margin:0 0 8px;font-family:var(--font-title);font-weight:600;font-size:1.22rem;line-height:1.2}.frbox .help{margin:0 0 10px}.frbox ul.help{padding-left:18px;margin-bottom:0}.frbox ul.help li{margin:6px 0}.frbox .tin+.btn{margin-top:10px}
+.frhero{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;object-position:50% 70%;border-radius:18px;margin-bottom:14px}
+.frw{min-width:0;flex:1}.frn{display:block;font-family:var(--font-title);font-weight:600;font-size:1.22rem;line-height:1.2;overflow-wrap:anywhere}.frs{display:block;color:var(--muted);font-size:.88rem}.frm{margin:8px 0 0;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.frme{display:flex;gap:10px;align-items:center;margin:0 0 16px}.frme .frm{margin:2px 0 0;font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.frbt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;min-height:72px;padding:6px 4px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}.frbt .mic{width:44px;height:44px}.frbt:active{background:var(--soft)}
+.frcard,.frbox{--soft2:color-mix(in srgb,var(--soft) 38%,var(--surface));--ln:color-mix(in srgb,var(--ink) 14%,transparent)}.frtop{display:flex;gap:12px;align-items:center}
+.frlist{display:grid;gap:14px}.frcard{margin:0;overflow:hidden}.frcard.cv{padding-top:0}
+.frcv{display:block;width:calc(100% + 32px);height:116px;margin:0 -16px;padding:0;border:0;background:#f3ead6;cursor:pointer}.frcv svg{display:block;width:100%;height:100%}
+.frcard.cv .frtop{align-items:flex-end}.frcard.cv .avatar{margin-top:-26px;position:relative;outline:4px solid var(--surface)}.frcard.cv .frw{padding-top:8px}
+.frsts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0}.frst,.frwet{display:flex;align-items:center;gap:8px;font-size:.92rem}.frst b{font-size:1.1rem}.frpic{flex:none;width:30px;height:30px;border-radius:9px;object-fit:cover;background:#fdf8ea}
+.frwet{margin:12px 0 0;font-weight:700}
+.fract{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--ln)}
+.frcard .frmore{margin:4px 0 -10px}.frcard .frmore[open]{margin-bottom:0}.frmore summary{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:.92rem;cursor:pointer;list-style:none}.frmore summary::-webkit-details-marker{display:none}.frmore summary::after{content:"▾";margin-left:6px}.frmore[open] summary::after{content:"▴"}.frmore .row{margin-top:10px;flex-wrap:wrap}.frl{font-size:.92rem;margin:4px 0;color:var(--muted)}
+.frch{margin:14px 0 0;padding:12px;border-radius:14px;background:var(--soft2);font-size:.92rem}.frch .row{margin-top:10px}.frch>.btn{margin-top:8px;display:block}.frh{display:flex;align-items:center;gap:8px}
+.frvs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}.frvs span{display:flex;flex-direction:column;align-items:center;min-width:64px}.frvs b{font-family:var(--font-title);font-size:2rem;line-height:1}.frvs small{color:var(--muted);font-size:.85rem;max-width:110px;overflow-wrap:anywhere;text-align:center}.frx{color:var(--muted);font-size:1.3rem}
+.frin .row{margin-top:12px}.frlk{display:block;min-height:44px;margin:4px auto 0;padding:0 12px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer}
+.fremp{text-align:center;padding:0 16px 16px;overflow:hidden}.fremp .frhero{width:calc(100% + 32px);max-width:none;margin:0 -16px 14px;border-radius:0}
+.frnote{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--soft)}.frcl{margin-top:16px!important}
+.frcode{font-size:1.7rem;font-weight:800;letter-spacing:.12em;margin:4px 0 12px;text-align:center;padding:10px;border-radius:14px;background:var(--soft2)}
+.frsw{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;cursor:pointer}.frsw+.frsw{border-top:1px solid var(--ln)}.frsw>span{flex:1;min-width:0}.frsw b{display:block;font-weight:700}.frsw small{display:block;margin-top:2px;color:var(--muted);font-size:.88rem;line-height:1.35}
+.frsw input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:50px;height:30px;margin:0;border-radius:99px;border:2px solid var(--muted);background:transparent;cursor:pointer}.frsw input::after{content:"";position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--muted)}.frsw input:checked{background:var(--accent);border-color:var(--accent)}.frsw input:checked::after{left:24px;background:var(--on-accent)}
+@media (prefers-reduced-motion:no-preference){.frsw input::after{transition:left .15s ease-out}}
+.frdev{margin:10px 0 0;padding:12px;border-radius:14px;font-size:.92rem}.frdev.ok{background:hsl(140 55% 90%);color:#0d3b1c}.frdev.bad{background:hsl(40 90% 90%);color:#4a3000}
+.frout .cad-row:last-child{margin-bottom:0}.fr-sky{height:170px;margin:12px 0;border-radius:18px}
 .gd-fr{margin:6px 0}
 .trh{margin:14px 0 6px}.trverbs{margin-top:6px}.trmore{margin-top:2px}.trmore>summary{cursor:pointer;list-style:none}.trmore>summary::-webkit-details-marker{display:none}.trmore[open]>summary{margin-bottom:4px}.trverbs summary{cursor:pointer;list-style:none}.trverbs summary::-webkit-details-marker{display:none}
 .toast{position:fixed;left:16px;right:16px;bottom:84px;z-index:60;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:.95rem;box-shadow:0 4px 16px #0004}
@@ -965,7 +983,7 @@ svg{display:block}
       <p class="help">Escolha um assunto e estude o que quiser, na ordem que quiser.</p>
       <div class="tiles one vols">
         <button type="button" class="tile plain" data-pick-vol="4"><img class="mic" src="img/d/ink.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Gramática</b><small>Artigos, verbos, preposições e outras regras</small></span></button>
-        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>«Do som à escrita», alfabeto e sons parecidos</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="2"><img class="mic" src="img/d/ear.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Pronúncia</b><small>Do som à escrita, letras com mais de um som, alfabeto</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="5"><img class="mic" src="img/d/paper.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Vocabulário</b><small>Conhecer, reconhecer e escrever as palavras de cada tema</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3" data-game="cena"><img class="mic" src="img/d/coffee.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Cenas</b><small>Todas as situações do dia a dia</small></span></button>
         <button type="button" class="tile plain" data-pick-vol="3"><img class="mic" src="img/d/teacup.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Conversação</b><small>Montar falas, conversas e leituras</small></span></button>
@@ -1183,6 +1201,14 @@ svg{display:block}
     <div class="scroll"><div id="news-list"></div></div>
   </section>
 
+  <section class="screen" id="s-friends" hidden>
+    <header class="bar">
+      <button type="button" class="btn icon" id="fr-back" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ttl"><h2 id="fr-title">Amigos</h2></div>
+    </header>
+    <div class="scroll"><div id="fr-box"></div></div>
+  </section>
+
   <section class="screen" id="s-album" hidden>
     <header class="bar">
       <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1315,7 +1341,7 @@ svg{display:block}
     <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
     <button type="button" class="tab side" data-tab="dict" data-side="dict"><img src="img/d/magnifier.webp" alt="" aria-hidden="true" width="34" height="34"><span>Dicionário</span></button>
     <p class="side-h">Você</p>
-    <button type="button" class="tab side" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
+    <button type="button" class="tab side" data-tab="friends" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
     <button type="button" class="tab side" data-tab="stats" data-side="stats"><img src="img/d/list.webp" alt="" aria-hidden="true" width="34" height="34"><span>Estatísticas</span></button>
     <button type="button" class="tab side" data-tab="profile" data-side="profile"><img src="img/d/mirror.webp" alt="" aria-hidden="true" width="34" height="34"><span>Perfil</span></button>
     <button type="button" class="tab side" data-tab="settings" data-side="settings"><img src="img/d/key.webp" alt="" aria-hidden="true" width="34" height="34"><span>Ajustes</span></button>
@@ -1336,7 +1362,7 @@ svg{display:block}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const APP_REL={v:"1.113.0",d:"2026-12-29"};
+const APP_REL={v:"1.114.0",d:"2027-01-02"};
 
 
 const RAW={
@@ -2658,6 +2684,9 @@ const bookNote=l=>l==="de"?"Tema «Contos dos Grimm em alemão»: palavras escol
   });
 })();
 
+/* GERADO por tools/aquarela/mk_novas.py: aquarela=traduções */
+window.IMGNOVAS="croissant=croissant,cornetto|counter=balcão|terrace=terraço do café,terraço|blouse=blusa|mother=mãe,mamãe|father=pai,papai,papaizinho|grandmother=avó,vovó|grandfather=avô,vovô|baby=bebê|man=homem|woman=mulher,senhora|child=criança|boy=menino,garoto,garotinho|girl=menina|siblings=irmão,irmã|twins=gêmeo|family=família|friends=amigo,amiga|teacher=professor,professora|student=aluno,estudante|neighbour=vizinho,vizinha|bride_groom=casamento,boda|couple=casal|tourist=turista|people=pessoas,gente|waitress=garçonete|salesperson=vendedor,vendedora|baker=padeiro|pharmacist=farmacêutico,farmacêutica,farmacêutico ou farmacêutica|scientist=cientista|police=policial,polícia|pedestrian=pedestre|passenger=passageiro|ponytail_back=costas|shoulder=ombro|neck=pescoço|tongue=língua|fever=doente,gripe|cold_sneeze=espirro,resfriado|cough=tosse|headache=dor de cabeça|sorethroat=dor de garganta|runnynose=nariz escorrendo|wound=ferimento|prescription=receita médica|pill=comprimido|syrup=xarope para tosse|ointment=pomada|swimsuit=maiô|swimtrunks=traje de banho|sneakers=tênis|pyjamas=pijama|fittingroom=provador|necklace=colar|drink=bebida|breakfast=café da manhã|icecream=sorvete|cone=casquinha|pistachio=pistache|muffin=muffin|scone=scone|sandwich=sanduíche|cheesecake=cheesecake|pretzel=pretzel|berliner=sonho recheado|crumblecake=bolo com farofa doce por cima|painchoc=pão de chocolate|baguette=a baguete «de tradição»,baguete bem fina|slice=fatia|focaccia=focaccia|grissini=grissino|roundloaf=pão grande e redondo|cappuccino=cappuccino|cookies=biscoitos|pear=pera|zucchini=abobrinha|artichoke=alcachofra|basil=manjericão|asparagus=aspargo|vegetables=verdura,legumes|fruits=frutas|redcabbage=repolho roxo|porkroast=assado de porco|dumpling=bolinho cozido|strudel=strudel de maçã|sausage=linguiça grelhada|mulledwine=vinho quente com especiarias|gingerbread=pão de mel com especiarias|stollen=pão doce de natal|thermos=garrafa térmica|kettle=chaleira|coffeepot=bule de café|stall=banca,barraca de feira|showcase=vitrine|chalkboard=quadro-negro,lousa|whiteboard=quadro branco|notebook=caderno|dictionary=dicionário|eraser=borracha|pencilcase=estojo|ruler=régua|chalk=giz|backpack=mochila|bookshelf=estante de livros|labcoat=jaleco|testtube=tubo de ensaio|beaker=béquer|pipette=pipeta|burner=bico de gás,bico de bunsen|balance=balança|goggles=óculos de proteção|toothbrush=escova de dentes|soap=sabonete,sabão|shower=chuveiro|bathroom=banheiro|towel=toalha|trash=lixo|radiator=aquecedor|elevator=elevador|reception=recepção|escalator=escada rolante|platform=plataforma|track=via,trilho|ticketmachine=máquina de passagens|timetable=quadro de horários|trafficlight=semáforo|crosswalk=faixa de pedestres|crossing=cruzamento|bikelane=ciclovia|square=praça|oldtown=centro histórico|scooter=lambreta|lighthouse=farol|belltower=campanário|dam=represa|nuclear=usina nuclear|ferriswheel=roda-gigante|xmasmarket=mercado de natal|boardingpass=cartão de embarque|gate_airport=portão de embarque|flight=voo|checkin=check-in,balcão de atendimento|securitycheck=controle de segurança,segurança|tray=bandeja|luggage=bagagem,bagagem de mão|bouquet=buquê de flores|birthday=aniversário,festa|tv=televisão|tvcamera=câmera de tv|violin=violino|battery=pilha|flashlight=lanterna|doll=boneca|cinema=cinema|playstage=ator,atriz|court=tribunal,julgamento|hug=abraço|kiss=beijo|handshake=aperto de mão|smile=sorriso|restaurantplace=restaurante|bakeryplace=padaria|rainbow=arco-íris|planet=planeta|earth=terra|compass=norte|calendar=mês,data|c_red=vermelho|c_blue=azul|c_green=verde|c_yellow=amarelo|c_black=preto|c_white=branco|c_grey=cinza|c_orange=laranja|c_purple=roxo|c_brown=marrom|c_gold=dourado|c_pink=rosa|c_beige=bege|c_turquoise=turquesa|c_silver=prateado|c_lightblue=azul-claro|c_navy=azul-marinho|c_lilac=lilás|eat=comer|drinkv=beber|sleep=dormir|talk=falar|read=ler|write=escrever|run=correr|sing=cantar|dance=dançar|play=jogar|work=trabalhar|open=abrir|listen=ouvir|walk=andar|buy=comprar|pay=pagar|wait=esperar|help=ajudar|search=procurar|wake=acordar|washup=lavar-se|shower_v=tomar banho|dressv=vestir-se|love=amar|see=ver|giving=dar|happy=feliz|sad=triste|tired=cansado|big_small=grande|small=pequeno|fast=rápido|slow=lento|strong=forte|rich=rico|clean=limpo|dirty=sujo|hot=quente|coldw=frio|left=esquerda|right=direita|up=em cima|down=embaixo|inside=dentro|outside=fora|owl=coruja";
+
 /* ===== Ilustrações em aquarela (v1.79.0) =====
    Pedido dela (05/12/2026): trocar os desenhos vetoriais pelo estilo aquarela que ela escolheu.
    As imagens foram geradas por Claude no Canva da conta dela (grades de 8 objetos), recortadas e guardadas em img/d/<id>.webp.
@@ -2703,6 +2732,20 @@ const bookNote=l=>l==="de"?"Tema «Contos dos Grimm em alemão»: palavras escol
       });
     });
   });
+  /* v1.114: aquarelas novas (desenhos_novas.js). Valem também para pessoas, família, cores, verbos e descrições, que antes ficavam de fora.
+     Nos livros, só substantivos e verbos. NO3 = palavra com outro sentido. Chamada de novo em cenas.js, depois que as palavras das Cenas entram no vocabulário. */
+  const NO3={fr:{"sûreté":1,"tas":1,"cendre":1,"jeter":1,"étage":1,"espérer":1},it:{"vocina":1,"sicurezza":1,"processo":1,"cenere":1,"gettare":1,"buttare":1,"piano":1,"sperare":1,"procurare":1,"tardo":1},en:{"language":1,"mrs":1,"safety":1,"pile":1,"cinder":1,"throw":1,"toss":1,"ride":1,"expect":1,"great":1},de:{"stock":1}};
+  const n3={};String(window.IMGNOVAS||"").split("|").forEach(x=>{const p=x.split("=");if(p[1])p[1].split(",").forEach(q=>{n3[q]=p[0];});});
+  window.linkImgs=function(){
+    ["fr","it","en","de"].forEach(l=>{const d=DRAW[l];
+      Object.keys(VOCAB[l]||{}).forEach(cat=>VOCAB[l][cat].forEach(e=>{
+        const k=e.w.toLowerCase(),id=(l==="en"&&k==="swimsuit")?"swimsuit":n3[first(e.pt)];
+        if(!id||IMG[l][k]||NO3[l][k])return;
+        IMG[l][k]=id;d[k]="<!--img:"+id+"-->";
+      }));
+    });
+  };
+  linkImgs();
   const old=window.drawSvg;
   window.drawSvg=drawSvg=function(lang,w,alt){
     const id=IMG[lang]&&IMG[lang][String(w).toLowerCase()];
@@ -2919,7 +2962,7 @@ const SONS={
 "sano|ˈsano|SA-no|saudável||sanno|ˈsanno|SAN-no (nn longo)|eles sabem",
 "tono|ˈtɔno|TÓ-no|tom||tonno|ˈtonno|TÔN-no (nn longo)|atum",
 "moto|ˈmɔto|MÓ-to|movimento; moto||motto|ˈmɔtto|MÓT-to (tt longo)|lema",
-"lego|ˈleɡo|LÊ-go (g duro)|eu amarro||leggo|ˈlɛɡɡo|LÉG-go (gg = dj longo)|eu leio"
+"lego|ˈleɡo|LÊ-go (g duro)|eu amarro||leggo|ˈlɛɡɡo|LÉG-go (gg longo, g duro)|eu leio"
 ],
 [
 "che|ke|quê (qué)|que||ce|tʃe|tchê (tché)|nos, lá",
@@ -3397,7 +3440,7 @@ function skRec(w,label,ok){
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
 
 let clearStatsArmed=false;
-const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
+const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden","friends"];
 let clearArmed=false;
 /* v1.113: jogos feitos com frases dos livros ficam em Livros, fora da lista de Jogos */
 const BKGAME={citacao:1,trecho:1,regra:1,ouvir:1};
@@ -3412,6 +3455,7 @@ function go(name){
   if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
   if(name==="home"){renderMe();}
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
+  if(name==="friends"&&typeof renderFriends==="function")renderFriends();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
   if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
@@ -3548,7 +3592,13 @@ const AVATARS={
   balloon:'<path d="M12 3c-4 0-6 3-6 6 0 3 2.5 5 4 6h4c1.5-1 4-3 4-6 0-3-2-6-6-6zM10 15l1 3h2l1-3M11 18v2h2v-2"/>',
   map:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>'
 };
+/* v1.114: ícones do Perfil em aquarela (img/d); o desenho de traço só aparece se faltar a imagem */
+const AVIMG={inkwell:"ink"};
+AVIMG.heart="hearticon";
+"compass bulb chat quill bookmark stack scroll hourglass owl balloon".split(" ").forEach(k=>{AVIMG[k]=k;});
+"book pencil globe key leaf moon sun mountain coffee glasses candle lantern castle rose teapot anchor star map".split(" ").forEach(k=>{AVIMG[k]=k;});
 function avatarHtml(k,size){
+  if(AVATARS[k]&&AVIMG[k])return '<span class="avatar av-im" style="--av:'+size+'px" aria-hidden="true"><img src="img/d/'+AVIMG[k]+'.webp" alt="" decoding="async"></span>';
   const st='style="--av:'+size+'px"';
   if(k==="initial"||!AVATARS[k])return '<span class="avatar" '+st+" aria-hidden=\"true\">"+esc((S.player||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
   return '<span class="avatar" '+st+' aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+AVATARS[k]+"</svg></span>";
@@ -3577,7 +3627,7 @@ function renderStats(){
   $("#st-line").textContent=mastered+(mastered===1?" palavra dominada":" palavras dominadas")+" · "+doneN+(doneN===1?" página":" páginas");
   const main=["cross","search","connect"].map(t=>"<div><b>"+(pl[t]||0)+"</b><small>"+GAMENAME[t]+"</small></div>").join("");
   const OLDG=["autor","qualivro","capitulos"],mainT=["cross","search","connect"];
-  const ord=["odd","sentence","resposta","tema","ditpal","som","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
+  const ord=["odd","sentence","resposta","tema","ditpal","som","dif","sons","frases","conheca","contexto","reco","completar","embaralhar","escreva"].concat(VOLUME4.types.map(t=>t[0]));
   const rest=Object.keys(pl).filter(t=>pl[t]&&mainT.indexOf(t)<0&&ord.indexOf(t)<0),oldG=rest.filter(t=>OLDG.indexOf(t)>=0||!GAMENAME[t]).reduce((n,t)=>n+pl[t],0);
   const more=ord.filter((t,i)=>pl[t]&&ord.indexOf(t)===i).concat(rest.filter(t=>OLDG.indexOf(t)<0&&GAMENAME[t])).map(t=>GAMENAME[t]+" "+pl[t]).concat(oldG?["Jogos que saíram do app "+oldG]:[]).join(" · ");
   const worst=Object.keys(sk).filter(k=>sk[k][1]>sk[k][0]).sort((a,b)=>(sk[b][1]-sk[b][0])-(sk[a][1]-sk[a][0])).slice(0,6);
@@ -5136,7 +5186,7 @@ function sceneCats(){
   return _scS;
 }
 const coveredByScene=r=>!r.cena&&(r.voc||isGameRef(r))&&!!refCat(r)&&refCat(r)!==_themeOK&&sceneCats().has(refCat(r));
-const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
+const eligible=r=>(_bookOK||!isBookRef(r))&&!coveredByScene(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&!(r.audio&&r.page.type!=="som"&&r.page.type!=="dif"&&!canHear())&&!(r.voc&&pageMastered(r.page))&&!(needOf(r)&&knownWords()<needOf(r));
 const gatedLeft=()=>{const k=knownWords();return lessonPath().filter(r=>needOf(r)&&pageInLang(r.page)&&!S.done[S.lang+":"+r.page.id]&&k<needOf(r)).length;};
 function nextNewPage(){
   const tr=trlPendRef();if(tr)return tr; /* v1.109: primeiro fecha a Cena começada (trilha.js) */
@@ -6477,6 +6527,8 @@ window.CTXH={"alice":{"intro":[{"t":"Lewis Carroll é pseudônimo de Charles Dod
 
 /* Gerado por tools/som/mk_som.py (não edite à mão). [palavra com as letras do som entre colchetes, IPA, como fala, tradução, outras respostas aceitas] */
 const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» formam um som só: «ô». No fim da palavra, «o» e «ô» também soam «ô», e a consoante final fica muda.","w":[["[eau]","o","ô","água"],["[au]","o","ô","ao (à + le)"],["h[au]t","o","ô (h e t mudos)","alto"],["b[eau]","bo","bô","bonito"],["p[eau]","po","pô","pele"],["ch[au]d","ʃo","chô (d mudo)","quente"],["m[o]t","mo","mô (t mudo)","palavra"],["tr[o]p","tʁo","trô (p mudo)","demais"]]},{"t":"et, est, es, ez, ai","s":"ê ou é","r":"Palavras curtas com «et», «es» e «ez» soam «ê», de boca mais fechada. «Est» e «ai» costumam soar «é». As consoantes do fim ficam mudas.","w":[["[et]","e","ê","e (ligação)"],["[est]","ɛ","é","é, está (verbo être)"],["l[es]","le","lê","os, as"],["m[es]","me","mê","meus, minhas"],["n[ez]","ne","nê","nariz"],["ch[ez]","ʃe","chê","na casa de"],["l[ai]t","lɛ","lé (t mudo)","leite"],["vr[ai]","vʁɛ","vré","verdadeiro"]]},{"t":"ou","s":"u","r":"Em francês, o nosso «u» se escreve com duas letras: «ou».","w":[["[où]","u","u","onde"],["[ou]","u","u","ou (escolha)"],["v[ou]s","vu","vu (s mudo)","vocês; o senhor, a senhora"],["n[ou]s","nu","nu (s mudo)","nós"],["t[ou]t","tu","tu (t mudo)","tudo"],["s[ou]s","su","su (s mudo)","sob, embaixo de"],["j[ou]r","ʒuʁ","jur","dia"],["r[ou]ge","ʁuʒ","ruj","vermelho"]]},{"t":"oi","s":"uá","r":"As letras «oi» não soam «ói». O som é «uá».","w":[["m[oi]","mwa","muá","mim, eu"],["t[oi]","twa","tuá","ti, você"],["tr[oi]s","tʁwa","truá (s mudo)","três"],["r[oi]","ʁwa","ruá","rei"],["v[oi]x","vwa","vuá (x mudo)","voz"],["d[oi]gt","dwa","duá (g e t mudos)","dedo"],["n[oi]r","nwaʁ","nuár","preto"],["s[oi]r","swaʁ","suár","noite (começo da noite)"]]},{"t":"u","s":"ü","r":"O «u» francês não é o nosso «u». Faça a boca de «u» e tente dizer «i». Aqui escrevemos esse som com «ü».","w":[["t[u]","ty","tü","você (tu)"],["d[u]","dy","dü","do (de + le)"],["r[u]e","ʁy","rü (e mudo)","rua"],["v[u]","vy","vü","visto (de «ver»)"],["j[u]s","ʒy","jü (s mudo)","suco"],["s[u]r","syʁ","sür","sobre, em cima de"],["[u]ne","yn","ün (e mudo)","uma"],["l[u]ne","lyn","lün (e mudo)","lua"]]},{"t":"eu, œu","s":"ö","r":"Para o som «ö», diga «ê» com os lábios em posição de «ô». Escreve-se «eu» ou «œu».","w":[["p[eu]","pø","pö","pouco"],["d[eu]x","dø","dö (x mudo)","dois"],["f[eu]","fø","fö","fogo"],["j[eu]","ʒø","jö","jogo"],["bl[eu]","blø","blö","azul"],["s[œu]r","sœʁ","sör (ö aberto)","irmã"],["c[œu]r","kœʁ","cör (ö aberto)","coração","kör"],["[œu]f","œf","öf (ö aberto)","ovo"]]},{"t":"in, ain, aim, ein","s":"ẽ","r":"«In», «ain», «aim» e «ein» têm o mesmo som: «ẽ», com ar pelo nariz. O «n» e o «m» não são ditos: a boca não fecha.","w":[["v[in]","vɛ̃","vẽ","vinho"],["p[ain]","pɛ̃","pẽ","pão"],["m[ain]","mɛ̃","mẽ","mão"],["f[aim]","fɛ̃","fẽ","fome"],["f[in]","fɛ̃","fẽ","fim"],["tr[ain]","tʁɛ̃","trẽ","trem"],["pl[ein]","plɛ̃","plẽ","cheio"],["c[in]q","sɛ̃k","sẽk","cinco"]]},{"t":"an, en, em, on, om","s":"ã e õ","r":"Nestas palavras, «an», «en» e «em» soam «ã». Exceção comum: em «ien», como em «chien», o som é «ẽ». «On» e «om» soam «õ».","w":[["[en]","ɑ̃","ã","em"],["[an]","ɑ̃","ã","ano"],["d[an]s","dɑ̃","dã (s mudo)","dentro de"],["t[em]ps","tɑ̃","tã (p e s mudos)","tempo"],["bl[an]c","blɑ̃","blã (c mudo)","branco"],["[on]","ɔ̃","õ","a gente"],["n[om]","nɔ̃","nõ","nome"],["b[on]","bɔ̃","bõ","bom"]]},{"t":"ill, il","s":"i rápido","r":"Depois de uma vogal, «il» e «ill» soam como o «i» de «pai». Em «fille», o «l» também some. Exceções comuns: «ville» e «mille», em que o «l» é dito.","w":[["f[ill]e","fij","fii","filha, menina","fi"],["fam[ill]e","famij","fa-mii","família","fami"],["trava[il]","tʁavaj","tra-vái","trabalho"],["sole[il]","sɔlɛj","so-léi","sol"],["b[ill]et","bijɛ","bi-ié","bilhete, passagem","bie/biie"],["orei[ll]e","ɔʁɛj","o-réi","orelha"],["œ[il]","œj","öi","olho"],["boute[ill]e","butɛj","bu-téi","garrafa"]]},{"t":"ch, gn, qu","s":"ch, nh, c","r":"«Ch» soa como em «chave». «Gn» soa «nh». «Qu» soa «c» de «casa»: o «u» fica mudo.","w":[["[ch]at","ʃa","chá (t mudo)","gato"],["[ch]ien","ʃjɛ̃","chiẽ","cachorro"],["[qu]i","ki","qui","quem","ki"],["[qu]e","kə","quö (ö fraco)","que","kö/que/ke/ko"],["[qu]and","kɑ̃","cã (d mudo)","quando","kã"],["li[gn]e","liɲ","linh","linha","linhe/lin"],["a[gn]eau","aɲo","a-nhô","cordeiro"],["monta[gn]e","mɔ̃taɲ","mõ-tanh","montanha","montanhe/montan"]]}],"it":[{"t":"che, chi","s":"quê, qui","r":"Em italiano, «ch» tem som de «c» de «casa». O «h» só está ali para manter esse som antes de «e» e «i».","w":[["[ch]e","ke","quê","que"],["[ch]i","ki","qui","quem"],["an[ch]e","ˈanke","AN-quê","também"],["per[ch]é","perˈke","per-QUÊ","por que, porque"],["[ch]iave","ˈkjave","QUIÁ-ve","chave"],["[ch]iesa","ˈkjɛza","QUIÉ-za","igreja"],["oc[ch]io","ˈɔkkjo","ÓC-quio","olho"],["po[ch]i","pɔki","PÓ-qui","poucos"]]},{"t":"ce, ci","s":"tchê, tchi","r":"Antes de «e» e «i», a letra «c» soa «tch», como em «tchau». Em «cia» e «cio», o «i» quase não é dito.","w":[["[c]i","tʃi","tchi","nos (a nós); lá"],["[c]iao","ˈtʃao","tcháo","oi, tchau","tchau"],["[c]ena","ˈtʃena","TCHÊ-na","jantar"],["[c]ibo","tʃibo","TCHI-bo","comida"],["vo[c]e","votʃe","VÔ-tche","voz"],["lu[c]e","lutʃe","LU-tche","luz"],["dol[c]e","ˈdoltʃe","DÔL-tche","doce"],["ba[ci]o","batʃo","BA-tcho","beijo","batchio"]]},{"t":"ge, gi, ghi","s":"dj ou gui","r":"«G» antes de «e» e «i» soa «dj». Com «h» no meio («ghe», «ghi»), volta a ser o «g» de «gato».","w":[["[g]ente","ˈdʒɛnte","DJÉN-te","gente"],["[g]elato","dʒelato","dje-LA-to","sorvete"],["[gi]orno","ˈdʒorno","DJÔR-no","dia","djiorno"],["[gi]allo","ˈdʒallo","DJAL-lo (ll longo)","amarelo","djialo"],["o[gg]i","ˈɔddʒi","ÓD-dji (dj longo)","hoje","odji"],["fun[gh]i","funɡi","FUN-gui","cogumelos","fungi"],["[gh]iaccio","ˈɡjattʃo","GUIÁT-tcho","gelo","guiatcho/guiatchio"],["la[gh]i","laɡi","LA-gui","lagos","lagi"]]},{"t":"gli","s":"lhi","r":"«Gli» soa como o nosso «lh». Entre vogais, o som é mais longo.","w":[["[gli]","ʎi","lhi","os (artigo)"],["fi[gli]o","ˈfiʎʎo","FI-lho","filho"],["a[gli]o","aʎʎo","A-lho","alho"],["fo[gli]o","fɔʎʎo","FÓ-lho","folha de papel"],["mo[gli]e","ˈmoʎʎe","MÔ-lhe","esposa"],["me[gli]o","mɛʎʎo","MÉ-lho","melhor"],["vo[gli]o","vɔʎʎo","VÓ-lho","quero"],["fami[gli]a","faˈmiʎʎa","fa-MI-lha","família"]]},{"t":"gn","s":"nh","r":"«Gn» soa como o nosso «nh».","w":[["o[gn]i","oɲɲi","Ô-nhi","cada, todo"],["ba[gn]o","baɲɲo","BA-nho","banheiro; banho"],["le[gn]o","leɲɲo","LÊ-nho","madeira"],["so[gn]o","soɲɲo","SÔ-nho","sonho"],["[gn]occhi","ɲɔkki","NHÓC-qui","nhoque"],["si[gn]ora","siɲˈɲora","si-NHÔ-ra","senhora"],["co[gn]ome","koɲɲome","co-NHÔ-me","sobrenome"],["monta[gn]a","monˈtaɲɲa","mon-TA-nha","montanha"]]},{"t":"sce, sci","s":"ch","r":"«Sc» antes de «e» e «i» soa como o «ch» de «chave». Com «h» («sche», «schi»), o som muda para «sk».","w":[["[sc]i","ʃi","chi","esqui"],["pe[sc]e","ˈpeʃʃe","PÊ-che","peixe"],["[sc]ena","ˈʃɛna","CHÉ-na","cena (de teatro)"],["u[sc]ita","uʃʃita","u-CHI-ta","saída"],["[sci]arpa","ˈʃarpa","CHÁR-pa","cachecol","chiarpa"],["la[sci]are","laʃʃare","la-CHA-re","deixar","lachiare"],["[sc]elta","ʃelta","CHÊL-ta","escolha"],["[sch]iena","ˈskjɛna","SQUIÉ-na","costas"]]},{"t":"letras dobradas","s":"som longo","r":"A consoante dobrada dura mais. Segure o som um instante antes de soltar. Ela muda o sentido: «sete» é sede, «sette» é sete.","w":[["se[tt]e","ˈsɛtte","SÉT-te (tt longo)","sete (número)"],["no[tt]e","ˈnɔtte","NÓT-te (tt longo)","noite"],["le[tt]o","ˈlɛtto","LÉT-to (tt longo)","cama"],["ga[tt]o","ˈɡatto","GAT-to (tt longo)","gato"],["no[nn]o","ˈnɔnno","NÓN-no (nn longo)","avô"],["pa[ll]a","ˈpalla","PAL-la (ll longo)","bola"],["ma[mm]a","mamma","MAM-ma (mm longo)","mamãe"],["bi[rr]a","ˈbirra","BIR-ra (rr longo)","cerveja"]]},{"t":"h mudo e acentos","s":"o acento muda a palavra","r":"O «h» no começo da palavra é mudo. O acento no fim faz parte da palavra: «e» é a ligação «e»; «è» é o verbo «é».","w":[["[e]","e","ê","e (ligação)"],["[è]","ɛ","é","é (verbo essere)"],["[ho]","ɔ","ó (h mudo)","eu tenho"],["[hai]","aj","ai (h mudo)","você tem"],["[ha]","a","a (h mudo)","ele tem, ela tem"],["pi[ù]","pju","piu","mais"],["gi[à]","dʒa","djá","já","djia"],["gi[ù]","dʒu","dju","embaixo","djiu"]]}],"en":[{"t":"ee, ea, e","s":"ii","r":"O som «ii» (um «i» longo) muitas vezes se escreve com «e»: «ee», «ea» ou só «e» em palavras curtas.","w":[["m[e]","miː","mii","me, mim"],["h[e]","heɪ","hii (h soprado)","ele","ri"],["s[ee]","siː","sii","ver"],["t[ea]","tiː","tii","chá"],["s[ea]","siː","sii","mar"],["[ea]t","iːt","iit","comer"],["tr[ee]","triː","trii","árvore"],["k[ey]","kiː","quii","chave","ki"]]},{"t":"y, igh, i","s":"ai","r":"«Y» no fim de palavras curtas soa «ai». Em «igh», o «gh» fica mudo.","w":[["[I]","aɪ","ai","eu"],["m[y]","maɪ","mai","meu, minha"],["wh[y]","waɪ","uai","por que"],["[eye]","aɪ","ai","olho"],["h[igh]","haɪ","hai (h soprado)","alto","rai"],["n[igh]t","naɪt","nait","noite"],["l[igh]t","laɪt","lait","luz"],["t[ime]","taɪm","taim","tempo; hora"]]},{"t":"a_e, ai, ay, eigh","s":"êi","r":"Quando a palavra termina em «e» mudo, o «a» costuma soar «êi», como o nome da letra em inglês. «Ai», «ay» e «ey» também soam «êi».","w":[["d[ay]","deɪ","dêi","dia"],["s[ay]","seɪ","sêi","dizer"],["w[ay]","weɪ","uêi","caminho; jeito"],["th[ey]","ðeɪ","dhêi (th com vibração)","eles, elas","dei/zei/thei"],["r[ai]n","reɪn","rêin","chuva"],["[eigh]t","eɪt","êit","oito"],["n[ame]","neɪm","nêim","nome"],["c[ake]","keɪk","quêik","bolo","keik"]]},{"t":"o, ow, oa, o_e","s":"ôu","r":"O «o» no fim de palavras curtas soa «ôu». «Oa» e muitas vezes «ow» têm o mesmo som.","w":[["n[o]","nəʊ","nôu","não"],["g[o]","ɡəʊ","gôu","ir"],["kn[ow]","nəʊ","nôu (k mudo)","saber, conhecer"],["sn[ow]","snəʊ","snôu","neve"],["b[oa]t","bəʊt","bôut","barco"],["c[oa]t","kəʊt","côut","casaco","kout"],["h[ome]","həʊm","hôum (h soprado)","casa, lar","roum"],["n[ose]","nəʊz","nôuz","nariz"]]},{"t":"oo, o, ue, ui","s":"uu","r":"O som «uu» tem várias escritas. Compare «two» e «too»: escrita diferente, som igual.","w":[["t[wo]","tuː","tuu (w mudo)","dois"],["t[oo]","tuː","tuu","também; demais"],["wh[o]","huː","huu (w mudo, h soprado)","quem","ru"],["sh[oe]","ʃuː","chuu","sapato"],["bl[ue]","bluː","bluu","azul"],["f[oo]d","fuːd","fuud","comida"],["m[oo]n","muːn","muun","lua"],["fr[ui]t","fruːt","fruut","fruta"]]},{"t":"letras mudas","s":"a letra some","r":"Muitas palavras do inglês guardam letras que ninguém diz: «k» antes de «n», «w» antes de «r», «b» depois de «m».","w":[["[k]nee","niː","nii (k mudo)","joelho"],["[k]nife","naɪf","naif (k mudo)","faca"],["[w]rite","raɪt","rait (w mudo)","escrever"],["[w]rong","rɒŋ","róng (w mudo)","errado"],["lam[b]","læm","lém (b mudo)","cordeiro","lam"],["[h]our","aʊə","áu-a (h mudo)","hora","auar/auer"],["wa[l]k","wɔːk","uóók (l mudo)","andar","uolk"],["lis[t]en","lɪsən","LI-sen (t mudo)","escutar, ouvir","lissen"]]},{"t":"th","s":"língua entre os dentes","r":"«Th» não existe em português. Ponha a língua entre os dentes e sopre. Em «the», «this» e «they», a garganta vibra: aqui, «dh».","w":[["[th]is","ðɪs","dhis","este, esta, isto","dis/zis/this"],["[th]at","ðæt","dhét","aquele, aquela, aquilo","det/dat/that/thet"],["[th]en","ðɛn","dhén","então, depois","den/then"],["[th]ank","θæŋk","thénk","agradecer","tenk/senk/fenk/tank/thank"],["[th]in","θɪn","thin","fino, magro","tin/sin/fin"],["too[th]","tuːθ","tuuth","dente","tuf/tus/tut"],["mou[th]","maʊθ","máuth","boca","mauf/maus/maut"],["bro[th]er","ˈbrʌðə","BRÂ-dha","irmão","brada/bradher/brader/brother/broder"]]},{"t":"ough, augh","s":"vários sons","r":"«Gh» no meio ou no fim é mudo ou soa «f». Não há regra segura: aprenda cada palavra com o som dela.","w":[["th[ough]","ðəʊ","dhôu (gh mudo)","embora","dou/thou"],["thr[ough]","θruː","thruu (gh mudo)","através de","tru/fru/sru"],["b[ough]t","bɔːt","bóót (gh mudo)","comprou, comprado"],["th[ough]t","θɔːt","thóót (gh mudo)","pensamento, pensou","tot/fot/sot"],["d[augh]ter","ˈdɔːtə","DÓÓ-ta (gh mudo)","filha","doter/dotar"],["l[augh]","lɑːf","laaf (gh = «f»)","rir"],["c[ough]","kɒf","cóf (gh = «f»)","tosse","kof"],["en[ough]","ɪˈnʌf","i-NÂF (gh = «f»)","suficiente","inof/enaf/enof"]]}],"de":[{"t":"ei","s":"ai","r":"Em alemão, «ei» soa «ai».","w":[["[Ei]","aɪ̯","ai","ovo"],["[ei]n","aɪ̯n","ain","um"],["m[ei]n","maɪ̯n","main","meu"],["n[ei]n","naɪ̯n","nain","não"],["dr[ei]","dʁaɪ̯","drai","três"],["w[ei]ß","vaɪ̯s","vais (w = «v»; ß = «ss»)","branco"],["h[ei]ß","haɪ̯s","hais (h soprado)","quente","rais"],["kl[ei]n","klaɪ̯n","klain","pequeno"]]},{"t":"ie","s":"ii","r":"«Ie» soa «i» longo. O «e» não é dito: ele só alonga o «i».","w":[["s[ie]","ziː","zii (s = «z»)","ela; eles"],["w[ie]","viː","vii (w = «v»)","como"],["d[ie]","diː","dii","a (artigo feminino)"],["v[ie]r","fiːɐ̯","fíia (v = «f»)","quatro","fir/fiir"],["h[ie]r","hiːɐ̯","híia (h soprado)","aqui","hir/ria/rir"],["v[ie]l","fiːl","fiil (v = «f»)","muito"],["T[ie]r","tiːɐ̯","tíia","animal","tir"],["L[ie]be","ˈliːbə","LII-be","amor"]]},{"t":"eu, äu","s":"ói","r":"«Eu» e «äu» têm o mesmo som: «ói».","w":[["n[eu]","nɔɪ̯","nói","novo"],["n[eu]n","nɔɪ̯n","nóin","nove"],["[eu]ch","ɔɪ̯ç","óihj (hj: sopro)","vocês (a vocês)","oich/oirr/oish/oi"],["h[eu]te","ˈhɔɪ̯tə","HÓI-te (h soprado)","hoje","roite"],["L[eu]te","ˈlɔɪ̯tə","LÓI-te","pessoas"],["[Eu]ro","ˈɔɪ̯ʁo","ÓI-ro","euro"],["H[äu]ser","ˈhɔɪ̯zɐ","HÓI-za (h soprado)","casas","hoizer/roiza/roizer"],["B[äu]me","ˈbɔɪ̯mə","BÓI-me","árvores"]]},{"t":"w, v","s":"v e f","r":"A letra «w» soa «v». A letra «v», nas palavras alemãs mais comuns, soa «f».","w":[["[w]o","voː","vôô","onde"],["[w]as","vas","vas","o que"],["[w]ir","viːɐ̯","víia","nós","vir"],["[w]er","veːɐ̯","vêêa","quem","ver"],["[W]asser","ˈvasɐ","VA-ssa","água","vasser"],["[v]on","fɔn","fón","de"],["[V]ater","ˈfaːtɐ","FAA-ta","pai","fater"],["[V]ogel","ˈfoːɡl̩","FÔÔ-guel","pássaro","fogl/fogol/fogel"]]},{"t":"z, s","s":"ts e z","r":"«Z» soa «ts», como em «pizza». «S» antes de vogal soa como o nosso «z».","w":[["[z]u","t͡suː","tsuu","para; fechado"],["[z]ehn","t͡seːn","tsêên","dez"],["[Z]eit","t͡saɪ̯t","tsait","tempo"],["[Z]ug","t͡suːk","tsuuk (o g final soa «k»)","trem","tsug"],["[s]o","zoː","zôô","assim, tão"],["[s]ehr","zeːɐ̯","zêêa","muito","zer"],["[S]alz","zalt͡s","zalts","sal"],["[S]onne","ˈzɔnə","ZÓ-ne","sol"]]},{"t":"sch, sp, st","s":"ch","r":"«Sch» soa como o «ch» de «chave». No começo da palavra, «sp» soa «chp» e «st» soa «cht».","w":[["[sch]on","ʃoːn","choon","já"],["[Sch]ule","ˈʃuːlə","CHUU-le","escola"],["Fi[sch]","fɪʃ","fich","peixe"],["Ti[sch]","tɪʃ","tich","mesa"],["[Sp]iel","ʃpiːl","chpiil","jogo"],["[sp]ät","ʃpɛːt","chpéét","tarde"],["[St]adt","ʃtat","chtat","cidade"],["[St]ein","ʃtaɪ̯n","chtain","pedra"]]},{"t":"ch","s":"hj ou rr","r":"Depois de «a», «o» e «u», «ch» soa na garganta («rr»). Depois das outras letras, é um sopro («hj»), com a língua na posição do «i».","w":[["i[ch]","ɪç","ihj","eu","ich/irr/ish"],["mi[ch]","mɪç","mihj","me, a mim","mich/mirr/mish"],["ni[ch]t","nɪçt","nihjt","não (negação)","nicht/nirrt/nisht"],["Mil[ch]","mɪlç","milhj","leite","milch/milrr/milsh"],["a[ch]t","axt","arrt","oito","aht/acht"],["au[ch]","aʊ̯x","aurr","também","auch"],["Bu[ch]","buːx","buurr","livro","buch"],["Na[ch]t","naxt","narrt","noite","naht/nacht"]]},{"t":"ä, ö, ü","s":"é, ö, ü","r":"Os dois pontos (trema) mudam o som. «Ö» é «ê» com lábios de «ô». «Ü» é «i» com lábios de «u». Sem trema no teclado, use «oe» e «ue».","w":[["f[ü]r","fyːɐ̯","füüa","para","für/fuer"],["[ü]ber","ˈyːbɐ","ÜÜ-ba","sobre, acima de","über"],["T[ü]r","tyːɐ̯","tüüa","porta","tür"],["m[ü]de","ˈmyːdə","MÜÜ-de","cansado"],["gr[ü]n","ɡʁyːn","grüün","verde"],["[Ö]l","øːl","ööl","óleo"],["sch[ö]n","ʃøːn","chöön","bonito"],["K[ä]se","ˈkeːzə","KÉÉ-ze","queijo"]]},{"t":"b, d, g no fim","s":"p, t, k","r":"No fim da palavra, «b» soa «p», «d» soa «t» e «g» soa «k». A escrita não muda.","w":[["un[d]","ʊnt","unt","e (ligação)","und"],["Hun[d]","hʊnt","hunt (h soprado)","cachorro","runt"],["Kin[d]","kɪnt","kint","criança"],["Gel[d]","ɡɛlt","guélt","dinheiro","gelt"],["a[b]","ap","ap","a partir de"],["hal[b]","halp","halp (h soprado)","meio, metade","ralp"],["Ta[g]","taːk","taak","dia"],["We[g]","veːk","vêêk","caminho"]]}]};
+/* «Mesma letra, outro som»: o 5º campo é o grupo de som (posição em s) */
+const DIF={"fr":[{"t":"c, ç","r":"Antes de «e» e «i», o «c» soa «s». Antes de «a», «o», «u», no fim ou antes de consoante, soa como em «casa». Com cedilha («ç»), soa sempre «s».","s":["c de «casa»","s de «sapo»"],"w":[["[c]afé","kafe","ca-fê","café",0],["[c]ou","ku","cu","pescoço",0],["la[c]","lak","lac","lago",0],["é[c]ole","ekɔl","ê-cól","escola",0],["[c]iel","sjɛl","siél","céu",1],["mer[c]i","mɛʁsi","mér-si","obrigado, obrigada",1],["gla[c]e","glas","glas","sorvete; gelo",1],["gar[ç]on","ɡaʁsɔ̃","gar-sõ","menino",1]]},{"t":"g","r":"Antes de «e» e «i», o «g» soa como em «gente». Antes de «a», «o», «u» ou consoante, soa como em «gato». Para manter o som de «gato» antes de «e» e «i», o francês escreve «gu».","s":["g de «gato»","j de «gente»"],"w":[["[g]are","ɡaʁ","gar","estação de trem",0],["[g]oût","ɡu","gu (t mudo)","gosto, sabor",0],["lé[g]ume","leɡym","lê-güm","legume, verdura",0],["[g]uerre","ɡɛʁ","guér","guerra",0],["[g]entil","ʒɑ̃ti","jã-ti (l mudo)","gentil",1],["pla[g]e","plaʒ","plaj","praia",1],["[g]irafe","ʒiʁaf","ji-raf","girafa",1],["oran[g]e","ɔʁɑ̃ʒ","o-rãj","laranja",1]]},{"t":"s, ss","r":"Um «s» sozinho entre duas vogais soa «z». No começo da palavra, ao lado de consoante ou dobrado («ss»), soa «s».","s":["s de «sapo»","z de «zebra»"],"w":[["[s]el","sɛl","sél","sal",0],["dan[s]e","dɑ̃s","dãs","dança",0],["cla[ss]e","klas","clas","aula, turma",0],["poi[ss]on","pwasɔ̃","pua-sõ","peixe",0],["ro[s]e","ʁoz","rôz","rosa",1],["mai[s]on","mɛzɔ̃","mé-zõ","casa",1],["cho[s]e","ʃoz","chôz","coisa",1],["va[s]e","vaz","vaz","vaso",1]]},{"t":"é, è, ê, e","r":"O acento muda o som do «e». «É» é fechado, como em «você». «È» e «ê» são abertos, como em «pé». Sem acento, no fim de palavras curtas, é um «ö» fraco.","s":["ê (fechado)","é (aberto)","ö fraco"],"w":[["id[é]e","ide","i-dê","ideia",0],["cl[é]","kle","clê","chave",0],["b[é]b[é]","bebe","bê-bê","bebê",0],["m[è]re","mɛʁ","mér","mãe",1],["t[ê]te","tɛt","tét","cabeça",1],["fr[è]re","fʁɛʁ","frér","irmão",1],["j[e]","ʒə","jö (ö fraco)","eu",2],["l[e]","lə","lö (ö fraco)","o (artigo)",2]]},{"t":"consoante no fim","r":"No fim da palavra, «t», «d», «s» e «p» costumam ser mudos. Já «c», «r», «f» e «l» muitas vezes são ditos. Há exceções, então ouça cada palavra.","s":["muda","é dita"],"w":[["peti[t]","pəti","pö-ti (t mudo)","pequeno",0],["froi[d]","fʁwa","fruá (d mudo)","frio",0],["gro[s]","gʁo","grô (s mudo)","gordo, grande",0],["beaucou[p]","boku","bô-cu (p mudo)","muito",0],["ave[c]","avɛk","a-véc","com",1],["hive[r]","ivɛʁ","i-vér","inverno",1],["neu[f]","nœf","nöf (ö aberto)","nove; novo",1],["avri[l]","avʁil","a-vril","abril",1]]},{"t":"er","r":"No fim dos verbos e de muitas palavras compridas, «er» soa «ê» e o «r» é mudo. Em algumas palavras curtas, soa «ér», com o «r».","s":["ê (r mudo)","ér"],"w":[["parl[er]","paʁle","par-lê","falar",0],["mang[er]","mɑ̃ʒe","mã-jê","comer",0],["premi[er]","pʁəmje","prö-miê","primeiro",0],["boulang[er]","bulɑ̃ʒe","bu-lã-jê","padeiro",0],["m[er]","mɛʁ","mér","mar",1],["ch[er]","ʃɛʁ","chér","caro; querido",1],["f[er]","fɛʁ","fér","ferro",1],["v[er]","vɛʁ","vér","minhoca, verme",1]]},{"t":"in, ine","r":"No fim da palavra, «in» soa «ẽ», pelo nariz. Com um «e» depois («ine»), o som vira «in», com o «n» dito. Muitas vezes é assim que o feminino muda de som.","s":["ẽ pelo nariz","in (n dito)"],"w":[["cous[in]","kuzɛ̃","cu-zẽ","primo",0],["jard[in]","ʒaʁdɛ̃","jar-dẽ","jardim",0],["mat[in]","matɛ̃","ma-tẽ","manhã",0],["vois[in]","vwazɛ̃","vua-zẽ","vizinho",0],["cous[in]e","kuzin","cu-zin","prima",1],["cuis[in]e","kɥizin","cüi-zin","cozinha",1],["mach[in]e","maʃin","ma-chin","máquina",1],["pisc[in]e","pisin","pi-sin","piscina",1]]},{"t":"on, om","r":"«On» e «om» soam «õ», pelo nariz. Quando o «n» ou o «m» é dobrado, o nariz não entra: «o» aberto e consoante dita.","s":["õ pelo nariz","ón, óm"],"w":[["p[on]t","pɔ̃","põ (t mudo)","ponte",0],["r[on]d","ʁɔ̃","rõ (d mudo)","redondo",0],["[om]bre","ɔ̃bʁ","õbr","sombra",0],["mel[on]","məlɔ̃","mö-lõ","melão",0],["b[onn]e","bɔn","bón","boa",1],["pers[onn]e","pɛʁsɔn","pér-són","pessoa; ninguém",1],["c[omm]e","kɔm","cóm","como",1],["h[omm]e","ɔm","óm (h mudo)","homem",1]]},{"t":"ent","r":"No fim de um verbo com «eles» ou «elas», «ent» é mudo. Nas outras palavras, soa «ã».","s":["ã","mudo"],"w":[["d[ent]","dɑ̃","dã","dente",0],["v[ent]","vɑ̃","vã","vento",0],["arg[ent]","aʁʒɑ̃","ar-jã","dinheiro",0],["mom[ent]","mɔmɑ̃","mo-mã","momento",0],["arriv[ent]","aʁiv","a-riv","(eles) chegam",1],["mang[ent]","mɑ̃ʒ","mãj","(eles) comem",1],["chant[ent]","ʃɑ̃t","chãt","(eles) cantam",1],["donn[ent]","dɔn","dón","(eles) dão",1]]},{"t":"ill","r":"Em muitas palavras, «ill» soa como um «i» rápido e o «l» some. Em outras, o «l» é dito, como em «ville», «mille» e «tranquille». A escrita não avisa.","s":["i (sem l)","il (com l)"],"w":[["fi[ll]e","fij","fii","filha, menina",0],["papi[ll]on","papijɔ̃","pa-pi-iõ","borboleta",0],["jui[ll]et","ʒɥijɛ","jüi-ié","julho",0],["coqui[ll]age","kɔkijaʒ","co-qui-iaj","concha",0],["vi[ll]e","vil","vil","cidade",1],["mi[ll]e","mil","mil","mil",1],["vi[ll]age","vilaʒ","vi-laj","vilarejo",1],["tranqui[ll]e","tʁɑ̃kil","trã-quil","tranquilo",1]]},{"t":"ti","r":"Em «-tion» e em palavras como «patience», o «t» soa «s». Nas outras, soa «t», sempre seco: nunca «tch».","s":["t","s"],"w":[["[t]igre","tiɡʁ","tigr (t seco)","tigre",0],["ques[t]ion","kɛstjɔ̃","qués-tiõ","pergunta",0],["par[t]ie","paʁti","par-ti (t seco)","parte",0],["bou[t]ique","butik","bu-tic (t seco)","loja",0],["sta[t]ion","stasjɔ̃","sta-siõ","estação",1],["na[t]ion","nasjɔ̃","na-siõ","nação",1],["pa[t]ience","pasjɑ̃s","pa-siãs","paciência",1],["atten[t]ion","atɑ̃sjɔ̃","a-tã-siõ","atenção, cuidado",1]]},{"t":"o","r":"No fim da palavra e antes do som «z», o «o» é fechado: «ô». Antes de outra consoante dita, costuma ser aberto: «ó».","s":["ô (fechado)","ó (aberto)"],"w":[["vél[o]","velo","vê-lô","bicicleta",0],["pian[o]","pjano","pia-nô","piano",0],["styl[o]","stilo","sti-lô","caneta",0],["p[o]se","poz","pôz","pose",0],["p[o]rte","pɔʁt","pórt","porta",1],["r[o]be","ʁɔb","rób","vestido",1],["enc[o]re","ɑ̃kɔʁ","ã-cór","ainda",1],["f[o]rt","fɔʁ","fór (t mudo)","forte",1]]}],"it":[{"t":"c, cc","r":"Antes de «e» e «i», o «c» soa «tch». Antes de «a», «o», «u», soa como em «casa».","s":["c de «casa»","tch"],"w":[["[c]ane","ˈkane","CA-ne","cachorro",0],["[c]uore","ˈkwɔre","CUÓ-re","coração",0],["ami[c]o","aˈmiko","a-MI-co","amigo",0],["bo[cc]a","ˈbokka","BÔC-ca (cc longo)","boca",0],["[c]ento","ˈtʃɛnto","TCHÉN-to","cem",1],["[c]ielo","ˈtʃɛlo","TCHÉ-lo","céu",1],["die[c]i","ˈdjɛtʃi","DIÉ-tchi","dez",1],["fa[cc]ia","ˈfattʃa","FAT-tcha (tch longo)","rosto",1]]},{"t":"g, gg","r":"Antes de «e» e «i», o «g» soa «dj». Antes de «a», «o», «u», soa como em «gato».","s":["g de «gato»","dj"],"w":[["[g]amba","ˈɡamba","GAM-ba","perna",0],["la[g]o","ˈlaɡo","LA-go","lago",0],["[g]usto","ˈɡusto","GUS-to","gosto, sabor",0],["le[gg]o","ˈlɛɡɡo","LÉG-go (gg longo)","(eu) leio",0],["[g]iro","ˈdʒiro","DJI-ro","volta, passeio",1],["pa[g]ina","padʒina","PA-dji-na","página",1],["le[gg]ere","ˈlɛddʒere","LÉD-dje-re (dj longo)","ler",1],["ma[gg]io","ˈmaddʒo","MAD-djo (dj longo)","maio",1]]},{"t":"sc","r":"Antes de «e» e «i», «sc» soa como o «ch» de «chave». Antes de «a», «o», «u», soa «sc», como em «escola».","s":["sc de «escola»","ch de «chave»"],"w":[["[sc]uola","ˈskwɔla","SCUÓ-la","escola",0],["[sc]arpa","ˈskarpa","SCAR-pa","sapato",0],["di[sc]o","ˈdisko","DIS-co","disco",0],["ta[sc]a","ˈtaska","TAS-ca","bolso",0],["pe[sc]e","ˈpeʃʃe","PÊ-che","peixe",1],["a[sc]ensore","aʃʃensore","a-chen-SÔ-re","elevador",1],["u[sc]ire","uʃʃire","u-CHI-re","sair",1],["pro[sc]iutto","proʃˈʃutto","pro-CHUT-to (tt longo)","presunto",1]]},{"t":"s","r":"No começo da palavra antes de vogal e quando é dobrado, o «s» soa «s». Entre duas vogais, muitas vezes soa «z», e isso varia de região para região. Antes de «b», «d», «g», «l», «m», «n», «r» e «v», soa «z».","s":["s de «sapo»","z de «zebra»"],"w":[["[s]ole","ˈsole","SÔ-le","sol",0],["bor[s]a","ˈborsa","BÔR-sa","bolsa",0],["fe[s]ta","ˈfɛsta","FÉS-ta","festa",0],["ro[ss]o","ˈrosso","RÔS-so (ss longo)","vermelho",0],["ro[s]a","ˈrɔza","RÓ-za","rosa",1],["vi[s]o","ˈvizo","VI-zo","rosto",1],["[s]baglio","ˈzbaʎʎo","ZBA-lho","erro",1],["mu[s]ica","muzika","MU-zi-ca","música",1]]},{"t":"z, zz","r":"O «z» italiano tem dois sons: «ts» e «dz». Não há regra segura: aprenda cada palavra com o som dela.","s":["ts","dz"],"w":[["pi[zz]a","ˈpittsa","PIT-tsa (ts longo)","pizza",0],["pia[zz]a","ˈpjattsa","PIAT-tsa (ts longo)","praça",0],["gra[z]ie","ˈɡrattsje","GRAT-tsie","obrigado, obrigada",0],["sta[z]ione","statˈtsjone","stat-TSIÔ-ne","estação",0],["[z]ero","ˈdzɛro","DZÉ-ro","zero",1],["[z]aino","dzajno","DZAI-no","mochila",1],["[z]ona","ˈdzɔna","DZÓ-na","zona, região",1],["me[zz]o","ˈmɛddzo","MÉD-dzo (dz longo)","meio",1]]},{"t":"e","r":"Na sílaba forte, o «e» pode ser fechado («ê») ou aberto («é»). A escrita não mostra a diferença, e ela muda um pouco de região para região.","s":["ê (fechado)","é (aberto)"],"w":[["s[e]ra","ˈsera","SÊ-ra","noite",0],["m[e]la","ˈmela","MÊ-la","maçã",0],["n[e]ve","ˈneve","NÊ-ve","neve",0],["v[e]rde","ˈverde","VÊR-de","verde",0],["b[e]llo","ˈbɛllo","BÉL-lo (ll longo)","bonito",1],["t[e]sta","ˈtɛsta","TÉS-ta","cabeça",1],["t[e]mpo","ˈtɛmpo","TÉM-po","tempo",1],["v[e]nto","ˈvɛnto","VÉN-to","vento",1]]},{"t":"o","r":"Na sílaba forte, o «o» pode ser fechado («ô») ou aberto («ó»). A escrita não mostra a diferença, e ela muda um pouco de região para região.","s":["ô (fechado)","ó (aberto)"],"w":[["n[o]me","ˈnome","NÔ-me","nome",0],["m[o]ndo","ˈmondo","MÔN-do","mundo",0],["s[o]tto","ˈsotto","SÔT-to (tt longo)","embaixo",0],["c[o]rto","ˈkorto","CÔR-to","curto",0],["c[o]sa","ˈkɔza","CÓ-za","coisa",1],["p[o]rta","ˈpɔrta","PÓR-ta","porta",1],["[o]tto","ˈɔtto","ÓT-to (tt longo)","oito",1],["n[o]ve","ˈnɔve","NÓ-ve","nove",1]]},{"t":"vogal no fim","r":"Sem acento, a última vogal é fraca. Com acento, ela é a sílaba forte. Só isso já muda a palavra.","s":["fraca","forte"],"w":[["pap[a]","ˈpapa","PA-pa","papa (o Papa)",0],["met[a]","ˈmeta","MÊ-ta","destino, objetivo",0],["cant[o]","ˈkanto","CAN-to","(eu) canto",0],["parl[o]","ˈparlo","PAR-lo","(eu) falo",0],["pap[à]","paˈpa","pa-PÁ","papai",1],["met[à]","meˈta","me-TÁ","metade",1],["per[ò]","peˈrɔ","pe-RÓ","porém, mas",1],["citt[à]","tʃitˈta","tchit-TÁ","cidade",1]]},{"t":"ia","r":"Em «cia» e «gia», o «i» quase sempre só serve para dar o som «tch» ou «dj», e some. Em algumas palavras ele é a vogal forte, e você ouve «í-a».","s":["o i some","í forte"],"w":[["camic[i]a","kaˈmitʃa","ca-MI-tcha","camisa",0],["valig[i]a","vaˈlidʒa","va-LI-dja","mala",0],["aranc[i]a","arantʃa","a-RAN-tcha","laranja",0],["spiagg[i]a","ˈspjaddʒa","SPIAD-dja (dj longo)","praia",0],["farmac[i]a","farmaˈtʃia","far-ma-TCHI-a","farmácia",1],["energ[i]a","enerˈdʒia","e-ner-DJI-a","energia",1],["mag[i]a","madʒia","ma-DJI-a","magia",1],["allerg[i]a","allerˈdʒia","al-ler-DJI-a","alergia",1]]},{"t":"sílaba forte","r":"Muitas palavras são fortes na penúltima sílaba. Outras são fortes na antepenúltima, e a escrita não avisa. As letras marcadas são a sílaba forte.","s":["penúltima","antepenúltima"],"w":[["sa[lu]te","saˈlute","sa-LU-te","saúde",0],["ve[de]re","veˈdere","ve-DÊ-re","ver",0],["cu[gi]no","kuˈdʒino","cu-DJI-no","primo",0],["for[ma]ggio","forˈmaddʒo","for-MAD-djo (dj longo)","queijo",0],["[ta]volo","ˈtavolo","TA-vo-lo","mesa",1],["[al]bero","ˈalbero","AL-be-ro","árvore",1],["[ca]mera","ˈkamera","CA-me-ra","quarto",1],["[me]dico","ˈmɛdiko","MÉ-di-co","médico",1]]}],"en":[{"t":"a","r":"Muitas vezes, um «e» mudo no fim faz o «a» soar «êi», o nome da letra em inglês. Sem o «e», o «a» é curto e aberto.","s":["é curto","êi"],"w":[["c[a]t","kæt","quét","gato",0],["h[a]t","hæt","hét (h soprado)","chapéu",0],["pl[a]n","plæn","plén","plano",0],["m[a]n","mæn","mén","homem",0],["l[a]te","leɪt","lêit","tarde, atrasado",1],["h[a]te","heɪt","hêit (h soprado)","odiar",1],["pl[a]ne","pleɪn","plêin","avião",1],["g[a]me","ɡeɪm","guêim","jogo",1]]},{"t":"i","r":"Muitas vezes, um «e» mudo no fim faz o «i» soar «ai», o nome da letra em inglês. Sem o «e», o «i» é curto.","s":["i curto","ai"],"w":[["s[i]t","sɪt","sit (i curto)","sentar",0],["b[i]t","bɪt","bit (i curto)","pedaço",0],["w[i]n","wɪn","uin (i curto)","ganhar",0],["p[i]n","pɪn","pin (i curto)","alfinete",0],["s[i]te","saɪt","sait","local, lugar",1],["b[i]te","baɪt","bait","morder",1],["w[i]ne","waɪn","uain","vinho",1],["p[i]ne","paɪn","pain","pinheiro",1]]},{"t":"o","r":"Muitas vezes, um «e» mudo no fim faz o «o» soar «ôu», o nome da letra em inglês. Sem o «e», o «o» é curto.","s":["ó curto","ôu"],"w":[["h[o]p","hɒp","hóp (h soprado)","pular",0],["n[o]t","nɒt","nót","não (negação)",0],["r[o]b","rɒb","rób","roubar",0],["d[o]g","dɒɡ","dóg","cachorro",0],["h[o]pe","həʊp","hôup (h soprado)","esperança",1],["n[o]te","nəʊt","nôut","bilhete, anotação",1],["r[o]be","rəʊb","rôub","roupão",1],["ph[o]ne","fəʊn","fôun","telefone",1]]},{"t":"u","r":"Muitas vezes, um «e» mudo no fim faz o «u» soar «iú», o nome da letra em inglês. Sem o «e», o «u» é um «â» curto.","s":["â curto","iú"],"w":[["c[u]t","kʌt","cât","cortar",0],["t[u]b","tʌb","tâb","banheira; pote",0],["b[u]s","bʌs","bâs","ônibus",0],["c[u]p","kʌp","câp","xícara, copo",0],["c[u]te","kjuːt","quiuut","fofo",1],["t[u]be","tjuːb","tiuub","tubo; metrô de Londres",1],["h[u]ge","hjuːdʒ","hiuudj (h soprado)","enorme",1],["m[u]sic","mjuːzɪk","MIUU-zic","música",1]]},{"t":"ea","r":"«Ea» costuma soar «ii». Em várias palavras comuns, porém, soa «é» curto. Não há regra segura: aprenda cada palavra.","s":["ii","é curto"],"w":[["m[ea]t","miːt","miit","carne",0],["cl[ea]n","kliːn","cliin","limpo",0],["t[ea]cher","ˈtiːtʃə","TII-tcha","professor, professora",0],["b[ea]ch","biːtʃ","biitch","praia",0],["br[ea]d","brɛd","bréd","pão",1],["h[ea]d","hɛd","héd (h soprado)","cabeça",1],["br[ea]kfast","brɛkfəst","BRÉK-fast","café da manhã",1],["w[ea]ther","wɛðə","UÉ-dha","tempo (clima)",1]]},{"t":"oo","r":"«Oo» tem dois sons: «uu» longo e «u» curto. Antes de «k», costuma ser curto.","s":["uu longo","u curto"],"w":[["sch[oo]l","skuːl","scuul","escola",0],["sp[oo]n","spuːn","spuun","colher",0],["r[oo]m","ruːm","ruum","quarto, sala",0],["m[oo]n","muːn","muun","lua",0],["b[oo]k","bʊk","buk (u curto)","livro",1],["f[oo]t","fʊt","fut (u curto)","pé",1],["g[oo]d","ɡʊd","gud (u curto)","bom",1],["l[oo]k","lʊk","luk (u curto)","olhar",1]]},{"t":"ow","r":"«Ow» pode soar «áu» ou «ôu». Não há regra segura: aprenda cada palavra.","s":["áu","ôu"],"w":[["n[ow]","naʊ","náu","agora",0],["c[ow]","kaʊ","cáu","vaca",0],["t[ow]n","taʊn","táun","cidade pequena",0],["br[ow]n","braʊn","bráun","marrom",0],["wind[ow]","ˈwɪndəʊ","UIN-dôu","janela",1],["yell[ow]","ˈjɛləʊ","IÉ-lôu","amarelo",1],["sl[ow]","sləʊ","slôu","lento",1],["sn[ow]","snəʊ","snôu","neve",1]]},{"t":"c","r":"Antes de «e», «i» e «y», o «c» soa «s». Antes de «a», «o», «u» ou consoante, soa como em «casa».","s":["c de «casa»","s de «sapo»"],"w":[["[c]ar","kɑː","caa","carro",0],["[c]offee","ˈkɒfi","CÓ-fi","café",0],["[c]old","kəʊld","côuld","frio",0],["[c]lock","klɒk","clók","relógio",0],["[c]ity","ˈsɪti","SI-ti","cidade",1],["ri[c]e","raɪs","rais","arroz",1],["fa[c]e","feɪs","fêis","rosto",1],["bi[c]ycle","ˈbaɪsɪkəl","BAI-si-quel","bicicleta",1]]},{"t":"g","r":"Antes de «a», «o», «u», no fim ou antes de consoante, o «g» soa como em «gato». Antes de «e» e «i», muitas vezes soa «dj», mas há exceções comuns, como «girl» e «get».","s":["g de «gato»","dj"],"w":[["[g]irl","ɡɜːl","gâârl (r quase mudo)","menina",0],["[g]arden","ˈɡɑːdən","GAA-dn","jardim",0],["bi[g]","bɪɡ","big (i curto)","grande",0],["e[gg]","ɛɡ","ég","ovo",0],["[g]iant","dʒaɪənt","DJAI-ant","gigante",1],["oran[g]e","ˈɒrɪndʒ","Ó-rindj","laranja",1],["pa[g]e","peɪdʒ","pêidj","página",1],["villa[g]e","vɪlɪdʒ","VI-lidj","vilarejo",1]]},{"t":"th","r":"Os dois sons se fazem com a língua entre os dentes. No primeiro, só sai ar. No segundo, a garganta vibra.","s":["só ar (th)","garganta vibra (dh)"],"w":[["[th]ree","θriː","thrii","três",0],["ba[th]","bɑːθ","baath","banho; banheira",0],["mon[th]","mʌnθ","mânth","mês",0],["bir[th]day","bɜːθdeɪ","BÂÂTH-dêi","aniversário",0],["mo[th]er","ˈmʌðə","MÂ-dha","mãe",1],["fa[th]er","ˈfɑːðə","FAA-dha","pai",1],["[th]ere","ðeə","dhéa","lá, ali",1],["toge[th]er","təɡɛðə","tu-GUÉ-dha","juntos",1]]},{"t":"ed","r":"No passado dos verbos, «ed» tem três sons. Depois de «t» ou «d», soa «id». Depois de som sem vibração na garganta, como «k», «p» e «sh», soa «t». Nos outros casos, soa «d».","s":["t","d","id"],"w":[["look[ed]","lʊkt","lukt (u curto)","olhou",0],["work[ed]","wɜːkt","uâârkt (r quase mudo)","trabalhou",0],["wash[ed]","wɒʃt","uócht","lavou",0],["play[ed]","pleɪd","plêid","brincou, jogou",1],["call[ed]","kɔːld","cóóld","chamou",1],["open[ed]","əʊpənd","ÔU-pnd","abriu",1],["want[ed]","wɒntɪd","UÓN-tid","quis",2],["need[ed]","niːdɪd","NII-did","precisou",2]]},{"t":"s no fim","r":"No plural e nos verbos, o «s» soa «s» depois de som sem vibração na garganta, como «t», «k» e «p». Nos outros casos, soa «z».","s":["s de «sapo»","z de «zebra»"],"w":[["cat[s]","kæts","quéts","gatos",0],["book[s]","bʊks","buks (u curto)","livros",0],["shop[s]","ʃɒps","chóps","lojas",0],["like[s]","laɪks","laiks","gosta",0],["dog[s]","dɒɡz","dógz","cachorros",1],["i[s]","ɪz","iz (i curto)","é, está",1],["ha[s]","hæz","héz (h soprado)","tem",1],["car[s]","kɑːz","caaz","carros",1]]}],"de":[{"t":"a","r":"O «a» pode ser longo ou curto. Costuma ser curto antes de duas consoantes e longo antes de uma só.","s":["aa longo","a curto"],"w":[["V[a]ter","ˈfaːtɐ","FAA-ta","pai",0],["Str[a]ße","ˈʃtʁaːsə","CHTRAA-sse","rua",0],["[A]bend","ˈaːbm̩t","AA-bent","noite (começo)",0],["b[a]den","ˈbaːdn̩","BAA-den","tomar banho",0],["M[a]nn","man","man (a curto)","homem; marido",1],["K[a]tze","ˈkat͡sə","KA-tse","gato",1],["H[a]nd","hant","hant (h soprado)","mão",1],["k[a]lt","kalt","calt","frio",1]]},{"t":"e, ee","r":"O «e» longo é fechado: «êê». O «e» curto é aberto: «é». «Ee» e «eh» são sempre longos.","s":["êê longo","é curto"],"w":[["T[ee]","teː","têê","chá",0],["g[e]hen","ˈɡeːən","GUÊÊ-en","ir (a pé)",0],["l[e]ben","ˈleːbm̩","LÊÊ-ben","viver",0],["S[ee]","zeː","zêê","lago; mar",0],["B[e]tt","bɛt","bét","cama",1],["[e]ssen","ˈɛsn̩","É-ssen","comer",1],["F[e]nster","ˈfɛnstɐ","FÉNS-ta","janela",1],["H[e]md","hɛmt","hémt (h soprado)","camisa",1]]},{"t":"o","r":"O «o» longo é fechado: «ôô». O «o» curto é aberto: «ó».","s":["ôô longo","ó curto"],"w":[["Br[o]t","bʁoːt","brôôt","pão",0],["r[o]t","ʁoːt","rôôt","vermelho",0],["gr[o]ß","ɡʁoːs","grôôs","grande",0],["[O]bst","oːpst","ôôpst","frutas",0],["P[o]st","pɔst","póst","correio",1],["k[o]mmen","ˈkɔmən","KÓ-men","vir",1],["K[o]pf","kɔp͡f","kópf","cabeça",1],["W[o]lke","ˈvɔlkə","VÓL-ke","nuvem",1]]},{"t":"u","r":"O «u» pode ser longo ou curto. «Uh» é sempre longo. Antes de consoante dobrada, o «u» é curto.","s":["uu longo","u curto"],"w":[["g[u]t","ɡuːt","guut","bom, bem",0],["B[u]ch","buːx","buurr","livro",0],["Bl[u]me","ˈbluːmə","BLUU-me","flor",0],["F[u]ß","fuːs","fuus","pé",0],["M[u]nd","mʊnt","munt (u curto)","boca",1],["M[u]tter","ˈmʊtɐ","MU-ta","mãe",1],["S[u]ppe","ˈzʊpə","ZU-pe","sopa",1],["B[u]tter","ˈbʊtɐ","BU-ta","manteiga",1]]},{"t":"s","r":"Antes de vogal, o «s» soa «z». No fim da palavra, soa «s».","s":["z de «zebra»","s de «sapo»"],"w":[["[s]agen","ˈzaːɡn̩","ZAA-guen","dizer",0],["le[s]en","ˈleːzn̩","LÊÊ-zen","ler",0],["Rei[s]e","ˈʁaɪ̯zə","RAI-ze","viagem",0],["Ho[s]e","ˈhoːzə","HÔÔ-ze (h soprado)","calça",0],["Hau[s]","haʊ̯s","háus (h soprado)","casa",1],["Prei[s]","pʁaɪ̯s","prais","preço",1],["Ei[s]","aɪ̯s","ais","gelo; sorvete",1],["Kur[s]","kʊʁs","kurs","curso",1]]},{"t":"st","r":"No começo da palavra, «st» soa «cht». No meio ou no fim, costuma soar «st» mesmo.","s":["cht","st"],"w":[["[St]uhl","ʃtuːl","chtuul","cadeira",0],["[St]unde","ˈʃtʊndə","CHTUN-de","hora (duração)",0],["[st]ehen","ˈʃteːən","CHTÊÊ-en","estar de pé",0],["[St]adt","ʃtat","chtat","cidade",0],["Fe[st]","fɛst","fést","festa",1],["Schwe[st]er","ˈʃvɛstɐ","CHVÉS-ta","irmã",1],["ge[st]ern","ˈɡɛstɐn","GUÉS-tan","ontem",1],["Herb[st]","hɛʁpst","hérpst (h soprado)","outono",1]]},{"t":"ch","r":"Depois de «e», «i», «ä», «ö», «ü» e de consoante, «ch» é um sopro: «hj». Depois de «a», «o» e «u», soa na garganta: «rr». «Chs», em muitas palavras, soa «ks».","s":["hj (sopro)","rr (garganta)","k"],"w":[["Li[ch]t","lɪçt","lihjt","luz",0],["Kü[ch]e","ˈkʏçə","KÜ-hje","cozinha",0],["re[ch]ts","ʁɛçt͡s","réhjts","à direita",0],["Ku[ch]en","ˈkuːxn̩","KUU-rren","bolo",1],["ho[ch]","hoːx","hôôrr (h soprado)","alto",1],["Wo[ch]e","ˈvɔxə","VÓ-rre","semana",1],["se[ch]s","zɛks","zéks","seis",2],["Fu[ch]s","fʊks","fuks","raposa",2]]},{"t":"h","r":"No começo da palavra, o «h» é um sopro de ar. Depois de vogal, costuma ser mudo: só avisa que a vogal é longa.","s":["soprado","mudo"],"w":[["[H]aar","haːɐ̯","haar (h soprado)","cabelo",0],["[h]olen","ˈhoːlən","HÔÔ-len (h soprado)","buscar",0],["[H]immel","ˈhɪml̩","HI-mel (h soprado)","céu",0],["[h]elfen","ˈhɛlfn̩","HÉL-fen (h soprado)","ajudar",0],["Za[h]n","t͡saːn","tsaan","dente",1],["se[h]en","ˈzeːən","ZÊÊ-en","ver",1],["fa[h]ren","ˈfaːʁən","FAA-ren","ir, dirigir",1],["Ja[h]r","jaːɐ̯","iaa","ano",1]]},{"t":"e, er no fim","r":"No fim da palavra, «e» é um «e» fraco. «Er» soa como um «a» fraco: o «r» não é dito.","s":["e fraco","a fraco"],"w":[["bitt[e]","ˈbɪtə","BI-te","por favor",0],["Lamp[e]","ˈlampə","LAM-pe","luminária",0],["Tasch[e]","ˈtaʃə","TA-che","bolsa",0],["müd[e]","ˈmyːdə","MÜÜ-de","cansado",0],["bitt[er]","ˈbɪtɐ","BI-ta","amargo",1],["Zimm[er]","ˈt͡sɪmɐ","TSI-ma","quarto",1],["Lehr[er]","ˈleːʁɐ","LÊÊ-ra","professor",1],["Somm[er]","ˈzɔmɐ","ZÓ-ma","verão",1]]},{"t":"v","r":"Nas palavras alemãs, o «v» costuma soar «f». Em muitas palavras que vieram de outras línguas, soa «v».","s":["f de «faca»","v de «vaca»"],"w":[["[V]ogel","ˈfoːɡl̩","FÔÔ-guel","pássaro",0],["[v]ielleicht","fiˈlaɪ̯çt","fi-LAIHJT","talvez",0],["[v]erstehen","fɛɐ̯ˈʃteːən","féa-CHTÊÊ-en","entender",0],["[v]oll","fɔl","fól","cheio",0],["Kur[v]e","ˈkʊʁvə","KUR-ve","curva",1],["[V]ideo","ˈviːdeo","VII-dê-ô","vídeo",1],["Kla[v]ier","klaˈviːɐ̯","cla-VIIA","piano",1],["[V]isum","ˈviːzʊm","VII-zum","visto (de viagem)",1]]},{"t":"g","r":"No começo e no meio da palavra, o «g» soa como em «gato». No fim, soa «k». Em «-ig», no fim, a pronúncia padrão é «ihj».","s":["g de «gato»","k","hj (sopro)"],"w":[["[G]arten","ˈɡaʁtn̩","GAR-ten","jardim",0],["Au[g]e","ˈaʊ̯ɡə","ÁU-gue","olho",0],["[g]ern","ɡɛʁn","guérn","com prazer",0],["Ta[g]","taːk","taak","dia",1],["genu[g]","ɡəˈnuːk","gue-NUUK","suficiente",1],["Flugzeu[g]","ˈfluːkˌt͡sɔɪ̯k","FLUUK-tsóik","avião",1],["weni[g]","ˈveːnɪç","VÊÊ-nihj","pouco",2],["Köni[g]","ˈkøːnɪç","KÖÖ-nihj","rei",2]]},{"t":"d","r":"No começo e no meio da palavra, o «d» soa «d». No fim, soa «t». Por isso o som muda entre «Kind» (criança) e «Kinder» (crianças).","s":["d","t"],"w":[["[d]anke","ˈdaŋkə","DAN-ke","obrigado, obrigada",0],["Kin[d]er","ˈkɪndɐ","KIN-da","crianças",0],["Bru[d]er","ˈbʁuːdɐ","BRUU-da","irmão",0],["Freun[d]e","ˈfʁɔɪ̯ndə","FRÓIN-de","amigos",0],["Kin[d]","kɪnt","kint","criança",1],["Freun[d]","fʁɔɪ̯nt","fróint","amigo",1],["Bil[d]","bɪlt","bilt","imagem, quadro",1],["Gel[d]","ɡɛlt","guélt","dinheiro",1]]}]};
 
 /* ===== «Do som à escrita» (v1.106, ideia dela em 28/12/2026): aprender a pronúncia escrevendo =====
    Volume 1 · Pronúncia, tipo «som» (ids som-1, som-2…; dados em som_data.js, gerado por tools/som/mk_som.py).
@@ -6485,10 +6537,10 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
    Errou: a resposta aparece e a palavra volta uma vez no fim. Só a primeira tentativa conta. Tudo funciona sem áudio.
    Só palavras que já existem no vocabulário do app entram em S.sk (como nas Cenas), para não inflar knownWords(). */
 (function(){
-  const NM="Do som à escrita",PER=8;
-  VOLUME2.types.splice(1,0,["som",NM+": escreva o que você ouve",NM]);
-  GAMENAME.som=NM;STAGES.som="#gstage";DOCKS.som="none";GAMEFN.som=startSom;
-  const ofLang=(l,n)=>(SOM[l]||[])[n-1];
+  const NM="Do som à escrita",NM2="Mesma letra, outro som";
+  VOLUME2.types.splice(1,0,["som",NM+": escreva o que você ouve",NM],["dif",NM2+": compare e escreva","Letras e sons"]);
+  GAMENAME.som=NM;GAMENAME.dif="Letras e sons";["som","dif"].forEach(t=>{STAGES[t]="#gstage";DOCKS[t]="none";GAMEFN[t]=startSom;});
+  const ofLang=(l,n)=>(SOM[l]||[])[n-1],ofDif=(l,n)=>(DIF[l]||[])[n-1],isSom=p=>!!p&&(p.type==="som"||p.type==="dif");
   /* páginas: as mesmas (som-N) para todos os idiomas; o assunto muda com o idioma. Entram intercaladas com os Pares de sons. */
   {
     const max=Math.max(...Object.values(SOM).map(a=>a.length)),mine=[];
@@ -6499,9 +6551,16 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     }
     const alf=VOLUME2.pages.filter(p=>p.type==="alfabeto"),rest=VOLUME2.pages.filter(p=>p.type!=="alfabeto"),mix=[];
     while(mine.length||rest.length){if(mine.length)mix.push(mine.shift());if(rest.length)mix.push(rest.shift());}
-    VOLUME2.pages=alf.concat(mix);
+    /* «Mesma letra, outro som» (v1.114, pedido dela em 02/01/2027): páginas dif-N, 2 por revisão de etapa (rvPages, etapas.js) */
+    const dif=Array.from({length:Math.max(...Object.values(DIF).map(a=>a.length))},(_,k)=>{
+      const p={id:"dif-"+(k+1),type:"dif",n:k+1,langs:Object.keys(DIF).filter(l=>ofDif(l,k+1)),themes:[]};
+      Object.defineProperty(p,"meta",{enumerable:true,get(){const g=ofDif(S.lang,p.n);return g?g.t+": "+g.s.map(bare).join(" ou "):"";}});
+      return p;
+    });
+    VOLUME2.pages=alf.concat(mix,dif);
   }
 
+  function bare(s){return s.replace(/[«»]/g,"");}
   /* ---- comparação de respostas ---- */
   /* canon: reduz uma escrita «como fala» ao essencial, para aceitar quem escreve «bo», «bô» ou «boh» */
   const canon=s=>{
@@ -6527,12 +6586,22 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   const okWrite=(a,v)=>same(v,a)?"ok":(plain(v)===plain(a)||(S.lang==="de"&&plain(v)===plain(ue(a))))?"acc":"bad";
   window.__som={canon:canon,okSound:okSound,okWrite:okWrite,word:r=>parse(r),voc:w=>voc(w),st:()=>so};
 
-  const parse=r=>{const m=r[0].match(/^(.*)\[(.+)\](.*)$/);return {w:m[1]+m[2]+m[3],a:m[1],l:m[2],z:m[3],ipa:r[1],how:r[2],pt:r[3],alt:(r[4]||"").split("/").filter(Boolean)};};
+  const parse=r=>{const m=r[0].match(/^(.*)\[(.+)\](.*)$/);return {r:r[0],w:r[0].replace(/[\[\]]/g,""),a:m[1],l:m[2],z:m[3],ipa:r[1],how:r[2],pt:r[3],alt:String(r[4]||"").split("/").filter(Boolean)};};
   /* a mesma palavra no vocabulário do app, só se o sentido for o mesmo (ex.: «est» = «é» aqui, mas «leste» no vocabulário) */
   const voc=w=>{const e=(vIdx()[S.lang]||{})[w.w.toLowerCase()];if(!e)return null;const t=x=>plain(x.replace(/\(.*?\)/g,"")).split(/[^a-z]+/).filter(y=>y.length>1),a=t(e.pt);return t(w.pt).some(y=>a.indexOf(y)>=0)?e:null;};
   let so=null;
+  function startDif(g){
+    const ws=g.w.map(r=>Object.assign(parse(r),{g:r[4],alt:[]})),ix=ws.map((_,i)=>i),by=g.s.map((_,k)=>shuffle(ix.filter(i=>ws[i].g===k)));
+    /* 4 de escolher o som, pelo menos uma de cada grupo; 2 de achar a palavra diferente; 4 de escrever, primeiro as que ainda não saíram */
+    const s1=by.map(a=>a[0]).concat(shuffle(by.flatMap(a=>a.slice(1)))).slice(0,4),odd=shuffle(by.map((_,k)=>k)).slice(0,2).map(k=>{
+      const o=shuffle(by.map((_,j)=>j).filter(j=>j!==k&&by[j].length>1))[0],a=shuffle(by[o].slice()).slice(0,2),d=shuffle(by[k].slice())[0];return ["x",d,shuffle(a.concat(d))];});
+    const s3=shuffle(ix.filter(i=>s1.indexOf(i)<0)).slice(0,4);
+    so={g:g,ws:ws,dif:true,cover:true,i:-1,score:0,n:s1.length+odd.length+s3.length,res:null,typed:"",tip:"",hint:0,q:shuffle(s1).map(i=>["g",i]).concat(odd,s3.map(i=>["w",i]))};
+    render();
+  }
   function startSom(){
     seedNow();fitFn=null;
+    if(P.type==="dif"){startDif(ofDif(S.lang,P.n));return;}
     const g=ofLang(S.lang,P.n),ws=g.w.map(parse),ix=ws.map((w,i)=>i);
     const a=shuffle(ix.slice()),part=shuffle(ix.filter(i=>ws[i].a||ws[i].z));
     const s1=a.slice(0,3),s2=part.filter(i=>s1.indexOf(i)<0).concat(part.filter(i=>s1.indexOf(i)>=0)).slice(0,3);
@@ -6541,41 +6610,47 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       q:s1.map(i=>["s",i]).concat(s2.map(i=>["c",i]),s3.map(i=>["w",i]))};
     render();
   }
-  const marked=w=>esc(w.a)+'<span class="sm-l">'+esc(w.l)+"</span>"+esc(w.z);
+  const marked=w=>w.r.split(/(\[[^\]]+\])/).map(x=>x[0]==="["?'<span class="sm-l">'+esc(x.slice(1,-1))+"</span>":esc(x)).join("");
   const line=w=>'<span class="ipa">/'+esc(w.ipa)+'/</span> <span class="how">'+esc(w.how)+"</span>";
   function study(){
-    const g=so.g,lg=LEGENDA[S.lang],
-      rows=so.ws.map(w=>'<div class="prow"><span class="big sm-w">'+marked(w)+'</span><span class="pc">'+line(w)+"<br><small>"+esc(w.pt)+"</small></span>"+speakBtn(w.w)+"</div>").join("");
-    return '<div class="sm-top"><span class="sm-eq">'+esc(g.t)+'</span><span class="sm-is" aria-label="soa">→</span><span class="how sm-eq">'+esc(g.s)+'</span></div>'
+    const g=so.g,lg=LEGENDA[S.lang],row=w=>'<div class="prow"><span class="big sm-w">'+marked(w)+'</span><span class="pc">'+line(w)+"<br><small>"+esc(w.pt)+"</small></span>"+speakBtn(w.w)+"</div>",
+      rows=so.dif?g.s.map((s,k)=>'<h3 class="sm-h">'+esc(g.t)+' <span class="sm-is" aria-label="soa">→</span> <span class="how">'+esc(bare(s))+"</span></h3>"+so.ws.filter(w=>w.g===k).map(row).join("")).join(""):so.ws.map(row).join("");
+    return (so.dif?"":'<div class="sm-top"><span class="sm-eq">'+esc(g.t)+'</span><span class="sm-is" aria-label="soa">→</span><span class="how sm-eq">'+esc(g.s)+'</span></div>')
       +'<p class="note">'+hl(esc(g.r))+"</p>"+rows
       +'<details class="srcbox"><summary>Como ler o verde</summary><p>'+(Array.isArray(lg)?lg.map(esc).join("<br>"):esc(lg))+"</p></details>"
       +'<details class="srcbox"><summary>Fontes</summary><p>'+esc(SRC(S.lang))+"</p></details>"
       +'<p class="help">'+esc("Dicas e traduções: Claude. "+revNote("som"))+"</p>"
-      +'<div class="row"><button type="button" class="btn primary" id="sm-go">Começar a escrever</button></div>';
+      +'<div class="row"><button type="button" class="btn primary" id="sm-go">'+(so.dif?"Começar":"Começar a escrever")+'</button></div>';
   }
   /* v1.111 (prévia aprovada por ela em 29/12/2026): primeiro só o som, com uma palavra; as outras vêm depois */
   function cover(){
+    if(so.dif){const g=so.g,lg=g.t.length>5?" lg":"";
+      return '<div class="sm-cv"><span class="eq'+lg+'">'+esc(g.t)+'</span><span class="is">'+(g.s.length===2?"a mesma escrita, dois sons":"a mesma escrita, três sons")+'</span><div class="sm-two">'+g.s.map((s,k)=>{const w=so.ws.find(x=>x.g===k);
+        return '<div><span class="wd sm-w">'+marked(w)+'</span><span class="how">'+esc(bare(s))+"</span><small>"+esc(w.pt)+"</small>"+speakBtn(w.w)+"</div>";}).join("")+'</div></div><div class="row"><button type="button" class="btn primary" id="sm-cv">Continuar</button></div>';}
     const g=so.g,w=so.ws.find(x=>x.a&&x.z)||so.ws[0];
     return '<div class="sm-cv"><span class="eq'+(g.t.length>5?" lg":"")+'">'+esc(g.t)+'</span><span class="is">'+(g.s.length<9?"soa como «"+esc(g.s)+"»":esc(g.s))+'</span><span class="wd sm-w">'+marked(w)+"</span><small>"+esc(w.pt)+"</small>"+speakBtn(w.w)+'</div><div class="row"><button type="button" class="btn primary" id="sm-cv">Continuar</button></div>';
   }
-  const SRC=l=>"Conferido: a pronúncia entre barras (IPA) vem do Wikcionário, pelos dados do "+(l==="it"?"WikiPron":"ipa-dict e do WikiPron")+". Os sons das letras foram comparados com a Wikipédia em inglês, «"+{fr:"French",it:"Italian",en:"English",de:"German"}[l]+" orthography», consultada em 28/12/2026. O «como fala», em verde, é uma aproximação para quem fala português. Ele, as dicas de boca e as traduções foram escritos por Claude, sem fonte conferida.";
-  const ASK={s:"Como soa? Escreva com letras do português",c:"Complete as letras que faltam",w:"Escreva a palavra inteira"};
+  const SRC=l=>"Conferido: a pronúncia entre barras (IPA) vem do Wikcionário, pelos dados do "+(l==="it"?"WikiPron":"ipa-dict e do WikiPron")+". Os sons das letras foram comparados com a Wikipédia em inglês, «"+{fr:"French",it:"Italian",en:"English",de:"German"}[l]+" orthography», consultada em "+(so&&so.dif?"02/01/2027":"28/12/2026")+". "+(l==="it"&&so&&so.dif?"A sílaba forte do italiano não vem nesses dados: ela sai do acento escrito e das listas do app. ":"")+"O «como fala», em verde, é uma aproximação para quem fala português. Ele, as dicas de boca e as traduções foram escritos por Claude, sem fonte conferida.";
+  const ASK={s:"Como soa? Escreva com letras do português",c:"Complete as letras que faltam",w:"Escreva a palavra inteira",g:"Como soa a parte marcada?",x:"Em qual palavra a parte marcada soa diferente?"};
   function render(){
     let h;
     if(so.i<0)h=so.cover?cover():study();
     else{
-      const [k,x]=so.q[so.i],w=so.ws[x],r=so.res,rep=so.i>=so.n,L=LNAME[S.lang].toLowerCase();
+      const [k,x,tr]=so.q[so.i],w=so.ws[x],r=so.res,rep=so.i>=so.n,pick=k==="g"||k==="x",L=LNAME[S.lang].toLowerCase();
       h='<p class="ocount">'+(rep?"De novo, para fixar":(so.i+1)+" de "+so.n)+" · acertos: "+so.score+"</p>";
-      h+='<p class="prompt">'+ASK[k]+(k==="s"?"<small>Como você explicaria o som a um amigo.</small>":k==="w"?"<small>Em "+L+". O verde mostra o som.</small>":"<small>O verde mostra o som da palavra.</small>")+"</p>";
-      h+='<div class="sm-q">'+(k==="s"?'<span class="sm-b">'+marked(w)+"</span>":k==="c"&&!r?'<span class="sm-b">'+esc(w.a)+'<span class="sm-gap" aria-label="faltam '+w.l.length+' letras">'+"<i></i>".repeat(w.l.length)+"</span>"+esc(w.z)+"</span>":r?'<span class="sm-b">'+marked(w)+"</span>":"")
-        +(k!=="s"||r?"<span>"+(r?line(w):'<span class="how">'+esc(w.how)+"</span>")+"</span><small>"+esc(w.pt)+"</small>":"")+speakBtn(w.w)+"</div>";
-      if(!r){
+      h+='<p class="prompt">'+ASK[k]+(pick?"<small>Toque no alto-falante para ouvir.</small>":k==="s"?"<small>Como você explicaria o som a um amigo.</small>":k==="w"?"<small>Em "+L+". O verde mostra o som.</small>":"<small>O verde mostra o som da palavra.</small>")+"</p>";
+      if(k==="x")h+='<div class="sm-odd">'+tr.map(i=>'<div><button type="button" class="lopt'+(r&&i===x?" right":"")+'" data-smx="'+i+'"'+(r?" disabled":"")+"><span>"+marked(so.ws[i])+(r?'<br><small class="how">'+esc(so.ws[i].how)+"</small>":"")+"</span></button>"+speakBtn(so.ws[i].w)+"</div>").join("")+"</div>";
+      else h+='<div class="sm-q">'+(k==="s"||k==="g"?'<span class="sm-b">'+marked(w)+"</span>":k==="c"&&!r?'<span class="sm-b">'+esc(w.a)+'<span class="sm-gap" aria-label="faltam '+w.l.length+' letras">'+"<i></i>".repeat(w.l.length)+"</span>"+esc(w.z)+"</span>":r?'<span class="sm-b">'+marked(w)+"</span>":"")
+        +(k==="g"&&!r?"<small>"+esc(w.pt)+"</small>":k!=="s"||r?"<span>"+(r?line(w):'<span class="how">'+esc(w.how)+"</span>")+"</span><small>"+esc(w.pt)+"</small>":"")+speakBtn(w.w)+"</div>";
+      if(!r&&k==="g")h+='<div class="lopts sm-g">'+so.g.s.map((s,i)=>'<button type="button" class="lopt" data-smg="'+i+'">'+esc(bare(s))+"</button>").join("")+"</div>";
+      else if(!r&&k==="x"){}
+      else if(!r){
         h+='<input id="sm-in" aria-label="'+ASK[k]+'" class="sm-in" type="text" maxlength="30" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+(k==="s"?"o som":k==="c"?"as letras":"a palavra")+'">';
         if(so.tip)h+='<p class="note">'+hl(esc(so.tip))+"</p>";
         h+='<div class="row">'+(k==="s"?"":'<button type="button" class="btn" id="sm-hint"'+(so.hint>=2?" disabled":"")+">Dica</button>")+'<button type="button" class="btn primary" id="sm-ok">Conferir</button></div>';
       }else{
-        const msg=r==="ok"?(so.hint?"Certo, com dica.":"Certo!"):r==="acc"?"Certo, mas faltou o acento ou o sinal da letra.":"Ainda não. Veja a resposta acima.";
-        h+='<p class="note" role="status"><b>'+msg+"</b><br>Você escreveu: "+esc(so.typed)+(r==="bad"&&!rep?"<br>Esta palavra volta no fim.":"")+"</p>";
+        const msg=r==="ok"?(so.hint?"Certo, com dica.":"Certo!"):r==="acc"?"Certo, mas faltou o acento ou o sinal da letra.":pick?(k==="g"?"Ainda não. Aqui soa: "+esc(bare(so.g.s[w.g]))+".":"Ainda não. A diferente é «"+esc(w.w)+"»."):"Ainda não. Veja a resposta acima.";
+        h+='<p class="note" role="status"><b>'+msg+"</b>"+(pick?"<br>"+(k==="x"?"Você marcou: "+esc(so.typed):hl(esc(so.g.r))):"<br>Você escreveu: "+esc(so.typed))+(r==="bad"&&!rep?"<br>Esta "+(k==="x"?"pergunta":"palavra")+" volta no fim.":"")+"</p>";
         h+='<div class="row"><button type="button" class="btn primary" id="sm-next">'+(so.i===so.q.length-1?"Terminar":"Próxima")+"</button></div>";
       }
     }
@@ -6603,6 +6678,13 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     }
     sfx(r==="bad"?"bad":"ok");render();speak(w.w);
   }
+  /* escolha de som (g) ou da palavra diferente (x): não entram no vocabulário aprendido, porque um chute pode acertar */
+  function choose(v){
+    const [k,x]=so.q[so.i],w=so.ws[x],rep=so.i>=so.n;if(so.res)return;
+    const r=(k==="g"?v===w.g:v===x)?"ok":"bad";so.typed=k==="g"?bare(so.g.s[v]):so.ws[v].w;so.res=r;
+    if(!rep){if(r==="ok")so.score++;else so.q.push(so.q[so.i]);bump();if(typeof gamAns==="function")gamAns(r==="ok");}
+    sfx(r);render();speak(w.w);
+  }
   function step(){
     if(so.i<so.q.length-1){
       so.i++;so.res=null;so.typed="";so.tip="";so.hint=0;render();$("#gstage").scrollTop=0;
@@ -6612,22 +6694,23 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     openSheet("Página concluída: "+so.score+" de "+so.n+" certas",so.ws.map(w=>'<div class="srow"><span class="w">'+esc(w.w)+'</span><span class="pt"><span class="how">'+esc(w.how)+"</span> "+esc(w.pt)+"</span>"+speakBtn(w.w)+"</div>").join(""),true);
   }
   $("#gstage").addEventListener("click",ev=>{
-    if(!P||P.type!=="som"||!so)return;
+    if(!isSom(P)||!so)return;
+    {const g=ev.target.closest("[data-smg]"),x=ev.target.closest("[data-smx]");if(g||x){choose(+(g?g.dataset.smg:x.dataset.smx));return;}}
     if(ev.target.closest("#sm-cv")){so.cover=false;render();$("#gstage").scrollTop=0;return;}
     if(ev.target.closest("#sm-go")||ev.target.closest("#sm-next")){step();return;}
     if(ev.target.closest("#sm-ok")){check();return;}
     if(ev.target.closest("#sm-hint")){
       const [k,x]=so.q[so.i],w=so.ws[x],v=$("#sm-in").value;so.hint++;
       const a=k==="c"?w.l:w.w;
-      so.tip=so.hint===1?"Letras deste som na página: "+so.g.t+".":a.length>1?"Começa com «"+a[0]+"» e tem "+a.length+" letras.":"É uma letra só.";
+      so.tip=so.hint===1&&so.dif?"Aqui a parte marcada na lição soa: "+bare(so.g.s[w.g])+". As letras são: "+w.r.match(/\[[^\]]+\]/g)[0].slice(1,-1)+".":so.hint===1?"Letras deste som na página: "+so.g.t+".":a.length>1?"Começa com «"+a[0]+"» e tem "+a.length+" letras.":"É uma letra só.";
       render();$("#sm-in").value=v;$("#sm-in").focus();
     }
   });
   $("#gstage").addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.target.id==="sm-in"){ev.preventDefault();check();}});
-  RESUME.reg("som",{
+  RESUME.reg(["som","dif"],{
     get(){return so&&so.i>=0?{i:so.i,score:so.score,q:so.q,n:so.n,done:!!so.res,sig:S.lang+so.g.t}:null;},
     set(st){
-      if(!so||st.sig!==S.lang+so.g.t||!Array.isArray(st.q)||!st.q.every(q=>ASK[q[0]]&&so.ws[q[1]]))return;
+      if(!so||st.sig!==S.lang+so.g.t||!Array.isArray(st.q)||!st.q.every(q=>ASK[q[0]]&&so.ws[q[1]]&&(q[0]!=="x"||(Array.isArray(q[2])&&q[2].every(i=>so.ws[i])))))return;
       so.q=st.q;so.n=Math.min(+st.n||so.n,st.q.length);so.score=Math.max(0,+st.score||0);
       so.i=Math.max(0,Math.min((+st.i||0)+(st.done?1:0),so.q.length-1));so.res=null;render();
     }
@@ -8534,7 +8617,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   };
   const CD=()=>({cafe:D.coffee,the:(typeof DRAW!=="undefined"&&DRAW.en&&DRAW.en.tea)||"",lait:D.milk,sucre:D.sugar,croissant:ND.croissant,gateau:D.cake,tasse:ND.tasse,verre:D.glass,carafe:ND.carafe,carte:D.menu,addition:ND.addition,monnaie:D.coin,comptoir:ND.comptoir,terrasse:ND.terrasse});
   /* palavras do café que já têm aquarela (img/d) */
-  const IMGK={tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
+  const IMGK={croissant:"croissant",comptoir:"counter",terrasse:"terrace",tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
   const dsvg=k=>{if(IMGK[k])k="img:"+IMGK[k];if(k&&k.indexOf("img:")===0)return '<img class="wdraw-img" src="img/d/'+k.slice(4)+'.webp" alt="" loading="lazy" decoding="async">';const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
 
   /* (v1.89) a ilustração vetorial antiga do café saiu: todas as cenas têm imagem em aquarela (img/cenas) */
@@ -11752,6 +11835,9 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       kept.forEach(x=>{if(x[3]&&window.DRAWIMG&&DRAWIMG.it){DRAWIMG.it[x[1]]=x[3];if(!DRAW.it[x[1]])DRAW.it[x[1]]="<!--img:"+x[3]+"-->";}});
     }
   }
+  linkImgs();
+  /* palavra da Cena sem desenho próprio usa a aquarela do vocabulário */
+  ["fr","it","en","de"].forEach(l=>(CENAS[l]||[]).forEach(c=>c.words.forEach(w=>{const id=!w.d&&DRAWIMG[l][w.w.toLowerCase()];if(id)w.d="img:"+id;})));
   if(typeof _vi!=="undefined")_vi=null;
   /* alemão: parte do vocabulário vem das Cenas, então os jogos «der, die, das» e memória só são montados agora */
   __mkGen("de");__mkMem("de");
@@ -13444,17 +13530,15 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     {n:40,nome:"um passarinho",x:120,y:28,svg:'<g class="gd-path gd-p4">'+vimg("v3",30)+"</g>"},
     {n:80,nome:"uma joaninha",x:148,y:112,svg:'<g class="gd-lady">'+vimg("v4",16)+"</g>"}
   ];
-  /* bichinhos dos amigos que regaram o seu jardim hoje (até 3; só o apelido, vindo de Amigos). Original, sem personagens. */
+  /* bichinhos dos amigos que regaram o seu jardim hoje (até 3; só o apelido, vindo de Amigos). Passarinho em aquarela (v3), com um tom por amigo. */
   const FPOS=[[100,52],[176,64],[246,74]];
   function friendCritters(fr){
     if(!fr||!fr.length)return "";
     return fr.slice(0,3).map((nick,k)=>{
       let hs=0;for(const c of String(nick))hs=(hs*31+c.charCodeAt(0))%360;
-      const body="hsl("+hs+" 70% 66%)",line="hsl("+hs+" 40% 32%)",p=FPOS[k],nm=esc(String(nick).slice(0,10));
-      return '<g transform="translate('+p[0]+' '+p[1]+') scale(1.35)"><g class="gd-path gd-p'+(k+2)+'"><g class="gd-wing"><path d="M-2-2C-6-12-16-12-14-4-12 0-6 0-2-2z" fill="#fff" opacity=".85" stroke="'+line+'" stroke-width=".6"/></g>'+
-        '<ellipse cx="0" cy="0" rx="7" ry="4.6" fill="'+body+'" stroke="'+line+'" stroke-width=".7"/><circle cx="6.5" cy="-2.6" r="3.2" fill="'+body+'" stroke="'+line+'" stroke-width=".7"/><circle cx="7.4" cy="-3.2" r=".7" fill="#222"/><path d="M9.4-2.6l4 .9-4 1z" fill="hsl(35 90% 55%)"/>'+
-        '<path d="M-6 1.5l-5 3 5 .6z" fill="'+line+'" opacity=".7"/><path d="M1 5.5c-2 3-3 4.2-3 5.4a3 3 0 006 0c0-1.2-1-2.4-3-5.4z" fill="hsl(200 85% 62%)" stroke="hsl(205 60% 38%)" stroke-width=".5"/>'+
-        '<text x="0" y="-9" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" stroke="'+line+'" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round">'+nm+'</text></g></g>';
+      const p=FPOS[k],nm=esc(String(nick).slice(0,10));
+      return '<g transform="translate('+p[0]+' '+p[1]+')"><g class="gd-path gd-p'+(k+2)+'">'+vimg("v3",32,' style="filter:hue-rotate('+hs+'deg)"')+
+        '<text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="#4a3524" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">'+nm+' 💧</text></g></g>';
     }).join("");
   }
   /* cena em aquarela: fundo img/jardim/bg.webp; flores (p2) e plantas com fruto (p3) aparecem conforme o jardim cresce; visitantes por cima */
@@ -13944,15 +14028,18 @@ const RVGRAM=[["classes-2","classes-3","artigos-2","plural-2"],["presente-2","pr
 const RVCONV={0:1,2:2,3:3}; /* etapa → conversa: café, pedir o caminho, hotel */
 function rvPages(i){
   const used=new Set(trlScenes().flatMap(p=>somList()[p.n-1]||[])),left=canHear()?VOLUME2.pages.filter(p=>p.type==="sons"&&pageInLang(p)&&!used.has(p)):[];
-  return RVGRAM[i].map(id=>VOLUME4.pages.find(p=>p.id===id)).filter(p=>p&&pageInLang(p)).map(p=>({vol:4,page:p}))
+  const gr=RVGRAM[i].map(id=>VOLUME4.pages.find(p=>p.id===id)).filter(p=>p&&pageInLang(p)).map(p=>({vol:4,page:p}));
+  /* v1.114: duas páginas de «Mesma letra, outro som» por etapa, entre as de gramática */
+  VOLUME2.pages.filter(p=>p.type==="dif"&&pageInLang(p)&&Math.floor((p.n-1)/2)===i).forEach((p,k)=>gr.splice(Math.min(gr.length,1+2*k),0,{vol:2,page:p}));
+  return gr
     .concat(left[i-4]?[{vol:2,page:left[i-4]}]:[])
     .concat(VOLUME3.pages.filter(p=>RVCONV[i]&&p.id==="conversa-"+S.lang+"-"+RVCONV[i]).map(p=>({vol:3,page:p})));
 }
 const rvOn=i=>(etBits(i)&3)===2;
 const rvStage=p=>ETAPAS.findIndex((_,i)=>rvOn(i)&&rvPages(i).some(r=>r.page===p));
 const rvNext=i=>rvPages(i).find(r=>!isDone(r.page))||null;
-const rvType=p=>p.type==="conversa"?"Conversa":p.type==="sons"?"Sons parecidos":"Gramática";
-const rvSub=p=>{if(p.type==="conversa")return p.sub;if(p.type==="sons")return "Ouvir a diferença";const t=VOLUME4.types.find(y=>y[0]===p.type);return (t?t[2]:"")+" · parte "+p.id.split("-").pop();};
+const rvType=p=>p.type==="conversa"?"Conversa":p.type==="sons"?"Sons parecidos":p.type==="dif"?"Som e escrita":"Gramática";
+const rvSub=p=>{if(p.type==="conversa")return p.sub;if(p.type==="sons")return "Ouvir a diferença";if(p.type==="dif")return p.meta;const t=VOLUME4.types.find(y=>y[0]===p.type);return (t?t[2]:"")+" · parte "+p.id.split("-").pop();};
 /* «Próximo» no fim de uma página da revisão */
 function rvAfter(p){const i=rvStage(p);return i<0?null:rvNext(i);}
 {const _md=markDone;markDone=function(){
@@ -14707,20 +14794,28 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   const h=s=>esc(String(s==null?"":s));
   function avt(f,size){
-    const k=f.avatar,st='style="--av:'+size+'px"';
-    if(k&&typeof AVATARS!=="undefined"&&AVATARS[k]&&/^[a-z]+$/.test(k))return '<span class="avatar" '+st+' aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+AVATARS[k]+"</svg></span>";
-    return '<span class="avatar" '+st+' aria-hidden="true">'+h(String(f.nick||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
+    const k=f.avatar;
+    if(k&&typeof AVATARS!=="undefined"&&AVATARS[k]&&/^[a-z]+$/.test(k))return avatarHtml(k,size);
+    return '<span class="avatar" style="--av:'+size+'px" aria-hidden="true">'+h(String(f.nick||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
   }
   function ago(at){
     if(!at)return "";const d=Math.floor((Date.now()-new Date(at).getTime())/864e5);
     return d<=0?"ativo hoje":d===1?"ativo ontem":d<30?"ativo há "+d+" dias":"";
   }
-  function chips(f){
-    const c=[];
-    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia seguido":"dias seguidos")+"</span>");
-    if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
-    if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
-    return c.join("");
+  /* v1.114: cada número com a sua aquarela (img/d) */
+  const pic=(id,c)=>'<img class="'+(c||"frpic")+'" src="img/d/'+id+'.webp" alt="" loading="lazy" decoding="async">';
+  function stats(f){
+    const c=[],one=(id,n,t)=>c.push('<div class="frst">'+pic(id)+"<span><b>"+h(n)+"</b> "+t+"</span></div>");
+    if(f.streak!=null)one("flame",f.streak,f.streak===1?"dia seguido":"dias seguidos");
+    if(f.words!=null)one("book",f.words,f.words===1?"palavra":"palavras");
+    if(f.week!=null)one("sun",f.week,"de 7 dias na semana");
+    return c.length?'<div class="frsts">'+c.join("")+"</div>":"";
+  }
+  /* idioma com mais plantas no jardim do amigo (capa do cartão) */
+  function topGarden(f){
+    const g=f.garden;if(!g||typeof g!=="object")return null;let b=null,n=0;
+    LORD.forEach(l=>{if(!Array.isArray(g[l])||g[l].length!==4)return;const c=g[l].map(x=>Math.max(0,Math.min(99999,x|0))),s=c[0]+c[1]+c[2]+c[3];if(s>n){n=s;b={l:l,c:c};}});
+    return b;
   }
   function langsLine(f){
     if(!f.langs||typeof f.langs!=="object")return "";
@@ -14729,12 +14824,12 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   function chBlock(f){
     const c=f.ch;if(!c)return "";const u=h(f.uid),nn=h(f.nick);
-    if(c.st==="sent")return '<div class="frch">🏁 Desafio enviado a <b>'+nn+'</b>. Aguardando a resposta. <button type="button" class="btn" data-fr="che" data-u="'+u+'">Cancelar</button></div>';
+    if(c.st==="sent")return '<div class="frch">Desafio enviado a <b>'+nn+'</b>. Aguardando a resposta. <button type="button" class="btn" data-fr="che" data-u="'+u+'">Cancelar</button></div>';
     if(c.st==="recv")return '<div class="frch"><b>'+nn+'</b> te desafiou: quem conclui mais lições nesta semana (de segunda a domingo)? Só o total de lições aparece para os dois.<div class="row"><button type="button" class="btn primary" data-fr="cha" data-u="'+u+'">Aceitar</button><button type="button" class="btn" data-fr="che" data-u="'+u+'">Recusar</button></div></div>';
     const m=c.mine|0,t=c.theirs|0,lead=m>t?"Você está na frente":m<t?nn+" está na frente":"Empatados";
     let prev="";
     if(c.mine_prev!=null||c.theirs_prev!=null){const a=c.mine_prev|0,b=c.theirs_prev|0;prev='<div class="frl">Semana passada: você <b>'+a+"</b> × <b>"+b+"</b> "+nn+" · "+(a>b?"você venceu":a<b?nn+" venceu":"empate")+"</div>";}
-    return '<div class="frch"><b>🏁 Desafio da semana</b><div class="frvs"><span><b>'+m+'</b><small>você</small></span><span class="frx" aria-hidden="true">×</span><span><b>'+t+'</b><small>'+nn+'</small></span></div><div class="frl">'+lead+'. Conta as lições concluídas de segunda a domingo.</div>'+prev+"</div>";
+    return '<div class="frch"><b class="frh">'+pic("crown")+'Desafio da semana</b><div class="frvs"><span><b>'+m+'</b><small>você</small></span><span class="frx" aria-hidden="true">×</span><span><b>'+t+'</b><small>'+nn+'</small></span></div><div class="frl">'+lead+'. Conta as lições concluídas de segunda a domingo.</div>'+prev+"</div>";
   }
   /* jardim de um amigo (só números por estágio, vindos do servidor); regar é brincadeira: não muda o progresso de ninguém */
   let gv=null;
@@ -14742,25 +14837,27 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   function gardenView(f,lang){
     const g=f.garden||{},ls=LORD.filter(l=>Array.isArray(g[l])&&g[l].length===4),u=h(f.uid),nn=h(f.nick);
     const note=msg?'<p class="help" role="status"><b>'+h(msg)+"</b></p>":"";
-    const back='<button type="button" class="btn" data-fr="gback">← Amigos</button>';
-    if(!ls.length)return '<div class="row">'+back+'</div><p class="help"><b>'+nn+"</b> ainda não tem plantas para mostrar.</p>"+note;
+    if(!ls.length)return '<p class="help"><b>'+nn+"</b> ainda não tem plantas para mostrar.</p>"+note;
     const lg=ls.includes(lang)?lang:ls[0],c=g[lg].map(n=>Math.max(0,Math.min(99999,n|0)));
     const tile=lv=>'<div class="gd-tile gd'+lv+'">'+window.gdPlantSvg(lv,330,false)+"<b>"+c[lv]+"</b><span>"+GN[lv][c[lv]===1?0:1]+"</span></div>";
-    return '<div class="row">'+back+"</div>"+'<h3 class="lab" style="margin-top:10px">Jardim de '+nn+"</h3>"+
-      (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
-      '<div class="gd-sky">'+window.gdSceneSvg(c)+"</div>"+
+    return (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
+      '<div class="gd-sky fr-sky">'+window.gdSceneSvg(c)+"</div>"+
       '<div class="gd-sum">'+tile(3)+tile(2)+tile(1)+tile(0)+"</div>"+
       '<button type="button" class="btn primary wide" data-fr="water" data-u="'+u+'"'+(f.wby?" disabled":"")+">"+(f.wby?"💧 Você já regou hoje":"💧 Regar o jardim de "+nn)+"</button>"+
       '<p class="help">Regar é só uma brincadeira: você pode regar o jardim de cada amigo 1 vez por dia e isso não muda o progresso de ninguém. Se '+nn+" aceita avisos, chega uma notificação.</p>"+note;
   }
   function friendCard(f){
-    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!cefrLine(f)&&!f.garden;
-    const u=h(f.uid),nn=h(f.nick),ag=ago(f.at);
-    return '<article class="frcard"><div class="frtop">'+avt(f,44)+'<div class="frw"><b class="frn">'+nn+"</b>"+
-      (ag&&(f.streak!=null||f.words!=null)?'<small class="frs">'+h(ag)+"</small>":"")+(f.motto?'<div class="frm">“'+h(f.motto)+"”</div>":"")+"</div></div>"+
-      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+cefrLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
-      '<div class="fract"><button type="button" class="btn primary" data-fr="poke" data-u="'+u+'" aria-label="Cutucar '+nn+'">👋 Cutucar</button>'+(f.garden?'<button type="button" class="btn" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">🌱 Jardim</button>':"")+(f.ch?"":'<button type="button" class="btn" data-fr="chp" data-u="'+u+'" aria-label="Desafiar '+nn+' na semana">🏁 Desafiar</button>')+"</div>"+
-      '<details class="frmore"><summary>Mais opções</summary><div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
+    const u=h(f.uid),nn=h(f.nick),ag=(f.streak!=null||f.words!=null)?ago(f.at):"",st=stats(f),G=window.gdSceneSvg?topGarden(f):null,more=langsLine(f)+cefrLine(f);
+    const none=!st&&!f.motto&&!more&&!f.garden;
+    const ac=(a,id,label,aria)=>'<button type="button" class="frbt" data-fr="'+a+'" data-u="'+u+'" aria-label="'+aria+'">'+pic(id,"mic")+"<span>"+label+"</span></button>";
+    return '<article class="frcard'+(G?" cv":"")+'">'+
+      (G?'<button type="button" class="frcv" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">'+window.gdSceneSvg(G.c)+"</button>":"")+
+      '<div class="frtop">'+avt(f,64)+'<div class="frw"><b class="frn">'+nn+"</b>"+(ag?'<small class="frs">'+h(ag)+"</small>":"")+"</div></div>"+
+      (f.motto?'<p class="frm">“'+h(f.motto)+"”</p>":"")+st+
+      (f.wme?'<p class="frwet">'+pic("drop")+"<span>"+nn+" regou o seu jardim hoje</span></p>":"")+
+      (none?'<p class="help">'+nn+" não compartilha detalhes.</p>":"")+chBlock(f)+
+      '<div class="fract">'+ac("poke","bell","Cutucar","Cutucar "+nn)+(f.garden&&!G?ac("gard","garden","Jardim","Ver o jardim de "+nn):"")+(G?ac("gard","garden",f.wby?"Jardim":"Regar",(f.wby?"Ver":"Regar")+" o jardim de "+nn):"")+(f.ch?"":ac("chp","crown","Desafiar","Desafiar "+nn+" na semana"))+"</div>"+
+      '<details class="frmore"><summary>Mais sobre '+nn+"</summary>"+more+'<div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
   }
   /* convite por link: ?amigo=CODIGO (guardado até a pessoa entrar/ativar; nunca envia sozinho) */
   const IK="mots-parole-invite";
@@ -14787,64 +14884,65 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
     if(me&&me.poke_ok===false)falta.push("marcar «Aceitar avisos dos amigos» acima");
     return falta.length?'<div class="frdev bad"><b>Este aparelho ainda não recebe avisos.</b> Falta: '+falta.join("; ")+".</div>":'<div class="frdev ok"><b>Este aparelho está pronto para receber avisos dos amigos.</b></div>';
   }
-  function tabsBar(L){
-    const n=L.incoming.length,T=[["amigos","Amigos"+(L.friends.length?" ("+L.friends.length+")":"")+(n?" ●":"")],["add","Adicionar"],["set","Ajustes"]];
-    return '<div class="seg frtabs" role="group" aria-label="Seções de Amigos">'+T.map(x=>'<button type="button" data-fr="tab" data-t="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+"</button>").join("")+"</div>";
-  }
+  /* v1.114: Amigos é uma tela (#s-friends), uma coisa por vez: lista → Adicionar, Ajustes ou Jardim; a seta do topo volta para a lista */
+  const cover=src=>'<img class="frhero" src="img/cenas/'+src+'.webp" alt="" decoding="async">';
+  const sw=(id,on,txt,sub)=>'<label class="frsw"><span><b>'+txt+"</b>"+(sub?"<small>"+sub+"</small>":"")+'</span><input type="checkbox" role="switch" id="'+id+'"'+(on?" checked":"")+"></label>";
   function view(){
-    if(!ses())return invNote()+ '<p class="help">Para usar Amigos, primeiro entre na conta: Perfil → Conta e backup na nuvem.</p><button type="button" class="btn primary wide" id="fr-login">Ir para Conta e nuvem</button>';
-    const note0=msg?'<p class="help frnote" role="status"><b>'+h(msg)+"</b></p>":"";
-    const note=invNote()+note0;
+    const note0=msg?'<p class="help frnote" role="status"><b>'+h(msg)+"</b></p>":"",note=invNote()+note0;
+    if(!ses())return cover("bonjour")+'<div class="frbox"><h3>Estude junto com alguém</h3>'+invNote()+'<p class="help">Para usar Amigos, primeiro entre na conta: Perfil → Conta e backup na nuvem.</p><button type="button" class="btn primary wide" id="fr-login">Ir para Conta e nuvem</button></div>';
     if(!me){
-      return '<p class="help">Amigos é opcional e começa desligado. Quando você ativar:</p><ul class="help"><li>Seus amigos veem o seu <b>apelido</b> e só os números que você deixar marcados.</li><li>Ninguém te encontra por busca: só entra quem tiver o seu <b>código</b>.</li><li>Não há chat, foto nem mensagens.</li><li>Você pode bloquear, denunciar e desativar quando quiser; desativar apaga seus convites e amizades.</li></ul>'+
-        '<input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Apelido (não use seu nome completo)">'+
-        '<label class="chk"><input type="checkbox" id="fr-s1"> Mostrar minha sequência de dias</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s2"> Mostrar palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone e minha frase</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s4"> Mostrar os idiomas que estudo</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s5"> Mostrar o meu jardim (só quantas plantas há em cada estágio) para os amigos poderem regá-lo</label>'+
-        '<button type="button" class="btn primary wide" id="fr-on" style="margin-top:8px">Ativar Amigos</button>'+note;
+      return cover("bonjour")+'<div class="frbox"><h3>Estude junto com alguém</h3><p class="help">Amigos é opcional e começa desligado. Quando você ativar:</p><ul class="help"><li>Seus amigos veem o seu <b>apelido</b> e só o que você ligar abaixo.</li><li>Ninguém te encontra por busca: só entra quem tiver o seu <b>código</b>.</li><li>Não há chat, foto nem mensagens.</li><li>Você pode bloquear, denunciar e desativar quando quiser; desativar apaga seus convites e amizades.</li></ul></div>'+note+
+        '<div class="frbox"><h3>Seu apelido</h3><input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Não use seu nome completo">'+
+        '</div><div class="frbox frset"><h3>O que seus amigos podem ver</h3>'+
+        sw("fr-s1",0,"Sequência de dias")+sw("fr-s2",0,"Palavras e dias da semana","Palavras acertadas e dias estudados na semana.")+sw("fr-s3",0,"Ícone e frase","Os que estão no seu Perfil.")+sw("fr-s4",0,"Idiomas que estudo")+sw("fr-s5",0,"Meu jardim","Só quantas plantas há em cada estágio, para os amigos poderem regá-lo.")+
+        '</div><button type="button" class="btn primary wide" id="fr-on">Ativar Amigos</button>';
     }
     const L=lst||{friends:[],incoming:[],outgoing:[],blocked:[]};
     if(gv){const f=L.friends.find(x=>x.uid===gv.u);if(f&&window.gdSceneSvg)return gardenView(f,gv.l);gv=null;}
-    const head='<div class="frme">'+avt({nick:me.nick,avatar:S.avatar&&AVATARS[S.avatar]?S.avatar:null},40)+'<div class="frw"><b class="frn">'+h(me.nick)+"</b>"+(S.motto?'<div class="frm">“'+h(S.motto)+"”</div>":"")+"</div></div>";
-    let o=head+tabsBar(L)+note;
     if(tab==="amigos"){
-      if(L.incoming.length)o+='<h3 class="lab">Convites recebidos</h3>'+L.incoming.map(f=>'<div class="cad-row"><span>'+avt(f,32)+' <b>'+h(f.nick)+'</b></span><span><button type="button" class="btn primary" data-fr="acc" data-u="'+h(f.uid)+'">Aceitar</button> <button type="button" class="btn" data-fr="rej" data-u="'+h(f.uid)+'">Recusar</button> <button type="button" class="btn" data-fr="blk" data-u="'+h(f.uid)+'">Bloquear</button></span></div>').join("");
-      o+=(L.friends.length?L.friends.map(friendCard).join(""):'<p class="help">Ainda sem amigos. Na aba «Adicionar» você envia o seu código ou digita o de alguém.</p>');
-      if(L.outgoing.length)o+='<h3 class="lab">Convites enviados</h3>'+L.outgoing.map(f=>'<div class="cad-row"><span><b>'+h(f.nick)+'</b> · aguardando</span><button type="button" class="btn" data-fr="del" data-u="'+h(f.uid)+'">Cancelar</button></div>').join("");
-      o+='<div class="row" style="margin-top:12px"><button type="button" class="btn" id="fr-refresh">↻ Atualizar lista</button></div>';
-    }else if(tab==="add"){
-      o+='<h3 class="lab">Adicionar um amigo</h3>'+
-        '<input class="tin" id="fr-add" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="Código do amigo" placeholder="Código do amigo" value="'+h(inv)+'">'+
-        '<button type="button" class="btn primary wide" id="fr-req" style="margin-top:8px">Enviar convite</button>'+
-        '<h3 class="lab">Seu código de amigo</h3><p class="frcode" id="fr-code">'+h(me.code)+'</p>'+
-        '<p class="help">Passe este código só para quem você quer como amigo.</p><div class="row"><button type="button" class="btn primary" id="fr-share">Convidar por link</button> <button type="button" class="btn" id="fr-copy">Copiar código</button> <button type="button" class="btn" id="fr-copylink">Copiar link</button></div><p class="help">O link abre o Litteraria com o seu código já preenchido. Quem recebe ainda precisa tocar em «Enviar convite» e você aceita depois.</p>';
-    }else{
-      o+='<div class="frset"><h3 class="lab">O que meus amigos veem</h3>'+
-        '<label class="chk"><input type="checkbox" id="fr-s1" '+(me.share_streak?"checked":"")+'> Minha sequência de dias</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s2" '+(me.share_words?"checked":"")+'> Palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone e minha frase (vêm do Perfil)</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s4" '+(me.share_langs?"checked":"")+'> Os idiomas que estudo e quantas páginas concluí em cada um</label>'+
-        (typeof me.share_cefr==="boolean"?'<label class="chk"><input type="checkbox" id="fr-s6" '+(me.share_cefr?"checked":"")+'> Meu nível estimado em cada idioma (exemplo: Italiano ~A1)</label>':"")+
-        '<label class="chk"><input type="checkbox" id="fr-s5" '+(me.share_garden?"checked":"")+'> O meu jardim: a cena e quantas plantas tenho em cada estágio, por idioma (nunca as palavras). Quem é seu amigo pode regá-lo 1 vez por dia, de brincadeira.</label>'+
-        '<h3 class="lab">Avisos</h3>'+
-        '<label class="chk"><input type="checkbox" id="fr-tone" '+(me.cheeky!==false?"checked":"")+'> Avisos de rega em tom brincalhão (desmarcado, o aviso é neutro)</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-poke" '+(me.poke_ok!==false?"checked":"")+'> Aceitar avisos dos amigos (cutucadas, convites, desafios e regas)</label>'+devLine()+
-        '<p class="help">Apelido atual: <b>'+h(me.nick)+'</b>.</p></div>';
-      if(L.blocked.length)o+='<h3 class="lab">Bloqueados</h3>'+L.blocked.map(f=>'<div class="cad-row"><span>'+h(f.nick)+'</span><button type="button" class="btn" data-fr="unb" data-u="'+h(f.uid)+'">Desbloquear</button></div>').join("");
-      o+='<div class="row" style="margin-top:16px"><button type="button" class="btn" id="fr-off">Desativar Amigos</button></div>'+
-        '<p class="help">Denunciar bloqueia a pessoa e registra a denúncia para a criadora do app. Veja a <a href="#" data-open-priv>Política de Privacidade</a>.</p>';
+      const nv=(t,id,label)=>'<button type="button" class="frbt" data-fr="tab" data-t="'+t+'">'+pic(id,"mic")+"<span>"+label+"</span></button>";
+      let o='<div class="frme">'+avt({nick:me.nick,avatar:S.avatar&&AVATARS[S.avatar]?S.avatar:null},56)+'<div class="frw"><b class="frn">'+h(me.nick)+"</b>"+(S.motto?'<div class="frm">'+h(S.motto)+"</div>":"")+"</div>"+nv("add","envelope","Adicionar")+nv("set","key","Ajustes")+"</div>"+note;
+      o+=L.incoming.map(f=>{const u=h(f.uid),nn=h(f.nick);return '<div class="frbox frin"><div class="frtop">'+avt(f,48)+'<div class="frw"><b class="frn">'+nn+'</b><small class="frs">quer se conectar com você</small></div></div><div class="row"><button type="button" class="btn primary" data-fr="acc" data-u="'+u+'">Aceitar</button><button type="button" class="btn" data-fr="rej" data-u="'+u+'">Recusar</button></div><button type="button" class="frlk" data-fr="blk" data-u="'+u+'">Bloquear '+nn+"</button></div>";}).join("");
+      if(L.friends.length)o+='<h3 class="lab">Seus amigos ('+L.friends.length+")</h3>"+'<div class="frlist">'+L.friends.map(friendCard).join("")+"</div>";
+      else o+='<div class="frbox fremp">'+cover("en-hello")+'<h3>Seus amigos aparecem aqui</h3><p class="help">Envie o seu link ou o seu código para alguém que também estuda idiomas.</p><button type="button" class="btn primary wide" data-fr="tab" data-t="add">Convidar um amigo</button></div>';
+      if(L.outgoing.length)o+='<h3 class="lab">Convites enviados</h3><div class="frbox frout">'+L.outgoing.map(f=>'<div class="cad-row"><span><b>'+h(f.nick)+'</b> <small class="frs">aguardando resposta</small></span><button type="button" class="btn" data-fr="del" data-u="'+h(f.uid)+'">Cancelar</button></div>').join("")+"</div>";
+      return o+'<button type="button" class="frlk" id="fr-refresh">Atualizar lista</button>';
     }
-    return o;
+    if(tab==="add"){
+      const a='<div class="frbox"><h3>Convidar alguém</h3><p class="help">O link abre o Litteraria com o seu código já preenchido. A pessoa envia o convite e você aceita.</p><button type="button" class="btn primary wide" id="fr-share">Convidar por link</button><p class="help frcl">Ou passe o seu código, só para quem você quer como amigo:</p><p class="frcode" id="fr-code">'+h(me.code)+'</p><div class="row"><button type="button" class="btn" id="fr-copy">Copiar código</button><button type="button" class="btn" id="fr-copylink">Copiar link</button></div></div>';
+      const b='<div class="frbox"><h3>Recebi um código</h3><input class="tin" id="fr-add" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="Código do amigo" placeholder="Código do amigo" value="'+h(inv)+'"><button type="button" class="btn wide'+(inv?" primary":"")+'" id="fr-req">Enviar convite</button></div>';
+      return note+(inv?b+a:a+b);
+    }
+    let o=note+'<div class="frbox frset"><h3>O que meus amigos veem</h3><p class="help">Sempre aparece o seu apelido: <b>'+h(me.nick)+"</b>.</p>"+
+      sw("fr-s1",me.share_streak,"Sequência de dias")+
+      sw("fr-s2",me.share_words,"Palavras e dias da semana","Palavras acertadas e dias estudados na semana.")+
+      sw("fr-s3",me.share_profile,"Ícone e frase","Os que estão no seu Perfil.")+
+      sw("fr-s4",me.share_langs,"Idiomas que estudo","E quantas páginas concluí em cada um.")+
+      (typeof me.share_cefr==="boolean"?sw("fr-s6",me.share_cefr,"Nível estimado","Em cada idioma. Exemplo: Italiano ~A1."):"")+
+      sw("fr-s5",me.share_garden,"Meu jardim","A cena e quantas plantas tenho em cada estágio, nunca as palavras. Cada amigo pode regá-lo 1 vez por dia, de brincadeira.")+
+      '</div><div class="frbox frset"><h3>Avisos</h3>'+
+      sw("fr-poke",me.poke_ok!==false,"Aceitar avisos dos amigos","Cutucadas, convites, desafios e regas.")+
+      sw("fr-tone",me.cheeky!==false,"Rega em tom brincalhão","Desligado, o aviso é neutro.")+devLine()+"</div>";
+    if(L.blocked.length)o+='<div class="frbox frout"><h3>Bloqueados</h3>'+L.blocked.map(f=>'<div class="cad-row"><span>'+h(f.nick)+'</span><button type="button" class="btn" data-fr="unb" data-u="'+h(f.uid)+'">Desbloquear</button></div>').join("")+"</div>";
+    return o+'<p class="help">Denunciar bloqueia a pessoa e registra a denúncia para a criadora do app. Veja a <a href="#" data-open-priv>Política de Privacidade</a>.</p><button type="button" class="btn wide" id="fr-off">Desativar Amigos</button>';
   }
   window.__frTab=t=>{tab=t;gv=null;paint();};
-  function paint(){const el=$("#fr-box");if(!el)return;el.innerHTML=view();}
-  async function openFriends(){
-    openSheet("Amigos",'<div id="fr-box"><p class="help">Carregando…</p></div>',false);
-    tab=inv?"add":"amigos";
-    if(ses()){await load();dev().then(()=>{if(tab==="set")paint();});}paint();
+  const sub=()=>gv||tab!=="amigos";
+  function paint(){
+    const el=$("#fr-box");if(!el)return;el.innerHTML=view();
+    const f=gv&&lst&&(lst.friends||[]).find(x=>x.uid===gv.u),on2=me&&ses();
+    $("#fr-title").textContent=!on2?"Amigos":f?"Jardim de "+f.nick:tab==="add"?"Adicionar amigo":tab==="set"?"Ajustes de Amigos":"Amigos";
+    $("#fr-back").setAttribute("aria-label",on2&&sub()?"Voltar para Amigos":"Voltar ao início");
   }
+  const toTop=()=>{const s=$("#s-friends .scroll");if(s)s.scrollTop=0;};
+  $("#fr-back").addEventListener("click",()=>{if(me&&ses()&&sub()){gv=null;tab="amigos";msg="";paint();toTop();}else go("home");});
+  /* chamada por go("friends") */
+  window.renderFriends=async function(){
+    gv=null;msg="";tab=inv?"add":"amigos";
+    $("#fr-title").textContent="Amigos";$("#fr-box").innerHTML='<p class="help">Carregando…</p>';
+    if(ses()){await load();dev().then(()=>{if(tab==="set")paint();});}paint();
+  };
+  function openFriends(){closeSheet();go("friends");}
   window.openFriends=openFriends;
   /* aviso por notificação (convite, aceite, desafio): melhor esforço, em segundo plano; falhar nunca atrapalha a ação */
   async function notify(kind,uid,code){
@@ -14887,7 +14985,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   document.addEventListener("click",e=>{
     const t=e.target.closest&&e.target.closest("#fr-login,#fr-on,#fr-copy,#fr-share,#fr-copylink,#fr-req,#fr-off,#fr-refresh,[data-fr]");if(!t||!$("#fr-box")||!$("#fr-box").contains(t))return;
-    if(t.id==="fr-login"){closeSheet();go("profile");const d=$("#sec-cloud");if(d){setTimeout(()=>d.scrollIntoView({block:"start"}),50);}return;}
+    if(t.id==="fr-login"){go("profile");const d=$("#sec-cloud");if(d){setTimeout(()=>d.scrollIntoView({block:"start"}),50);}return;}
     if(t.id==="fr-on")return act(async()=>{
       const nick=($("#fr-nick").value||"").trim(),s1=$("#fr-s1").checked,s2=$("#fr-s2").checked;
       await rpc("friends_enable",{p_nick:nick});await rpc("friends_share",{p_streak:s1,p_words:s2});
@@ -14933,16 +15031,15 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
     if(a==="cha")return act(async()=>{await rpc("challenge_respond",{p_uid:u,p_accept:true});notify("ch_ok",u);lst=await rpc("friends_list");await pushCh();msg="Desafio aceito! Vale a semana de segunda a domingo.";});
     if(a==="che")return act(async()=>{await rpc("challenge_end",{p_uid:u});msg="Pronto. Nada ficou guardado no servidor.";});
     if(a==="chx")return act(async()=>{if(!confirm("Encerrar o desafio? O total da semana de vocês dois é apagado do servidor."))return;await rpc("challenge_end",{p_uid:u});msg="Desafio encerrado e totais apagados do servidor.";});
-    if(a==="gard"){gv={u:u,l:null};msg="";paint();const bx=$("#fr-box");if(bx)bx.scrollIntoView({block:"start"});return;}
+    if(a==="gard"){gv={u:u,l:null};msg="";paint();toTop();return;}
     if(a==="gl"){if(gv){gv.l=t.dataset.l;msg="";paint();}return;}
-    if(a==="gback"){gv=null;msg="";paint();return;}
     if(a==="water")return act(async()=>{
       const f=(lst&&lst.friends||[]).find(x=>x.uid===u),nn=f?f.nick:"seu amigo";
       const r=await rpc("garden_water",{p_uid:u});
       if(r&&r.status==="ok"){msg="Regando… 💧";paint();msg=waterMsg(nn,await notify("water",u));return;}
       msg={ja_hoje:"Você já regou o jardim de "+nn+" hoje. Amanhã pode de novo.",sem_jardim:nn+" não está mostrando o jardim.",nao_amigo:"Vocês não estão mais conectados.",limite:"O jardim de "+nn+" já foi regado muitas vezes hoje. Tente amanhã."}[r&&r.status]||"Pronto.";
     });
-    if(a==="tab"){tab=t.dataset.t;msg="";if(tab==="set")dev().then(paint);paint();return;}
+    if(a==="tab"){tab=t.dataset.t;msg="";if(tab==="set")dev().then(paint);paint();toTop();return;}
     if(a==="unb")return act(()=>rpc("friends_unblock",{p_uid:u}));
     if(a==="rep")return act(async()=>{const m=prompt("Conte em poucas palavras o que aconteceu (opcional):","");if(m===null)return;await rpc("friends_report",{p_uid:u,p_reason:m});msg="Denúncia enviada e pessoa bloqueada.";});
   });
@@ -14968,11 +15065,12 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key)b.hidden=false;
   {const s=$("[data-side=friends]");if(s)s.hidden=b.hidden;} // menu lateral do computador
   b.addEventListener("click",()=>openFriends());
-  if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if(!$("#fr-box"))openFriends();},1500);
+  if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if($("#s-friends").hidden)openFriends();},1500);
 })();
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
 const NOVIDADES=[
+{"v": "1.114.0", "d": "2027-01-02", "t": ["Amigos ganhou uma tela própria. Cada amigo tem um cartão com o jardim dele, os números e três botões: Cutucar, Regar e Desafiar. Para abrir: Início → Amigos", "Convites e ajustes de Amigos ficaram em telas separadas. Em Ajustes, você escolhe o que os amigos veem", "Cerca de 230 ilustrações novas em aquarela para palavras do dia a dia: pessoas, comidas, saúde, cidade, cores e ações. Exemplos: «kettle», «zaino», «Großmutter»", "Os últimos desenhos antigos também viraram aquarela, como os ícones do Perfil", "Letras e sons: 46 lições novas na Pronúncia mostram quando a mesma letra tem sons diferentes, como o c de «café» e o de «ciel» em francês. Você escolhe o som, acha a palavra que soa diferente e escreve", "Duas lições de Letras e sons entram na revisão de cada etapa. O seu progresso continua o mesmo"]},
 {"v": "1.113.0", "d": "2026-12-29", "t": ["Vozes novas, com mais entonação, nas palavras, frases, Cenas e jogos dos quatro idiomas. Em italiano, os diálogos têm um homem e uma mulher. As vozes são geradas por computador. Os livros inteiros continuam com a voz do seu aparelho", "Treino agora se chama Praticar. O botão grande «Revisar agora» traz o que é hora de rever, e embaixo ficam poucas linhas: escrever frases, pouco tempo, jogos, por assunto e verbos", "A Biblioteca saiu do fim de Lições e está em Praticar, em «Por assunto». Lições ficou só com as 6 etapas", "Vocabulário em 3 grupos: Conhecer, Reconhecer e Escrever, tema por tema", "Os jogos feitos com frases dos livros (citação, trecho, sentido e ouvir) estão em Livros", "Ao terminar uma leitura ou um capítulo, você pode guardar de 3 a 5 expressões. Elas voltam no dia seguinte, em «Revisar agora»", "Estatísticas mostra primeiro as palavras que você domina. Nada foi apagado, e o seu progresso continua o mesmo"]},
 {"v": "1.112.0", "d": "2026-12-29", "t": ["Palavras básicas dentro das Cenas, de 6 a 10 por vez: perguntas, números, cores, clima, verbos e descrições. Exemplo: na feira você treina «zero», «undici», «venti»", "A revisão da etapa ficou completa: palavras e frases, a 2ª parte da gramática e, em três etapas, uma conversa com escolhas. Um assunto por tela", "Dá para parar no meio da revisão e continuar depois, ou pular o resto", "Se você já fez Cenas antes, as palavras básicas que faltaram entram nas próximas. O seu progresso continua o mesmo"]},
 {"v": "1.111.0", "d": "2026-12-29", "t": ["Lições agora é um caminho de 6 etapas, do básico ao intermediário, com o nível ao lado de cada uma (A1 a B2). Toque numa etapa para ver as Cenas dela. Nada fica trancado", "Cada Cena traz, um assunto por tela: palavra e tradução, «Do som à escrita», frases, gramática, escrita e leitura. Exemplo: na estação de trem você estuda também as preposições", "Exercícios novos: ligar cada palavra à tradução, ouvir e escrever a palavra, e ler a frase em português para escrever no idioma. Este último também está no Treino", "No fim de cada etapa há uma revisão curta, com palavras e frases das Cenas dela", "Biblioteca, no fim de Lições: toda a gramática, os sons, o vocabulário, os jogos e as conversas, por assunto. As séries foram para Livros", "Início mais limpo: só a lição de agora. O seu progresso continua o mesmo", "O aviso «Alemão em construção» saiu. O aviso sobre as traduções continua"]},
@@ -14981,8 +15079,7 @@ const NOVIDADES=[
 {"v": "1.108.1", "d": "2026-12-28", "t": ["Estatísticas: a tradução ao lado da palavra voltou a ser a certa. Exemplo: «stipendio» aparecia como «ciclo», e agora aparece como «salário»", "Estatísticas: a conta de páginas usa só as que existem hoje, e a lista de partidas mostra todos os tipos de lição", "Alemão, Séries e «Do som à escrita» agora dizem se alguém já revisou o texto", "Amigos: «1 dia seguido», no singular"]},
 {"v": "1.108.0", "d": "2026-12-28", "t": ["O nível por pontos («Nív. 27») saiu. No lugar, o app estima o seu nível em cada idioma, na escala europeia que vai de A1 a C2", "A conta usa 4 coisas: palavras dominadas, cenas e conversas, assuntos de gramática e leituras de livros. Exemplo: o A1 pede 650 palavras, 5 cenas e 5 assuntos de gramática", "Em Estatísticas, você vê quanto falta para o próximo nível e como o app calcula, com as fontes", "É uma estimativa, não um certificado. Só conta o que você fez no app, e ele nunca dá C1 nem C2, porque não avalia fala livre nem redação", "No Início, o nível do idioma aparece no alto. Pontos, sequência e conquistas continuam iguais", "Consertado: o app esquecia as palavras mais antigas de um idioma depois de 1.500 palavras. Agora ele guarda até 4.000"]},
 {"v": "1.106.2", "d": "2026-12-28", "t": ["Som sem internet: o app agora usa a voz instalada no aparelho, se houver uma do idioma", "Se o som falhar, aparece o aviso «O som não saiu agora»", "Em navegador sem voz, o teste de ouvido explica o problema e leva de volta à lista", "O lembrete agora diz «Hora de estudar»", "Alemão: a tela de Lições avisa que as traduções foram escritas por Claude, sem fonte conferida"]},
-{"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]},
-{"v": "1.106.0", "d": "2026-12-28", "t": ["Novas lições de Pronúncia: «Do som à escrita», para aprender o som escrevendo. Para abrir: Lições → Pronúncia", "Cada lição ensina um som com 8 palavras curtas. Exemplo em francês: «eau» (água) e «au» (ao) soam «ô»", "Primeiro você escreve o som com letras do português. Depois completa as letras que faltam. No fim, escreve a palavra inteira", "A palavra que você errar volta no fim da lição", "São 10 lições em francês, 8 em italiano, 8 em inglês e 9 em alemão. Dá para fazer sem áudio", "Em Hoje, as lições de som agora aparecem entre as 8 primeiras Cenas, uma de cada vez"]}
+{"v": "1.106.1", "d": "2026-12-28", "t": ["Séries em italiano: «Baby» entrou no lugar de «L'amica geniale», e «Curon» chegou. Agora são 4 séries em italiano. Para abrir: Lições → Italiano → Séries em italiano", "«Baby»: palavras de escola, amizade e segredos, em Roma. Exemplo: «Mi fido di te» (confio em você)", "«Curon»: palavras de montanha e mistério. Exemplo: «Mi fa paura!» (isso me dá medo)", "As duas mostram a idade indicada no Brasil: 16 anos", "Quem já fez a lição de «L'amica geniale» não perde nada: as palavras continuam na revisão e no jardim"]}
 ]
 function renderNews(){
   const el=$("#news-list");if(!el)return;
@@ -15452,7 +15549,7 @@ buildSettings();applyTheme();buildKb();go("home");
    Guarda a última tela simples (Ajustes, Estatísticas, Perfil, Lições, Livros...) por até 3 horas, fora do progresso.
    A lição em andamento (retomar.js) e o passo do código da conta (nuvem.js) têm prioridade. */
 (function(){
-  const SK=KEY+"-scr",OK=["settings","stats","profile","vol","etapa","praticar","lib","index","books","album","news","garden"],MAX=3*3600e3;
+  const SK=KEY+"-scr",OK=["settings","stats","profile","vol","etapa","praticar","lib","index","books","album","news","garden","friends"],MAX=3*3600e3;
   try{
     const u=new URL(location.href),pend=localStorage.getItem("mots-parole-cloud-pend");
     const o=JSON.parse(localStorage.getItem(SK)||"null");

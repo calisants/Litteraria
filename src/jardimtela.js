@@ -31,17 +31,15 @@
     {n:40,nome:"um passarinho",x:120,y:28,svg:'<g class="gd-path gd-p4">'+vimg("v3",30)+"</g>"},
     {n:80,nome:"uma joaninha",x:148,y:112,svg:'<g class="gd-lady">'+vimg("v4",16)+"</g>"}
   ];
-  /* bichinhos dos amigos que regaram o seu jardim hoje (até 3; só o apelido, vindo de Amigos). Original, sem personagens. */
+  /* bichinhos dos amigos que regaram o seu jardim hoje (até 3; só o apelido, vindo de Amigos). Passarinho em aquarela (v3), com um tom por amigo. */
   const FPOS=[[100,52],[176,64],[246,74]];
   function friendCritters(fr){
     if(!fr||!fr.length)return "";
     return fr.slice(0,3).map((nick,k)=>{
       let hs=0;for(const c of String(nick))hs=(hs*31+c.charCodeAt(0))%360;
-      const body="hsl("+hs+" 70% 66%)",line="hsl("+hs+" 40% 32%)",p=FPOS[k],nm=esc(String(nick).slice(0,10));
-      return '<g transform="translate('+p[0]+' '+p[1]+') scale(1.35)"><g class="gd-path gd-p'+(k+2)+'"><g class="gd-wing"><path d="M-2-2C-6-12-16-12-14-4-12 0-6 0-2-2z" fill="#fff" opacity=".85" stroke="'+line+'" stroke-width=".6"/></g>'+
-        '<ellipse cx="0" cy="0" rx="7" ry="4.6" fill="'+body+'" stroke="'+line+'" stroke-width=".7"/><circle cx="6.5" cy="-2.6" r="3.2" fill="'+body+'" stroke="'+line+'" stroke-width=".7"/><circle cx="7.4" cy="-3.2" r=".7" fill="#222"/><path d="M9.4-2.6l4 .9-4 1z" fill="hsl(35 90% 55%)"/>'+
-        '<path d="M-6 1.5l-5 3 5 .6z" fill="'+line+'" opacity=".7"/><path d="M1 5.5c-2 3-3 4.2-3 5.4a3 3 0 006 0c0-1.2-1-2.4-3-5.4z" fill="hsl(200 85% 62%)" stroke="hsl(205 60% 38%)" stroke-width=".5"/>'+
-        '<text x="0" y="-9" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" stroke="'+line+'" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round">'+nm+'</text></g></g>';
+      const p=FPOS[k],nm=esc(String(nick).slice(0,10));
+      return '<g transform="translate('+p[0]+' '+p[1]+')"><g class="gd-path gd-p'+(k+2)+'">'+vimg("v3",32,' style="filter:hue-rotate('+hs+'deg)"')+
+        '<text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="#4a3524" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">'+nm+' 💧</text></g></g>';
     }).join("");
   }
   /* cena em aquarela: fundo img/jardim/bg.webp; flores (p2) e plantas com fruto (p3) aparecem conforme o jardim cresce; visitantes por cima */
