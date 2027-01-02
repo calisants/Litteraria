@@ -687,6 +687,6 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - **Nunca use `norm()` para comparar resposta em mandarim**: `norm("你好")` é vazio e o tom some. Use `zhCheck(digitado, palavra)`: 2 certo, 1 tom errado, 0 letras erradas. Tom errado não passa; a 1ª vez avisa.
 - Áudio (`audio/zh/`, `tools/zh/montar_zh.py`): palavras e tons = pessoas (Audio-CMN, CC BY-SA 4.0, sem alterar); frases = Kokoro v1.1-zh, vozes escolhidas por ela: B (zf_044) para a Ana, D (zm_050) para o professor Li. Claude não ouve áudio.
 - Caracteres: `zh/hanzi.js` (Hanzi Writer + traços), carregado só na tela de caracteres; licenças em `zh/LICENCAS.md`. Traço sozinho não tem significado; a parte tem.
-- Imagem `img/cenas/zh-nihao.webp`: Canva (`MAHfdelpdNY`, referência `MAHdAktF6e0`), sem escrita nem selo. `friends_garden` no Supabase não aceita `zh`: o jardim de mandarim não aparece para amigos.
+- Imagem `img/cenas/zh-nihao.webp`: Canva (`MAHfdks8SgU`, editada a partir de `MAHfdelpdNY`), sem escrita nem selo; a Ana é uma brasileira negra de cabelo cacheado (regra da diversidade). `friends_garden` no Supabase não aceita `zh`: o jardim de mandarim não aparece para amigos.
 - Estatísticas e Dicionário: o idioma é um menu suspenso (`#st-lang`, `#dict-lang`, `langOpts`), a pedido dela: cinco botões não cabiam. Trocar o idioma muda a cor na hora (antes, só ao reabrir).
 - Teste: `t71.py`. Cache `mots-parole-v174`.
