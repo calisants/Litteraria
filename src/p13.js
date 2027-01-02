@@ -23,7 +23,7 @@ function lessonPath(){
   const out=[],add=(vid,id,extra)=>{const p=M[vid].get(id);if(p)out.push(Object.assign({vol:vid,page:p},extra||{}));};
   /* Pedido dela (23/10/2026): «Hoje» alterna entre os volumes 1, 2 e 3 (Pronúncia, Vocabulário e Jogos) e só leva à Gramática e à Conversação (volumes 4 e 5) bem depois.
      Pronúncia: 3 páginas no começo e o resto espalhado, uma por tema; Gramática e Conversação entram depois de TODOS os grupos de temas (variável late). */
-  const pron=VOLUME2.pages.slice(),late=[];
+  const pron=VOLUME2.pages.filter(p=>p.type!=="hanzi"),late=[];
   /* v1.82 (decisão dela, 06/12/2026): as Cenas do dia a dia são o caminho principal. Elas abrem a trilha, cada uma seguida de uma página de pronúncia;
      depois das cenas, a trilha antiga continua (as lições antigas também ficam em «Praticar mais este tema», no fim de cada cena). */
   const cenas=VOLUME3.pages.filter(p=>p.type==="cena");
