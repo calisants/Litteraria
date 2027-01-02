@@ -20,6 +20,7 @@ const ASSETS = [
   "./books/grimmde.js",
   "./books/sherlock.js",
   "./books/pinocchio.js",
+  "./zh/hanzi.js",
   "./icon-192.png",
   "./icon-512.png",
   "./badge-96.png",
@@ -71,7 +72,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin === self.location.origin && (url.pathname.indexOf("/img/d/") >= 0 || url.pathname.indexOf("/img/cenas/") >= 0 || url.pathname.indexOf("/img/jardim/") >= 0 || url.pathname.indexOf("/img/fundos/") >= 0)) {
+  if (url.origin === self.location.origin && (url.pathname.indexOf("/img/d/") >= 0 || url.pathname.indexOf("/img/cenas/") >= 0 || url.pathname.indexOf("/img/jardim/") >= 0 || url.pathname.indexOf("/img/fundos/") >= 0 || url.pathname.indexOf("/img/zh/") >= 0)) {
     event.respondWith(
       caches.open(IMGCACHE).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => { if (res && res.ok) cache.put(req, res.clone()); return res; }))

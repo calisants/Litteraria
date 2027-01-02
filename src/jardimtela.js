@@ -137,14 +137,14 @@
     const pr=q.dataset.g.split("|"),g=G.find(x=>x.key===pr[0]),x=g&&g.items[+pr[1]];if(!x)return;
     const e=x.e;
     if(b.dataset.gdw==="start"){
-      q.innerHTML='<p><b>Como se escreve em '+LNAME[S.lang]+'?</b> «'+esc(e.pt)+'»</p>'+(e.a?'<p class="help">Pode escrever só a palavra, sem o artigo.</p>':"")+'<input type="text" id="gd-in" class="gd-in" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Sua resposta"><div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-gdw="ok">Conferir</button></div><p class="help" id="gd-res" aria-live="polite"></p>';
+      q.innerHTML='<p><b>Como se escreve em '+(e.py?"pinyin, com o tom":LNAME[S.lang])+'?</b> «'+esc(e.pt)+'»</p>'+(e.a?'<p class="help">Pode escrever só a palavra, sem o artigo.</p>':"")+'<input type="text" id="gd-in" class="gd-in" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Sua resposta">'+(e.py?zhTones("gd-in"):"")+'<div class="row" style="margin-top:8px"><button type="button" class="btn primary" data-gdw="ok">Conferir</button></div><p class="help" id="gd-res" aria-live="polite"></p>';
       const inp=document.getElementById("gd-in");inp.focus();
       inp.addEventListener("keydown",kv=>{if(kv.key==="Enter"){kv.preventDefault();q.querySelector("[data-gdw=ok]").click();}});
       return;
     }
     if(b.dataset.gdw==="ok"){
       const v=n2(document.getElementById("gd-in").value);if(!v)return;
-      const ok=v===n2(e.w)||v===n2(full(e));
+      const ok=e.py?zhCheck(document.getElementById("gd-in").value,e)===2:v===n2(e.w)||v===n2(full(e));
       const key=S.lang+":v|"+e.w.toLowerCase(),cur=S.rvv[key];
       window.GDFORM=2;try{skRec(e.w,e.pt,ok);}finally{window.GDFORM=undefined;}
       if(ok&&cur){srsApply(S.rvv,key,true);save();}

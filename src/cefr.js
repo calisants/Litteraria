@@ -69,7 +69,7 @@
     const n=REQ[i+1]||null;let near=0;
     if(n){near=1;["w","s","g","r"].forEach(k=>{if(n[k])near=Math.min(near,have[k]/n[k]);});}
     const half=i>=0&&n&&near>=QUASE;
-    return {lang:l,i:i,max:max,any:full+solo+have.s+have.g+have.r>0,full:full,solo:solo,have:have,top:top,
+    return {lang:l,i:i,max:max,any:l!=="zh"&&full+solo+have.s+have.g+have.r>0,full:full,solo:solo,have:have,top:top,
       next:n?LV[i+1]:null,need:n,code:i<0?"<A1":half?LV[i]+"/"+LV[i+1]:LV[i]};
   }
   const codeText=c=>c==="<A1"?"rumo ao A1":"~"+c;
@@ -115,8 +115,11 @@
   }
   function head(r){return '<p class="cefr-n"><span>'+LNAME[r.lang]+"</span><b>"+codeText(r.code)+"</b></p>";}
   /* resumo curto, para o painel de pontos */
-  window.cefrShort=l=>{const r=cefrOf(l);return '<h3 class="sub">Nível estimado</h3>'+head(r)+ruler(r)+'<p class="help">Estimativa do app, não é certificado. Os detalhes estão em Estatísticas.</p>';};
+  /* mandarim: o exame chinês (HSK) não tem equivalência aceita com A1–C2, e o app só tem 1 Cena */
+  const ZHNO='<p class="help">Ainda não há estimativa de nível para o mandarim: só existe uma Cena, e a prova chinesa (HSK) não tem uma equivalência aceita com a escala A1–C2.</p>';
+  window.cefrShort=l=>{if(l==="zh")return '<h3 class="sub">Nível estimado</h3>'+ZHNO;const r=cefrOf(l);return '<h3 class="sub">Nível estimado</h3>'+head(r)+ruler(r)+'<p class="help">Estimativa do app, não é certificado. Os detalhes estão em Estatísticas.</p>';};
   function boxHtml(l){
+    if(l==="zh")return '<div class="cefr">'+ZHNO+"</div>";
     const r=cefrOf(l),ot=Object.keys(LNAME).filter(x=>x!==l).map(cefrOf).filter(x=>x.any);
     return '<div class="cefr">'+head(r)+ruler(r)+
       '<p class="help">'+(r.any?"Estimativa do app pelo que você praticou aqui. Não é certificado.":"Faça a primeira lição para a estimativa começar.")+"</p>"+falta(r)+

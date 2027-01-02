@@ -3,6 +3,7 @@ const SIL_SRC={
   fr:"Sílabas do francês: regras aplicadas por Claude (o «e» final que não se pronuncia fica junto da sílaba anterior). Conferidas contra o Wikcionário: bateram 37 de 41 divisões (as diferenças são escolhas para estudo: a-mi, a-cide, nu-age) e a quantidade de sílabas bateu em 474 de 481 palavras com pronúncia (IPA); nas 7 restantes, a fala come um «e» do meio (ex.: samedi), mas a escrita foi mantida.",
   it:"Sílabas do italiano: divisão do Wikcionário (arquivo Kaikki), em 473 de 480 palavras. As outras 7 foram divididas por Claude, sem fonte conferida.",
   en:"Sílabas do inglês: padrões de hifenização do LibreOffice (pacote Pyphen), com a quantidade de sílabas conferida no dicionário de pronúncia CMU. 7 palavras foram corrigidas à mão. Hifenização de dicionário nem sempre coincide com a divisão pela pronúncia.",
+  zh:"Pinyin e sentido das palavras conferidos no CC-CEDICT (CC BY-SA 4.0). Tradução para o português: escrita por Claude, sem fonte conferida.",
   de:"Sílabas do alemão: padrões de hifenização do LibreOffice (pacote Pyphen), que mostram onde a palavra pode ser cortada no fim da linha. Uma vogal sozinha no começo não é separada (ex.: «Abend» aparece inteira, mas tem 2 sílabas). Gênero dos substantivos conferido no Wikcionário em alemão (pelo pacote german-nouns). Traduções: escritas por Claude, sem fonte conferida."
 };
 const dnorm=s=>String(s).toLowerCase().replace(/ß/g,"ss").replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -15,7 +16,7 @@ function dictBuild(){
   const seen=new Set(),rows=[];
   Object.values(VOCAB[S.lang]).flat().forEach(e=>{
     const k=e.w+"|"+e.pt;if(seen.has(k))return;seen.add(k);
-    rows.push({e:e,key:dnorm(e.w),txt:dnorm(full(e)+" "+e.pt)});
+    rows.push({e:e,key:dnorm(e.p||e.w),txt:dnorm(full(e)+" "+e.pt)});
   });
   rows.sort((a,b)=>a.key.localeCompare(b.key,S.lang)||a.e.pt.localeCompare(b.e.pt,"pt"));
   dictRows=rows;

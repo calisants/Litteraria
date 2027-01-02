@@ -3184,6 +3184,7 @@
 
   /* v1.106: as outras 14 cenas do alemão (cenas_de.js) */
   CENAS.de=CENAS.de.concat(window.CENAS_DE||[]);
+  CENAS.zh=CENAS_ZH; /* mandarim: telas próprias em mandarim.js */
   /* v1.102: séries feitas em cada idioma (series.js: alemão; series2.js: francês, italiano e inglês): mesmo motor das Cenas, tipo próprio "serie", fora da trilha «Hoje»/«Próximo» e sem revisita agendada */
   Object.keys(window.SERIES||{}).forEach(l=>{CENAS[l]=(CENAS[l]||[]).concat(SERIES[l]);});
   /* ---------- registro na lista de páginas (Volume 5 · Conversação) ---------- */
@@ -3194,8 +3195,8 @@
   GAMENAME.cena="Cenas do dia a dia";STAGES.cena="#gstage";DOCKS.cena="none";GAMEFN.cena=startCena;
   /* v1.82 (decisão dela, 06/12/2026: «Cenas viram o caminho principal»): as cenas entram no começo da trilha «Hoje»/«Próximo» (lessonPath, p13.js),
      na ordem de ORD; cada cena diz a que temas antigos se liga (TEMAS), para o botão «Praticar mais este tema» no fim. */
-  const ORD={bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:7,stazione:7,station:7,vetements:6,negozio:6,shop:6,metro:8,tube:8,chemin:9,strada:9,directions:9,routine:10,mattina:10,morning:10,hotel:11,albergo:11,pharmacie:12,farmacia:12,pharmacy:12,aeroport:13,aeroporto:13,airport:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:17,famiglia:17,rendezvous:16,appuntamento:16,date:16,roast:17,gasthaus:4,wochenmarkt:5,bahnhof:7,kleidung:6,ubahn:8,weg:9,morgens:10,apotheke:12,flughafen:13,deutschkurs:14,labor:15,geburtstag:17,weihnachtsmarkt:16};
-  const TEMAS={hallo:["saudacoes"],imcafe:["restaurante","comida"],baeckerei:["comida","compras"],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"],gasthaus:["restaurante","comida"],wochenmarkt:["comida","compras"],bahnhof:["dias","cidade"],kleidung:["roupas","compras"],ubahn:["cidade","direcoes"],weg:["direcoes","cidade"],apotheke:["saude","corpo"],flughafen:["cidade","dias"],morgens:["casa","dias"],deutschkurs:["trabalho","pessoas"],labor:["laboratorio"],geburtstag:["familia","casa"],weihnachtsmarkt:["pessoas","comida"]};
+  const ORD={nihao:1,bonjour:1,buongiorno:1,hello:1,hallo:1,imcafe:2,baeckerei:3,cafe:2,bar:2,boulangerie:3,forno:3,bakery:3,restaurant:4,ristorante:4,marche:5,mercato:5,market:5,gare:7,stazione:7,station:7,vetements:6,negozio:6,shop:6,metro:8,tube:8,chemin:9,strada:9,directions:9,routine:10,mattina:10,morning:10,hotel:11,albergo:11,pharmacie:12,farmacia:12,pharmacy:12,aeroport:13,aeroporto:13,airport:13,classe:14,lezione:14,classroom:14,labo:15,chimica:15,lab:15,famille:17,famiglia:17,rendezvous:16,appuntamento:16,date:16,roast:17,gasthaus:4,wochenmarkt:5,bahnhof:7,kleidung:6,ubahn:8,weg:9,morgens:10,apotheke:12,flughafen:13,deutschkurs:14,labor:15,geburtstag:17,weihnachtsmarkt:16};
+  const TEMAS={nihao:[],hallo:["saudacoes"],imcafe:["restaurante","comida"],baeckerei:["comida","compras"],bonjour:["saudacoes"],buongiorno:["saudacoes"],hello:["saudacoes"],cafe:["restaurante","comida"],bar:["restaurante","comida"],boulangerie:["comida","compras"],forno:["comida","compras"],bakery:["comida","compras"],restaurant:["restaurante","comida"],ristorante:["restaurante","comida"],marche:["comida","compras"],mercato:["comida","compras"],market:["comida","compras"],gare:["dias","cidade"],stazione:["dias","cidade"],station:["dias","cidade"],vetements:["roupas","compras"],negozio:["roupas","compras"],shop:["roupas","compras"],metro:["cidade","direcoes"],tube:["cidade","direcoes"],hotel:["cidade","casa"],albergo:["cidade","casa"],chemin:["direcoes","cidade"],strada:["direcoes","cidade"],directions:["direcoes","cidade"],pharmacie:["saude","corpo"],farmacia:["saude","corpo"],pharmacy:["saude","corpo"],aeroport:["cidade","dias"],aeroporto:["cidade","dias"],airport:["cidade","dias"],routine:["casa","dias"],mattina:["casa","dias"],morning:["casa","dias"],classe:["trabalho","pessoas"],lezione:["trabalho","pessoas"],classroom:["trabalho","pessoas"],labo:["laboratorio"],chimica:["laboratorio"],lab:["laboratorio"],famille:["familia","casa"],famiglia:["familia","casa"],rendezvous:["pessoas","restaurante"],appuntamento:["pessoas","comida"],date:["pessoas","comida"],roast:["familia","casa"],gasthaus:["restaurante","comida"],wochenmarkt:["comida","compras"],bahnhof:["dias","cidade"],kleidung:["roupas","compras"],ubahn:["cidade","direcoes"],weg:["direcoes","cidade"],apotheke:["saude","corpo"],flughafen:["cidade","dias"],morgens:["casa","dias"],deutschkurs:["trabalho","pessoas"],labor:["laboratorio"],geburtstag:["familia","casa"],weihnachtsmarkt:["pessoas","comida"]};
   /* off:1 = cena pronta no texto, mas ainda sem a imagem em aquarela: não aparece no app */
   Object.keys(CENAS).forEach(lang=>CENAS[lang].map((c,k)=>[c,k]).filter(x=>!x[0].off&&!x[0].serie).sort((a,b)=>(ORD[a[0].id]||99)-(ORD[b[0].id]||99)).forEach(([c,k],j)=>{
     c.cats=TEMAS[c.id]||[];
@@ -3210,7 +3211,7 @@
      Agora cada cena ganha um «tema» escondido (cena_<idioma>_<id>, fora de CATS: não gera lições) com as palavras que faltavam.
      Palavras já existentes ficam no tema antigo (sem repetir). Desenho: a aquarela da cena (img/d) ou o desenho vetorial dela. */
   window.SCENECAT={};
-  ["fr","it","en","de"].forEach(l=>{
+  ["fr","it","en","de","zh"].forEach(l=>{
     if(!VOCAB[l]||!CENAS[l])return;
     const ix={};Object.values(VOCAB[l]).flat().forEach(e=>{ix[e.w.toLowerCase()]=1;});
     const IMG=window.DRAWIMG&&(DRAWIMG[l]||(DRAWIMG[l]={})),DR=typeof DRAW!=="undefined"&&(DRAW[l]||(DRAW[l]={}));
@@ -3222,7 +3223,7 @@
         if(w.d&&IMG&&DR&&!IMG[k]){const id=w.d.indexOf("img:")===0?w.d.slice(4):IMGK[w.d];
           if(id){IMG[k]=id;if(!DR[k])DR[k]="<!--img:"+id+"-->";}else if(CD()[w.d]&&!DR[k])DR[k]=CD()[w.d];}
         if(ix[k])return;ix[k]=1;
-        arr.push({w:w.w,a:w.a||"",pt:w.pt,s:norm(w.w),cat:cat});
+        arr.push(Object.assign({w:w.w,a:w.a||"",pt:w.pt,s:norm(w.w),cat:cat},w.p?{p:w.p,py:w.py}:{}));
       });
       if(arr.length){VOCAB[l][cat]=arr;SCENECAT[cat]={name:(c.serie?"Série «":"Cena «")+c.pt+"»",lang:l,cena:c.id};}
     });
@@ -3403,6 +3404,7 @@
   const baseIds=()=>{const g=baseGroup(P),n=g<0?0:Math.ceil(baseWords(g).length/BASE[g][2]);return Array.from({length:n},(_,k)=>"b:"+g+":"+k);};
   const owIds=c=>somIds(c,3).concat(tradIds(c,4));
   function startCena(){
+    if(S.lang==="zh"){cn=null;startZh();return;}
     seedNow();fitFn=null;
     const c=CENAS[S.lang][P.cn];
     const rv=!!window.__cnRevisit;window.__cnRevisit=false;
@@ -3504,7 +3506,7 @@
     $("#gstage").innerHTML=h+'<div class="row cn-nav">'+nav+"</div>";
     if(s.k==="ex"&&typed(cn.ex[s.i].e)&&cn.ex[s.i].ok===null){const inp=document.getElementById("cn-win");if(inp)inp.value=cn.ex[s.i].inp||"";}
   }
-  const NEWL={fr:"francês",it:"italiano",en:"inglês",de:"alemão"};
+  const NEWL={fr:"francês",it:"italiano",en:"inglês",de:"alemão",zh:"mandarim"};
   const plain=t=>String(t||"").toLowerCase().replace(/[’]/g,"'").replace(/\s+/g," ").trim();
   function exHtml(r){
     const e=r.e,done=r.ok!==null;
@@ -3632,6 +3634,7 @@
      nem de Claude (p11.js ctxFor), usa uma frase útil ou do diálogo de uma cena em que ela aparece. */
   window.sceneCtx=function(e){
     const w=String(e&&e.w||"");if(!w||!CENAS[S.lang])return null;
+    if(S.lang==="zh"){for(const c of CENAS.zh)for(const p of c.phrases)if(p[0].indexOf(w)>=0)return {s:p[0]+" "+p[2],pt:p[1],src:"Frase da cena «"+c.pt+"», escrita por Claude, sem fonte conferida."};return null;}
     const re=new RegExp("(^|[^\\p{L}\\p{N}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu");
     for(const c of CENAS[S.lang]){if(c.off)continue;
       for(const p of c.phrases.concat(c.dlg.map(l=>[l[1],l[2]])))if(re.test(p[0]))return {s:p[0],pt:p[1],src:(c.serie?"Frase da página sobre a série «":"Frase da cena «")+c.pt+"», escrita por Claude, sem fonte conferida."};}
@@ -3692,10 +3695,11 @@
   /* (v1.89; v1.90 com a ordem sorteada) retomar no passo em que parou, se o Android descartar a página no meio da cena.
      Guarda os ids dos exercícios na ordem da sessão e refaz a mesma sessão (mkEx + buildSteps). */
   const RSM={
-    get(){if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
+    get(){if(S.lang==="zh")return zhResume.get();if(!cn||!isC()||cn.st[cn.i].k==="fim")return null;
       return {c:cn.c.id,rv:!!cn.revisit,part:cn.part||null,ids:cn.ex.map(r=>r.id),i:cn.i,pts:cn.pts,rev:cn.rev,recd:cn.recd,dl:cn.dl,dlo:cn.dlo,dskip:!!cn.dskip,
         ex:cn.ex.map(r=>({o:r.opts||null,tk:r.tk||null,pk:r.pick||null,sl:r.sel,ok:r.ok,inp:r.inp||"",acc:!!r.acc,sh:!!r.show,pr:r.pr||null,hit:r.hit||null,miss:r.miss||null}))};},
     set(st){
+      if(S.lang==="zh")return zhResume.set(st);
       if(!cn||!st||st.c!==cn.c.id||!Array.isArray(st.ids)||!Array.isArray(st.ex)||st.ids.length!==st.ex.length)return;
       const c=cn.c,ex=st.ids.map(id=>typeof id==="string"?mkEx(c,id):null);
       if(ex.some(r=>!r))return;

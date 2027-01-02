@@ -42,11 +42,12 @@
     <div class="scroll">
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
       <h2 class="lab">Idioma</h2>
-      <div class="seg" role="group" aria-label="Idioma das estatísticas">
+      <div class="seg langs" role="group" aria-label="Idioma das estatísticas">
         <button type="button" data-k="lang" data-v="fr">Français</button>
         <button type="button" data-k="lang" data-v="it">Italiano</button>
         <button type="button" data-k="lang" data-v="en">English</button>
         <button type="button" data-k="lang" data-v="de">Deutsch</button>
+        <button type="button" data-k="lang" data-v="zh">中文</button>
       </div>
       <section id="cefr-box"></section>
       <p class="help" id="st-line" style="margin-top:10px"></p>
@@ -69,6 +70,7 @@
         <button type="button" class="tile plain" data-pick-lang="it"><b>Italiano</b><small>Italiano: palavras, sons e conversas</small></button>
         <button type="button" class="tile plain" data-pick-lang="en"><b>English</b><small>Inglês: palavras, sons e conversas</small></button>
         <button type="button" class="tile plain" data-pick-lang="de"><b>Deutsch</b><small>Alemão: palavras, sons e conversas</small></button>
+        <button type="button" class="tile plain" data-pick-lang="zh"><b lang="zh-CN">中文</b><small>Mandarim: em teste, com a primeira Cena</small></button>
       </div>
     </div>
   </section>
@@ -81,6 +83,7 @@
     <div class="scroll">
       <div id="etapas"></div>
       <p class="note mvnote" id="lib-moved" hidden>A <b>Biblioteca</b> mudou de lugar: agora fica em <b>Praticar</b>, na linha <b>Por assunto</b>. <button type="button" class="nx-all" id="lib-ok">Entendi</button></p>
+      <p class="help" id="zh-pilot" hidden>Mandarim em teste: só a primeira Cena. Frases, traduções e explicações: escritas por Claude, sem fonte conferida. Nenhuma pessoa que fala chinês revisou ainda.</p>
       <p class="help" id="vol-pilot" hidden>Traduções do alemão: escritas por Claude, sem fonte conferida. <span id="rev-de"></span></p>
     </div>
   </section>
@@ -215,7 +218,7 @@
           </section><section>
             <h2 class="lab">Vozes</h2>
             <div id="voice-box" class="help">Carregando…</div>
-            <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button></div>
+            <div class="seg" role="group" aria-label="Testar a voz"><button type="button" data-voice-test="fr">Testar francês</button><button type="button" data-voice-test="it">Testar italiano</button><button type="button" data-voice-test="en">Testar inglês</button><button type="button" data-voice-test="de">Testar alemão</button><button type="button" data-voice-test="zh">Testar mandarim</button></div>
             <p class="help">As palavras e as frases das lições têm áudio do próprio app, com vozes geradas por computador (Supertonic 3 e, nas frases do italiano, Chatterbox). Nos livros inteiros, e no que ainda não tem áudio, fala a voz do seu aparelho, que é a da lista acima. Sem internet, tocam os áudios que você já ouviu; nos outros entra a voz do aparelho.</p>
           </section><section>
             <h2 class="lab">Vibração ao errar</h2>
@@ -277,7 +280,7 @@
       <div class="ttl"><h2 id="dict-title">Dicionário</h2></div>
     </header>
     <div class="scroll">
-      <div class="seg" role="group" aria-label="Idioma do dicionário" id="dict-lang" style="margin-bottom:10px"></div>
+      <div class="seg langs" role="group" aria-label="Idioma do dicionário" id="dict-lang" style="margin-bottom:10px"></div>
       <input class="tin" id="dict-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Pesquisar no dicionário" placeholder="Pesquisar palavra ou tradução">
       <p class="help" id="dict-count" aria-live="polite"></p>
       <div id="dict-list"></div>
@@ -313,9 +316,10 @@
     <div class="scroll">
             <div class="row" style="margin:10px 0"><button type="button" class="btn" id="books-album">★ Álbum de citações</button><button type="button" class="btn" id="books-cad">Meu caderno de palavras</button></div>
       <div class="tiles one">
-        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
+        <button type="button" class="tile plain" data-pick-vol="3" data-game="serie" id="books-serie"><img class="mic" src="img/d/lantern.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b id="serie-t">Séries</b><small id="serie-d">Palavras, leitura e conversa, sem spoiler</small></span></button>
         <button type="button" class="tile plain" id="books-games"><img class="mic" src="img/d/ball.webp" alt="" aria-hidden="true" width="44" height="44"><span class="tt"><b>Jogos com os livros</b><small>Citações, trechos e frases para ouvir</small></span></button>
       </div>
+      <p class="note" id="books-none" hidden>Ainda não há livros nem séries em mandarim.</p>
       <div id="books-list"></div>
     </div>
   </section>

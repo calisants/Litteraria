@@ -322,6 +322,7 @@
   function renderBooks(){
     const bs=BOOKS.filter(b=>b.lang===S.lang),sk=S.sk[S.lang]||{};
     $("#books-lang").textContent=LNAME[S.lang];
+    {const no=S.lang==="zh";$("#books-none").hidden=!no;$("#books-games").hidden=no;}
     const fav=S.fav.filter(id=>phById[id]).length;
     $("#books-album").textContent="★ Álbum de citações"+(fav?" ("+fav+")":"");
     const card=b=>{

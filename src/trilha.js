@@ -6,6 +6,9 @@
    Cena já concluída sem registro (feita antes desta versão) não vira pendência: fica só como sugestão quando não há Cena nova.
    O Jardim depende do dia (as palavras voltam em 1 ou 2 dias), por isso não segura a próxima Cena. A ordem dos passos é julgamento de Claude, sem fonte. */
 const TRL_STEPS=[[1,"Palavra e tradução","Ligue as palavras, ouça e escreva"],["s","Do som à escrita","Como se fala e como se escreve"],[2,"Frase na situação","Frases úteis e diálogo"],["g","Gramática","Uma regra e perguntas curtas"],[4,"Da tradução à escrita","Leia em português e escreva no idioma"],[8,"Leitura do tema","Frases curtas para ler, com tradução"],[16,"Regar no Jardim","As palavras voltam para você lembrar"]];
+/* nome e descrição de cada passo; em mandarim, os caracteres ficam no lugar do «Do som à escrita» e escrever é em pinyin */
+const TRL_ZH={s:["Do desenho ao caractere","A ideia, as partes e os traços"],"1":["Tons e palavras","Ouça, ligue as palavras e reconheça o tom"],"4":["Escrever em pinyin","As letras e o tom de cada palavra"]};
+const trlNm=(i,d)=>{const s=TRL_STEPS[i],z=S.lang==="zh"&&TRL_ZH[s[0]];return z?z[d?1:0]:s[d?2:1];};
 const trlScenes=()=>VOLUME3.pages.filter(p=>p.type==="cena"&&pageInLang(p));
 const trlKey=p=>S.lang+":"+p.id;
 const trlData=p=>__cenaData[S.lang][p.cn];
@@ -104,7 +107,7 @@ function trailHtml(a){
   const rows=TRL_STEPS.map((s,i)=>{
     if(!trlHas(a,i))return "";
     const jd=s[0]===16,ok=trlOk(a,i),on=i===cur&&(!jd||w.due>0);n++;
-    let d=s[2],lab=i===0?"Começar":"Continuar",can=!jd;
+    let d=trlNm(i,1),lab=i===0?"Começar":"Continuar",can=!jd;
     if(s[0]==="s")d=etSom(a);
     if(s[0]==="g")d=etGram(a);
     if(s[0]===8)d=catName(read.tema)+": frases curtas para ler, com tradução";
@@ -112,7 +115,7 @@ function trailHtml(a){
       can=w.due>0;lab="Regar";
       d=w.due?w.due+(w.due>1?" palavras precisam":" palavra precisa")+" de água hoje":w.days&&(b&3)===3?"As palavras voltam "+(w.days===1?"amanhã":"em "+w.days+" dias"):"As palavras voltam 1 ou 2 dias depois da Cena";
     }
-    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":n)+'</span><span class="trl-t"><b>'+s[1]+"</b><small>"+esc(d)+"</small></span>";
+    const body='<span class="trl-n" aria-hidden="true">'+(ok?"✓":n)+'</span><span class="trl-t"><b>'+trlNm(i)+"</b><small>"+esc(d)+"</small></span>";
     return '<li class="'+(ok?"ok":"")+(on?" on":"")+'">'+(can?'<button type="button" class="trl-s" data-trl="'+i+'"'+(on?' aria-current="step"':"")+">"+body+(on?'<span class="trl-go">'+lab+"</span>":ok?'<span class="vh">feito</span>':"")+"</button>":'<div class="trl-s">'+body+"</div>")+"</li>";
   }).join("");
   return '<div id="trl" data-id="'+a.id+'"><ol class="trl-l">'+rows+"</ol>"+
@@ -188,7 +191,7 @@ function phrasePick(scenes,n){
   for(let k=0;out.length<n&&by.some(l=>k<l.length);k++)sh0(by).forEach(l=>{if(l[k]&&out.length<n)out.push({t:"p",s:l[k][0],pt:l[k][1]});});
   return out.sort((a,b)=>a.s.length-b.s.length);
 }
-const phraseScenes=()=>trlScenes().filter(p=>trlBits(p)&2);
+const phraseScenes=()=>S.lang==="zh"?[]:trlScenes().filter(p=>trlBits(p)&2);
 function trainPhrases(){
   startCiclo({title:"Frases para escrever",keys:[],phrases:phrasePick(phraseScenes(),5),end:(ok,bad)=>openSheet("Frases: "+ok+" de "+(ok+bad),'<p class="help">Frases das Cenas que você já fez. Repetir a mesma frase outro dia ajuda a guardar.</p><button type="button" class="btn wide primary" id="train-trad">Mais 5 frases</button>',false)});
 }
