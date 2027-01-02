@@ -672,3 +672,10 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Áudio: 203 MP3 novos com as vozes escolhidas por ela (palavras: F2; italiano: M1). Palavras que o conferidor não entendeu foram trocadas por outras (ex.: «poche» por «encore»). Ninguém ouviu; a sílaba forte do italiano também não foi conferida por ouvido.
 - Corrigido em Pares de sons: «leggo» tem g duro longo, não «dj».
 - Testes: `t70.py`; `t33`, `t56` e `t66` contam as páginas novas.
+
+## v1.114.0 (02/01/2027): Amigos em tela própria e aquarelas do dia a dia
+- Pedido dela: trocar os vetoriais por aquarela, ilustrar as palavras sem desenho e melhorar «Amigos» (prévia aprovada em 02/01/2027).
+- **Amigos é tela** (`#s-friends`, `go("friends")`, `renderFriends` em `amigos.js`), não mais folha: lista com cartões, Adicionar, Ajustes e jardim do amigo; voltar por `#fr-back`; `window.__frTab` só para testes. CSS no bloco «Amigos (v1.114)» do `p1.html`. Servidor e dados não mudaram.
+- **Aquarelas**: 16 desenhos por imagem do Canva (grade 4x4, `SQUARE_1_1`, referência `MAHc1bJoLkk`). `tools/aquarela/grades.txt` (id|descrição usada no pedido) → `corta16.py <G> <jpg>` recorta → `img/d/` → `novas.txt` (id = traduções em português) → `mk_novas.py` gera `desenhos_novas.js` só com os ids que têm arquivo. Sentidos que não combinam com o desenho: `NO3` em `desenhos_img.js`.
+- `linkImgs()` liga também as palavras das Cenas que não tinham desenho. Ícones do Perfil: `AVIMG` em `p3.js`.
+- **Ela escolheu «Dia a dia primeiro»**: faltam ~332 desenhos só das palavras dos livros (parte 3 de `novas.txt`); não fazer sem ela pedir. Cache `mots-parole-v173`.
