@@ -19,7 +19,7 @@
   };
   const CD=()=>({cafe:D.coffee,the:(typeof DRAW!=="undefined"&&DRAW.en&&DRAW.en.tea)||"",lait:D.milk,sucre:D.sugar,croissant:ND.croissant,gateau:D.cake,tasse:ND.tasse,verre:D.glass,carafe:ND.carafe,carte:D.menu,addition:ND.addition,monnaie:D.coin,comptoir:ND.comptoir,terrasse:ND.terrasse});
   /* palavras do café que já têm aquarela (img/d) */
-  const IMGK={tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
+  const IMGK={croissant:"croissant",comptoir:"counter",terrasse:"terrace",tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
   const dsvg=k=>{if(IMGK[k])k="img:"+IMGK[k];if(k&&k.indexOf("img:")===0)return '<img class="wdraw-img" src="img/d/'+k.slice(4)+'.webp" alt="" loading="lazy" decoding="async">';const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
 
   /* (v1.89) a ilustração vetorial antiga do café saiu: todas as cenas têm imagem em aquarela (img/cenas) */

@@ -2682,7 +2682,7 @@ const bookNote=l=>l==="de"?"Tema «Contos dos Grimm em alemão»: palavras escol
 })();
 
 /* GERADO por tools/aquarela/mk_novas.py: aquarela=traduções */
-window.IMGNOVAS="";
+window.IMGNOVAS="croissant=croissant,cornetto|counter=balcão|terrace=terraço do café,terraço|blouse=blusa|mother=mãe,mamãe|father=pai,papai,papaizinho|grandmother=avó,vovó|grandfather=avô,vovô|baby=bebê|man=homem|woman=mulher,senhora|child=criança|boy=menino,garoto,garotinho|girl=menina|siblings=irmão,irmã|twins=gêmeo|family=família|friends=amigo,amiga|teacher=professor,professora|student=aluno,estudante|neighbour=vizinho,vizinha|bride_groom=casamento,boda|couple=casal|people=pessoas,gente|sneakers=tênis|pyjamas=pijama|necklace=colar|icecream=sorvete|cone=casquinha|pear=pera|artichoke=alcachofra|kettle=chaleira|ruler=régua|backpack=mochila|towel=toalha|trafficlight=semáforo|luggage=bagagem,bagagem de mão|violin=violino|compass=norte|owl=coruja";
 
 /* ===== Ilustrações em aquarela (v1.79.0) =====
    Pedido dela (05/12/2026): trocar os desenhos vetoriais pelo estilo aquarela que ela escolheu.
@@ -3591,6 +3591,7 @@ const AVATARS={
 };
 /* v1.114: ícones do Perfil em aquarela (img/d); o desenho de traço só aparece se faltar a imagem */
 const AVIMG={inkwell:"ink"};
+"compass bulb chat quill bookmark stack scroll hourglass owl balloon".split(" ").forEach(k=>{AVIMG[k]=k;});
 "book pencil globe key leaf moon sun mountain coffee heart glasses candle lantern castle rose teapot anchor star map".split(" ").forEach(k=>{AVIMG[k]=k;});
 function avatarHtml(k,size){
   if(AVATARS[k]&&AVIMG[k])return '<span class="avatar av-im" style="--av:'+size+'px" aria-hidden="true"><img src="img/d/'+AVIMG[k]+'.webp" alt="" decoding="async"></span>';
@@ -8579,7 +8580,7 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
   };
   const CD=()=>({cafe:D.coffee,the:(typeof DRAW!=="undefined"&&DRAW.en&&DRAW.en.tea)||"",lait:D.milk,sucre:D.sugar,croissant:ND.croissant,gateau:D.cake,tasse:ND.tasse,verre:D.glass,carafe:ND.carafe,carte:D.menu,addition:ND.addition,monnaie:D.coin,comptoir:ND.comptoir,terrasse:ND.terrasse});
   /* palavras do café que já têm aquarela (img/d) */
-  const IMGK={tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
+  const IMGK={croissant:"croissant",comptoir:"counter",terrasse:"terrace",tasse:"teacup",the:"teacup",cafe:"coffee",lait:"milk",sucre:"sugar",gateau:"cake",verre:"glass",carafe:"pitcher",carte:"menu",addition:"receipt",monnaie:"coin"};
   const dsvg=k=>{if(IMGK[k])k="img:"+IMGK[k];if(k&&k.indexOf("img:")===0)return '<img class="wdraw-img" src="img/d/'+k.slice(4)+'.webp" alt="" loading="lazy" decoding="async">';const d=CD()[k];return d?'<svg viewBox="0 0 64 64" role="img" aria-label="Desenho">'+d+"</svg>":"";};
 
   /* (v1.89) a ilustração vetorial antiga do café saiu: todas as cenas têm imagem em aquarela (img/cenas) */

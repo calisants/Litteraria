@@ -1,0 +1,241 @@
+# id|descrição em inglês; 16 por grade (4x4), ordem de leitura; ref MAHc1bJoLkk, SQUARE_1_1
+# G1 MAHfc9iD2Gk
+croissant kettle backpack sneakers pear violin trafficlight ruler grandmother baby boy couple cone artichoke towel luggage
+# G2 MAHfdDOLguE
+counter|wooden cafe counter with a coffee machine on it
+terrace|cafe terrace: a small round table with two chairs under a parasol
+blouse|a light blue women's blouse
+compass|a brass compass
+bulb|a glowing light bulb
+chat|two empty speech bubbles
+quill|a white quill feather
+bookmark|an open book with a red ribbon bookmark
+stack|a stack of three old books
+scroll|an unrolled blank parchment scroll
+hourglass|a wooden hourglass
+owl|a small brown owl
+balloon|a hot air balloon
+icecream|a bowl with three scoops of ice cream
+necklace|a pearl necklace
+pyjamas|folded striped pyjamas
+# G3 MAHfdCrwC-E
+mother|a mother holding a small child in her arms
+father|a father carrying a small child on his shoulders
+grandfather|a grandfather with white moustache, head and shoulders
+man|an adult man standing
+woman|an adult woman standing
+child|a small child with a red balloon
+girl|a girl with braids waving
+siblings|a brother and a sister side by side
+twins|two identical twin girls in the same dress
+family|a family of four standing together
+friends|two friends laughing arm in arm
+teacher|a teacher pointing at an empty blackboard
+student|a student sitting at a desk with a book
+neighbour|two neighbours talking over a garden fence
+bride_groom|a bride and a groom
+people|a small group of five people
+# G4
+tourist|a tourist with a hat, camera and folded map
+waitress|a waitress carrying a tray with cups
+salesperson|a shop assistant holding a folded sweater
+baker|a baker with a white hat holding a tray of bread
+pharmacist|a pharmacist in white coat holding a small bottle
+scientist|a scientist looking into a microscope
+police|a police officer in dark blue uniform
+pedestrian|a person walking with an umbrella under the arm
+passenger|a person sitting on a train seat by the window
+ponytail_back|a woman in a sweater seen from behind, upper body
+shoulder|a person in a t-shirt pointing with one hand at their own shoulder
+neck|a close-up of a neck and chin above a shirt collar with a scarf
+tongue|a child sticking the tongue out
+fever|a sick person in bed with a thermometer in the mouth
+cold_sneeze|a person sneezing into a handkerchief
+cough|a person coughing into the elbow
+# G5
+headache|a person holding the head with a headache
+sorethroat|a person touching a sore throat with a pained face
+runnynose|a child with a red runny nose and a tissue
+wound|a knee with a small scratch
+prescription|a blank paper prescription with a pen
+pill|a blister pack with two white tablets beside it
+syrup|a brown syrup bottle with a spoon
+ointment|an open tube of ointment with cream coming out
+swimsuit|a one-piece red swimsuit
+swimtrunks|blue swimming trunks
+fittingroom|a fitting room with a half-open curtain and a mirror
+drink|a glass of orange drink with a straw and ice
+breakfast|a breakfast tray with coffee, bread, butter and jam
+pistachio|a handful of pistachios
+muffin|a blueberry muffin
+scone|a scone with cream and strawberry jam
+# G6
+sandwich|a sandwich cut in half
+cheesecake|a slice of cheesecake
+pretzel|a soft pretzel with salt
+berliner|a round jam-filled doughnut dusted with sugar
+crumblecake|a square piece of crumble cake
+painchoc|a pain au chocolat pastry
+baguette|a long baguette
+slice|one slice of bread
+focaccia|a piece of focaccia with rosemary
+grissini|a bunch of thin breadsticks tied with string
+roundloaf|a big round rustic loaf of bread
+cappuccino|a cup of cappuccino with foam
+cookies|a plate of cookies
+zucchini|two zucchini
+basil|a pot of basil
+asparagus|a bundle of white asparagus
+# G7
+vegetables|a wooden crate full of mixed vegetables
+fruits|a bowl full of mixed fruits
+redcabbage|a red cabbage
+porkroast|a pork roast with gravy on a plate
+dumpling|two round potato dumplings on a plate
+strudel|a slice of apple strudel
+sausage|a grilled sausage in a bread roll
+mulledwine|a steaming mug of mulled wine with an orange slice and cinnamon stick
+gingerbread|a heart-shaped gingerbread with white icing border, no writing
+stollen|a Christmas stollen dusted with sugar
+thermos|a thermos flask
+coffeepot|a porcelain coffee pot
+stall|a market stall with a striped awning
+showcase|a glass display case with pastries
+chalkboard|an empty blackboard on a stand
+whiteboard|an empty whiteboard with a marker
+# G8
+notebook|a closed blue notebook with a pencil
+dictionary|one very thick hardcover dictionary, blank cover
+eraser|a pink eraser
+pencilcase|an open pencil case with pencils
+chalk|three sticks of chalk
+bookshelf|a bookshelf full of books
+labcoat|a white lab coat on a hanger
+testtube|a test tube with green liquid
+beaker|a glass beaker with blue liquid
+pipette|a dropper pipette with a drop
+burner|a Bunsen burner with a blue flame
+balance|a two-pan balance scale
+goggles|safety goggles
+toothbrush|a toothbrush with toothpaste
+soap|a bar of soap with bubbles
+shower|a shower head with falling water
+# G9
+bathroom|a bathroom with bathtub and sink
+trash|a trash can with a lid slightly open
+radiator|a white radiator heater
+elevator|an elevator with open doors
+reception|a hotel reception desk with a bell and keys
+escalator|an escalator
+platform|an empty railway platform with a bench
+track|railway tracks going to the distance
+ticketmachine|a yellow ticket machine with a blank screen
+timetable|a departures board with empty rows, no writing
+crosswalk|a zebra crossing on a street
+crossing|a street crossroads seen from above
+bikelane|a bicycle on a red bike lane
+square|a small town square with a fountain
+oldtown|old half-timbered houses on a cobbled street
+scooter|a mint green motor scooter
+# G10
+lighthouse|a red and white lighthouse
+belltower|a stone bell tower
+dam|a concrete dam with water
+nuclear|two cooling towers with steam
+ferriswheel|a ferris wheel
+xmasmarket|a wooden Christmas market hut with fairy lights
+boardingpass|a blank boarding pass ticket with a small plane drawing
+gate_airport|an airport gate with seats and a plane outside the window
+flight|a plane flying above clouds
+checkin|an airport check-in counter with a suitcase on the scale
+securitycheck|an airport security arch with a conveyor belt
+tray|an empty serving tray
+bouquet|a bouquet of flowers
+birthday|a birthday cake with candles and balloons
+tv|an old television set with blank screen
+tvcamera|a studio television camera on a tripod
+# G11
+battery|a single small battery
+flashlight|a flashlight shining
+doll|a rag doll
+cinema|a cinema screen with red seats and popcorn
+playstage|an actor bowing on a theatre stage
+court|a judge's wooden gavel
+hug|two people hugging
+kiss|a mother kissing a child on the cheek
+handshake|a handshake between two hands
+smile|a smiling face of a young woman
+restaurantplace|the front of a small restaurant with tables
+bakeryplace|the front of a bakery shop with bread in the window
+rainbow|a rainbow over a green hill
+planet|a planet with rings
+earth|a handful of dark soil with a small sprout
+calendar|a wall calendar page with empty squares
+# G12
+c_red|red
+c_blue|blue
+c_green|green
+c_yellow|yellow
+c_black|black
+c_white|white
+c_grey|grey
+c_orange|orange
+c_purple|purple
+c_brown|brown
+c_gold|gold
+c_pink|pink
+c_beige|beige
+c_turquoise|turquoise
+c_lightblue|light blue
+c_navy|navy blue
+# G13
+c_lilac|a round lilac watercolor paint blot
+c_silver|a round silver-grey metallic watercolor paint blot
+eat|a boy eating soup with a spoon
+drinkv|a girl drinking water from a glass
+sleep|a child sleeping in bed
+talk|two people talking face to face
+read|a woman reading a book in an armchair
+write|a hand writing with a pen on a blank page
+run|a woman running
+sing|a man singing with open mouth and small music notes
+dance|a couple dancing
+play|two children playing a board game
+work|a person working at a desk with a laptop
+open|a hand opening a door
+listen|a person listening with headphones
+walk|a man walking with a dog
+# G14
+buy|a person handing a basket to a cashier
+pay|a hand giving coins to another hand
+wait|a person waiting on a bench looking at a wristwatch
+help|a boy helping an old woman carry a bag
+search|a person looking for something with a magnifying glass
+wake|a person waking up and stretching in bed in the morning
+washup|a person washing the face at a sink
+shower_v|a shower curtain closed with steam above it and a pair of slippers on the floor
+dressv|a person putting on a jacket
+love|an old couple with a small red heart above them
+see|a child looking through binoculars
+giving|a girl giving a wrapped gift to a boy
+happy|a very happy jumping child
+sad|a sad child with a tear
+tired|a tired man yawning
+big_small|a big elephant beside a small mouse
+# G15
+small|a tiny mouse beside a big cheese
+fast|a hare running very fast with speed lines
+slow|a slow snail
+strong|a strong man lifting a barbell
+rich|a rich man with top hat and a bag of gold coins
+clean|a shiny clean shirt with sparkles
+dirty|a muddy dirty shirt
+hot|a sweating person fanning under a hot sun
+coldw|a shivering person with scarf and snowflakes
+left|a wooden signpost arrow pointing to the left, blank
+right|a wooden signpost arrow pointing to the right, blank
+up|a cat on top of a table
+down|a cat under a table
+inside|a cat inside a cardboard box
+outside|a cat sitting outside next to a cardboard box
+hearticon|a simple classic red heart shape
