@@ -540,7 +540,6 @@ svg{display:block}
 /* início */
 .hero{padding:12px 0 0}.hero .brand{font-size:clamp(1.7rem,8vw,2.2rem)}
 .me{padding:6px 0 0;gap:10px}.me .avatar{--av:40px!important}.me .who b{font-size:1.08rem}.me .who small{font-size:.85rem}
-.frme{display:flex;gap:12px;align-items:center;padding:10px;border-radius:var(--radius);background:var(--soft)}.frcard{border:var(--bw) solid var(--line);border-radius:var(--radius);padding:12px;margin:10px 0;background:var(--surface)}.frtop{display:flex;gap:12px;align-items:center}.frw{min-width:0}.frn{font-size:1.05rem}.frm{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:2px;overflow-wrap:anywhere}.frs{display:block;color:var(--muted);font-size:.8rem}.frchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.frc{border-radius:99px;padding:3px 10px;background:var(--soft);font-size:.82rem}.frl{font-size:.88rem;margin:6px 0}.frcard .row{align-items:flex-start;margin-top:10px}.frmore summary{list-style:none;cursor:pointer}.frmore summary::-webkit-details-marker{display:none}.frcard>.row{flex-wrap:wrap}.frch{margin:10px 0 4px;padding:10px;border-radius:var(--radius);background:var(--soft);font-size:.92rem}.frch .row{margin-top:8px}.frvs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}.frvs span{display:flex;flex-direction:column;align-items:center;min-width:64px}.frvs b{font-size:1.9rem;line-height:1}.frvs small{color:var(--muted);font-size:.8rem;max-width:110px;overflow-wrap:anywhere;text-align:center}.frx{color:var(--muted);font-size:1.3rem}.frmore{align-self:flex-start}.frmore[open]{flex:1 0 100%;order:3}.frmore .row{margin-top:8px;flex-wrap:wrap}.frmore[open] summary{margin-bottom:0}
 .skr{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:center;margin:6px 0}.skr .gbar{margin:0;background:var(--line)}.skr .gbar i{background:var(--accent)}.skr b{text-align:right}.skh{margin:12px 0 2px;font-size:.9rem}
 .gchip{display:flex;flex:none;gap:10px;border:0;border-radius:99px;padding:6px 12px;background:var(--soft);color:var(--ink);font-weight:700;font-size:.82rem;cursor:pointer}
 .gchip[hidden]{display:none}.gchip span{display:inline-flex;align-items:center;gap:4px}.gchip svg{color:var(--accent)}.gchip.idle span:first-child svg{opacity:.4}
@@ -699,18 +698,34 @@ svg{display:block}
 @keyframes gdsun{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes gdlady{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
 /* Amigos mais enxuto (v1.76) */
-.frtabs{margin:10px 0 6px;display:flex}.frtabs button{flex:1;min-height:44px}
-.frme{padding:6px 10px}.frme .frn{font-size:1rem}.frme .frm{margin-top:0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frcard{padding:12px;margin:8px 0}.frcard .frtop{gap:10px}.frcard .frm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.frcard .frchips{margin:8px 0 2px;gap:5px}.frcard .frc{font-size:.78rem;padding:2px 8px}.frwet{background:hsl(200 85% 90%);color:#0b3a5a}
-.frcard .frl{font-size:.82rem;margin:4px 0;color:var(--muted)}
-.fract{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:10px}.fract .btn{min-height:44px;width:100%;margin:0}
-.frcard .frmore{margin-top:6px}.frcard .frmore summary{display:inline-block;min-height:32px;padding:4px 2px;font-size:.82rem;color:var(--muted);text-decoration:underline}
-.frcard .frmore[open]{flex:none;order:0}
-.frnote{margin:8px 0;padding:8px 10px;border-radius:var(--radius);background:var(--soft)}
-.frcode{font-size:1.6rem;font-weight:800;letter-spacing:.12em;margin:4px 0}
-.frdev{margin:10px 0;padding:10px;border-radius:var(--radius);font-size:.9rem}.frdev.ok{background:hsl(140 55% 90%);color:#0d3b1c}.frdev.bad{background:hsl(40 90% 90%);color:#4a3000}
-.frset .lab,#fr-box .lab{margin-top:14px}
+/* ----- Amigos (v1.114): tela própria, cartões com a cena do jardim, aquarelas ----- */
+.av-im{background:#fdf8ea;overflow:hidden;box-shadow:0 1px 3px rgba(60,40,20,.2)}.av-im img{width:100%;height:100%;object-fit:cover;display:block}
+#fr-box{max-width:640px;margin:0 auto;padding-bottom:20px}#fr-box .lab{margin:20px 2px 10px}
+.frbox,.frcard{background:var(--surface);border-radius:18px;box-shadow:var(--sh);padding:16px;margin:0 0 14px}
+.frbox h3{margin:0 0 8px;font-family:var(--font-title);font-weight:600;font-size:1.22rem;line-height:1.2}.frbox .help{margin:0 0 10px}.frbox ul.help{padding-left:18px;margin-bottom:0}.frbox ul.help li{margin:6px 0}.frbox .tin+.btn{margin-top:10px}
+.frhero{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;object-position:50% 70%;border-radius:18px;margin-bottom:14px}
+.frw{min-width:0;flex:1}.frn{display:block;font-family:var(--font-title);font-weight:600;font-size:1.22rem;line-height:1.2;overflow-wrap:anywhere}.frs{display:block;color:var(--muted);font-size:.88rem}.frm{margin:8px 0 0;color:var(--muted);font-style:italic;overflow-wrap:anywhere}
+.frme{display:flex;gap:10px;align-items:center;margin:0 0 16px}.frme .frm{margin:2px 0 0;font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.frbt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;min-height:72px;padding:6px 4px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}.frbt .mic{width:44px;height:44px}.frbt:active{background:var(--soft)}
+.frcard,.frbox{--soft2:color-mix(in srgb,var(--soft) 38%,var(--surface));--ln:color-mix(in srgb,var(--ink) 14%,transparent)}.frtop{display:flex;gap:12px;align-items:center}
+.frlist{display:grid;gap:14px}.frcard{margin:0;overflow:hidden}.frcard.cv{padding-top:0}
+.frcv{display:block;width:calc(100% + 32px);height:116px;margin:0 -16px;padding:0;border:0;background:#f3ead6;cursor:pointer}.frcv svg{display:block;width:100%;height:100%}
+.frcard.cv .frtop{align-items:flex-end}.frcard.cv .avatar{margin-top:-26px;position:relative;outline:4px solid var(--surface)}.frcard.cv .frw{padding-top:8px}
+.frsts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0}.frst,.frwet{display:flex;align-items:center;gap:8px;font-size:.92rem}.frst b{font-size:1.1rem}.frpic{flex:none;width:30px;height:30px;border-radius:9px;object-fit:cover;background:#fdf8ea}
+.frwet{margin:12px 0 0;font-weight:700}
+.fract{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--ln)}
+.frcard .frmore{margin:4px 0 -10px}.frcard .frmore[open]{margin-bottom:0}.frmore summary{display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:.92rem;cursor:pointer;list-style:none}.frmore summary::-webkit-details-marker{display:none}.frmore summary::after{content:"▾";margin-left:6px}.frmore[open] summary::after{content:"▴"}.frmore .row{margin-top:10px;flex-wrap:wrap}.frl{font-size:.92rem;margin:4px 0;color:var(--muted)}
+.frch{margin:14px 0 0;padding:12px;border-radius:14px;background:var(--soft2);font-size:.92rem}.frch .row{margin-top:10px}.frch>.btn{margin-top:8px;display:block}.frh{display:flex;align-items:center;gap:8px}
+.frvs{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}.frvs span{display:flex;flex-direction:column;align-items:center;min-width:64px}.frvs b{font-family:var(--font-title);font-size:2rem;line-height:1}.frvs small{color:var(--muted);font-size:.85rem;max-width:110px;overflow-wrap:anywhere;text-align:center}.frx{color:var(--muted);font-size:1.3rem}
+.frin .row{margin-top:12px}.frlk{display:block;min-height:44px;margin:4px auto 0;padding:0 12px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.92rem;text-decoration:underline;cursor:pointer}
+.fremp{text-align:center;padding:0 16px 16px;overflow:hidden}.fremp .frhero{width:calc(100% + 32px);max-width:none;margin:0 -16px 14px;border-radius:0}
+.frnote{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--soft)}.frcl{margin-top:16px!important}
+.frcode{font-size:1.7rem;font-weight:800;letter-spacing:.12em;margin:4px 0 12px;text-align:center;padding:10px;border-radius:14px;background:var(--soft2)}
+.frsw{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;cursor:pointer}.frsw+.frsw{border-top:1px solid var(--ln)}.frsw>span{flex:1;min-width:0}.frsw b{display:block;font-weight:700}.frsw small{display:block;margin-top:2px;color:var(--muted);font-size:.88rem;line-height:1.35}
+.frsw input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:50px;height:30px;margin:0;border-radius:99px;border:2px solid var(--muted);background:transparent;cursor:pointer}.frsw input::after{content:"";position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--muted)}.frsw input:checked{background:var(--accent);border-color:var(--accent)}.frsw input:checked::after{left:24px;background:var(--on-accent)}
+@media (prefers-reduced-motion:no-preference){.frsw input::after{transition:left .15s ease-out}}
+.frdev{margin:10px 0 0;padding:12px;border-radius:14px;font-size:.92rem}.frdev.ok{background:hsl(140 55% 90%);color:#0d3b1c}.frdev.bad{background:hsl(40 90% 90%);color:#4a3000}
+.frout .cad-row:last-child{margin-bottom:0}.fr-sky{height:170px;margin:12px 0;border-radius:18px}
 .gd-fr{margin:6px 0}
 .trh{margin:14px 0 6px}.trverbs{margin-top:6px}.trmore{margin-top:2px}.trmore>summary{cursor:pointer;list-style:none}.trmore>summary::-webkit-details-marker{display:none}.trmore[open]>summary{margin-bottom:4px}.trverbs summary{cursor:pointer;list-style:none}.trverbs summary::-webkit-details-marker{display:none}
 .toast{position:fixed;left:16px;right:16px;bottom:84px;z-index:60;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:.95rem;box-shadow:0 4px 16px #0004}
@@ -1183,6 +1198,14 @@ svg{display:block}
     <div class="scroll"><div id="news-list"></div></div>
   </section>
 
+  <section class="screen" id="s-friends" hidden>
+    <header class="bar">
+      <button type="button" class="btn icon" id="fr-back" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ttl"><h2 id="fr-title">Amigos</h2></div>
+    </header>
+    <div class="scroll"><div id="fr-box"></div></div>
+  </section>
+
   <section class="screen" id="s-album" hidden>
     <header class="bar">
       <button type="button" class="btn icon" data-back="home" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -1315,7 +1338,7 @@ svg{display:block}
     <button type="button" class="tab" id="go-books" data-tab="books"><img src="img/d/book.webp" alt="" aria-hidden="true" width="34" height="34"><span>Livros</span></button>
     <button type="button" class="tab side" data-tab="dict" data-side="dict"><img src="img/d/magnifier.webp" alt="" aria-hidden="true" width="34" height="34"><span>Dicionário</span></button>
     <p class="side-h">Você</p>
-    <button type="button" class="tab side" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
+    <button type="button" class="tab side" data-tab="friends" data-side="friends"><img src="img/d/envelope.webp" alt="" aria-hidden="true" width="34" height="34"><span>Amigos</span></button>
     <button type="button" class="tab side" data-tab="stats" data-side="stats"><img src="img/d/list.webp" alt="" aria-hidden="true" width="34" height="34"><span>Estatísticas</span></button>
     <button type="button" class="tab side" data-tab="profile" data-side="profile"><img src="img/d/mirror.webp" alt="" aria-hidden="true" width="34" height="34"><span>Perfil</span></button>
     <button type="button" class="tab side" data-tab="settings" data-side="settings"><img src="img/d/key.webp" alt="" aria-hidden="true" width="34" height="34"><span>Ajustes</span></button>
@@ -2658,6 +2681,9 @@ const bookNote=l=>l==="de"?"Tema «Contos dos Grimm em alemão»: palavras escol
   });
 })();
 
+/* GERADO por tools/aquarela/mk_novas.py: aquarela=traduções */
+window.IMGNOVAS="";
+
 /* ===== Ilustrações em aquarela (v1.79.0) =====
    Pedido dela (05/12/2026): trocar os desenhos vetoriais pelo estilo aquarela que ela escolheu.
    As imagens foram geradas por Claude no Canva da conta dela (grades de 8 objetos), recortadas e guardadas em img/d/<id>.webp.
@@ -2703,6 +2729,20 @@ const bookNote=l=>l==="de"?"Tema «Contos dos Grimm em alemão»: palavras escol
       });
     });
   });
+  /* v1.114: aquarelas novas (desenhos_novas.js). Valem também para pessoas, família, cores, verbos e descrições, que antes ficavam de fora.
+     Nos livros, só substantivos e verbos. NO3 = palavra com outro sentido. Chamada de novo em cenas.js, depois que as palavras das Cenas entram no vocabulário. */
+  const NO3={fr:{"sûreté":1,"tas":1,"cendre":1,"jeter":1,"étage":1,"espérer":1},it:{"vocina":1,"sicurezza":1,"processo":1,"cenere":1,"gettare":1,"buttare":1,"piano":1,"sperare":1,"procurare":1,"tardo":1},en:{"language":1,"mrs":1,"safety":1,"pile":1,"cinder":1,"throw":1,"toss":1,"ride":1,"expect":1,"great":1},de:{"stock":1}};
+  const n3={};String(window.IMGNOVAS||"").split("|").forEach(x=>{const p=x.split("=");if(p[1])p[1].split(",").forEach(q=>{n3[q]=p[0];});});
+  window.linkImgs=function(){
+    ["fr","it","en","de"].forEach(l=>{const d=DRAW[l];
+      Object.keys(VOCAB[l]||{}).forEach(cat=>VOCAB[l][cat].forEach(e=>{
+        const k=e.w.toLowerCase(),id=n3[first(e.pt)];
+        if(!id||IMG[l][k]||NO3[l][k])return;
+        IMG[l][k]=id;d[k]="<!--img:"+id+"-->";
+      }));
+    });
+  };
+  linkImgs();
   const old=window.drawSvg;
   window.drawSvg=drawSvg=function(lang,w,alt){
     const id=IMG[lang]&&IMG[lang][String(w).toLowerCase()];
@@ -3397,7 +3437,7 @@ function skRec(w,label,ok){
 function seedNow(){seedWith(S.lang+"|"+(P.vid||curVol().id)+"|"+P.id);}
 
 let clearStatsArmed=false;
-const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden"];
+const SCREENS=["home","lang","vol","etapa","praticar","lib","index","stats","settings","profile","game","feedback","dict","books","album","reader","news","garden","friends"];
 let clearArmed=false;
 /* v1.113: jogos feitos com frases dos livros ficam em Livros, fora da lista de Jogos */
 const BKGAME={citacao:1,trecho:1,regra:1,ouvir:1};
@@ -3412,6 +3452,7 @@ function go(name){
   if(name==="index"){renderIndex();$("#fltw").open=fltOn();}
   if(name==="home"){renderMe();}
   if(name==="books"&&typeof renderBooks==="function")renderBooks();
+  if(name==="friends"&&typeof renderFriends==="function")renderFriends();
   if(name==="garden"&&typeof renderGarden==="function")renderGarden();
   if(name==="album"&&typeof renderAlbum==="function")renderAlbum();
   if(name==="vol"){syncPrefs(); /* v1.102: esconde logo os botões sem página no idioma, também ao reabrir o app */if(typeof renderToday==="function")renderToday();}
@@ -3548,7 +3589,11 @@ const AVATARS={
   balloon:'<path d="M12 3c-4 0-6 3-6 6 0 3 2.5 5 4 6h4c1.5-1 4-3 4-6 0-3-2-6-6-6zM10 15l1 3h2l1-3M11 18v2h2v-2"/>',
   map:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/>'
 };
+/* v1.114: ícones do Perfil em aquarela (img/d); o desenho de traço só aparece se faltar a imagem */
+const AVIMG={inkwell:"ink"};
+"book pencil globe key leaf moon sun mountain coffee heart glasses candle lantern castle rose teapot anchor star map".split(" ").forEach(k=>{AVIMG[k]=k;});
 function avatarHtml(k,size){
+  if(AVATARS[k]&&AVIMG[k])return '<span class="avatar av-im" style="--av:'+size+'px" aria-hidden="true"><img src="img/d/'+AVIMG[k]+'.webp" alt="" decoding="async"></span>';
   const st='style="--av:'+size+'px"';
   if(k==="initial"||!AVATARS[k])return '<span class="avatar" '+st+" aria-hidden=\"true\">"+esc((S.player||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
   return '<span class="avatar" '+st+' aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+AVATARS[k]+"</svg></span>";
@@ -11752,6 +11797,9 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
       kept.forEach(x=>{if(x[3]&&window.DRAWIMG&&DRAWIMG.it){DRAWIMG.it[x[1]]=x[3];if(!DRAW.it[x[1]])DRAW.it[x[1]]="<!--img:"+x[3]+"-->";}});
     }
   }
+  linkImgs();
+  /* palavra da Cena sem desenho próprio usa a aquarela do vocabulário */
+  ["fr","it","en","de"].forEach(l=>(CENAS[l]||[]).forEach(c=>c.words.forEach(w=>{const id=!w.d&&DRAWIMG[l][w.w.toLowerCase()];if(id)w.d="img:"+id;})));
   if(typeof _vi!=="undefined")_vi=null;
   /* alemão: parte do vocabulário vem das Cenas, então os jogos «der, die, das» e memória só são montados agora */
   __mkGen("de");__mkMem("de");
@@ -13444,17 +13492,15 @@ const SOM={"fr":[{"t":"eau, au, ô, o","s":"ô","r":"As letras «eau» e «au» 
     {n:40,nome:"um passarinho",x:120,y:28,svg:'<g class="gd-path gd-p4">'+vimg("v3",30)+"</g>"},
     {n:80,nome:"uma joaninha",x:148,y:112,svg:'<g class="gd-lady">'+vimg("v4",16)+"</g>"}
   ];
-  /* bichinhos dos amigos que regaram o seu jardim hoje (até 3; só o apelido, vindo de Amigos). Original, sem personagens. */
+  /* bichinhos dos amigos que regaram o seu jardim hoje (até 3; só o apelido, vindo de Amigos). Passarinho em aquarela (v3), com um tom por amigo. */
   const FPOS=[[100,52],[176,64],[246,74]];
   function friendCritters(fr){
     if(!fr||!fr.length)return "";
     return fr.slice(0,3).map((nick,k)=>{
       let hs=0;for(const c of String(nick))hs=(hs*31+c.charCodeAt(0))%360;
-      const body="hsl("+hs+" 70% 66%)",line="hsl("+hs+" 40% 32%)",p=FPOS[k],nm=esc(String(nick).slice(0,10));
-      return '<g transform="translate('+p[0]+' '+p[1]+') scale(1.35)"><g class="gd-path gd-p'+(k+2)+'"><g class="gd-wing"><path d="M-2-2C-6-12-16-12-14-4-12 0-6 0-2-2z" fill="#fff" opacity=".85" stroke="'+line+'" stroke-width=".6"/></g>'+
-        '<ellipse cx="0" cy="0" rx="7" ry="4.6" fill="'+body+'" stroke="'+line+'" stroke-width=".7"/><circle cx="6.5" cy="-2.6" r="3.2" fill="'+body+'" stroke="'+line+'" stroke-width=".7"/><circle cx="7.4" cy="-3.2" r=".7" fill="#222"/><path d="M9.4-2.6l4 .9-4 1z" fill="hsl(35 90% 55%)"/>'+
-        '<path d="M-6 1.5l-5 3 5 .6z" fill="'+line+'" opacity=".7"/><path d="M1 5.5c-2 3-3 4.2-3 5.4a3 3 0 006 0c0-1.2-1-2.4-3-5.4z" fill="hsl(200 85% 62%)" stroke="hsl(205 60% 38%)" stroke-width=".5"/>'+
-        '<text x="0" y="-9" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" stroke="'+line+'" stroke-width="2.2" paint-order="stroke" stroke-linejoin="round">'+nm+'</text></g></g>';
+      const p=FPOS[k],nm=esc(String(nick).slice(0,10));
+      return '<g transform="translate('+p[0]+' '+p[1]+')"><g class="gd-path gd-p'+(k+2)+'">'+vimg("v3",32,' style="filter:hue-rotate('+hs+'deg)"')+
+        '<text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" stroke="#4a3524" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">'+nm+' 💧</text></g></g>';
     }).join("");
   }
   /* cena em aquarela: fundo img/jardim/bg.webp; flores (p2) e plantas com fruto (p3) aparecem conforme o jardim cresce; visitantes por cima */
@@ -14707,20 +14753,28 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   const h=s=>esc(String(s==null?"":s));
   function avt(f,size){
-    const k=f.avatar,st='style="--av:'+size+'px"';
-    if(k&&typeof AVATARS!=="undefined"&&AVATARS[k]&&/^[a-z]+$/.test(k))return '<span class="avatar" '+st+' aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+AVATARS[k]+"</svg></span>";
-    return '<span class="avatar" '+st+' aria-hidden="true">'+h(String(f.nick||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
+    const k=f.avatar;
+    if(k&&typeof AVATARS!=="undefined"&&AVATARS[k]&&/^[a-z]+$/.test(k))return avatarHtml(k,size);
+    return '<span class="avatar" style="--av:'+size+'px" aria-hidden="true">'+h(String(f.nick||"?").trim().charAt(0).toUpperCase()||"?")+"</span>";
   }
   function ago(at){
     if(!at)return "";const d=Math.floor((Date.now()-new Date(at).getTime())/864e5);
     return d<=0?"ativo hoje":d===1?"ativo ontem":d<30?"ativo há "+d+" dias":"";
   }
-  function chips(f){
-    const c=[];
-    if(f.streak!=null)c.push('<span class="frc"><b>'+h(f.streak)+"</b> "+(f.streak===1?"dia seguido":"dias seguidos")+"</span>");
-    if(f.words!=null)c.push('<span class="frc"><b>'+h(f.words)+"</b> palavras</span>");
-    if(f.week!=null)c.push('<span class="frc"><b>'+h(f.week)+"</b>/7 dias na semana</span>");
-    return c.join("");
+  /* v1.114: cada número com a sua aquarela (img/d) */
+  const pic=(id,c)=>'<img class="'+(c||"frpic")+'" src="img/d/'+id+'.webp" alt="" loading="lazy" decoding="async">';
+  function stats(f){
+    const c=[],one=(id,n,t)=>c.push('<div class="frst">'+pic(id)+"<span><b>"+h(n)+"</b> "+t+"</span></div>");
+    if(f.streak!=null)one("flame",f.streak,f.streak===1?"dia seguido":"dias seguidos");
+    if(f.words!=null)one("book",f.words,f.words===1?"palavra":"palavras");
+    if(f.week!=null)one("sun",f.week,"de 7 dias na semana");
+    return c.length?'<div class="frsts">'+c.join("")+"</div>":"";
+  }
+  /* idioma com mais plantas no jardim do amigo (capa do cartão) */
+  function topGarden(f){
+    const g=f.garden;if(!g||typeof g!=="object")return null;let b=null,n=0;
+    LORD.forEach(l=>{if(!Array.isArray(g[l])||g[l].length!==4)return;const c=g[l].map(x=>Math.max(0,Math.min(99999,x|0))),s=c[0]+c[1]+c[2]+c[3];if(s>n){n=s;b={l:l,c:c};}});
+    return b;
   }
   function langsLine(f){
     if(!f.langs||typeof f.langs!=="object")return "";
@@ -14729,12 +14783,12 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   function chBlock(f){
     const c=f.ch;if(!c)return "";const u=h(f.uid),nn=h(f.nick);
-    if(c.st==="sent")return '<div class="frch">🏁 Desafio enviado a <b>'+nn+'</b>. Aguardando a resposta. <button type="button" class="btn" data-fr="che" data-u="'+u+'">Cancelar</button></div>';
+    if(c.st==="sent")return '<div class="frch">Desafio enviado a <b>'+nn+'</b>. Aguardando a resposta. <button type="button" class="btn" data-fr="che" data-u="'+u+'">Cancelar</button></div>';
     if(c.st==="recv")return '<div class="frch"><b>'+nn+'</b> te desafiou: quem conclui mais lições nesta semana (de segunda a domingo)? Só o total de lições aparece para os dois.<div class="row"><button type="button" class="btn primary" data-fr="cha" data-u="'+u+'">Aceitar</button><button type="button" class="btn" data-fr="che" data-u="'+u+'">Recusar</button></div></div>';
     const m=c.mine|0,t=c.theirs|0,lead=m>t?"Você está na frente":m<t?nn+" está na frente":"Empatados";
     let prev="";
     if(c.mine_prev!=null||c.theirs_prev!=null){const a=c.mine_prev|0,b=c.theirs_prev|0;prev='<div class="frl">Semana passada: você <b>'+a+"</b> × <b>"+b+"</b> "+nn+" · "+(a>b?"você venceu":a<b?nn+" venceu":"empate")+"</div>";}
-    return '<div class="frch"><b>🏁 Desafio da semana</b><div class="frvs"><span><b>'+m+'</b><small>você</small></span><span class="frx" aria-hidden="true">×</span><span><b>'+t+'</b><small>'+nn+'</small></span></div><div class="frl">'+lead+'. Conta as lições concluídas de segunda a domingo.</div>'+prev+"</div>";
+    return '<div class="frch"><b class="frh">'+pic("crown")+'Desafio da semana</b><div class="frvs"><span><b>'+m+'</b><small>você</small></span><span class="frx" aria-hidden="true">×</span><span><b>'+t+'</b><small>'+nn+'</small></span></div><div class="frl">'+lead+'. Conta as lições concluídas de segunda a domingo.</div>'+prev+"</div>";
   }
   /* jardim de um amigo (só números por estágio, vindos do servidor); regar é brincadeira: não muda o progresso de ninguém */
   let gv=null;
@@ -14742,25 +14796,27 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   function gardenView(f,lang){
     const g=f.garden||{},ls=LORD.filter(l=>Array.isArray(g[l])&&g[l].length===4),u=h(f.uid),nn=h(f.nick);
     const note=msg?'<p class="help" role="status"><b>'+h(msg)+"</b></p>":"";
-    const back='<button type="button" class="btn" data-fr="gback">← Amigos</button>';
-    if(!ls.length)return '<div class="row">'+back+'</div><p class="help"><b>'+nn+"</b> ainda não tem plantas para mostrar.</p>"+note;
+    if(!ls.length)return '<p class="help"><b>'+nn+"</b> ainda não tem plantas para mostrar.</p>"+note;
     const lg=ls.includes(lang)?lang:ls[0],c=g[lg].map(n=>Math.max(0,Math.min(99999,n|0)));
     const tile=lv=>'<div class="gd-tile gd'+lv+'">'+window.gdPlantSvg(lv,330,false)+"<b>"+c[lv]+"</b><span>"+GN[lv][c[lv]===1?0:1]+"</span></div>";
-    return '<div class="row">'+back+"</div>"+'<h3 class="lab" style="margin-top:10px">Jardim de '+nn+"</h3>"+
-      (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
-      '<div class="gd-sky">'+window.gdSceneSvg(c)+"</div>"+
+    return (ls.length>1?'<div class="row" style="flex-wrap:wrap">'+ls.map(l=>'<button type="button" class="btn'+(l===lg?" primary":"")+'" style="flex:1 0 auto" data-fr="gl" data-l="'+l+'">'+h(LNAME[l])+"</button>").join("")+"</div>":'<p class="help">Idioma: <b>'+h(LNAME[lg])+"</b></p>")+
+      '<div class="gd-sky fr-sky">'+window.gdSceneSvg(c)+"</div>"+
       '<div class="gd-sum">'+tile(3)+tile(2)+tile(1)+tile(0)+"</div>"+
       '<button type="button" class="btn primary wide" data-fr="water" data-u="'+u+'"'+(f.wby?" disabled":"")+">"+(f.wby?"💧 Você já regou hoje":"💧 Regar o jardim de "+nn)+"</button>"+
       '<p class="help">Regar é só uma brincadeira: você pode regar o jardim de cada amigo 1 vez por dia e isso não muda o progresso de ninguém. Se '+nn+" aceita avisos, chega uma notificação.</p>"+note;
   }
   function friendCard(f){
-    const none=!chips(f)&&!f.motto&&!langsLine(f)&&!cefrLine(f)&&!f.garden;
-    const u=h(f.uid),nn=h(f.nick),ag=ago(f.at);
-    return '<article class="frcard"><div class="frtop">'+avt(f,44)+'<div class="frw"><b class="frn">'+nn+"</b>"+
-      (ag&&(f.streak!=null||f.words!=null)?'<small class="frs">'+h(ag)+"</small>":"")+(f.motto?'<div class="frm">“'+h(f.motto)+"”</div>":"")+"</div></div>"+
-      ((chips(f)||f.wme)?'<div class="frchips">'+chips(f)+(f.wme?'<span class="frc frwet">💧 regou o seu jardim hoje</span>':"")+"</div>":"")+langsLine(f)+cefrLine(f)+(none?'<p class="help">Este amigo não compartilha detalhes.</p>':"")+chBlock(f)+
-      '<div class="fract"><button type="button" class="btn primary" data-fr="poke" data-u="'+u+'" aria-label="Cutucar '+nn+'">👋 Cutucar</button>'+(f.garden?'<button type="button" class="btn" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">🌱 Jardim</button>':"")+(f.ch?"":'<button type="button" class="btn" data-fr="chp" data-u="'+u+'" aria-label="Desafiar '+nn+' na semana">🏁 Desafiar</button>')+"</div>"+
-      '<details class="frmore"><summary>Mais opções</summary><div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
+    const u=h(f.uid),nn=h(f.nick),ag=(f.streak!=null||f.words!=null)?ago(f.at):"",st=stats(f),G=window.gdSceneSvg?topGarden(f):null,more=langsLine(f)+cefrLine(f);
+    const none=!st&&!f.motto&&!more&&!f.garden;
+    const ac=(a,id,label,aria)=>'<button type="button" class="frbt" data-fr="'+a+'" data-u="'+u+'" aria-label="'+aria+'">'+pic(id,"mic")+"<span>"+label+"</span></button>";
+    return '<article class="frcard'+(G?" cv":"")+'">'+
+      (G?'<button type="button" class="frcv" data-fr="gard" data-u="'+u+'" aria-label="Ver o jardim de '+nn+'">'+window.gdSceneSvg(G.c)+"</button>":"")+
+      '<div class="frtop">'+avt(f,64)+'<div class="frw"><b class="frn">'+nn+"</b>"+(ag?'<small class="frs">'+h(ag)+"</small>":"")+"</div></div>"+
+      (f.motto?'<p class="frm">“'+h(f.motto)+"”</p>":"")+st+
+      (f.wme?'<p class="frwet">'+pic("drop")+"<span>"+nn+" regou o seu jardim hoje</span></p>":"")+
+      (none?'<p class="help">'+nn+" não compartilha detalhes.</p>":"")+chBlock(f)+
+      '<div class="fract">'+ac("poke","bell","Cutucar","Cutucar "+nn)+(f.garden&&!G?ac("gard","garden","Jardim","Ver o jardim de "+nn):"")+(G?ac("gard","garden",f.wby?"Jardim":"Regar",(f.wby?"Ver":"Regar")+" o jardim de "+nn):"")+(f.ch?"":ac("chp","crown","Desafiar","Desafiar "+nn+" na semana"))+"</div>"+
+      '<details class="frmore"><summary>Mais sobre '+nn+"</summary>"+more+'<div class="row">'+(f.ch&&f.ch.st==="on"?'<button type="button" class="btn" data-fr="chx" data-u="'+u+'">Encerrar desafio</button>':"")+'<button type="button" class="btn" data-fr="del" data-u="'+u+'">Remover</button><button type="button" class="btn" data-fr="blk" data-u="'+u+'">Bloquear</button><button type="button" class="btn" data-fr="rep" data-u="'+u+'">Denunciar</button></div></details></article>';
   }
   /* convite por link: ?amigo=CODIGO (guardado até a pessoa entrar/ativar; nunca envia sozinho) */
   const IK="mots-parole-invite";
@@ -14787,64 +14843,65 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
     if(me&&me.poke_ok===false)falta.push("marcar «Aceitar avisos dos amigos» acima");
     return falta.length?'<div class="frdev bad"><b>Este aparelho ainda não recebe avisos.</b> Falta: '+falta.join("; ")+".</div>":'<div class="frdev ok"><b>Este aparelho está pronto para receber avisos dos amigos.</b></div>';
   }
-  function tabsBar(L){
-    const n=L.incoming.length,T=[["amigos","Amigos"+(L.friends.length?" ("+L.friends.length+")":"")+(n?" ●":"")],["add","Adicionar"],["set","Ajustes"]];
-    return '<div class="seg frtabs" role="group" aria-label="Seções de Amigos">'+T.map(x=>'<button type="button" data-fr="tab" data-t="'+x[0]+'" aria-pressed="'+(tab===x[0])+'">'+x[1]+"</button>").join("")+"</div>";
-  }
+  /* v1.114: Amigos é uma tela (#s-friends), uma coisa por vez: lista → Adicionar, Ajustes ou Jardim; a seta do topo volta para a lista */
+  const cover=src=>'<img class="frhero" src="img/cenas/'+src+'.webp" alt="" decoding="async">';
+  const sw=(id,on,txt,sub)=>'<label class="frsw"><span><b>'+txt+"</b>"+(sub?"<small>"+sub+"</small>":"")+'</span><input type="checkbox" role="switch" id="'+id+'"'+(on?" checked":"")+"></label>";
   function view(){
-    if(!ses())return invNote()+ '<p class="help">Para usar Amigos, primeiro entre na conta: Perfil → Conta e backup na nuvem.</p><button type="button" class="btn primary wide" id="fr-login">Ir para Conta e nuvem</button>';
-    const note0=msg?'<p class="help frnote" role="status"><b>'+h(msg)+"</b></p>":"";
-    const note=invNote()+note0;
+    const note0=msg?'<p class="help frnote" role="status"><b>'+h(msg)+"</b></p>":"",note=invNote()+note0;
+    if(!ses())return cover("bonjour")+'<div class="frbox"><h3>Estude junto com alguém</h3>'+invNote()+'<p class="help">Para usar Amigos, primeiro entre na conta: Perfil → Conta e backup na nuvem.</p><button type="button" class="btn primary wide" id="fr-login">Ir para Conta e nuvem</button></div>';
     if(!me){
-      return '<p class="help">Amigos é opcional e começa desligado. Quando você ativar:</p><ul class="help"><li>Seus amigos veem o seu <b>apelido</b> e só os números que você deixar marcados.</li><li>Ninguém te encontra por busca: só entra quem tiver o seu <b>código</b>.</li><li>Não há chat, foto nem mensagens.</li><li>Você pode bloquear, denunciar e desativar quando quiser; desativar apaga seus convites e amizades.</li></ul>'+
-        '<input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Apelido (não use seu nome completo)">'+
-        '<label class="chk"><input type="checkbox" id="fr-s1"> Mostrar minha sequência de dias</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s2"> Mostrar palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3"> Mostrar meu ícone e minha frase</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s4"> Mostrar os idiomas que estudo</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s5"> Mostrar o meu jardim (só quantas plantas há em cada estágio) para os amigos poderem regá-lo</label>'+
-        '<button type="button" class="btn primary wide" id="fr-on" style="margin-top:8px">Ativar Amigos</button>'+note;
+      return cover("bonjour")+'<div class="frbox"><h3>Estude junto com alguém</h3><p class="help">Amigos é opcional e começa desligado. Quando você ativar:</p><ul class="help"><li>Seus amigos veem o seu <b>apelido</b> e só o que você ligar abaixo.</li><li>Ninguém te encontra por busca: só entra quem tiver o seu <b>código</b>.</li><li>Não há chat, foto nem mensagens.</li><li>Você pode bloquear, denunciar e desativar quando quiser; desativar apaga seus convites e amizades.</li></ul></div>'+note+
+        '<div class="frbox"><h3>Seu apelido</h3><input class="tin" id="fr-nick" maxlength="20" autocomplete="off" aria-label="Apelido (2 a 20 letras)" placeholder="Não use seu nome completo">'+
+        '</div><div class="frbox frset"><h3>O que seus amigos podem ver</h3>'+
+        sw("fr-s1",0,"Sequência de dias")+sw("fr-s2",0,"Palavras e dias da semana","Palavras acertadas e dias estudados na semana.")+sw("fr-s3",0,"Ícone e frase","Os que estão no seu Perfil.")+sw("fr-s4",0,"Idiomas que estudo")+sw("fr-s5",0,"Meu jardim","Só quantas plantas há em cada estágio, para os amigos poderem regá-lo.")+
+        '</div><button type="button" class="btn primary wide" id="fr-on">Ativar Amigos</button>';
     }
     const L=lst||{friends:[],incoming:[],outgoing:[],blocked:[]};
     if(gv){const f=L.friends.find(x=>x.uid===gv.u);if(f&&window.gdSceneSvg)return gardenView(f,gv.l);gv=null;}
-    const head='<div class="frme">'+avt({nick:me.nick,avatar:S.avatar&&AVATARS[S.avatar]?S.avatar:null},40)+'<div class="frw"><b class="frn">'+h(me.nick)+"</b>"+(S.motto?'<div class="frm">“'+h(S.motto)+"”</div>":"")+"</div></div>";
-    let o=head+tabsBar(L)+note;
     if(tab==="amigos"){
-      if(L.incoming.length)o+='<h3 class="lab">Convites recebidos</h3>'+L.incoming.map(f=>'<div class="cad-row"><span>'+avt(f,32)+' <b>'+h(f.nick)+'</b></span><span><button type="button" class="btn primary" data-fr="acc" data-u="'+h(f.uid)+'">Aceitar</button> <button type="button" class="btn" data-fr="rej" data-u="'+h(f.uid)+'">Recusar</button> <button type="button" class="btn" data-fr="blk" data-u="'+h(f.uid)+'">Bloquear</button></span></div>').join("");
-      o+=(L.friends.length?L.friends.map(friendCard).join(""):'<p class="help">Ainda sem amigos. Na aba «Adicionar» você envia o seu código ou digita o de alguém.</p>');
-      if(L.outgoing.length)o+='<h3 class="lab">Convites enviados</h3>'+L.outgoing.map(f=>'<div class="cad-row"><span><b>'+h(f.nick)+'</b> · aguardando</span><button type="button" class="btn" data-fr="del" data-u="'+h(f.uid)+'">Cancelar</button></div>').join("");
-      o+='<div class="row" style="margin-top:12px"><button type="button" class="btn" id="fr-refresh">↻ Atualizar lista</button></div>';
-    }else if(tab==="add"){
-      o+='<h3 class="lab">Adicionar um amigo</h3>'+
-        '<input class="tin" id="fr-add" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="Código do amigo" placeholder="Código do amigo" value="'+h(inv)+'">'+
-        '<button type="button" class="btn primary wide" id="fr-req" style="margin-top:8px">Enviar convite</button>'+
-        '<h3 class="lab">Seu código de amigo</h3><p class="frcode" id="fr-code">'+h(me.code)+'</p>'+
-        '<p class="help">Passe este código só para quem você quer como amigo.</p><div class="row"><button type="button" class="btn primary" id="fr-share">Convidar por link</button> <button type="button" class="btn" id="fr-copy">Copiar código</button> <button type="button" class="btn" id="fr-copylink">Copiar link</button></div><p class="help">O link abre o Litteraria com o seu código já preenchido. Quem recebe ainda precisa tocar em «Enviar convite» e você aceita depois.</p>';
-    }else{
-      o+='<div class="frset"><h3 class="lab">O que meus amigos veem</h3>'+
-        '<label class="chk"><input type="checkbox" id="fr-s1" '+(me.share_streak?"checked":"")+'> Minha sequência de dias</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s2" '+(me.share_words?"checked":"")+'> Palavras acertadas e dias estudados na semana</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s3" '+(me.share_profile?"checked":"")+'> Meu ícone e minha frase (vêm do Perfil)</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-s4" '+(me.share_langs?"checked":"")+'> Os idiomas que estudo e quantas páginas concluí em cada um</label>'+
-        (typeof me.share_cefr==="boolean"?'<label class="chk"><input type="checkbox" id="fr-s6" '+(me.share_cefr?"checked":"")+'> Meu nível estimado em cada idioma (exemplo: Italiano ~A1)</label>':"")+
-        '<label class="chk"><input type="checkbox" id="fr-s5" '+(me.share_garden?"checked":"")+'> O meu jardim: a cena e quantas plantas tenho em cada estágio, por idioma (nunca as palavras). Quem é seu amigo pode regá-lo 1 vez por dia, de brincadeira.</label>'+
-        '<h3 class="lab">Avisos</h3>'+
-        '<label class="chk"><input type="checkbox" id="fr-tone" '+(me.cheeky!==false?"checked":"")+'> Avisos de rega em tom brincalhão (desmarcado, o aviso é neutro)</label>'+
-        '<label class="chk"><input type="checkbox" id="fr-poke" '+(me.poke_ok!==false?"checked":"")+'> Aceitar avisos dos amigos (cutucadas, convites, desafios e regas)</label>'+devLine()+
-        '<p class="help">Apelido atual: <b>'+h(me.nick)+'</b>.</p></div>';
-      if(L.blocked.length)o+='<h3 class="lab">Bloqueados</h3>'+L.blocked.map(f=>'<div class="cad-row"><span>'+h(f.nick)+'</span><button type="button" class="btn" data-fr="unb" data-u="'+h(f.uid)+'">Desbloquear</button></div>').join("");
-      o+='<div class="row" style="margin-top:16px"><button type="button" class="btn" id="fr-off">Desativar Amigos</button></div>'+
-        '<p class="help">Denunciar bloqueia a pessoa e registra a denúncia para a criadora do app. Veja a <a href="#" data-open-priv>Política de Privacidade</a>.</p>';
+      const nv=(t,id,label)=>'<button type="button" class="frbt" data-fr="tab" data-t="'+t+'">'+pic(id,"mic")+"<span>"+label+"</span></button>";
+      let o='<div class="frme">'+avt({nick:me.nick,avatar:S.avatar&&AVATARS[S.avatar]?S.avatar:null},56)+'<div class="frw"><b class="frn">'+h(me.nick)+"</b>"+(S.motto?'<div class="frm">'+h(S.motto)+"</div>":"")+"</div>"+nv("add","envelope","Adicionar")+nv("set","key","Ajustes")+"</div>"+note;
+      o+=L.incoming.map(f=>{const u=h(f.uid),nn=h(f.nick);return '<div class="frbox frin"><div class="frtop">'+avt(f,48)+'<div class="frw"><b class="frn">'+nn+'</b><small class="frs">quer se conectar com você</small></div></div><div class="row"><button type="button" class="btn primary" data-fr="acc" data-u="'+u+'">Aceitar</button><button type="button" class="btn" data-fr="rej" data-u="'+u+'">Recusar</button></div><button type="button" class="frlk" data-fr="blk" data-u="'+u+'">Bloquear '+nn+"</button></div>";}).join("");
+      if(L.friends.length)o+='<h3 class="lab">Seus amigos ('+L.friends.length+")</h3>"+'<div class="frlist">'+L.friends.map(friendCard).join("")+"</div>";
+      else o+='<div class="frbox fremp">'+cover("en-hello")+'<h3>Seus amigos aparecem aqui</h3><p class="help">Envie o seu link ou o seu código para alguém que também estuda idiomas.</p><button type="button" class="btn primary wide" data-fr="tab" data-t="add">Convidar um amigo</button></div>';
+      if(L.outgoing.length)o+='<h3 class="lab">Convites enviados</h3><div class="frbox frout">'+L.outgoing.map(f=>'<div class="cad-row"><span><b>'+h(f.nick)+'</b> <small class="frs">aguardando resposta</small></span><button type="button" class="btn" data-fr="del" data-u="'+h(f.uid)+'">Cancelar</button></div>').join("")+"</div>";
+      return o+'<button type="button" class="frlk" id="fr-refresh">Atualizar lista</button>';
     }
-    return o;
+    if(tab==="add"){
+      const a='<div class="frbox"><h3>Convidar alguém</h3><p class="help">O link abre o Litteraria com o seu código já preenchido. A pessoa envia o convite e você aceita.</p><button type="button" class="btn primary wide" id="fr-share">Convidar por link</button><p class="help frcl">Ou passe o seu código, só para quem você quer como amigo:</p><p class="frcode" id="fr-code">'+h(me.code)+'</p><div class="row"><button type="button" class="btn" id="fr-copy">Copiar código</button><button type="button" class="btn" id="fr-copylink">Copiar link</button></div></div>';
+      const b='<div class="frbox"><h3>Recebi um código</h3><input class="tin" id="fr-add" maxlength="12" autocapitalize="characters" autocomplete="off" aria-label="Código do amigo" placeholder="Código do amigo" value="'+h(inv)+'"><button type="button" class="btn wide'+(inv?" primary":"")+'" id="fr-req">Enviar convite</button></div>';
+      return note+(inv?b+a:a+b);
+    }
+    let o=note+'<div class="frbox frset"><h3>O que meus amigos veem</h3><p class="help">Sempre aparece o seu apelido: <b>'+h(me.nick)+"</b>.</p>"+
+      sw("fr-s1",me.share_streak,"Sequência de dias")+
+      sw("fr-s2",me.share_words,"Palavras e dias da semana","Palavras acertadas e dias estudados na semana.")+
+      sw("fr-s3",me.share_profile,"Ícone e frase","Os que estão no seu Perfil.")+
+      sw("fr-s4",me.share_langs,"Idiomas que estudo","E quantas páginas concluí em cada um.")+
+      (typeof me.share_cefr==="boolean"?sw("fr-s6",me.share_cefr,"Nível estimado","Em cada idioma. Exemplo: Italiano ~A1."):"")+
+      sw("fr-s5",me.share_garden,"Meu jardim","A cena e quantas plantas tenho em cada estágio, nunca as palavras. Cada amigo pode regá-lo 1 vez por dia, de brincadeira.")+
+      '</div><div class="frbox frset"><h3>Avisos</h3>'+
+      sw("fr-poke",me.poke_ok!==false,"Aceitar avisos dos amigos","Cutucadas, convites, desafios e regas.")+
+      sw("fr-tone",me.cheeky!==false,"Rega em tom brincalhão","Desligado, o aviso é neutro.")+devLine()+"</div>";
+    if(L.blocked.length)o+='<div class="frbox frout"><h3>Bloqueados</h3>'+L.blocked.map(f=>'<div class="cad-row"><span>'+h(f.nick)+'</span><button type="button" class="btn" data-fr="unb" data-u="'+h(f.uid)+'">Desbloquear</button></div>').join("")+"</div>";
+    return o+'<p class="help">Denunciar bloqueia a pessoa e registra a denúncia para a criadora do app. Veja a <a href="#" data-open-priv>Política de Privacidade</a>.</p><button type="button" class="btn wide" id="fr-off">Desativar Amigos</button>';
   }
   window.__frTab=t=>{tab=t;gv=null;paint();};
-  function paint(){const el=$("#fr-box");if(!el)return;el.innerHTML=view();}
-  async function openFriends(){
-    openSheet("Amigos",'<div id="fr-box"><p class="help">Carregando…</p></div>',false);
-    tab=inv?"add":"amigos";
-    if(ses()){await load();dev().then(()=>{if(tab==="set")paint();});}paint();
+  const sub=()=>gv||tab!=="amigos";
+  function paint(){
+    const el=$("#fr-box");if(!el)return;el.innerHTML=view();
+    const f=gv&&lst&&(lst.friends||[]).find(x=>x.uid===gv.u),on2=me&&ses();
+    $("#fr-title").textContent=!on2?"Amigos":f?"Jardim de "+f.nick:tab==="add"?"Adicionar amigo":tab==="set"?"Ajustes de Amigos":"Amigos";
+    $("#fr-back").setAttribute("aria-label",on2&&sub()?"Voltar para Amigos":"Voltar ao início");
   }
+  const toTop=()=>{const s=$("#s-friends .scroll");if(s)s.scrollTop=0;};
+  $("#fr-back").addEventListener("click",()=>{if(me&&ses()&&sub()){gv=null;tab="amigos";msg="";paint();toTop();}else go("home");});
+  /* chamada por go("friends") */
+  window.renderFriends=async function(){
+    gv=null;msg="";tab=inv?"add":"amigos";
+    $("#fr-title").textContent="Amigos";$("#fr-box").innerHTML='<p class="help">Carregando…</p>';
+    if(ses()){await load();dev().then(()=>{if(tab==="set")paint();});}paint();
+  };
+  function openFriends(){closeSheet();go("friends");}
   window.openFriends=openFriends;
   /* aviso por notificação (convite, aceite, desafio): melhor esforço, em segundo plano; falhar nunca atrapalha a ação */
   async function notify(kind,uid,code){
@@ -14887,7 +14944,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   }
   document.addEventListener("click",e=>{
     const t=e.target.closest&&e.target.closest("#fr-login,#fr-on,#fr-copy,#fr-share,#fr-copylink,#fr-req,#fr-off,#fr-refresh,[data-fr]");if(!t||!$("#fr-box")||!$("#fr-box").contains(t))return;
-    if(t.id==="fr-login"){closeSheet();go("profile");const d=$("#sec-cloud");if(d){setTimeout(()=>d.scrollIntoView({block:"start"}),50);}return;}
+    if(t.id==="fr-login"){go("profile");const d=$("#sec-cloud");if(d){setTimeout(()=>d.scrollIntoView({block:"start"}),50);}return;}
     if(t.id==="fr-on")return act(async()=>{
       const nick=($("#fr-nick").value||"").trim(),s1=$("#fr-s1").checked,s2=$("#fr-s2").checked;
       await rpc("friends_enable",{p_nick:nick});await rpc("friends_share",{p_streak:s1,p_words:s2});
@@ -14933,16 +14990,15 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
     if(a==="cha")return act(async()=>{await rpc("challenge_respond",{p_uid:u,p_accept:true});notify("ch_ok",u);lst=await rpc("friends_list");await pushCh();msg="Desafio aceito! Vale a semana de segunda a domingo.";});
     if(a==="che")return act(async()=>{await rpc("challenge_end",{p_uid:u});msg="Pronto. Nada ficou guardado no servidor.";});
     if(a==="chx")return act(async()=>{if(!confirm("Encerrar o desafio? O total da semana de vocês dois é apagado do servidor."))return;await rpc("challenge_end",{p_uid:u});msg="Desafio encerrado e totais apagados do servidor.";});
-    if(a==="gard"){gv={u:u,l:null};msg="";paint();const bx=$("#fr-box");if(bx)bx.scrollIntoView({block:"start"});return;}
+    if(a==="gard"){gv={u:u,l:null};msg="";paint();toTop();return;}
     if(a==="gl"){if(gv){gv.l=t.dataset.l;msg="";paint();}return;}
-    if(a==="gback"){gv=null;msg="";paint();return;}
     if(a==="water")return act(async()=>{
       const f=(lst&&lst.friends||[]).find(x=>x.uid===u),nn=f?f.nick:"seu amigo";
       const r=await rpc("garden_water",{p_uid:u});
       if(r&&r.status==="ok"){msg="Regando… 💧";paint();msg=waterMsg(nn,await notify("water",u));return;}
       msg={ja_hoje:"Você já regou o jardim de "+nn+" hoje. Amanhã pode de novo.",sem_jardim:nn+" não está mostrando o jardim.",nao_amigo:"Vocês não estão mais conectados.",limite:"O jardim de "+nn+" já foi regado muitas vezes hoje. Tente amanhã."}[r&&r.status]||"Pronto.";
     });
-    if(a==="tab"){tab=t.dataset.t;msg="";if(tab==="set")dev().then(paint);paint();return;}
+    if(a==="tab"){tab=t.dataset.t;msg="";if(tab==="set")dev().then(paint);paint();toTop();return;}
     if(a==="unb")return act(()=>rpc("friends_unblock",{p_uid:u}));
     if(a==="rep")return act(async()=>{const m=prompt("Conte em poucas palavras o que aconteceu (opcional):","");if(m===null)return;await rpc("friends_report",{p_uid:u,p_reason:m});msg="Denúncia enviada e pessoa bloqueada.";});
   });
@@ -14968,7 +15024,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   if(window.CLOUDCFG&&CLOUDCFG.url&&CLOUDCFG.key)b.hidden=false;
   {const s=$("[data-side=friends]");if(s)s.hidden=b.hidden;} // menu lateral do computador
   b.addEventListener("click",()=>openFriends());
-  if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if(!$("#fr-box"))openFriends();},1500);
+  if(window.__hasInvite&&window.__hasInvite()&&!b.hidden)setTimeout(()=>{if($("#s-friends").hidden)openFriends();},1500);
 })();
 
 /* Notas de atualização: mais nova primeiro. Acrescente uma entrada a cada versão publicada (mesmo número de VERSION). */
@@ -15452,7 +15508,7 @@ buildSettings();applyTheme();buildKb();go("home");
    Guarda a última tela simples (Ajustes, Estatísticas, Perfil, Lições, Livros...) por até 3 horas, fora do progresso.
    A lição em andamento (retomar.js) e o passo do código da conta (nuvem.js) têm prioridade. */
 (function(){
-  const SK=KEY+"-scr",OK=["settings","stats","profile","vol","etapa","praticar","lib","index","books","album","news","garden"],MAX=3*3600e3;
+  const SK=KEY+"-scr",OK=["settings","stats","profile","vol","etapa","praticar","lib","index","books","album","news","garden","friends"],MAX=3*3600e3;
   try{
     const u=new URL(location.href),pend=localStorage.getItem("mots-parole-cloud-pend");
     const o=JSON.parse(localStorage.getItem(SK)||"null");

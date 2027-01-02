@@ -86,9 +86,9 @@ try:
     # servidor sem a parte de Amigos
     st['installed']=False;pg.click('#cl-friends');pg.wait_for_selector('#fr-box');pg.wait_for_timeout(300)
     assert 'ainda não tem a parte de Amigos' in pg.inner_text('#fr-box'),pg.inner_text('#fr-box')
-    pg.evaluate("()=>closeSheet()");st['installed']=True
+    pg.evaluate("()=>go('profile')");st['installed']=True
     pg.click('#cl-friends');pg.wait_for_selector('#fr-on')
-    t=pg.inner_text('#fr-box');assert 'opcional' in t and 'só entra quem tiver o seu' in t
+    t=pg.inner_text('#fr-box');assert 'opcional' in t and 'só entra quem tiver o seu' in t and pg.is_visible('#s-friends') and not pg.is_visible('#sheet')
     # apelido curto é recusado; depois ativa com sequência marcada
     pg.fill('#fr-nick','a');pg.click('#fr-on');pg.wait_for_timeout(300);assert '2 a 20' in pg.inner_text('#fr-box')
     pg.fill('#fr-nick','Cami');pg.check('#fr-s1');pg.click('#fr-on');pg.wait_for_selector('#fr-code')
@@ -100,10 +100,10 @@ try:
     pg.fill('#fr-add','ABCD2345');pg.click('#fr-req');pg.wait_for_timeout(300);t=pg.inner_text('#fr-box');assert 'Convite enviado' in t;pg.evaluate("()=>__frTab('amigos')");assert 'Bia' in pg.inner_text('#fr-box')
     assert ('NOTIFY','invite') in st['calls'],'aviso de convite'
     # aceita convite recebido; lista mostra só o que o amigo compartilha
-    pg.click('[data-fr=acc]');pg.wait_for_timeout(300);assert ('NOTIFY','accepted') in st['calls'],'aviso de aceite';t=pg.inner_text('#fr-box').lower();assert 'amigos (1)' in t and '5 dias seguidos' in t and 'palavras acertadas' not in t.split('amigos (1)')[1].split('convites enviados')[0]
+    pg.click('[data-fr=acc]');pg.wait_for_timeout(300);assert ('NOTIFY','accepted') in st['calls'],'aviso de aceite';t=pg.inner_text('#fr-box').lower().replace('\n',' ');assert 'amigos (1)' in t and '5 dias seguidos' in t and 'palavras acertadas' not in t.split('amigos (1)')[1].split('convites enviados')[0]
     # cartão do amigo: ícone, frase, nível, idiomas
-    card=pg.inner_text('.frcard');assert 'Um dia de cada vez' in card and 'Nív.' not in card and 'Italiano ~A1/A2' in card and 'Alemão rumo ao A1' in card and 'Francês' in card and '12 páginas' in card and 'ativo hoje' in card,card
-    assert pg.locator('.frcard .avatar svg').count()==1,'ícone do amigo'
+    pg.click('.frmore summary');card=pg.inner_text('.frcard').replace('\n',' ');assert 'Um dia de cada vez' in card and 'Nív.' not in card and 'Italiano ~A1/A2' in card and 'Alemão rumo ao A1' in card and 'Francês' in card and '12 páginas' in card and 'ativo hoje' in card,card
+    assert pg.locator('.frcard .avatar img').count()==1,'ícone do amigo'
     # cutucar: 1ª envia, 2ª no mesmo dia avisa; preferência de receber
     pg.click('[data-fr=poke]');pg.wait_for_timeout(300);assert 'Cutucada enviada' in pg.inner_text('#fr-box')
     assert ('POKE',{'uid':'f1'}) in st['calls']

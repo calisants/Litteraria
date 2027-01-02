@@ -39,7 +39,7 @@ try:
     assert not pc.is_visible('#s-home .fold')
     for t in ('dict','stats','profile','settings'):
         pc.click('[data-side=%s]'%t);assert pc.is_visible('#s-'+t) and pc.get_attribute('[data-side=%s]'%t,'aria-current')=='page',t
-    pc.click('[data-side=friends]');assert pc.is_visible('#sheet');pc.click('#sheet-close')
+    pc.click('[data-side=friends]');assert pc.is_visible('#s-friends')
     pc.click('#go-train');assert pc.is_visible('#s-praticar')
     print('erros:',errs);assert not errs
     print('OK t54')

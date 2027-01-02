@@ -3237,6 +3237,9 @@
       kept.forEach(x=>{if(x[3]&&window.DRAWIMG&&DRAWIMG.it){DRAWIMG.it[x[1]]=x[3];if(!DRAW.it[x[1]])DRAW.it[x[1]]="<!--img:"+x[3]+"-->";}});
     }
   }
+  linkImgs();
+  /* palavra da Cena sem desenho próprio usa a aquarela do vocabulário */
+  ["fr","it","en","de"].forEach(l=>(CENAS[l]||[]).forEach(c=>c.words.forEach(w=>{const id=!w.d&&DRAWIMG[l][w.w.toLowerCase()];if(id)w.d="img:"+id;})));
   if(typeof _vi!=="undefined")_vi=null;
   /* alemão: parte do vocabulário vem das Cenas, então os jogos «der, die, das» e memória só são montados agora */
   __mkGen("de");__mkMem("de");
