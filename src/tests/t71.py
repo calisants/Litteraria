@@ -102,10 +102,10 @@ try:
     pg.evaluate("()=>{closeSheet();etReview(0)}");body(pg,'#sheet-in');pg.evaluate("()=>{closeSheet();etMark(0,3);go('vol')}");body(pg,'#s-vol');pg.evaluate("()=>go('home')");body(pg,'#s-home');shot(pg,'inicio-fim');pg.click('#go-today');pg.wait_for_timeout(200);pg.evaluate("()=>closeSheet()")
     # as outras telas abrem sem nada quebrado
     for t in ('lib','garden','books','stats','profile','settings','praticar'):pg.evaluate("t=>go(t)",t);pg.wait_for_timeout(120);body(pg,'#s-'+t);t in('garden','books','stats') and shot(pg,'tela-'+t)
-    assert pg.evaluate("()=>{go('stats');const r=e=>document.querySelector(e).getBoundingClientRect();return r('.seg [data-v=zh]').right<=innerWidth}")
+    assert pg.evaluate("()=>{go('stats');const r=e=>document.querySelector(e).getBoundingClientRect();return r('#st-lang').right<=innerWidth&&document.querySelector('#st-lang').value==='zh'}")
     for t in ('#train-more','#train-short'):pg.evaluate("()=>openTrainMenu()");pg.click(t);x=body(pg,'#sheet-in');assert 'Cruzadas' not in x and 'Memória' not in x
     pg.click('#train-five');pg.wait_for_timeout(150);body(pg,'#f5');shot(pg,'cinco');pg.evaluate("()=>{closeSheet();startDrill('w')}");body(pg,'#sheet-in')
-    pg.evaluate("()=>{closeSheet();dictOpen()}");x=body(pg,'#s-dict');assert pg.evaluate("()=>document.querySelector('[data-dictlang=zh]').getBoundingClientRect().right<=innerWidth");assert '老师 lǎoshī' in x;shot(pg,'dicionario');pg.fill('#dict-q','laoshi');assert pg.inner_text('#dict-list').count('老师')==1
+    pg.evaluate("()=>{closeSheet();dictOpen()}");x=body(pg,'#s-dict');assert pg.evaluate("()=>document.querySelector('#dict-lang').getBoundingClientRect().right<=innerWidth");assert '老师 lǎoshī' in x;shot(pg,'dicionario');pg.fill('#dict-q','laoshi');assert pg.inner_text('#dict-list').count('老师')==1
     # regar uma palavra no Jardim: só passa com o tom
     pg.evaluate("()=>{go('garden');document.querySelectorAll('#s-garden details').forEach(d=>d.open=true)}");pg.click('#s-garden [data-gd] >> nth=0');body(pg,'#sheet-in');pg.click('[data-gdw=start]');w=pg.inner_text('.gd-word').split();pg.fill('#gd-in',re.sub(r'[̀-ͯ]','',__import__('unicodedata').normalize('NFD',w[1])));shot(pg,'regar');pg.click('[data-gdw=ok]');assert 'Era' in pg.inner_text('#gd-res')
     for s in ('msg','palavra','frase','livro'):pg.evaluate("s=>{S.wd.src=s;save();}",s)

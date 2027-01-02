@@ -671,5 +671,5 @@ App de palavras (francês, italiano, inglês e, em construção, alemão) em um 
 - Áudio (`audio/zh/`, `tools/zh/montar_zh.py`): palavras e tons = pessoas (Audio-CMN, CC BY-SA 4.0, sem alterar); frases = Kokoro v1.1-zh, vozes escolhidas por ela: B (zf_044) para a Ana, D (zm_050) para o professor Li. Claude não ouve áudio.
 - Caracteres: `zh/hanzi.js` (Hanzi Writer + traços), carregado só na tela de caracteres; licenças em `zh/LICENCAS.md`. Traço sozinho não tem significado; a parte tem.
 - Imagem `img/cenas/zh-nihao.webp` é provisória (falta a aquarela de Pequim). `friends_garden` no Supabase não aceita `zh`: o jardim de mandarim não aparece para amigos.
-- Seletores de idioma (`.seg.langs`) quebram em duas linhas no celular. Trocar o idioma muda a cor na hora (antes, só ao reabrir).
+- Estatísticas e Dicionário: o idioma é um menu suspenso (`#st-lang`, `#dict-lang`, `langOpts`), a pedido dela: cinco botões não cabiam. Trocar o idioma muda a cor na hora (antes, só ao reabrir).
 - Ao publicar: versão, cache do `sw.js`, nota em `novidades.js` e bateria completa. Teste: `t71.py`.

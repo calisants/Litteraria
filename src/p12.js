@@ -38,9 +38,9 @@ function dictRender(){
   $("#dict-src").textContent=SIL_SRC[S.lang]+" "+(nEx?"Exemplos: frases do Wikcionário (licença CC BY-SA 4.0), traduzidas para o português por Claude. Só aparecem "+nEx+" exemplos: escolhi apenas frases que usam a palavra no mesmo sentido do app e descartei expressões, frases antigas e sentidos diferentes.":"Exemplos: ainda não há para este idioma.")+" "+bookNote(S.lang);
 }
 function dictOpen(){
-  $("#dict-lang").innerHTML=Object.keys(LNAME).map(l=>'<button type="button" data-dictlang="'+l+'" aria-pressed="'+(l===S.lang)+'">'+LNAME[l]+"</button>").join("");
+  langOpts("#dict-lang");
   dictBuild();$("#dict-q").value="";dictRender();go("dict");
 }
 $("#go-dict").addEventListener("click",dictOpen);
-$("#dict-lang").addEventListener("click",e=>{const b=e.target.closest("[data-dictlang]");if(!b)return;S.lang=b.dataset.dictlang;save();syncPrefs();dictOpen();});
+$("#dict-lang").addEventListener("change",e=>{S.lang=e.target.value;save();applyTheme();syncPrefs();dictOpen();});
 $("#dict-q").addEventListener("input",dictRender);

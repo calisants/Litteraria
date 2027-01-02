@@ -41,14 +41,7 @@
     </header>
     <div class="scroll">
       <div class="goalbox"><b>Meta de hoje</b><span class="gbar" aria-hidden="true"><i id="goal-fill"></i></span><small id="goal-txt"></small></div>
-      <h2 class="lab">Idioma</h2>
-      <div class="seg langs" role="group" aria-label="Idioma das estatísticas">
-        <button type="button" data-k="lang" data-v="fr">Français</button>
-        <button type="button" data-k="lang" data-v="it">Italiano</button>
-        <button type="button" data-k="lang" data-v="en">English</button>
-        <button type="button" data-k="lang" data-v="de">Deutsch</button>
-        <button type="button" data-k="lang" data-v="zh">中文</button>
-      </div>
+      <label class="flt langsel">Idioma <select class="field" id="st-lang"></select></label>
       <section id="cefr-box"></section>
       <p class="help" id="st-line" style="margin-top:10px"></p>
       <div class="stats open"><div class="in" id="st-body"></div></div>
@@ -280,7 +273,7 @@
       <div class="ttl"><h2 id="dict-title">Dicionário</h2></div>
     </header>
     <div class="scroll">
-      <div class="seg langs" role="group" aria-label="Idioma do dicionário" id="dict-lang" style="margin-bottom:10px"></div>
+      <label class="flt langsel">Idioma <select class="field" id="dict-lang"></select></label>
       <input class="tin" id="dict-q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Pesquisar no dicionário" placeholder="Pesquisar palavra ou tradução">
       <p class="help" id="dict-count" aria-live="polite"></p>
       <div id="dict-list"></div>

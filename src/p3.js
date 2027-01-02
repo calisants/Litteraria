@@ -20,7 +20,7 @@ const CFG={
   connect:{easy:{groups:3,showTr:false},classic:{groups:4,showTr:false},adv:{groups:5,showTr:false}}
 };
 const PALS={
-  auto:{name:"Automática: azul no francês, verde no italiano, vinho no inglês",bg:"linear-gradient(135deg,#1f3d7a 33%,#1b5e43 33% 66%,#8a2a45 66%)"},
+  auto:{name:"Automática: azul no francês, verde no italiano, vinho no inglês, marrom no alemão, verde-azulado no mandarim",bg:"linear-gradient(135deg,#1f3d7a 33%,#1b5e43 33% 66%,#8a2a45 66%)"},
   ocean:{name:"Oceano",l:"#0f5c73",d:"#6cc4dc"},
   forest:{name:"Floresta",l:"#2d6a3e",d:"#7fd09a"},
   wine:{name:"Vinho",l:"#8a2a45",d:"#e58aa5"},
@@ -600,7 +600,9 @@ function syncStyle(){
 }
 $("#style-grid").addEventListener("click",e=>{const b=e.target.closest("[data-style]");if(!b)return;S.style=b.dataset.style;S.scheme=0;save();applyTheme();syncStyle();});
 $("#scheme-row").addEventListener("click",e=>{const b=e.target.closest("[data-scheme]");if(!b)return;S.scheme=+b.dataset.scheme;save();applyTheme();syncStyle();});
-function syncPrefs(){document.documentElement.dataset.l=S.lang;
+/* menu suspenso de idioma (Estatísticas e Dicionário): cinco nomes não cabem numa linha do celular */
+function langOpts(q){const e=$(q);e.innerHTML=Object.keys(LNAME).map(l=>'<option value="'+l+'">'+LNAME[l]+"</option>").join("");e.value=S.lang;}
+function syncPrefs(){document.documentElement.dataset.l=S.lang;langOpts("#st-lang");
   syncStyle();
   $$("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(String(S[b.dataset.k])===b.dataset.v)));
   $$("#swatches .sw").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pal===S.pal)));
@@ -636,6 +638,7 @@ $("#player").addEventListener("input",e=>{S.player=e.target.value.slice(0,24);sa
 $("#motto").addEventListener("input",e=>{S.motto=e.target.value.slice(0,60);save();renderMe();});
 $("#avgrid").addEventListener("click",e=>{const b=e.target.closest("[data-av]");if(!b)return;S.avatar=b.dataset.av;save();syncPrefs();const bx=$("#avbox");if(bx)bx.open=false;});
 $(".me").addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gam-chip"))return;go("profile");});
+$("#st-lang").addEventListener("change",e=>{S.lang=e.target.value;save();applyTheme();renderIndex();renderStats();});
 $("#s-stats").addEventListener("click",e=>{if(e.target.closest("#cefr-box"))return; /* redesenhar aqui fecharia o «Como o app calcula» no toque */
   onPrefClick(e);renderStats();});
 $("#s-profile").addEventListener("click",onPrefClick);

@@ -24,12 +24,12 @@ try:
     pg.fill('#dict-q','zzzz');assert 'Nenhuma palavra' in pg.inner_text('#dict-list')
     pg.fill('#dict-q','')
     for l,w,sy in (('it','telefono','te·le·fo·no'),('en','computer','com·put·er')):
-        pg.click('[data-dictlang=%s]'%l);pg.fill('#dict-q',w);t=pg.inner_text('#dict-list');print(l,t.replace(chr(10),' | ')[:90]);assert sy in t and pg.evaluate("()=>S.lang")==l
-    pg.click('[data-dictlang=it]');pg.fill('#dict-q','burattino');t=pg.inner_text('#dict-list');assert 'il burattino' in t and 'bu·rat·ti·no' in t and 'As Aventuras de Pinóquio' in t and 'As Aventuras de Pinóquio' in pg.text_content('#dict-src')
-    pg.click('[data-dictlang=en]');assert '154 exemplos' in pg.text_content('#dict-src') and 'Alice no País das Maravilhas' in pg.text_content('#dict-src')
+        pg.select_option('#dict-lang',l);pg.fill('#dict-q',w);t=pg.inner_text('#dict-list');print(l,t.replace(chr(10),' | ')[:90]);assert sy in t and pg.evaluate("()=>S.lang")==l
+    pg.select_option('#dict-lang','it');pg.fill('#dict-q','burattino');t=pg.inner_text('#dict-list');assert 'il burattino' in t and 'bu·rat·ti·no' in t and 'As Aventuras de Pinóquio' in t and 'As Aventuras de Pinóquio' in pg.text_content('#dict-src')
+    pg.select_option('#dict-lang','en');assert '154 exemplos' in pg.text_content('#dict-src') and 'Alice no País das Maravilhas' in pg.text_content('#dict-src')
     pg.fill('#dict-q','rabbit');pg.fill('#dict-q','curious');t=pg.inner_text('#dict-list');assert 'cu·ri·ous' in t and 'curioso' in t and 'Alice no País das Maravilhas' in t
-    pg.click('[data-dictlang=it]');pg.fill('#dict-q','birra');assert 'Mi piace la birra' in pg.inner_text('#dict-list') and 'Eu gosto de cerveja' in pg.inner_text('#dict-list') and 'CC BY-SA' in pg.text_content('#dict-src')
-    pg.click('[data-dictlang=de]');pg.fill('#dict-q','brotchen');t=pg.inner_text('#dict-list');assert 'das Brötchen' in t and 'Bröt·chen' in t
+    pg.select_option('#dict-lang','it');pg.fill('#dict-q','birra');assert 'Mi piace la birra' in pg.inner_text('#dict-list') and 'Eu gosto de cerveja' in pg.inner_text('#dict-list') and 'CC BY-SA' in pg.text_content('#dict-src')
+    pg.select_option('#dict-lang','de');pg.fill('#dict-q','brotchen');t=pg.inner_text('#dict-list');assert 'das Brötchen' in t and 'Bröt·chen' in t
     # toda palavra do vocabulário tem divisão que reconstrói a palavra
     bad=pg.evaluate("()=>{const o=[];for(const l of ['fr','it','en','de'])for(const e of Object.values(VOCAB[l]).flat()){const s=SIL[l][e.w];if(!s||s.replace(/·/g,'').toLowerCase()!==e.w.toLowerCase())o.push([l,e.w,s])}return o}");print('sem divisão:',bad[:5]);assert not bad
     assert pg.evaluate("()=>document.querySelector('#dict-src').textContent.length")>40
