@@ -325,3 +325,38 @@ hot|a white red-haired man sweating and fanning under a hot sun
 coldw|a dark-skinned Black woman shivering with scarf, wool hat and snowflakes
 tray|one flat empty oval silver serving tray with two handles, no lid, no dome
 spare|a small wooden stool
+
+# I1 Gemini (20 aquarelas antigas refeitas com tons de pele variados, 02/01/2027)
+arm|a strong flexed arm with dark brown skin
+belly|a round belly with a navel, medium brown skin
+cheek|the face in profile of a dark-skinned Black girl touching her cheek with her hand, eyes closed
+chest|the torso of a man with brown skin in a plain cream t-shirt, one hand on his chest, no head
+ear|one single human ear, dark brown skin
+eye|one single open human eye, dark brown iris, brown skin around it
+face|the smiling round face of an East Asian child with straight black hair, eyes closed
+finger|a hand pointing with the index finger, light brown skin
+foot|one bare foot in profile, dark brown skin
+hand|one open hand with the palm showing, dark-skinned Black hand with lighter palm
+knee|a bent knee with two crossed plasters, medium brown skin
+leg|one leg from the knee down, dark brown skin, striped sock and a brown shoe
+lip|closed full lips with natural brown-rose color, brown skin around them
+mouth|an open smiling mouth with white teeth, full lips, dark brown skin around it
+nose|one single nose in profile, brown skin
+meeting|four people sitting around a round table: a Black woman with braids, an East Asian man, a white woman with grey hair, a brown-skinned man in a wheelchair
+# I2 Gemini (1ª opção fica; as terminadas em 2, 3 e 4 são alternativas)
+doctor|a Black woman doctor with natural curly hair, white coat and stethoscope, waist up
+doctor2|an Indigenous man doctor with straight black hair, white coat and stethoscope, waist up
+dentist|an East Asian man dentist in a white coat holding a small dental mirror, waist up
+dentist2|a brown-skinned woman dentist wearing a hijab and white coat, holding a small dental mirror, waist up
+nurse|a brown-skinned man nurse with a short beard in blue scrubs, waist up
+nurse2|a plus-size Black woman nurse in blue scrubs, waist up
+waiter|a young Black man waiter in a white shirt, black vest and bow tie carrying a tray with a coffee cup, waist up
+waiter2|a young man waiter with Down syndrome in a white shirt, black vest and bow tie carrying a tray with a coffee cup, waist up
+doctor3|an old white man doctor with white hair, white coat and stethoscope, waist up
+dentist3|a Black man dentist with a grey beard in a white coat holding a small dental mirror, waist up
+nurse3|an East Asian woman nurse in blue scrubs, waist up
+waiter3|a brown-skinned man waiter with a mustache in a white shirt, black vest and bow tie carrying a tray with a coffee cup, waist up
+doctor4|a brown-skinned woman doctor in a wheelchair, white coat and stethoscope
+dentist4|a white woman dentist with red hair in a white coat holding a small dental mirror, waist up
+nurse4|an Indigenous woman nurse with long black braid in blue scrubs, waist up
+waiter4|an East Asian man waiter in a white shirt, black vest and bow tie carrying a tray with a coffee cup, waist up
